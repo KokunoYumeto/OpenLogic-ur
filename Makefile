@@ -38,7 +38,7 @@ clean-all:
 
 index.html: FORCE_MAKE
 	cp INDEX.md index-ur.md
-	echo "<h2>حصے، باب تے ذیلی حصے</h2>" >> index-ur.md
+	echo "<h2>حصے، باب، سیکشن</h2>" >> index-ur.md
 	../../misc/htmltoc content content | sed -e "1d" -e 's/\.pdf>/-ur.pdf>/g' >> index-ur.md
 	echo "<p>Git نظرثانی <code>" >> index-ur.md
 	grep shash .git/gitHeadInfo.gin |sed 's/[^{]*{\([^}]*\)},/\1/' >>index-ur.md

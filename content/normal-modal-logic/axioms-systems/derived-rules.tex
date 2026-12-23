@@ -1,0 +1,144 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: derived-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{prf}{der}
+
+\olsection{ڈیریویشنیں چھوٹی کرنے والے اصول}
+
+ظاہر ہے، !!{derivation}s ڈھونڈنا اور لکھنا مشکل ہے، جھنجھٹ والا ہے، اور اس میں ایک ہی کام بار بار کرنا پڑتا ہے۔ مثلاً، بہت دفعہ ہمیں $!A \lif !B$ سے $\Box !A \lif \Box !B$ پر جانا ہوتا ہے، یعنی اصول~\RK{} لگانا ہوتا ہے۔ اس کے لیے \Nec{}
+لگانا پڑتا ہے، پھر~\Ax{K} کا صحیح نمونہ لکھنا پڑتا ہے، اور پھر~\MP{} لگانا پڑتا ہے۔ $!A \lif !B$ اور $!B \lif !C$ سے
+$!A \lif !C$ پر جانا ہو، تو ٹاٹولوجی کا یہ (لمبا) نمونہ لکھنا پڑتا ہے
+\[
+(!A \lif !B) \lif ((!B \lif !C) \lif (!A \lif !C))
+\]
+اور پھر دو بار \MP{} لگانا پڑتا ہے۔ اکثر ہم کسی ذیلی !![obl]{formula} کی جگہ ایسا فارمولا رکھنا چاہتے ہیں جس کے بارے میں
+ہمیں پتا ہے کہ وہ اس کے ایکویولینٹ ہے، جیسے \iftag{prvDiamond}{$\Diamond
+  !A$ کی جگہ $\lnot\Box\lnot !A$}{$\Box !A$ کی جگہ $\lnot\Diamond\lnot !A$}، یا
+$\lnot\lnot !A$ کی جگہ $!A$۔ اس لیے اصلی !!{derivation} پوری لکھنے کے بجائے آسان یہ ہے کہ ہم بس اتنا لکھ لیں کہ بیچ کی
+لائنیں کیوں !![f]{derivable} ہیں۔ اس کے لیے چلیے !![obl]{derivability} کے بارے میں کچھ باتیں اکٹھی کر لیتے ہیں۔
+
+\begin{prop}
+  اگر $\Log{K} \Proves !A_1$، \dots، $\Log{K} \Proves !A_n$، اور $!B$ پروپوزیشنل لاجک کی مدد سے $!A_1$، \dots،
+  $!A_n$ سے ملتا ہے، تو $\Log{K} \Proves !B$۔
+\end{prop}
+
+\begin{proof}
+  اگر $!B$ پروپوزیشنل لاجک کی مدد سے $!A_1$، \dots،~$!A_n$ سے ملتا ہے، تو
+  \[
+  !A_1 \lif (!A_2 \lif \cdots (!A_n \lif !B)\dots)
+  \]
+  ٹاٹولوجی کا نمونہ ہے۔ \MP{} کو $n$ بار لگائیں، تو~$!B$ کی !!{derivation} مل جاتی ہے۔
+\end{proof}
+
+جہاں ہم اس پروپوزیشن سے کام لیں گے، وہاں~\PL{} لکھیں گے۔
+
+\begin{prop}
+  اگر $\Log{K} \Proves !A_1 \lif (!A_2 \lif \cdots (!A_{n-1} \lif
+  !A_n)\dots)$، تو $\Log{K} \Proves \Box !A_1 \lif (\Box !A_2 \lif
+  \cdots (\Box !A_{n-1} \lif \Box !A_n)\dots)$۔
+\end{prop}
+
+\begin{proof}
+  $n$ پر انڈکشن سے، ٹھیک ویسے ہی جیسے \olref[nor]{prop:rk} کے ثبوت میں۔
+\end{proof}
+
+جہاں ہم اس پروپوزیشن سے کام لیں گے، وہاں~\RK{} لکھیں گے۔ چلیے، دیکھتے ہیں کہ ان نتیجوں کی مدد سے کتنی آسانی سے
+دکھایا جا سکتا ہے کہ کوئی !!{formula} !!{derivable} ہے۔
+
+\begin{prop}
+  $\Log{K} \Proves (\Box!A \land \Box!B) \lif \Box (!A \land !B)$
+\end{prop}
+
+\begin{proof}
+  \begin{derivation}
+    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\
+    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\
+    3. & $\Log{K} \Proves (\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \PL, 2
+  \end{derivation}
+\end{proof}
+
+\begin{prop}\ollabel{prop:rewriting}
+  اگر $\Log{K} \Proves !A \liff !B$ اور $\Log{K} \Proves
+  \Subst{!C}{!A}{q}$، تو $\Log{K} \Proves \Subst{!C}{!B}{q}$۔
+\end{prop}
+
+\begin{proof}
+  یہ سوال آپ کے لیے ہے۔
+\end{proof}
+
+\begin{prob}
+  \olref[nml][prf][der]{prop:rewriting} ثابت کیجیے۔ اس کے لیے~$!C$ کی پیچیدگی پر انڈکشن سے یہ ثابت کیجیے: اگر
+  $\Log{K} \Proves !A \liff !B$، تو $\Log{K} \Proves \Subst{!C}{!A}{q} \liff \Subst{!C}{!B}{q}$۔
+\end{prob}
+
+یہ پروپوزیشن خاص طور پر تب کام آتی ہے جب ہمیں $\Diamond$ کو $\Box$ میں بدلنا ہو (یا $\Box$ کو $\Diamond$ میں)، یا
+کسی !![obl]{formula} کے اندر سے دوہری نفی ہٹانی ہو۔ آگے جہاں ہم !![obl]{formula}~$!C(!A)$ کی جگہ~$!C(!B)$ لکھیں گے، وہاں
+\olref{prop:rewriting} کے استعمال کو ``$!A$ کی جگہ $!B$'' سے دکھائیں گے۔ یعنی ``$!A$ کی جگہ $!B$'' اتنا سب کچھ مختصر طور پر لکھنے کا طریقہ ہے:
+  \begin{derivation}
+    & $\Proves !C(!A)$ \\
+    & $\Proves !A \liff !B$\\
+    & $\Proves !C(!B)$ & \olref{prop:rewriting} سے
+  \end{derivation}
+جیسے:
+
+\begin{prop}
+  $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$
+\end{prop}
+
+\begin{proof}
+  \iftag{prvDiamond}{
+  \begin{derivation}
+    1. & $\Log{K} \Proves \Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ &
+    \Dual\\
+    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\
+    3. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $\lnot\lnot p$ کی جگہ $p$\\
+  \end{derivation}
+  }{
+  \begin{derivation}
+    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\
+    2. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $\lnot\lnot p$ کی جگہ $p$\\
+  \end{derivation}
+  لائن~$1$ کا فارمولا، $\lnot q \lif \lnot q$ کا نمونہ ہے، جس میں~$q$ کی جگہ $\Box\lnot\lnot p$ رکھا گیا ہے۔ فارمولے
+  $\Diamond\lnot p$ اور $\lnot\Box\lnot\lnot p$ ہوبہو ایک ہیں، کیونکہ $\Diamond$ کی تعریف
+  ہی~$\lnot\Box\lnot$ ہے۔}
+\end{proof}
+
+اوپر کی !![obl]{derivation} میں آخری قدم ``$\lnot\lnot p$ کی جگہ $p$'' اتنا سب کچھ مختصر طور پر کہتا ہے:
+  \begin{derivation}
+    & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot
+    p$\\
+    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\
+    & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & \olref{prop:rewriting} سے
+  \end{derivation}
+\olref{prop:rewriting} میں $!C(q)$ کا کام یہاں $\lnot \Box q \lif \Diamond \lnot p$ کر رہا ہے، $!A$ کا کام
+$\lnot\lnot p$، اور $!B$ کا کام~$p$۔
+
+جب کسی !![obl]{formula} میں ذیلی !!{formula} $\lnot\Diamond !A$ آئے، تو \olref{prop:rewriting} کی مدد سے ہم اس کی جگہ
+$\Box\lnot !A$ رکھ سکتے ہیں، کیونکہ $\Log{K} \Proves \lnot\Diamond !A \liff \Box\lnot !A$۔ یہ اور ایسی دوسری تبدیلیاں ہم
+بس اتنا لکھ کر دکھائیں گے: ``$\lnot\Diamond$ کی جگہ $\Box\lnot$''۔
+
+نیچے کی پروپوزیشن ہمیں یہ اجازت دیتی ہے کہ کوئی ایک !!{formula} نکال لیں، تو اس کے پورے سانچے کو نکلا ہوا مان لیں۔ مثلاً، پچھلی
+پروپوزیشن سے صرف اتنا یقینی نہیں ہوتا کہ $\Log{K} \Proves \lnot\Box p \lif
+\Diamond \lnot p$؛ اس سے یہ بھی یقینی ہو جاتا ہے کہ~$!A$ کوئی بھی ہو، $\Log{K} \Proves \lnot\Box !A \lif \Diamond
+\lnot !A$۔
+
+\begin{prop}
+  اگر $!A$ فارمولے $!B$ کے بدلنے سے بنا ہوا نمونہ ہے اور $\Log{K} \Proves !B$، تو $\Log{K} \Proves !A$۔
+\end{prop}
+
+\begin{proof}
+  ($!B$ کی !![obl]{derivation} کی لمبائی پر انڈکشن سے) یہ جانچنا بورنگ ہے، مگر اس میں کوئی پیچیدگی نہیں ہے، کہ پوری
+  !![obl]{derivation} میں وہی تبدیلی کر دینے پر بھی صحیح !!{derivation} ہی ملتی ہے۔ خاص خاص باتیں یہ ہیں: ٹاٹولوجی کے
+  نمونوں کے بدلنے سے بنے نمونے خود بھی ٹاٹولوجی کے نمونے ہیں۔ \iftag{prvDiamond}{\Dual{} اور~}{}\Ax{K} کے نمونوں کے
+  بدلنے سے بنے نمونے خود بھی~\iftag{prvDiamond}{\Dual{} اور~}{}\Ax{K} کے نمونے ہیں۔ اور \MP{} اور~\Nec{} جہاں لگائے گئے
+  تھے، وہاں وہ تب بھی صحیح رہتے ہیں جب بنیادوں میں بھی اور نتیجے میں بھی !![obl]{propositional variable}s کی جگہ !!{formula}s
+  رکھ دیے جائیں۔
+\end{proof}
+
+
+\end{document}

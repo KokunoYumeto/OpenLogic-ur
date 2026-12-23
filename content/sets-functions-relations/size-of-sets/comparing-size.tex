@@ -1,0 +1,114 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: comparing-sizes
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sfr}{siz}{car}
+
+\olsection{الگ الگ سائز کے سیٹ، اور کانٹور کی تھیورم}
+
+\begin{explain}
+دو سیٹ ایک ہی سائز کے ہیں، یہ بات ہم ٹھیک ٹھیک کہہ چکے۔ ایک سیٹ دوسرے سے چھوٹا ہے، یہ بات بھی ٹھیک ٹھیک کہی جا سکتی ہے۔
+``سے چھوٹا (یا برابر بڑا)'' کی ہماری تعریف میں دونوں سیٹوں کے درمیان !!{bijection} کی جگہ پہلے سیٹ سے دوسرے میں ایک
+!!{injection} چاہیے ہوگا۔ اگر ایسا فنکشن ہو، تو پہلے سیٹ کا سائز دوسرے کے سائز سے چھوٹا یا اس کے برابر ہے۔ موٹے طور پر بات یہ ہے: ایک سیٹ سے دوسرے میں !!{injection} ہو، تو یہ یقینی ہے کہ فنکشن کی رینج میں کم سے کم اتنے !!{element}s ہیں
+جتنے ڈومین میں، کیونکہ ڈومین کے کوئی دو !!{element}s رینج کے ایک ہی !![obl]{element} پر نہیں جاتے۔
+\end{explain}
+
+\begin{defn}
+$A$ سیٹ~$B$ \emph{سے بڑا نہیں} (no larger than) ہے، یہ تبھی اور صرف تبھی کہتے ہیں جب کوئی !!{injection} $f \colon
+A \to B$ ہو۔ اسے ہم $\cardle{A}{B}$ لکھتے ہیں۔
+\end{defn}
+
+صاف ہے کہ یہ ریلیشن ریفلیکسیو اور ٹرانزیٹیو ہے، لیکن سمیٹرک نہیں (اس کا ثبوت آپ کے لیے چھوڑتے ہیں)۔ ہم ایک اور
+نشان بھی طے کر سکتے ہیں، جو کہے کہ ایک سیٹ دوسرے سے سچ مچ چھوٹا ہے، برابر نہیں۔
+
+\begin{defn}
+$A$ سیٹ~$B$ \emph{سے چھوٹا} (smaller than) ہے، یہ تبھی اور صرف تبھی کہتے ہیں جب کوئی !!{injection}~$f\colon A \to B$
+ہو، لیکن کوئی !!{bijection}~$g\colon A \to B$ نہ ہو، یعنی $\cardle{A}{B}$ اور $\cardneq{A}{B}$۔ اسے ہم
+$\cardless{A}{B}$ لکھتے ہیں۔
+\end{defn}
+
+صاف ہے کہ یہ ریلیشن اِریفلیکسیو اور ٹرانزیٹیو ہے۔ (یہ بھی آپ خود جانچ لیجیے۔) اس طرح لکھیں، تو ہم کہہ سکتے ہیں کہ
+سیٹ $A$ تبھی اور صرف تبھی !!{enumerable} ہے جب $\cardle{A}{\Nat}$، اور $A$ تبھی اور صرف تبھی !!{nonenumerable} ہے جب
+$\cardless{\Nat}{A}$۔ تب
+\oliflabeldef{sfr:siz:nen-alt:thm:nonenum-pownat}{
+\olref[sfr][siz][nen-alt]{thm:nonenum-pownat} یہی کہتی ہے کہ $\cardless{\Nat}{\Pow{\Nat}}$}{
+\olref[sfr][siz][nen]{thm:nonenum-pownat} یہی کہتی ہے کہ $\cardless{\PosInt}{\Pow{\PosInt}}$}۔ اصل میں
+\citet{Cantor1892} نے ثابت کیا کہ یہ آخری بات \emph{ہر سیٹ پر} لاگو ہوتی ہے:
+
+\begin{thm}[کانٹور]\ollabel{thm:cantor}
+$A$ کوئی بھی سیٹ ہو، $\cardless{A}{\Pow{A}}$۔
+\end{thm}
+
+\begin{proof}
+میپنگ $f(x) = \{x\}$ ایک !!{injection} $f \colon A \to \Pow{A}$ ہے، کیونکہ اگر $x \neq y$، تو ممبروں سے پہچان
+کے اصول سے $\{x\} \neq \{y\}$ بھی، اور اس لیے $f(x) \neq f(y)$۔ تو ہمیں $\cardle{A}{\Pow{A}}$ مل گیا۔
+
+\begin{editorial}
+اگر \olref[nen]{sec} شامل ہو، تو یہاں دھیرے چلنے والا ثبوت دیا جاتا ہے، ورنہ \olref[nen-alt]{sec} سے میل
+کھاتا تیز ثبوت۔
+\end{editorial}
+
+\oliflabeldef{sfr:siz:nen:sec}{
+  اب ہم دکھائیں گے کہ کوئی !!{surjective} فنکشن~$g\colon A \to \Pow{A}$ ہو ہی نہیں سکتا، !!{bijective} ہونا تو دور
+  کی بات ہے، اور اس لیے $\cardneq{A}{\Pow{A}}$۔ مان لیجیے $g\colon A \to \Pow{A}$۔ $g$ ٹوٹل ہے، اس لیے ہر $x \in
+  A$ کسی ذیلی سیٹ $g(x) \subseteq A$ پر جاتا ہے۔ ہم دکھا سکتے ہیں کہ $g$ آن ٹو نہیں ہو سکتا۔ اس کے لیے ہم ایک
+  ذیلی سیٹ~$\overline{A} \subseteq A$ کی تعریف دیتے ہیں، اور تعریف ہی ایسی ہے کہ وہ~$g$ کی رینج میں ہو نہیں سکتا۔
+  مان لیجیے
+  \[
+  \overline{A} = \Setabs{x \in A}{x \notin g(x)}.
+  \]
+  $g(x)$ کی ویلیو ہر $x \in A$ کے لیے ہے، اس لیے $\overline{A}$ صاف صاف طے ہے اور~$A$ کا ذیلی سیٹ ہے۔ لیکن وہ~$g$ کی
+  رینج میں نہیں ہو سکتا۔ کوئی بھی $x \in A$ لیجیے؛ ہم دکھائیں گے کہ $\overline{A} \neq g(x)$۔ اگر $x \in g(x)$، تو
+  وہ $x \notin g(x)$ والی شرط پوری نہیں کرتا، اور اس لیے~$\overline{A}$ کی تعریف سے $x \notin \overline{A}$۔
+  اگر $x \in \overline{A}$، تو اس میں لازماً وہ خاصیت ہے جس سے~$\overline{A}$ طے ہوا ہے، یعنی $x \in A$ اور $x
+  \notin g(x)$۔ $x$ کوئی بھی ہو سکتا تھا، اس لیے اس سے پتا چلتا ہے کہ ہر ایک $x \in \overline{A}$ کے لیے $x \in g(x)$
+  تبھی اور صرف تبھی جب $x \notin \overline{A}$، اور اس لیے $g(x) \neq \overline{A}$۔ دوسرے لفظوں میں،
+  $\overline{A}$ فنکشن~$g$ کی رینج میں نہیں ہو سکتا، اور یہ اس بات سے ٹکراتا ہے کہ ہم نے~$g$ کو آن ٹو مانا تھا۔}{اب
+  یہ دکھانا بچا ہے کہ $\cardneq{A}{\Pow{A}}$۔ الٹا مان کر چلتے ہیں: مان لیجیے $\cardeq{A}{\Pow{A}}$، یعنی کوئی
+  !!{bijection} $g \colon A \to \Pow{A}$ ہے۔ اب اسے دیکھیے:
+  \[
+    D = \Setabs{x \in A}{x \notin g(x)}
+  \]
+  غور کیجیے کہ $D \subseteq A$، اور اس لیے $D \in \Pow{A}$۔ $g$ ایک !!{bijection} ہے، اس لیے ایسا کوئی $y \in A$
+  ہے کہ $g(y) = D$۔ لیکن تب یہ ملتا ہے:
+  \[
+    y \in g(y) \text{ تبھی اور صرف تبھی جب } y \in D \text{ تبھی اور صرف تبھی جب } y \notin g(y).
+  \]
+  یہ تضاد ہے؛ اس لیے $\cardneq{A}{\Pow{A}}$۔}{}
+\end{proof}
+
+\begin{explain}
+\oliflabeldef{sfr:siz:nen:thm:nonenum-pownat}{\olref{thm:cantor} کے ثبوت کو \olref[nen]{thm:nonenum-pownat} کے
+  ثبوت کے ساتھ رکھ کر دیکھنا کام کی بات ہے۔ وہاں ہم نے دکھایا تھا کہ~$\PosInt$ کے ذیلی سیٹوں کی کوئی بھی لسٹ $Z_1$، $Z_2$،
+  \dots\ ہو، نمبروں کا ایک ایسا سیٹ~$\overline{Z}$ بنایا جا سکتا ہے جو اس لسٹ میں یقیناً نہیں ہے۔ وہ لسٹ میں یقیناً
+  نہیں تھا، کیونکہ ہر $n \in \PosInt$ کے لیے $n \in Z_n$ تبھی اور صرف تبھی جب $n \notin \overline{Z}$۔ اس طرح
+  ہمیشہ کوئی نہ کوئی نمبر ایسا ہوتا ہے جو $Z_n$ اور $\overline{Z}$ میں سے ایک کا !!{element} ہے اور دوسرے کا نہیں۔ یہاں بھی
+  ہم وہی راستہ لیتے ہیں، بس انڈیکس~$n$ اب~$\PosInt$ کے نہیں، $A$ کے !!{element}s ہیں۔ سیٹ $\overline{A}$ کی
+  تعریف ایسی ہے کہ وہ ہر ایک $x \in A$ کے لیے~$g(x)$ سے الگ ہے، کیونکہ $x \in g(x)$ تبھی اور صرف تبھی جب $x \notin
+  \overline{A}$۔ یہاں بھی ہمیشہ~$A$ کا کوئی نہ کوئی !!{element} ایسا ہے جو $g(x)$ اور $\overline{A}$ میں سے ایک کا
+  !!{element} ہے اور دوسرے کا نہیں۔ اور جیسے اسی وجہ سے $\overline{Z}$ لسٹ $Z_1$، $Z_2$، \dots\ میں نہیں ہو سکتا،
+  ویسے ہی $\overline{A}$ فنکشن~$g$ کی رینج میں نہیں ہو سکتا۔}{}
+
+\oliflabeldef{sfr:siz:nen-alt:thm:nonenum-pownat}{\olref{thm:cantor} کے ثبوت کو
+  \olref[nen-alt]{thm:nonenum-pownat} کے ثبوت کے ساتھ رکھ کر دیکھنا کام کی بات ہے۔ وہاں ہم نے دکھایا تھا کہ~$\Nat$ کے
+  ذیلی سیٹوں کی کوئی بھی لسٹ $N_0$، $N_1$، $N_2$، \dots\ ہو، نمبروں کا ایک ایسا سیٹ~$D$ بنایا جا سکتا ہے جو اس لسٹ میں
+  یقیناً نہیں ہے۔ وہ لسٹ میں یقیناً نہیں تھا، کیونکہ ہر $n \in \Nat$ کے لیے $n \in N_n$ تبھی اور صرف تبھی جب $n
+  \notin D$۔ یہاں بھی ہم وہی راستہ لیتے ہیں، بس انڈیکس~$n$ اب~$\Nat$ کے نہیں، $A$ کے !!{element}s ہیں۔ سیٹ $D$ کی
+  تعریف ایسی ہے کہ وہ ہر ایک $x \in A$ کے لیے~$g(x)$ سے الگ ہے، کیونکہ $x \in g(x)$ تبھی اور صرف تبھی جب $x \notin
+  D$۔}{}
+
+اس ثبوت کو رسل کے پیراڈوکس، یعنی \olref[sfr][set][rus]{thm:russells-paradox} کے ثبوت کے ساتھ رکھ کر بھی دیکھنا چاہیے۔
+اصل میں رسل کو اپنا پیراڈوکس سوجھا ہی کانٹور کی تھیورم سے تھا۔
+\end{explain}
+
+\begin{prob}
+  دکھائیے کہ~$A$ کوئی بھی سیٹ ہو، کوئی !!{injection} $g\colon \Pow{A} \to A$ نہیں ہو سکتا۔ اشارہ: مان لیجیے
+  $g\colon \Pow{A} \to A$ !!{injective} ہے۔ $D = \Setabs{g(B)}{B \subseteq A \text{ اور } g(B) \notin B}$ کو
+  دیکھیے۔ مان لیجیے $x = g(D)$۔ $g$ !!{injective} ہے، اس بات کا استعمال کر کے تضاد تک پہنچیے۔
+\end{prob}
+
+\end{document}

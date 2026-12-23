@@ -1,0 +1,55 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+
+\documentclass[../../../include/open-logic-chapter]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olchapter{fol}{seq}{سیکوئنٹ کیلکولس}}
+      {\olchapter{pl}{seq}{سیکوئنٹ کیلکولس}}
+
+\begin{editorial}
+  اس باب میں کلاسیکل فرسٹ آرڈر لاجک کے لیے گینٹسن کا سٹینڈرڈ سیکوئنٹ
+  کیلکولس LK ہے۔ اس میں اور مثالیں اور سوال ہوں، تو اچھا رہے۔ سیکوئنٹ کیلکولس کو
+  ڈیریویشن سسٹم مان کر لکھی باتیں رکھنی ہوں یا ہٹانی ہوں، تو ``prfSC'' ٹیگ استعمال کیجیے۔
+\end{editorial}
+
+\olimport{rules-and-proofs}
+
+\olimport{propositional-rules}
+
+\iftag{FOL}{
+  \olimport{quantifier-rules}
+}{}
+
+\olimport{structural-rules}
+
+\olimport{derivations}
+
+\olimport{proving-things}
+
+\iftag{FOL}{
+  \olimport{proving-things-quant}
+}{}
+
+\olimport{proof-theoretic-notions}
+
+\olimport{provability-consistency}
+
+\olimport{provability-propositional}
+
+\iftag{FOL}{
+  \olimport{provability-quantifiers}
+}{}
+
+\olimport{soundness}
+
+\iftag{FOL}{
+  \olimport{identity}
+  \olimport{soundness-identity}
+}{}
+
+\OLEndChapterHook
+
+\end{document}

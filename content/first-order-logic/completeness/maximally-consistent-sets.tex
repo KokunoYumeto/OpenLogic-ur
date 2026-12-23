@@ -1,0 +1,139 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: maximally-consistent-sets
+
+% Definition of maximally consistent sets. Properties of mcs required
+% for completeness proved are in maximally-consistent-sets.tex in the
+% chapter on the proof system used.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{com}{mcs}
+\olsection{جملوں کے میکسیمل اور تضاد سے پاک سیٹ}
+
+\begin{defn}[میکسیمل اور تضاد سے پاک سیٹ]
+\ollabel{mcs}
+!![obl]{sentence}s کا سیٹ~$\Gamma$ تبھی اور صرف تبھی \emph{میکسیمل اور تضاد سے پاک} (maximally consistent) ہے جب
+\begin{enumerate}
+\item $\Gamma$ تضاد سے پاک ہو، اور
+\item اگر $\Gamma \subsetneq \Gamma'$، تو $\Gamma'$ تضاد والا ہو۔
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+اسی بات کی ایک اور تعریف یہ ہے: جملوں کا سیٹ $\Gamma$ تبھی اور صرف تبھی \emph{میکسیمل اور تضاد سے پاک} ہے جب
+\begin{enumerate}
+\item $\Gamma$ تضاد سے پاک ہو، اور
+\item اگر $\Gamma \cup \{ !A \}$ تضاد سے پاک ہے، تو $!A \in \Gamma$۔
+\end{enumerate}
+دوسرے لفظوں میں، میکسیمل اور تضاد سے پاک سیٹ~$\Gamma$ میں کوئی بھی ایسا !!{sentence} شامل کر دیں جو پہلے سے~$\Gamma$ میں نہ ہو، تو جو بڑا سیٹ
+بنے گا، وہ تضاد والا ہوگا۔
+\end{explain}
+
+\begin{explain}
+کمپلیٹنس کے ثبوت میں میکسیمل اور تضاد سے پاک سیٹ اس لیے اہم ہیں کہ اس بات کی گارنٹی دی جا سکتی ہے: !![obl]{sentence}s کا ہر تضاد سے پاک
+سیٹ~$\Gamma$ کسی میکسیمل اور تضاد سے پاک سیٹ~$\Gamma^*$ کے اندر بیٹھتا ہے۔ اور میکسیمل اور تضاد سے پاک سیٹ میں ہر !![obl]{sentence}~$!A$
+کے لیے یا تو $!A$ ہوتا ہے یا اس کی نفی $\lnot !A$۔ یہ بات خاص طور پر ایٹمک !![obl]{sentence}s کے لیے سچ ہے۔ اس لیے اگر زبان میں
+ضرورت کے !!{constant}s جوڑ لیے گئے ہوں، تو میکسیمل اور تضاد سے پاک سیٹ سے ہم ایک !!{structure} بنا سکتے ہیں، جس میں
+!![obl]{predicate}s کا مطلب اس حساب سے طے ہو کہ~$\Gamma^*$ میں کون کون سے ایٹمک !!{sentence}s ہیں۔ پھر یہ دکھایا جا سکتا ہے کہ اس
+!![obl]{structure} میں~$\Gamma^*$ کے سارے !!{sentence}s سچ ہیں (اور اس لیے $\Gamma$ کے سارے بھی)۔ اس آخری بات کے ثبوت کے لیے یہ
+چاہیے کہ $\lnot !A \in \Gamma^*$ تبھی اور صرف تبھی ہو جب $!A \notin \Gamma^*$، $(!A \lor !B) \in \Gamma^*$ تبھی اور صرف
+تبھی جب $!A \in \Gamma^*$ یا $!B \in \Gamma^*$، وغیرہ۔
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:mcs}
+مان لیجیے $\Gamma$ میکسیمل اور تضاد سے پاک ہے۔ تب:
+\begin{enumerate}
+\item \ollabel{prop:mcs-prov-in} اگر $\Gamma \Proves !A$، تو $!A \in
+  \Gamma$۔
+
+\item \ollabel{prop:mcs-either-or} ہر $!A$ کے لیے یا تو $!A \in
+  \Gamma$ یا $\lnot !A \in \Gamma$۔
+
+\tagitem{prvAnd}{\ollabel{prop:mcs-and} $(!A \land !B) \in \Gamma$
+  تبھی اور صرف تبھی جب $!A \in \Gamma$ اور $!B \in \Gamma$، دونوں ہوں۔}{}
+
+\tagitem{prvOr}{\ollabel{prop:mcs-or} $(!A \lor !B) \in \Gamma$ تبھی اور صرف تبھی جب
+  $!A \in \Gamma$ ہو یا $!B \in \Gamma$۔}{}
+
+\tagitem{prvIf}{\ollabel{prop:mcs-if} $(!A \lif !B) \in \Gamma$ تبھی اور صرف تبھی جب
+  $!A \notin \Gamma$ ہو یا $!B \in \Gamma$۔}{}
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+نیچے کی ساری باتوں میں ہم مان کر چلتے ہیں کہ $\Gamma$ میکسیمل اور تضاد سے پاک ہے۔
+\begin{enumerate}
+\item اگر $\Gamma \Proves !A$، تو $!A \in \Gamma$۔
+
+مان لیجیے $\Gamma \Proves !A$۔ اور الٹا مان کر چلتے ہیں کہ $!A \notin \Gamma$۔ $\Gamma$ میکسیمل اور تضاد سے پاک ہے، اس لیے $\Gamma
+\cup \{!A\}$ تضاد والا ہے، یعنی $\Gamma \cup \{!A\} \Proves \lfalse$۔
+\tagrefs{prfSC/{fol:seq:prv:prop:provability-contr},prfND/{fol:ntd:prv:prop:provability-contr}}
+سے $\Gamma$ تضاد والا ہے۔ یہ اس مفروضے سے ٹکراتا ہے کہ $\Gamma$ تضاد سے پاک ہے۔ اس لیے ایسا نہیں ہو سکتا کہ $!A \notin \Gamma$، یعنی
+$!A \in \Gamma$۔
+
+\item ہر $!A$ کے لیے یا تو $!A \in \Gamma$ یا $\lnot !A \in \Gamma$۔
+
+الٹا مان کر چلتے ہیں کہ کسی~$!A$ کے لیے $!A \notin \Gamma$ بھی ہے اور $\lnot !A \notin \Gamma$ بھی۔ $\Gamma$ میکسیمل اور تضاد سے پاک ہے، اس لیے $\Gamma \cup \{!A\}$ اور $\Gamma \cup \{\lnot !A\}$ دونوں تضاد والے ہیں، یعنی $\Gamma \cup \{!A\}
+\Proves \lfalse$ اور $\Gamma \cup \{\lnot !A\} \Proves \lfalse$۔
+\tagrefs{prfSC/{fol:seq:prv:prop:provability-exhaustive},prfND/{fol:ntd:prv:prop:provability-exhaustive}}
+سے $\Gamma$ تضاد والا ہے، جبکہ ہم نے اسے تضاد سے پاک مانا تھا۔ اس لیے ایسا کوئی !!{sentence}~$!A$ نہیں ہو سکتا، اور ہر
+$!A$ کے لیے $!A \in \Gamma$ ہے یا $\lnot !A \in \Gamma$۔
+
+\tagitem{defAnd}{}{
+\iftag{probAnd}{یہ سوال آپ کے لیے ہے۔}{
+$(!A \land !B) \in \Gamma$ تبھی اور صرف تبھی جب $!A \in \Gamma$ اور $!B \in \Gamma$، دونوں ہوں:
+
+پہلے دائیں سے بائیں۔ مان لیجیے $(!A \land !B) \in \Gamma$۔ تب $\Gamma \Proves !A \land !B$۔
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-land-left},prfND/{fol:ntd:ppr:prop:provability-land-left}}
+سے $\Gamma \Proves !A$ اور $\Gamma \Proves !B$۔ اب \olref{prop:mcs-prov-in} سے $!A \in \Gamma$ اور $!B \in \Gamma$، جو ہمیں
+چاہیے تھا۔
+
+اب بائیں سے دائیں۔ مان لیجیے $!A \in \Gamma$ اور $!B \in \Gamma$۔ تب $\Gamma \Proves !A$ اور $\Gamma \Proves !B$۔
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-land-right},prfND/{fol:ntd:ppr:prop:provability-land-right}}
+سے $\Gamma \Proves !A \land !B$۔ \olref{prop:mcs-prov-in} سے $(!A \land !B) \in \Gamma$۔}}
+
+\tagitem{defOr}{}{
+\iftag{probOr}{یہ سوال آپ کے لیے ہے۔}{
+$(!A \lor !B) \in \Gamma$ تبھی اور صرف تبھی جب $!A \in \Gamma$ ہو یا $!B \in \Gamma$۔
+
+دائیں سے بائیں والی بات کا ہم کانٹراپازیٹیو دکھاتے ہیں۔ مان لیجیے $!A \notin \Gamma$ اور $!B \notin \Gamma$۔ ہمیں دکھانا ہے کہ $(!A
+\lor !B) \notin \Gamma$۔ $\Gamma$ میکسیمل اور تضاد سے پاک ہے، اس لیے $\Gamma \cup \{!A\} \Proves \lfalse$ اور $\Gamma \cup
+\{!B\} \Proves \lfalse$۔
+\tagrefs{prfSC/{fol:seq:prv:prop:provability-lor-left},prfND/{fol:ntd:prv:prop:provability-lor-left}}
+سے $\Gamma \cup \{(!A \lor !B)\}$ تضاد والا ہے۔ اس لیے $(!A \lor !B) \notin \Gamma$، جو ہمیں چاہیے تھا۔
+
+اب بائیں سے دائیں۔ مان لیجیے $!A \in \Gamma$ ہے یا $!B \in \Gamma$۔ تب $\Gamma \Proves !A$ یا $\Gamma \Proves !B$۔
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},prfND/{fol:ntd:ppr:prop:provability-lor}}
+سے $\Gamma \Proves !A \lor !B$۔ \olref{prop:mcs-prov-in} سے $(!A \lor !B) \in \Gamma$، جو ہمیں چاہیے تھا۔}}
+
+\tagitem{defIf}{}{
+\iftag{probIf}{یہ سوال آپ کے لیے ہے۔}{
+$(!A \lif !B) \in \Gamma$ تبھی اور صرف تبھی جب $!A \notin \Gamma$ ہو یا $!B \in \Gamma$:
+
+پہلے دائیں سے بائیں۔ مان لیجیے $(!A \lif !B) \in \Gamma$، اور الٹا مان کر چلتے ہیں کہ $!A \in \Gamma$ ہے اور $!B \notin \Gamma$۔
+ان مفروضوں سے $\Gamma \Proves !A \lif !B$ اور $\Gamma \Proves !A$۔
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-left},prfND/{fol:ntd:ppr:prop:provability-lif-left}}
+سے $\Gamma \Proves !B$۔ لیکن تب \olref{prop:mcs-prov-in} سے $!B \in \Gamma$، اور یہ اس مفروضے سے ٹکراتا ہے کہ $!B \notin
+\Gamma$۔
+
+اب بائیں سے دائیں۔ پہلے وہ کیس دیکھیے جس میں $!A \notin \Gamma$ ہے۔ \olref{prop:mcs-either-or} سے $\lnot !A \in \Gamma$، اور
+اس لیے $\Gamma \Proves \lnot !A$۔
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-right},prfND/{fol:ntd:ppr:prop:provability-lif-right}}
+سے $\Gamma \Proves !A \lif !B$۔ ایک بار پھر \olref{prop:mcs-prov-in} سے ہمیں $(!A \lif !B) \in \Gamma$ ملتا ہے، جو ہمیں
+چاہیے تھا۔
+
+اب وہ کیس دیکھیے جس میں $!B \in \Gamma$ ہے۔ تب $\Gamma \Proves !B$، اور
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-right},prfND/{fol:ntd:ppr:prop:provability-lif-right}}
+سے $\Gamma \Proves !A \lif !B$۔ \olref{prop:mcs-prov-in} سے $(!A \lif !B) \in \Gamma$۔}}
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+\olref[fol][com][mcs]{prop:mcs} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+\end{document}

@@ -1,0 +1,117 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{seq}{prv}}
+      {\olfileid[ur]{pl}{seq}{prv}}
+
+\olsection{نکالا جا سکنا اور تضاد سے پاک ہونا}
+
+``کس سے کیا نکالا جا سکتا ہے'' والے ریلیشن کی کچھ خاصیتیں اب ہم ثابت کریں گے۔ وہ اپنے آپ میں بھی دلچسپ ہیں، لیکن کمپلیٹنس تھیورم کے
+ثبوت میں ان میں سے ہر ایک کا اپنا کام ہوگا۔
+
+\begin{prop}\ollabel{prop:provability-contr}
+  اگر $\Gamma \Proves !A$ اور $\Gamma \cup \{!A\}$ تضاد والا ہے، تو
+  $\Gamma$ تضاد والا ہے۔
+\end{prop}
+
+\begin{proof}
+ایسے فائنائٹ $\Gamma_0$ اور $\Gamma_1 \subseteq \Gamma$ ہیں کہ $\Log{LK}$ میں $\Gamma_0 \Sequent !A$ بھی نکالا جا سکتا ہے اور
+$!A, \Gamma_1 \Sequent \quad$ بھی۔ مان لیجیے $\Gamma_0 \Sequent !A$ کی $\Log{LK}$-!!{derivation}~$\pi_0$ ہے اور $\Gamma_1, !A \Sequent \quad$ کی $\Log{LK}$-!!{derivation}~$\pi_1$۔ تب ہم یہ نکال سکتے ہیں:
+\begin{prooftree}
+\AxiomC{}
+\RightLabel{$\pi_0$}
+\Deduce$ \Gamma_0 \fCenter !A $
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!A, \Gamma_1 \fCenter $
+\RightLabel{\Cut}
+\BinaryInf$ \Gamma_0,\Gamma_1 \fCenter $
+\end{prooftree}
+
+$\Gamma_0 \subseteq \Gamma$ اور $\Gamma_1 \subseteq \Gamma$ ہیں، اس لیے $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$ ہے، اور اس
+طرح $\Gamma$~تضاد والا ہے۔
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ تبھی اور صرف تبھی جب $\Gamma \cup \{\lnot !A\}$ تضاد والا ہو۔
+\end{prop}
+
+\begin{proof}
+پہلے مان لیجیے $\Gamma \Proves !A$، یعنی $\Gamma \Sequent !A$ کی ایک !!{derivation}~$\pi_0$ ہے۔ اس کے نیچے $\LeftR{\lnot}$ اصول
+لگا دیں، تو ہمیں~$\lnot !A, \Gamma \Sequent \quad$ کی !!{derivation} مل جاتی ہے، یعنی $\Gamma \cup \{\lnot !A\}$ تضاد والا
+ہے۔
+
+اب اگر $\Gamma \cup \{\lnot !A\}$ تضاد والا ہے، تو $\lnot !A, \Gamma \Sequent \quad$ کی ایک !!{derivation}~$\pi_1$ ہے۔ تب یہ
+$\Gamma \Sequent !A$ کی !!{derivation} ہے:
+\begin{prooftree}
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\fCenter !A, \lnot !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\lnot !A, \Gamma \fCenter$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma \fCenter !A$
+\end{prooftree}
+\end{proof}
+
+\begin{prob}
+ثابت کیجیے کہ $\Gamma \Proves \lnot !A$ تبھی اور صرف تبھی جب $\Gamma \cup \{!A\}$ تضاد والا ہو۔
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  اگر $\Gamma \Proves !A$ اور $\lnot !A \in \Gamma$، تو $\Gamma$ تضاد والا ہے۔
+\end{prop}
+
+\begin{proof}
+  مان لیجیے $\Gamma \Proves !A$ اور $\lnot !A \in \Gamma$۔ تب کسی سیکوئنٹ
+  $\Gamma_0 \Sequent !A$ کی ایک !!{derivation}~$\pi$ ہے۔ سیکوئنٹ
+  $\lnot !A, \Gamma_0 \Sequent \quad$ بھی نکالا جا سکتا ہے:
+  \begin{prooftree}
+    \AxiomC{}
+    \RightLabel{$\pi$}
+    \Deduce$\Gamma_0 \fCenter !A$
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\LeftR{\lnot}}
+    \UnaryInf$\lnot !A, !A \fCenter$
+    \RightLabel{\LeftR{\Exchange}}
+    \UnaryInf$!A, \lnot !A \fCenter$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma_0, \lnot !A \fCenter$
+  \end{prooftree}
+  $\lnot !A \in \Gamma$ اور $\Gamma_0 \subseteq \Gamma$ ہیں، اس لیے یہ
+  دکھاتا ہے کہ $\Gamma$ تضاد والا ہے۔
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  اگر $\Gamma \cup \{!A\}$ اور $\Gamma \cup \{\lnot !A\}$ دونوں
+  تضاد والے ہیں، تو $\Gamma$ تضاد والا ہے۔
+\end{prop}
+
+\begin{proof}
+ایسے فائنائٹ سیٹ $\Gamma_0 \subseteq \Gamma$ اور $\Gamma_1 \subseteq \Gamma$ ہیں، اور ایسی $\Log{LK}$-!!{derivation}s $\pi_0$ اور
+$\pi_1$، کہ پہلی $!A, \Gamma_0 \Sequent \quad$ کی ہے اور دوسری $\lnot !A, \Gamma_1 \Sequent \quad$ کی۔ تب ہم یہ نکال سکتے ہیں:
+\begin{prooftree}
+\AxiomC{}
+\RightLabel{$\pi_0$}
+\Deduce$ !A, \Gamma_0 \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \Gamma_0 \fCenter \lnot !A$
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\lnot !A, \Gamma_1 \fCenter  $
+\RightLabel{\Cut}
+\BinaryInf$ \Gamma_0, \Gamma_1 \fCenter $
+\end{prooftree}
+$\Gamma_0 \subseteq \Gamma$ اور $\Gamma_1 \subseteq \Gamma$ ہیں، اس لیے $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$ ہے۔ اس طرح
+$\Gamma$ تضاد والا ہے۔
+\end{proof}
+
+\end{document}

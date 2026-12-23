@@ -1,0 +1,185 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: terms-formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{syn}{frm}
+
+\olsection{ٹرمیں اور فارمولے}
+
+کوئی فرسٹ آرڈر زبان~$\Lang L$ دی گئی ہو، تو ہم طے کر سکتے ہیں کہ~$\Lang L$ کے بنیادی ذخیرۂ الفاظ سے کون سے ایکسپریشن
+بنتے ہیں۔ ان میں خاص طور پر \emph{ٹرمیں} اور \emph{!!{formula}s} آتے ہیں۔
+
+\begin{defn}[ٹرم]
+\ollabel{defn:terms}
+زبان~$\Lang L$ کی \emph{ٹرموں} (term) کا سیٹ~$\Trm[L]$ انڈکشن سے اس طرح طے ہوتا ہے:
+\begin{enumerate}
+\item ہر !!{variable} ایک ٹرم ہے۔
+\item زبان~$\Lang L$ کا ہر !!{constant} ایک ٹرم ہے۔
+\item اگر $f$ ایک $n$ جگہوں والا !!{function} ہے اور $t_1$، \dots، $t_n$
+  ٹرمیں ہیں، تو $\Atom{f}{t_1, \ldots, t_n}$ بھی ٹرم ہے۔
+\tagitem{limitClause}{
+  ان کے سوا کچھ بھی ٹرم نہیں ہے۔}{}
+\end{enumerate}
+جس ٹرم میں ایک بھی !!{variable} نہ ہو، اسے \emph{بند ٹرم} (closed term) کہتے ہیں۔
+\end{defn}
+
+\begin{explain}
+زبان اور ٹرموں کی ہماری تعریف میں !!{constant}s ایک الگ ہی قسم کے سمبل ہیں۔ لیکن اس کی جگہ انہیں صفر
+جگہوں والے !!{function}s مان کر بھی گنا جا سکتا تھا۔ تب ٹرموں کی تعریف میں دوسرے کیس کے بغیر بھی کام چل جاتا۔ بس یہ
+سمجھنا ہوتا کہ $n = 0$ ہو، تو $\Atom{f}{t_1, \ldots, t_n}$ کا مطلب اکیلا $f$ ہی ہے۔
+\end{explain}
+
+\begin{defn}[فارمولے]
+\ollabel{defn:formulas}
+زبان~$\Lang L$ کے \emph{!![obl]{formula}s} کا سیٹ~$\Frm[L]$ انڈکشن سے اس طرح طے ہوتا ہے:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ ایک ایٹمک !!{formula} ہے۔}{}
+
+\tagitem{prvTrue}{$\ltrue$ ایک ایٹمک !!{formula} ہے۔}{}
+
+\item اگر $R$ زبان~$\Lang L$ کا $n$ جگہوں والا !!{predicate} ہے اور $t_1$، \dots،
+  $t_n$ زبان~$\Lang L$ کی ٹرمیں ہیں، تو $\Atom{R}{t_1,\ldots, t_n}$ ایک
+  ایٹمک !!{formula} ہے۔
+
+\item اگر $t_1$ اور $t_2$ زبان~$\Lang L$ کی ٹرمیں ہیں، تو $\Atom{\eq}{t_1, t_2}$
+  ایک ایٹمک !!{formula} ہے۔
+
+\tagitem{prvNot}{اگر $!A$ !!{formula} ہے، تو $\lnot !A$ بھی !!{formula} ہے۔}{}
+
+\tagitem{prvAnd}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \land !B)$ بھی !!{formula} ہے۔}{}
+
+\tagitem{prvOr}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \lor !B)$ بھی !!{formula} ہے۔}{}
+
+\tagitem{prvIf}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \lif !B)$ بھی !!{formula} ہے۔}{}
+
+\tagitem{prvIff}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \liff !B)$ بھی !!{formula} ہے۔}{}
+
+\tagitem{prvAll}{اگر $!A$ !!{formula} ہے اور $x$ کوئی !!{variable}،
+  تو $\lforall[x][!A]$ بھی !!{formula} ہے۔}{}
+
+\tagitem{prvEx}{اگر $!A$ !!{formula} ہے اور $x$ کوئی !!{variable}،
+  تو $\lexists[x][!A]$ بھی !!{formula} ہے۔}{}
+
+\tagitem{limitClause}{ان کے سوا کچھ بھی !!{formula} نہیں ہے۔}{}
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+ٹرموں کے سیٹ کی اور !![obl]{formula}s کے سیٹ کی تعریفیں \emph{انڈکشن والی تعریفیں} ہیں۔ اصل میں ہم
+!![obl]{formula}s کا سیٹ لامتناہی مرحلوں میں بناتے ہیں۔ پہلے مرحلے میں ہم سارے ایٹمک فارمولوں کو فارمولا ٹھہرا دیتے ہیں۔
+تعریف کے شروع کے کیس یہی کہتے ہیں، یعنی \iftag{prvTrue}{$\ltrue$، }{}
+\iftag{prvFalse}{$\lfalse$، }{}
+$\Atom{R}{t_1,\dots,t_n}$ اور $\Atom{\eq}{t_1,t_2}$ والے کیس۔ تو ``ایٹمک !!{formula}'' کا مطلب ہوا: اس شکل کا کوئی بھی
+!!{formula}۔
+
+تعریف کے باقی کیس اس بات کے اصول ہیں کہ جو !!{formula}s بن چکے ہیں، ان سے نئے !!{formula}s کیسے بنیں۔ دوسرے مرحلے میں
+ان اصولوں سے ہم ایٹمک !![obl]{formula}s سے !!{formula}s بناتے ہیں۔ تیسرے مرحلے میں ہم ایٹمک فارمولوں سے اور دوسرے مرحلے
+میں ملے ہوئے فارمولوں سے نئے فارمولے بناتے ہیں، اور اسی طرح آگے۔ جو کچھ ایسے کسی مرحلے میں کبھی نہ کبھی بن جائے، وہی
+!!{formula} ہے، اور کچھ نہیں۔
+\end{explain}
+
+رواج یہ ہے کہ $\eq$ کو اس کی دونوں ٹرموں کے بیچ میں لکھتے ہیں اور بریکٹ چھوڑ دیتے ہیں: $\Atom{\eq}{t_1,t_2}$ کو مختصر طور پر $\eq[t_1][t_2]$ لکھتے ہیں۔ اسی طرح، $\lnot \Atom{\eq}{t_1,t_2}$ کو مختصر طور پر $\eq/[t_1][t_2]$ لکھتے ہیں۔ جب $!B$ اور
+$!C$ کو کسی دو جگہوں والے آپریٹر~$\ast$ سے جوڑ کر فارمولا $(!B \ast !C)$ بنے، تو اسے لکھتے وقت ہم اکثر سب سے باہر
+والے دونوں بریکٹ چھوڑ دیں گے اور بس~$!B \ast !C$ لکھیں گے۔
+
+\begin{intro}
+لاجک کی کچھ کتابیں
+\iftag{prvEx}{$\lexists[x][!A]$ }{}
+\iftag{notprvEx,notprvAll}{}{اور }
+\iftag{prvAll}{$\lforall[x][!A]$ }{}
+کو \iftag{notprvEx,notprvAll}{!!{formula}}{!!{formula}s} تبھی مانتی ہیں جب !!{variable}~$x$ سچ مچ~$!A$ میں آتا ہو۔ یہ
+شرط نہ رکھیں، تو کچھ نہیں بگڑتا، اور کام آسان ہو جاتا ہے۔
+\end{intro}
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+\begin{defn}
+تعریف سے بنے آپریٹروں والے فارمولوں کو اس طرح سمجھیے:
+
+\begin{tagenumerate}{defTrue,defFalse,defNot,defOr,defAnd,defIf,defIff,defEx,defAll}
+
+\tagitem{defTrue}{\iftag{prvFalse}{$\lnot\lfalse$}{کسی ایک طے شدہ ایٹمک !![obl]{formula}~$!A$ کے لیے
+    $(!A \lor \lnot !A)$} کو مختصر طور پر $\ltrue$ لکھتے ہیں۔}{}
+
+\tagitem{defFalse}{\iftag{prvTrue}{$\lnot\ltrue$}{کسی ایک طے شدہ ایٹمک !![obl]{formula}~$!A$ کے لیے
+    $(!A \land \lnot !A)$} کو مختصر طور پر $\lfalse$ لکھتے ہیں۔}{}
+
+\tagitem{defNot}{$!A \lif \lfalse$ کو مختصر طور پر $\lnot !A$ لکھتے ہیں۔}{}
+
+\tagitem{defOr}{\iftag{prvAnd}{$\lnot(\lnot !A \land \lnot !B)$}{$\lnot !A \lif
+    !B$} کو مختصر طور پر $!A \lor !B$ لکھتے ہیں۔}{}
+
+\tagitem{defAnd}{\iftag{prvOr}{$\lnot(\lnot !A \lor \lnot !B)$}{$\lnot (!A \lif
+    \lnot !B)$} کو مختصر طور پر $!A \land !B$ لکھتے ہیں۔}{}
+
+\tagitem{defIf}{\iftag{prvOr}{$(\lnot !A \lor !B)$}{$\lnot (!A \land \lnot !B)$} کو مختصر طور پر
+  $!A \lif !B$ لکھتے ہیں۔}{}
+
+\tagitem{defIff}{$(!A \lif !B) \land (!B
+  \lif !A)$ کو مختصر طور پر $!A \liff !B$ لکھتے ہیں۔}{}
+
+\tagitem{defAll}{$\lnot\lexists[x][\lnot !A]$ کو مختصر طور پر $\lforall[x][!A]$ لکھتے ہیں۔}{}
+
+\tagitem{defEx}{$\lnot\lforall[x][\lnot !A]$ کو مختصر طور پر $\lexists[x][!A]$ لکھتے ہیں۔}{}
+\end{tagenumerate}
+\end{defn}
+\end{tagblock}
+
+جب ہماری زبان کسی خاص کام کے لیے ہو، تو دو جگہوں والے !!{predicate}s اور !!{function}s ہم اکثر ان کی ٹرموں کے بیچ میں
+لکھیں گے۔ مثلاً، علمِ حساب کی زبان میں $t_1 < t_2$ اور $(t_1 + t_2)$، اور سیٹ تھیوری کی زبان میں $t_1 \in t_2$۔ علمِ حساب کی
+زبان میں اگلا نمبر دینے والا فنکشن (successor function) تو رواج سے اپنی ٹرم کے \emph{بعد} لکھا جاتا ہے:~$t'$۔ لیکن
+قاعدے سے دیکھیں، تو یہ سب بس مختصر طور پر لکھنے کے رواج ہیں۔ ان کی پوری صورتیں، اسی ترتیب میں، یہ ہیں: $\Atom{\Obj A^2_0}{t_1,
+t_2}$، $\Obj f^2_0(t_1, t_2)$، $\Atom{\Obj A^2_0}{t_1, t_2}$ اور $f^1_0(t)$۔
+
+\begin{defn}[ہوبہو ایک ہونا]
+سمبل $\ident$ یہ کہتا ہے کہ سمبلوں کی دو سٹرنگیں ہوبہو ایک ہیں۔ یعنی $!A \ident !B$ تبھی اور صرف تبھی جب $!A$ اور $!B$
+سمبلوں کی برابر لمبائی والی سٹرنگیں ہوں، اور دونوں میں ہر جگہ پر ایک ہی سمبل ہو۔
+\end{defn}
+
+سمبل $\ident$ کے آس پاس ایسی سٹرنگیں بھی آ سکتی ہیں جو سرے سے سرا جوڑ کر بنی ہوں۔ مثلاً، $!A \ident (!B \lor !C)$ کا
+مطلب ہے: سمبلوں کی سٹرنگ~$!A$ وہی سٹرنگ ہے جو ان چیزوں کو اسی ترتیب میں سرے سے سرا جوڑنے پر بنتی ہے: کھلنے
+والا بریکٹ، سٹرنگ $!B$، سمبل $\lor$، سٹرنگ~$!C$، اور بند ہونے والا بریکٹ۔ اگر ایسا ہے، تو ہمیں پتا ہے
+کہ~$!A$ کا پہلا سمبل کھلنے والا بریکٹ ہے، کہ $!A$ کے اندر (دوسرے سمبل سے شروع ہو کر) سٹرنگ $!B$ آتی ہے، کہ اس کے
+ٹھیک بعد~$\lor$ آتا ہے، وغیرہ۔
+
+ٹرمیں اور !!{formula}s بنیادی ٹکڑوں سے انڈکشن والی تعریفوں کی مدد سے بنتے ہیں۔ اس لیے ان کے بارے میں باتیں ثابت کرنے
+کے لیے ہم انڈکشن کے ان اصولوں سے کام لے سکتے ہیں۔
+
+\begin{lem}[\emph{ٹرموں پر انڈکشن کا اصول}]
+    \ollabel{lem:trmind}
+    مان لیجیے $\Lang L$ ایک فرسٹ آرڈر زبان ہے، اور کسی خاصیت~$P$ کے بارے میں یہ باتیں صحیح ہیں:
+    \begin{enumerate}
+        \item وہ ہر !![obl]{variable}~$v$ میں ہے،
+        \item وہ زبان~$\Lang L$ کے ہر !![obl]{constant}~$a$ میں ہے، اور
+        \item جب بھی وہ $t_1$،~\dots، $t_n$ سب میں ہو اور $f$~زبان~$\Lang L$ کا $n$ جگہوں والا کوئی
+            !!{function} ہو، تب وہ $f(t_1,\dotsc,t_n)$ میں بھی ہوتی ہے
+    \end{enumerate}
+    (یہاں $t_1$،~\dots، $t_n$ زبان~$\Lang{L}$ کی ٹرمیں ہیں)۔
+    تب خاصیت $P$ سیٹ~$\Trm[L]$ کی ہر ٹرم میں ہے۔
+\end{lem}
+
+\begin{prob}
+    \olref[fol][syn][frm]{lem:trmind} ثابت کیجیے۔
+\end{prob}
+
+\begin{lem}[\emph{!![obl]{formula}s پر انڈکشن کا اصول}]
+    \ollabel{thm:frmind}
+    مان لیجیے $\Lang L$ ایک فرسٹ آرڈر زبان ہے، کوئی خاصیت~$P$ سارے ایٹمک !![obl]{formula}s میں ہے، اور اس کے بارے میں یہ
+    بھی صحیح ہے:
+    \begin{enumerate}
+        \tagitem{prvNot}{جب بھی وہ~$!A$ میں ہو، تب $\lnot !A$ میں بھی ہوتی ہے؛}{}
+        \tagitem{prvAnd}{جب بھی وہ $!A$ اور~$!B$ دونوں میں ہو، تب $(!A \land !B)$ میں بھی ہوتی ہے؛}{}
+        \tagitem{prvOr}{جب بھی وہ $!A$ اور~$!B$ دونوں میں ہو، تب $(!A \lor !B)$ میں بھی ہوتی ہے؛}{}
+        \tagitem{prvIf}{جب بھی وہ $!A$ اور~$!B$ دونوں میں ہو، تب $(!A \lif !B)$ میں بھی ہوتی ہے؛}{}
+        \tagitem{prvIff}{جب بھی وہ $!A$ اور~$!B$ دونوں میں ہو، تب $(!A \liff !B)$ میں بھی ہوتی ہے؛}{}
+        \tagitem{prvEx}{جب بھی وہ~$!A$ میں ہو، تب $\lexists[x][!A]$ میں بھی ہوتی ہے؛}{}
+        \tagitem{prvAll}{جب بھی وہ~$!A$ میں ہو، تب $\lforall[x][!A]$ میں بھی ہوتی ہے}{}
+  \end{enumerate}
+  (یہاں $!A$ اور $!B$ زبان~$\Lang{L}$ کے !!{formula}s ہیں)۔
+  تب خاصیت $P$ سیٹ~$\Frm[L]$ کے سارے فارمولوں میں ہے۔
+\end{lem}
+
+\end{document}

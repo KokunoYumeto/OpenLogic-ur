@@ -1,0 +1,89 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: derivations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{ntd}{der}}
+      {\olfileid[ur]{pl}{ntd}{der}}
+
+\olsection{ڈیریویشنیں کیسے بنتی ہیں}
+
+\begin{explain}
+مفروضہ کیا ہے، یہ ہم بتا چکے ہیں، اور نتیجہ نکالنے کے اصول بھی دے چکے ہیں۔ نیچرل ڈیڈکشن کی !!{derivation}s انہی سے انڈکشن کے ذریعے بنتی ہیں: ہر !!{derivation} یا تو اپنے آپ میں ایک مفروضہ ہے، یا اس میں ایک، دو یا تین !!{derivation}s ہیں اور ان کے بعد ایک اصول صحیح طرح سے لگا ہے۔
+\end{explain}
+
+\begin{defn}[!!^{derivation}]
+مفروضوں~$\Gamma$ سے !![obl]{sentence}~$!A$ کی \emph{!!{derivation}} !![obl]{sentence}s کا ایسا فائنائٹ درخت ہے جو یہ شرطیں
+پوری کرے:
+\begin{enumerate}
+\item درخت کے سب سے اوپر کے !!{sentence}s یا تو $\Gamma$ میں ہیں، یا درخت میں لگے ہوئے کسی اصول سے نمٹ چکے ہیں۔
+\item درخت کا سب سے نیچے کا !!{sentence}~$!A$ ہے۔
+\item درخت میں سب سے نیچے کے جملے~$!A$ کو چھوڑ کر ہر !!{sentence} نتیجہ نکالنے کے کسی اصول کی بنیاد ہے، جو صحیح طرح سے لگا ہے اور
+  جس کا نتیجہ درخت میں ٹھیک اس !![obl]{sentence} کے نیچے ہے۔
+\end{enumerate}
+تب ہم کہتے ہیں کہ $!A$ اس !![obl]{derivation} کا \emph{نتیجہ} ہے اور $\Gamma$ اس کے !!{undischarged} مفروضے۔
+
+اگر~$\Gamma$ سے $!A$ کی کوئی !!{derivation} ہو، تو ہم کہتے ہیں کہ $!A$ سیٹ~$\Gamma$ سے \emph{!!{derivable}} ہے۔ سمبلوں میں: $\Gamma
+\Proves !A$۔ اگر~$!A$ کی کوئی ایسی !!{derivation} ہو جس میں ہر مفروضہ نمٹ چکا ہو، تو ہم~$\Proves !A$ لکھتے ہیں۔
+\end{defn}
+
+\begin{ex}
+ہر مفروضہ اپنے آپ میں ایک !!{derivation} ہے۔ مثلاً، اکیلا $!A$ ایک !!{derivation} ہے، اور اکیلا $!B$ بھی۔ ان سے ہم ایک نئی
+!!{derivation} بنا سکتے ہیں، جیسے $\Intro{\land}$ اصول لگا کر:
+\begin{prooftree}
+\AxiomC{$!A$}
+\AxiomC{$!B$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!A \land !B$}
+\end{prooftree}
+یہ اصول کسی خاص !![obl]{sentence} کے لیے نہیں ہوتے: ان میں $!A$ اور~$!B$ کی جگہ ہم کوئی بھی !!{sentence}s رکھ سکتے ہیں، جیسے $!C$ اور~$!D$۔ تب نتیجہ $!C \land
+!D$ ہوگا، اور اس لیے
+\begin{prooftree}
+\AxiomC{$!C$}
+\AxiomC{$!D$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!C \land !D$}
+\end{prooftree}
+ایک صحیح !!{derivation} ہے۔ ظاہر ہے، ہم مفروضوں کی ادلا بدلی بھی کر سکتے ہیں، تاکہ~$!A$ کا کام $!D$ کرے اور~$!B$ کا $!C$۔ اس
+طرح
+\begin{prooftree}
+\AxiomC{$!D$}
+\AxiomC{$!C$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!D \land !C$}
+\end{prooftree}
+بھی ایک صحیح !!{derivation} ہے۔
+
+اب ہم ایک اور اصول لگا سکتے ہیں، جیسے $\Intro{\lif}$۔ وہ ہمیں نتیجے میں ایک کنڈیشنل لانے دیتا ہے، اور ایسا کوئی بھی مفروضہ
+نمٹانے دیتا ہے جو ہوبہو اس کنڈیشنل کا پہلا حصہ ہو۔ تو یہ دونوں صحیح !!{derivation}s ہوں گی:
+\begin{prooftree}
+\AxiomC{$\Discharge{!C}{1}$}
+\AxiomC{$!D$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!C \land !D$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$!C \lif (!C \land !D)$}
+\DisplayProof\bottomAlignProof
+\AxiomC{$!C$}
+\AxiomC{$\Discharge{!D}{1}$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!C \land !D$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$!D \lif (!C \land !D)$}
+\end{prooftree}
+پہلی دکھاتی ہے کہ $!D \Proves !C \lif (!C \land !D)$، اور دوسری دکھاتی ہے کہ $!C \Proves !D \lif (!C \land !D)$۔
+
+یاد رکھیے کہ مفروضہ نمٹانے کی اجازت ہے، مجبوری نہیں: ہمیں مفروضے نمٹانے ہی پڑیں، ایسا نہیں ہے۔ خاص طور پر، اصول ہم تب بھی لگا سکتے
+ہیں جب وہ مفروضے !![obl]{derivation} میں ہوں ہی نہیں۔ مثلاً، یہ جائز ہے، حالانکہ یہاں نمٹانے کے لیے کوئی مفروضہ~$!A$ ہے ہی نہیں:
+\begin{prooftree}
+  \AxiomC{$!B$}
+  \DischargeRule{\Intro{\lif}}{1}
+  \UnaryInfC{$!A \lif !B$}
+\end{prooftree}
+\end{ex}
+
+\end{document}

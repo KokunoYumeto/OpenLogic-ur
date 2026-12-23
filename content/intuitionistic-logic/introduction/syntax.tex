@@ -1,0 +1,66 @@
+% part: intuitionistic-logic
+% chapter: introduction
+% section: syntax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{int}{int}{syn}
+
+\olsection{انٹیوشنسٹک لاجک کا سنٹیکس}
+
+انٹیوشنسٹک لاجک کا سنٹیکس وہی ہے جو پروپوزیشنل لاجک کا۔ کلاسیکل پروپوزیشنل لاجک میں کچھ آپریٹروں کی تعریف دوسرے
+آپریٹروں سے دی جا سکتی ہے۔ مثلاً، $!A \lif !B$ کو $\lnot !A \lor !B$ سے بتایا جا سکتا ہے، یا $!A \lor !B$ کو $\lnot(\lnot
+!A \land \lnot !B)$ سے۔ اس لیے کلاسیکل لاجک کی کتابوں میں اکثر کچھ آپریٹر بس ان تعریفوں کو مختصر طور پر لکھنے کے لیے لائے جاتے
+ہیں۔ انٹیوشنسٹک لاجک میں ایسا نہیں چلتا، اور اس کے دو ہی استثنا ہیں۔ ایک تو $\lnot !A$ کو $!A \lif \lfalse$ کی مختصر شکل مانا
+جا سکتا ہے، اور اکثر مانا بھی جاتا ہے۔ ظاہر ہے، تب خود $\lfalse$ کو کسی تعریف سے نہیں آنا چاہیے!{} دوسرا، $!A \liff
+!B$ کو، کلاسیکل لاجک کی ہی طرح، $(!A \lif !B) \land (!B \lif !A)$ سے بتایا جا سکتا ہے۔
+
+انٹیوشنسٹک پروپوزیشنل لاجک کے !!{formula}s \emph{!![obl]{propositional variable}s} اور پروپوزیشنل
+کانسٹنٹ~$\lfalse$ سے بنتے ہیں، اور انہیں آپس میں جوڑنے کا کام \emph{لاجک کے آپریٹر} کرتے ہیں۔ ہمارے پاس یہ چیزیں ہیں:
+
+\begin{enumerate}
+\item !![obl]{propositional variable}s $\Obj p_0$،
+  $\Obj p_1$، \dots\ کا ایک !!{denumerable} سیٹ~$\PVar$
+  \item !!{falsity} کا پروپوزیشنل کانسٹنٹ~$\lfalse$۔
+\item لاجک کے آپریٹر: $\land$
+  (اور)، $\lor$ (یا)، $\lif$ (کنڈیشنل)
+\item وقفے کے نشان: (، )، اور کاما۔
+\end{enumerate}
+
+\begin{defn}[فارمولا]
+\ollabel{defn:formulas} انٹیوشنسٹک پروپوزیشنل لاجک کے \emph{!![obl]{formula}s} کا سیٹ~$\Frm[L_0]$ انڈکشن سے اس طرح
+طے ہوتا ہے:
+\begin{enumerate}
+\item $\lfalse$ ایک ایٹمک !!{formula} ہے۔
+
+\item ہر !!{propositional variable}~$\Obj p_i$ ایک ایٹمک
+  !!{formula} ہے۔
+
+\item اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \land
+  !B)$ بھی !!{formula} ہے۔
+
+\item اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \lor !B)$
+  بھی !!{formula} ہے۔
+
+\item اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \lif !B)$
+  بھی !!{formula} ہے۔
+
+\tagitem{limitClause}{ان کے سوا کچھ بھی !!{formula} نہیں ہے۔}{}
+\end{enumerate}
+\end{defn}
+
+اوپر بتائے گئے بنیادی آپریٹروں کے علاوہ ہم ان سمبلوں سے بھی کام لیتے ہیں، جو \emph{تعریف سے} بنے ہیں: $\lnot$ (نفی) اور $\liff$
+(!!{biconditional})۔ تعریف سے بنے آپریٹروں والے فارمولوں کو اس طرح سمجھیے:
+\begin{enumerate}
+\item $!A \lif \lfalse$ کو مختصر طور پر $\lnot !A$ لکھتے ہیں۔
+
+\item $(!A \lif !B) \land (!B
+  \lif !A)$ کو مختصر طور پر $!A \liff !B$ لکھتے ہیں۔
+\end{enumerate}
+
+قاعدے سے تو $\lnot$ بس مختصر طور پر لکھنے کا ایک طریقہ ہے۔ پھر بھی کبھی کبھی ہم~$\lnot$ کے لیے الگ سے اصول دیں گے، اور تعریفوں میں اس کے
+لیے الگ سے شرط بھی، گویا وہ بنیادی ہو۔ ایسا زیادہ تر اس لیے ہے کہ ہم مشق کے سوال دے سکیں۔
+
+\end{document}

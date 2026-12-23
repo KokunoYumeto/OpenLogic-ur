@@ -1,0 +1,86 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: rosser-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{inc}{inp}{ros}
+
+\olsection{روسر کی تھیورم}
+
+کیا گوڈل کے ثبوت میں ردوبدل کر کے ہم اور طاقتور نتیجہ پا سکتے ہیں، جس میں ``$\omega$-تضاد سے پاک'' کی جگہ بس ``تضاد سے پاک'' ہو؟ جواب ہے ``ہاں''، اور اس کے لیے وہ ترکیب چاہیے جو روسر کو سوجھی تھی۔ روسر کی ترکیب یہ ہے کہ $\OProv[\Th{T}](y)$ کی جگہ !![obl]{derivability} کے ایک ``بدلے ہوئے'' پریڈیکیٹ $\ORProv_T(y)$ سے کام لیا جائے۔
+
+\begin{thm}
+\ollabel{thm:rosser}
+مان لیجیے $\Th{T}$ کوئی بھی تضاد سے پاک، !!{axiomatizable} تھیوری ہے جو $\Th{Q}$ کی ایکسٹینشن ہے۔ تب $\Th{T}$ کمپلیٹ نہیں ہے۔
+\end{thm}
+
+\begin{proof}
+یاد کیجیے کہ $\OProv[\Th{T}](y)$ کی تعریف $\lexists[x][\OPrf[\Th{T}](x,
+  y)]$ ہے، جہاں $\OPrf[\Th{T}](x, y)$ اس ڈیسائیڈیبل ریلیشن کو ظاہر کرتا ہے جو تبھی اور صرف تبھی صحیح ہے جب $x$ گوڈل نمبر~$y$ والے !![obl]{sentence} کی کسی !![obl]{derivation} کا گوڈل نمبر ہو۔ اب وہ ریلیشن لیجیے جو $x$ اور~$y$ کے درمیان تب ہوتا ہے جب $x$~گوڈل نمبر~$y$ والے جملے کو \emph{جھٹلانے والی ڈیریویشن} (refutation) کا گوڈل نمبر ہو۔ یہ ریلیشن بھی ڈیسائیڈیبل ہے۔ مان
+لیجیے $\fn{not}(x)$ وہ پریمیٹیو ریکرسیو فنکشن ہے جو یہ کرتا ہے: اگر $x$ کسی فارمولے $!A$ کا کوڈ ہے، تو $\fn{not}(x)$ فارمولے $\lnot
+!A$ کا ایک کوڈ ہے۔ تب $\Refut[\Th{T}](x, y)$ تبھی اور صرف تبھی صحیح ہے جب $\Prf[\Th{T}](x, \fn{not}(y))$۔ مان لیجیے $\ORefut[\Th{T}](x, y)$ اسے ظاہر کرتا ہے۔ تب اگر $\Th{T} \Proves \lnot !A$، اور $\delta$ اس کی ایک !!{derivation} ہے، تو $\Th{Q} \Proves
+\ORefut[\Th{T}](\gn{\delta}, \gn{!A})$۔ $\ORProv[\Th{T}](y)$ کی تعریف ہم ایسے دیتے ہیں:
+\[
+\lexists[x][(\OPrf[\Th{T}](x,y) \land \lforall[z][(z < x \lif \lnot
+  \ORefut[\Th{T}](z,y))])].
+\]
+موٹے طور پر $\ORProv[\Th{T}](y)$ کہتا ہے: ``$\Th{T}$ میں $y$ کی ایک ڈیریویشن ہے، اور~$y$ کو جھٹلانے والی اس سے چھوٹی کوئی ڈیریویشن نہیں ہے۔'' اگر مان لیں کہ $\Th{T}$ تضاد سے پاک ہے، تو $\ORProv[\Th{T}](y)$ ٹھیک انہی نمبروں کے لیے سچ ہے جن کے لیے $\OProv[\Th{T}](y)$ سچ ہے؛ لیکن~$\Th{T}$ میں کیا \emph{نکالا جا سکتا ہے}، اس نظر سے دیکھیں (اور اب ہمیں پتا ہے کہ سچ ہونے میں اور نکالے جا سکنے میں
+فرق ہے!)، تو دونوں کی خاصیتیں الگ الگ ہیں۔ اور اگر $\Th{T}$ میں \emph{تضاد} ہے، تو دونوں ایک ہی نمبروں کے لیے صحیح ہوں، ایسا \emph{نہیں} ہوتا!{} ($\ORProv[\Th{T}](y)$ کو اکثر ``$y$ روسر کے انداز سے نکالا جا سکتا ہے'' پڑھا جاتا ہے۔ لیکن جیسا ابھی کہا، ``روسر کے انداز سے نکلنا'' نکلنے کی کوئی خاص قسم نہیں ہے: تضاد والی تھیوریوں میں ایسے !!{sentence}s ہوتے ہیں جو نکالے تو جا سکتے ہیں،
+لیکن روسر کے انداز سے نہیں۔ اس لیے یہ نام الجھن میں ڈال سکتا ہے۔ الجھن سے بچنا ہو، تو آپ اسے یوں پڑھ سکتے ہیں: ``$y$ ویکالا جا سکتا ہے۔'')
+
+فکسڈ پوائنٹ لیما سے ایک ایسا فارمولا $!R_\Th{T}$ ہے کہ
+\begin{equation}
+  \Th{Q} \Proves !R_\Th{T} \liff \lnot \ORProv[\Th{T}](\gn{!R_\Th{T}}).
+  \ollabel{RT}
+\end{equation}
+\olref[1in]{thm:first-incompleteness} کے ثبوت سے فرق یہ ہے کہ یہاں ہمارا دعویٰ ہے: اگر $\Th{T}$ تضاد سے پاک ہے، تو $\Th{T}$ سے $!R_\Th{T}$ نہیں نکلتا، اور $\Th{T}$ سے $\lnot !R_\Th{T}$ بھی نہیں نکلتا۔ (دوسرے لفظوں میں، ہمیں یہ ماننے کی ضرورت نہیں کہ وہ $\omega$-تضاد سے پاک ہے۔)
+
+پہلے دکھاتے ہیں کہ $\Th{T} \Proves/ !R_{\Th{T}}$۔ مان لیجیے کہ $\Th{T}$ سے $!R_{\Th{T}}$ نکلتا ہے، یعنی اس کی ایک !!{derivation} ہے؛ اس کا گوڈل نمبر $n$ ہو۔ تب $\Th{Q} \Proves \OPrf[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$، کیونکہ $\OPrf[\Th{T}]$ تھیوری~$\Th{Q}$ میں $\Prf[\Th{T}]$ کو ظاہر کرتا ہے۔ ساتھ ہی، ہر $k < n$ کے لیے، $k$ جملے $\lnot !R_{\Th{T}}$ کی کسی !![obl]{derivation} کا گوڈل نمبر نہیں ہے، کیونکہ $\Th{T}$
+تضاد سے پاک ہے۔ تو ہر $k < n$ کے لیے $\Th{Q} \Proves \lnot
+\ORefut[\Th{T}](\num{k}, \gn{!R_{\Th{T}}})$۔ \olref[req][min]{lem:less-nsucc} سے $\Th{Q} \Proves \lforall[z][(z < \num{n} \lif \lnot \ORefut[\Th{T}](z,
+  \gn{!R_{\Th{T}}}))]$۔ اس طرح
+\[
+\Th{Q} \Proves \lexists[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \land \lforall[z][(z
+    < x \lif \lnot \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])],
+\]
+لیکن یہ تو $\ORProv[\Th{T}](\gn{!R_{\Th{T}}})$ ہی ہے۔ \olref{RT} سے $\Th{Q}
+\Proves \lnot !R_{\Th{T}}$۔ $\Th{T}$ تھیوری $\Th{Q}$ کی ایکسٹینشن ہے، اس لیے $\Th{T}
+\Proves \lnot !R_{\Th{T}}$ بھی۔ ہم نے مانا ہے کہ $\Th{T} \Proves !R_{\Th{T}}$، تو $\Th{T}$ میں تضاد ہوتا، جبکہ تھیورم میں ہم نے مانا ہے کہ اس میں تضاد نہیں ہے۔
+
+اب دکھاتے ہیں کہ $\Th{T} \Proves/ \lnot !R_{\Th{T}}$۔ یہاں بھی مان لیجیے کہ نکلتا ہے، اور $n$ جملے~$\lnot !R_{\Th{T}}$ کی کسی !![obl]{derivation} کا گوڈل نمبر ہے۔ تب $\Refut[\Th{T}](n, \Gn{!R_{\Th{T}}})$ صحیح ہے، اور $\ORefut[\Th{T}]$ ریلیشن $\Refut[\Th{T}]$ کو $\Th{Q}$ میں ظاہر کرتا ہے، اس لیے $\Th{Q} \Proves
+\ORefut[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$۔ یہاں بھی ہم دکھائیں گے کہ تب $\Th{T}$ میں تضاد ہوتا، کیونکہ اس سے~$!R_{\Th{T}}$ بھی نکلتا۔ کیونکہ
+\begin{align*}
+\Th{Q} & \Proves !R_{\Th{T}} \liff \lnot \ORProv[\Th{T}](\gn{!R_{\Th{T}}}), 
+\intertext{اور $\Th{T}$ تھیوری~$\Th{Q}$ کی ایکسٹینشن ہے، اس لیے اتنا دکھانا کافی ہے کہ}
+\Th{Q} & \Proves \lnot \ORProv[\Th{T}](\gn{!R_{\Th{T}}}).
+\end{align*}
+جملہ $\lnot
+\ORProv[\Th{T}](\gn{!R_{\Th{T}}})$، یعنی
+\begin{align*}
+  \lnot & \lexists[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \land
+    \lforall[z][(z < x \lif \lnot \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])],
+  \intertext{لاجک کے حساب سے وہی بات ہے جو یہ ہے:}
+  & \lforall[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \lif
+    \lexists[z][(z < x \land \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])].
+\end{align*}
+ہم عام زبان میں دلیل دیتے ہیں، جس میں لاجک کام آتی ہے اور وہ باتیں جو ہمیں $\Th{Q}$ کے بارے میں پتا ہیں، یعنی یہ کہ اس سے کیا کیا نکلتا ہے۔ مان لیجیے $x$ کچھ بھی ہے اور $\OPrf[\Th{T}](x,
+\gn{!R_{\Th{T}}})$۔ ہمیں پہلے سے پتا ہے کہ $\Th{T} \Proves/ !R_{\Th{T}}$، اور اس لیے ہر $k$ کے لیے $\Th{Q} \Proves \lnot \OPrf[\Th{T}](\num{k}, \gn{!R_{\Th{T}}})$۔ اس طرح ہر $k$ کے لیے $\eq/[x][\num{k}]$ نکلتا ہے۔ خاص طور پر یہ نکلتا ہے: (a) $\eq/[x][\num{n}]$۔ اسی سے $\lnot(\eq[x][\num{0}]
+\lor \eq[x][\num{1}] \lor \dots \lor \eq[x][\num{n-1}])$ بھی نکلتا ہے، اور اس لیے \olref[req][min]{lem:less-nsucc} سے (b) $\lnot(x < \num{n})$۔ \olref[req][min]{lem:trichotomy} سے $\num{n} < x$۔ $\Th{Q} \Proves
+\ORefut[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$ ہے، اس لیے $\num{n} < x \land \ORefut[\Th{T}](\num{n},
+\gn{!R_{\Th{T}}})$ نکلتا ہے، اور اس سے $\lexists[z][(z < x
+\land \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))]$۔ $x$ کچھ بھی ہو سکتا تھا، اس لیے ہمیں وہی مل جاتا ہے جو چاہیے تھا:
+\[
+\lforall[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \lif
+  \lexists[z][(z < x \land \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])].
+\]
+\end{proof}
+
+\begin{prob}
+نیچرل نمبروں کے دو سیٹ $A$ اور $B$ \emph{کمپیوٹیبل انداز سے الگ نہیں کیے جا سکتے}، اگر ایسا کوئی !!{decidable} سیٹ~$X$ نہ ہو کہ $A \subseteq X$ اور $B \subseteq \Complement{X}$ ($\Complement{X}$ کا مطلب~$X$ کا کمپلیمنٹ ہے، یعنی $\Nat \setminus X$)۔ مان لیجیے $\Th{T}$ تھیوری $\Th{Q}$ کی ایک تضاد سے پاک، !![f]{axiomatizable} ایکسٹینشن ہے۔ مان لیجیے $A$ ان !![obl]{sentence}s کے گوڈل نمبروں کا سیٹ ہے
+جو~$\Th{T}$ میں نکالے جا سکتے ہیں، اور $B$ ان جملوں کے گوڈل نمبروں کا سیٹ ہے جو~$\Th{T}$ میں جھٹلائے جا سکتے ہیں۔ ثابت کیجیے کہ $A$ اور~$B$ کمپیوٹیبل انداز سے الگ نہیں کیے جا سکتے۔
+\end{prob}
+
+\end{document}

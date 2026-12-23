@@ -1,0 +1,47 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{inc}{art}{sub}
+\olsection{ویری ایبل کی جگہ ٹرم رکھنا}
+
+یاد کیجیے: !![obl]{formula}~$!A$ میں !!{variable}~$u$ کی ساری کھلی جگہوں پر ٹرم~$t$ رکھ دیں (substitution)، تو جو ملتا ہے اسے $\Subst{!A}{t}{u}$ لکھتے ہیں۔ یہی آپریشن جب !![obl]{variable}s، !![obl]{formula}s اور ٹرموں کے گوڈل نمبروں پر کیا جائے، تو وہ پریمیٹیو ریکرسیو ہے۔
+
+\begin{prop}\ollabel{prop:subst-primrec}
+ایک پریمیٹیو ریکرسیو فنکشن $\fn{Subst}(x, y, z)$ ہے جس میں یہ خاصیت ہے:
+\[
+\fn{Subst}(\Gn{!A}, \Gn{t}, \Gn{u}) = \Gn{\Subst{!A}{t}{u}}.
+\]
+\end{prop}
+
+\begin{proof}
+پہلے ہم ایک مددگار فنکشن $\fn{hSubst}$ کی تعریف پریمیٹیو ریکرژن سے اس طرح دیتے ہیں:
+\begin{multline*}
+\begin{aligned}
+\fn{hSubst}(x, y, z, 0) & = \emptyseq \\
+\fn{hSubst}(x, y, z, i+1) & =
+\end{aligned}\\
+\begin{cases}
+\fn{hSubst}(x, y, z, i) \concat y & \text{اگر $\fn{FreeOcc}(x, z, i)$} \\
+\fn{append}(\fn{hSubst}(x, y, z, i), (x)_{i}) & \text{ورنہ۔}
+\end{cases}
+\end{multline*}
+اب $\fn{Subst}(x, y, z)$ کو ہم $\fn{hSubst}(x, y, z, \len{x})$ کہہ سکتے ہیں۔
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:free-for}
+ریلیشن $\fn{FreeFor}(x, y, z)$ پریمیٹیو ریکرسیو ہے۔ وہ تبھی اور صرف تبھی صحیح ہے جب گوڈل نمبر~$y$ والی ٹرم گوڈل نمبر~$x$ والے فارمولے میں گوڈل نمبر~$z$ والے ویری ایبل کے لیے !![f]{free for} ہو۔
+\end{prop}
+
+\begin{proof} اس کا ثبوت آپ خود دیجیے۔ \end{proof}
+
+\begin{prob}
+\olref[inc][art][sub]{prop:free-for} ثابت کیجیے۔
+\end{prob}
+
+\end{document}

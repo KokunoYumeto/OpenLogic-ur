@@ -1,0 +1,46 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: provability-properties
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{prf}{prp}
+
+\olsection{نکالے جا سکنے کی خاصیتیں}
+
+\begin{prop}\ollabel{prop:derivabilityfacts}
+  مان لیجیے $\Sigma$ ایک موڈل سسٹم ہے اور $\Gamma$ موڈل !![obl]{formula}s کا ایک سیٹ۔ تب یہ خاصیتیں ہوتی ہیں:
+  \begin{enumerate}
+  \item\ollabel{prop:derivabilityfacts-monotonicity} \emph{مونوٹونیسیٹی}: اگر
+    $\Gamma \Proves[\Sigma] !A$ اور $\Gamma \subseteq \Delta$، تو
+    $\Delta \Proves[\Sigma] !A$؛
+  \item\ollabel{prop:derivabilityfacts-reflexivity}
+    \emph{ریفلیکسیو ہونا}: اگر $!A \in \Gamma$، تو $\Gamma
+    \Proves[\Sigma] !A$؛
+  \item\ollabel{prop:derivabilityfacts-cut} \emph{کٹ}: اگر $\Gamma
+    \Proves[\Sigma] !A$ اور $\Delta \cup \{!A\} \Proves[\Sigma] !B$،
+    تو $\Gamma \cup \Delta \Proves[\Sigma] !B$؛
+  \item\ollabel{prop:derivabilityfacts-deduction} \emph{ڈیڈکشن تھیورم}: $\Gamma \cup \{!B\}
+    \Proves[\Sigma] !A$ تبھی اور صرف تبھی جب $\Gamma \Proves[\Sigma] !B \lif
+      !A$؛
+  \item \ollabel{prop:derivabilityfacts-ruleT} \emph{اصول T}: اگر
+    $\Gamma \Proves[\Sigma] !A_1$ اور \dots\ اور $\Gamma
+    \Proves[\Sigma] !A_n$، اور $!A_1 \to (!A_2 \lif \cdots (!A_n \lif
+    !B)\cdots)$ ٹاٹولوجی کا نمونہ ہے، تو $\Gamma
+    \Proves[\Sigma] !B$۔
+  \end{enumerate}
+\end{prop}
+
+اس کا ثبوت ایک آسان سوال ہے، جو آپ کے لیے ہے۔ \olref{prop:derivabilityfacts} کے حصے
+\olref{prop:derivabilityfacts-ruleT} سے مثلاً یہ ملتا ہے کہ اگر $\Gamma \Proves[\Sigma] !A \lor !B$ اور
+$\Gamma \Proves[\Sigma] \lnot !A$، تو $\Gamma \Proves[\Sigma] !B$۔ اور آگے ہم
+$\Gamma \cup \{ !A\} \Proves[\Sigma] !B$ کے بجائے $\Gamma, !A \Proves[\Sigma] !B$ لکھیں گے۔
+
+\begin{defn}
+  سیٹ $\Gamma$ سسٹم $\Sigma$ کے حساب سے \emph{ڈیڈکشن کے تحت بند} (deductively closed) ہے تبھی اور صرف تبھی جب یہ
+  صحیح ہو: اگر $\Gamma \Proves[\Sigma] !A$، تو $!A \in \Gamma$۔
+\end{defn}
+
+\end{document}

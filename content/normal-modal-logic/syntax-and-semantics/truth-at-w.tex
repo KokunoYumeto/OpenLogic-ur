@@ -1,0 +1,113 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: truth-at-w
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{syn}{trw}
+
+\olsection{کسی دنیا میں سچ ہونا}
+
+ہر موڈل ماڈل یہ طے کر دیتا ہے کہ کون سے موڈل !!{formula}s اس کی کن دنیاؤں میں سچ گنے جائیں گے۔ ``ماڈل
+$\mModel{M}$ میں !!{formula}~$!A$ دنیا~$w$ میں سچ ہے'': یہی ریلیشن پوری ریلیشنل سیمینٹکس کی جڑ میں ہے۔ اس کی
+تعریف انڈکشن سے دی جاتی ہے، اور جو آپریٹر موڈل نہیں ہیں، ان کے لیے یہ سچ جھوٹ کی ٹیبلوں والی جانی پہچانی شرطوں سے میل
+کھاتی ہے۔
+
+\begin{defn}\ollabel{defn:mmodels}
+  \emph{ماڈل~$\mModel M$ میں !!{formula}~$!A$ دنیا~$w$ میں سچ ہے}، سمبلوں میں $\mSat{M}{!A}[w]$: اس کی تعریف
+  انڈکشن سے یہ ہے:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat{M}{\lfalse}[w]$ کبھی نہیں}۔}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M}{\ltrue}[w]$ ہمیشہ}۔}{}
+  \item $\mSat{M}{p}[w]$ تبھی اور صرف تبھی جب $w \in V(p)$۔
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    $\mSat/{M}{!B}[w]$}۔}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    $\mSat{M}{!B}[w]$ اور $\mSat{M}{!C}[w]$، دونوں ہوں}۔}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    $\mSat{M}{!B}[w]$ یا $\mSat{M}{!C}[w]$} (یا دونوں)۔}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    $\mSat/{M}{!B}[w]$ یا $\mSat{M}{!C}[w]$}۔}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    یا تو $\mSat{M}{!B}[w]$ اور $\mSat{M}{!C}[w]$ دونوں ہوں، یا
+    نہ $\mSat{M}{!B}[w]$ ہو، نہ $\mSat{M}{!C}[w]$}۔}{}
+  \item\ollabel{defn:sub:mmodels-box}
+    \indcase{!A}{\Box !B}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    $Rww'$ والے ہر $w' \in W$ کے لیے $\mSat{M}{!B}[w']$ ہو۔}
+  \item\ollabel{defn:sub:mmodels-diamond}
+    \indcase{!A}{\Diamond !B}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    $Rww'$ والے کم سے کم ایک $w' \in W$ کے لیے $\mSat{M}{!B}[w']$ ہو۔}
+  \end{enumerate}
+\end{defn}
+
+غور کیجیے کہ شرط~\olref{defn:sub:mmodels-box} کے حساب سے، جب $Rww'$ والا کوئی~$w'$ ہو ہی نہیں، تب
+!!{formula}~$\Box !B$ دنیا~$w$ میں سچ ہوتا ہے۔ ایسے میں $\Box !B$ دنیا~$w$ میں \emph{کھوکھلا سچ} (vacuously true)
+ہے۔ یہ بھی ہو سکتا ہے کہ $\Box !B$ دنیا~$w$ میں سچ ہو، لیکن $!B$ وہاں سچ نہ ہو۔ $!B$ دنیا~$w$ میں سچ ہو،
+تو اتنے سے یہ یقینی نہیں ہوتا کہ $\Diamond !B$ بھی~$w$ میں سچ ہے۔ لیکن $Rww$ ہو، تو یہ یقینی ہے، جیسے جب $R$
+ریفلیکسیو ہو۔ اور اگر $Rww'$ والا کوئی $w'$ ہو ہی نہیں، تو $!A$ کوئی بھی ہو، $\mSat/{M}{\Diamond !A}[w]$۔
+
+\begin{prob}
+  \olref[nml][syn][rel]{fig:simple} والا ماڈل دیکھیے۔ ان میں سے کون کون سی باتیں صحیح ہیں؟
+    \begin{enumerate}
+    \item $\mSat{M}{q}[w_1]$؛
+    \item $\mSat{M}{\lnot q}[w_3]$؛
+    \item $\mSat{M}{p \lor q}[w_1]$؛
+    \item $\mSat{M}{\Box (p \lor q)}[w_1]$؛
+    \item $\mSat{M}{\Box q}[w_3]$؛
+    \item $\mSat{M}{\Box \bot}[w_3]$؛
+    \item $\mSat{M}{\Diamond q}[w_1]$؛
+    \item $\mSat{M}{\Box q}[w_1]$؛
+    \item $\mSat{M}{\lnot \Box\Box \lnot q}[w_1]$۔
+    \end{enumerate}
+\end{prob}
+
+\begin{tagblock}{prvDiamond}
+\begin{prop}\ollabel{prop:dual}
+  \begin{enumerate}
+  \item $\mSat{M}{\Box !A}[w]$ تبھی اور صرف تبھی جب $\mSat{M}{\lnot\Diamond\lnot !A}[w]$۔
+  \item $\mSat{M}{\Diamond !A}[w]$ تبھی اور صرف تبھی جب $\mSat{M}{\lnot\Box\lnot !A}[w]$۔
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item $\mSat{M}{}[w]$ کی تعریف سے، $\mSat{M}{\lnot\Diamond\lnot !A}[w]$ تبھی اور صرف تبھی جب
+      $\mSat/{M}{\Diamond\lnot !A}[w]$۔ اور $\mSat{M}{\Diamond\lnot !A}[w]$ تبھی اور صرف تبھی جب $Rww'$ والے
+      کسی $w'$ کے لیے $\mSat{M}{\lnot !A}[w']$ ہو۔ اس لیے $\mSat/{M}{\Diamond\lnot !A}[w]$ تبھی اور صرف تبھی جب
+      $Rww'$ والے ہر $w'$ کے لیے $\mSat/{M}{\lnot !A}[w']$ ہو۔ ہمیں یہ بھی پتا ہے کہ $\mSat/{M}{\lnot
+        !A}[w']$ تبھی اور صرف تبھی جب $\mSat{M}{!A}[w']$۔ سب ملا کر، $\mSat{M}{\lnot\Diamond\lnot !A}[w]$ تبھی اور
+      صرف تبھی جب $Rww'$ والے ہر $w'$ کے لیے $\mSat{M}{!A}[w']$ ہو۔ اور پھر $\mSat{M}{}[w]$ کی تعریف سے، ایسا
+      تبھی اور صرف تبھی ہوتا ہے جب $\mSat{M}{\Box !A}[w]$ ہو۔
+    \item \iftag{probDiamond}{یہ سوال آپ کے لیے ہے۔}{$\mSat{M}{\lnot\Box\lnot !A}[w]$ تبھی اور صرف تبھی جب
+      $\mSat/{M}{\Box\lnot !A}$۔ اور $\mSat{M}{\Box\lnot !A}[w]$ تبھی اور صرف تبھی جب $Rww'$ والے ہر $w'$ کے لیے
+      $\mSat{M}{\lnot !A}[w']$ ہو۔ اس لیے $\mSat/{M}{\Box\lnot !A}[w]$ تبھی اور صرف تبھی جب $Rww'$ والے کسی $w'$
+      کے لیے $\mSat/{M}{\lnot !A}[w']$ ہو۔ ہمیں یہ بھی پتا ہے کہ $\mSat/{M}{\lnot
+        !A}[w']$ تبھی اور صرف تبھی جب $\mSat{M}{!A}[w']$۔ سب ملا کر، $\mSat{M}{\lnot\Box\lnot !A}[w]$ تبھی اور
+      صرف تبھی جب $Rww'$ والے کسی~$w'$ کے لیے $\mSat{M}{!A}[w']$ ہو۔ اور پھر $\mSat{M}{}[w]$ کی تعریف سے،
+      ایسا تبھی اور صرف تبھی ہوتا ہے جب $\mSat{M}{\Diamond !A}[w]$ ہو۔}
+  \end{enumerate}
+\end{proof}
+
+\begin{probtag}{probDiamond}
+  \olref[nml][syn][trw]{prop:dual} کا ثبوت پورا کیجیے۔
+\end{probtag}
+\end{tagblock}
+
+\begin{prob}
+  مان لیجیے $\mModel{M} = \tuple{W, R, V}$ ایک ماڈل ہے، اور دنیاؤں $w_1, w_2 \in W$ کے لیے یہ دونوں باتیں صحیح ہیں:
+  \begin{enumerate}
+  \item (ہر !![obl]{propositional variable} $p$ کے لیے) $w_1 \in V(p)$ تبھی اور صرف تبھی جب $w_2 \in V(p)$؛ اور
+  \item ہر $w \in W$ کے لیے: $Rw_1w$ تبھی اور صرف تبھی جب $Rw_2w$۔
+  \end{enumerate}
+  !![obl]{formula}s پر انڈکشن سے دکھائیے کہ ہر !![obl]{formula} $!A$ کے لیے $\mSat{M}{!A}[w_1]$ تبھی اور صرف تبھی
+  جب $\mSat{M}{!A}[w_2]$۔
+\end{prob}
+
+\begin{probtag}{prvDiamond}
+  مان لیجیے $\mModel{M} = \tuple{W, R, V}$۔ دکھائیے کہ $\mSat{M}{\lnot\Diamond !A}[w]$ تبھی اور صرف تبھی جب
+  $\mSat{M}{\Box\lnot!A}[w]$۔
+\end{probtag}
+
+\end{document}

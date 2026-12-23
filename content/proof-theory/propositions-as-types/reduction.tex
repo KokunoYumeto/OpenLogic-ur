@@ -1,0 +1,176 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{int}{pty}{red}
+
+\olsection{ریڈکشن}
+
+نیچرل ڈیڈکشن کی !![obl]{derivation}s میں !![obl]{introduction}s اصول کے بعد !!{elimination} اصول آئے، تو یہ ایک چکر ہے جسے
+``ریڈیوس'' کیا جا سکتا ہے۔ مثلاً، $\Intro{\land}$ اور اس کے بعد آنے والا $\Elim{\land}$ ایک دوسرے کو ``کاٹ دیتے'' ہیں۔ وجہ یہ
+ہے کہ $\Elim{\land}$ کا نتیجہ ہمیشہ اسی ``اور'' والے فارمولے کا ایک حصہ ہوتا ہے جسے \Intro{\land} بناتا ہے، اور
+$\Intro{\land}$ کی بنیادیں اس کے دونوں حصے ہی ہیں۔ تو اگر ہمیں دونوں میں سے کسی حصے کی !!{derivation} چاہیے، تو براہ راست اسی
+!!{derivation} سے کام چل جاتا ہے؛ پہلے ``اور'' والا فارمولا لانے اور پھر اسے ہٹانے کی ضرورت نہیں۔ یعنی:
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A_2$}
+  \RightLabel{$\Intro{\land}$}
+  \BinaryInfC{$!A_1 \land !A_2$}
+  \RightLabel{$\Elim{\land}_i$}
+  \UnaryInfC{$!A_i$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta_i$}
+  \DeduceC{$!A_i$}
+  \DisplayProof
+\end{gather*}
+
+اس طرح سادہ کرنے سے ان !![obl]{derivation}s کی پروف ٹرموں کے درمیان بھی ریڈکشن کا ایسا ہی ایک ریلیشن ذہن میں آتا ہے۔ اگر $N_1$
+!![obl]{derivation}~$\delta_1$ کی پروف ٹرم ہے اور $N_2$ !![obl]{derivation}~$\delta_2$ کی، تو ہم کہہ سکتے ہیں کہ بائیں طرف والی کی پروف ٹرم (ایک قدم میں)
+ریڈیوس ہو کر دائیں طرف والی کی پروف ٹرم بنتی ہے:
+\[
+  \proj{i}{\pair{N_1}{N_2}} \redone[\beta] N_i
+\]
+ٹائپ والے لیمبڈا کیلکولس میں یہ پروڈکٹ ٹائپ کے لیے \emph{بِیٹا ریڈکشن} (beta reduction) کا اصول ہے۔
+
+نیچرل ڈیڈکشن میں \Intro{\land} اور اس کے بعد \Elim{\land} جیسے قدموں کی جوڑی کو، یعنی جس جوڑی پر ریڈکشن لگ سکتی ہو،
+\emph{کٹ} کہتے ہیں۔ ٹائپ والے لیمبڈا کیلکولس میں $\redone$ کے بائیں طرف کی ٹرم \emph{ریڈیکس} (redex) کہلاتی ہے۔ اور جو ٹرم
+دائیں طرف ہے، اسے \emph{ریڈکٹم} (reductum) کہتے ہیں۔ بغیر ٹائپ والے لیمبڈا کیلکولس میں صرف $(\lambd[x][N])Q$ کو ریڈیکس
+مانتے ہیں۔ ٹائپ والے میں سنٹیکس بڑھا کر اس میں وہ ٹرمیں بھی لے لی جاتی ہیں جن میں $\pair{N}{M}$، $\proj{i}{N}$،
+$\inj{i}{!A}{N}$، $\dcase{N}{x_1}{M_1}{x_2}{M_2}$ اور $\abort{!A}{N}$ آتے ہیں، اور ان کے اپنے اپنے ریڈیکس بھی ہوتے ہیں۔
+
+اسی طرح ``یا'' والے فارمولے کے لیے بھی ریڈکشن ہے:
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\delta_i$}
+  \DeduceC{$!C$}
+  \DisplayProof
+\end{gather*}
+پروف ٹرموں پر اس سے میل کھانے والی ریڈکشن یہ ہے:
+\begin{gather*}
+  \dcase{\inj[!A_i]{i}{M}}{x_1}{N_1}{x_2}{N_2} \redone \Subst{N_i}{M}{x_i}
+\end{gather*}
+یہاں $M$ !![obl]{derivation}~$\delta$ کی پروف ٹرم ہے، اور $N_i$ !![obl]{derivation}~$\delta_i$ کی۔ جمع والے ٹائپوں کے لیے بِیٹا ریڈکشن کا اصول یہی ہے۔ یہاں
+$\Subst{M}{N_i}{x}$ کا مطلب ہے: $M$ میں ویری ایبل~$x$ کی ہر کھلی جگہ پر~$N_i$ رکھ دیجیے۔
+
+فنکشن ٹائپ کی ریڈکشن اس چکر کو ہٹانے سے میل کھاتی ہے جس میں $\Intro\lif$ کے بعد $\Elim\lif$ آتا ہے۔
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{$\Discharge{!A}{x}$}
+  \RightLabel{$\delta$}
+  \DeduceC{$!B$}
+  \DischargeRule{$\Intro{\lif}$}{x}
+  \UnaryInfC{$!A \lif !B$}
+  \AxiomC{}
+  \RightLabel{$\delta'$}
+  \DeduceC{$!A$}
+  \RightLabel{$\Elim{\lif}$}
+  \BinaryInfC{$!B$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta'$}
+  \DeduceC{$!A$}
+  \RightLabel{$\delta$}
+  \DeduceC{$!B$}
+  \DisplayProof
+\end{gather*}
+پروف ٹرموں کے لیے یہ وہی عام بِیٹا ریڈکشن ہے:
+\begin{gather*}
+  (\lambd[\typeof{x}{!A}][N]M)
+  \redone \Subst{N}{M}{x}
+\end{gather*}
+
+!![obl]{proof}s پر ریڈکشن والے کنورژن کے علاوہ ہم ادلا بدلی والے کنورژن بھی دیکھ سکتے ہیں۔ یہ ان !![obl]{proof}s پر (یا
+ذیلی !![obl]{proof}s پر) لگتے ہیں جن کے آخر میں \Elim{\lor} ہو اور اس کے بعد ایک اور !!{elimination} اصول، جیسے:
+\begin{multline*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \\
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C_i$}
+  \DisplayProof
+\end{multline*}
+اگر $\delta$ کی پروف ٹرم $M$ ہے، $\delta_1$ کی $N_1$ اور $\delta_2$ کی $N_2$، تو پروف ٹرموں کے لیے، یعنی $\lambd$
+ٹرموں کے لیے، اس سے میل کھانے والی ریڈکشن کا اصول یہ ہے:
+\[
+  \proj{i}{\dcase{M}{x_1}{N_1}{x_2}{N_2}} \redone 
+\dcase{M}{x_1}{\proj{i}{N_1}}{x_2}{\proj{i}{N_2}}
+\]
+
+ظاہر ہے، چکر ہم صرف !![obl]{proof}s کے آخر سے ہی نہیں، ان کے بیچ میں سے بھی ہٹا سکتے ہیں: جو ذیلی !!{proof} چکر پر ختم ہوتی ہے، اس پر ریڈکشن والا کنورژن لگا دیجیے۔ اسی طرح $\beta$-ریڈکشن $\lambd$-ٹرموں کی ذیلی ٹرموں پر بھی لگتا ہے۔ اگر $N$
+ٹرم~$M$ کی ذیلی ٹرم ہے اور $N \redone N'$، تو ہم~$M$ میں ذیلی ٹرم $N$ کی جگہ $N'$ رکھ سکتے ہیں، اور اس سے $M'$ ملتا ہے۔ تب بھی ہم $M
+\redone M'$ لکھتے ہیں۔ اگر $M = M_1 \redone M_2 \redone M_2 \redone \dots \redone M_k = M'$ جیسا کوئی سیکوئنس ہو (اس میں
+$k=1$ بھی آتا ہے، یعنی $M = M'$)، تو ہم $M \red M'$ لکھتے ہیں۔
+
+جس !![obl]{proof} کی کسی بھی ذیلی !!{proof} پر کوئی کنورژن نہ لگایا جا سکے، اسے \emph{نارمل} کہتے ہیں۔ اسی طرح، جس
+$\lambd$-ٹرم پر (اس کی کسی بھی ذیلی ٹرم پر) کوئی کنورژن نہ لگایا جا سکے، اسے بھی \emph{نارمل} کہتے ہیں۔ نارمل $\lambd$-ٹرم
+کو \emph{نارمل فارم} بھی کہتے ہیں۔
+
+\end{document}

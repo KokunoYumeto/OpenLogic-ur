@@ -1,0 +1,95 @@
+% Part: model-theory
+% Chapter: lindstrom
+% Section: ls-property
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mod}{lin}{lsp}
+
+\olsection{کمپیکٹنس اور لووینہائم--سکولم والی خاصیتیں}
+
+اب ہم کمپیکٹنس اور لووینہائم--سکولم کو ایبسٹریکٹ لاجکوں تک پھیلاتے ہیں، اسی طرح جیسے سب سے پہلے ذہن میں آتا ہے۔
+
+\begin{defn}
+ایبسٹریکٹ لاجک $\tuple{L, \models_L}$ میں \emph{کمپیکٹنس والی خاصیت} (Compactness Property) ہے، اگر
+$L(\Lang{L})$ کے !![obl]{sentence}s کے ہر سیٹ $\Gamma$ کے لیے یہ صحیح ہو: جب بھی ہر فائنائٹ $\Gamma_0 \subseteq \Gamma$
+پورا اتر سکتا ہو، تب $\Gamma$ بھی پورا اتر سکتا ہو۔
+\end{defn}
+
+\begin{defn}
+$\tuple{L, \models_L}$ میں \emph{نیچے جانے والی لووینہائم--سکولم خاصیت} (Downward L\"owenheim--Skolem property) ہے، اگر
+جو بھی $\Gamma$ پورا اتر سکتا ہو، اس کا ایک !!{enumerable} ماڈل ہو۔
+\end{defn}
+
+
+\olref[bas][pis]{defn:partialisom} والی پارشل آئسومورفزم کی بات پوری طرح ``الجبرا والی'' ہے (یعنی اسے بتانے میں زبان کے
+!![obl]{sentence}s کا کوئی ذکر نہیں آتا، صرف ان کانسٹنٹوں کا جو !![obl]{structure}s کی !![obl]{language}~$\Lang{L}$
+میں ہیں)، اور اس لیے وہ ایبسٹریکٹ لاجکوں پر بھی لاگو ہوتی ہے۔ فرسٹ آرڈر لاجک کے لیے \olref[bas][pis]{thm:p-isom2} سے ہمیں پتا
+ہے کہ اگر دو !!{structure}s پارشلی آئسومورفک ہیں، تو ان میں ہوبہو وہی جملے سچ ہیں۔ وہ ثبوت ایبسٹریکٹ لاجکوں پر جوں کا توں نہیں
+چلتا، کیونکہ کوئی بھی $!E \in L(\Lang{L})$ لے لیں، تو اس کے لیے !![obl]{formula}s پر انڈکشن شاید ہو ہی نہ سکے۔ پھر بھی تھیورم سچ ہے،
+بشرطیکہ لووینہائم--سکولم خاصیت ہو۔
+
+\begin{thm}
+\ollabel{thm:abstract-p-isom}
+مان لیجیے $\tuple{L, \models_L}$ ایسی نارمل لاجک ہے جس میں لووینہائم--سکولم خاصیت ہے۔ تب جو بھی دو !!{structure}s پارشلی
+آئسومورفک ہوں، وہ $\tuple{L, \models_L}$ میں ہوبہو وہی جملے سچ کرتے ہیں۔
+\end{thm}
+
+\begin{proof}
+مان لیجیے $\Struct{M} \simeq_p \Struct{N}$ ہے، لیکن کسی جملے $!E$ کے لیے $\Struct{M} \models_L !E$ ہے، جبکہ $\Struct{N}
+\not\models_L !E$۔ آئسومورفزم والی خاصیت سے ہم مان سکتے ہیں کہ $\Domain{M}$ اور $\Domain{N}$ میں کچھ بھی مشترک نہیں ہے، اور
+ایکسپینشن والی خاصیت سے ہم مان سکتے ہیں کہ کسی فائنائٹ !![obl]{language}~$\Lang{L}$ کے لیے $!E \in L(\Lang{L})$ ہے۔ مان لیجیے
+$\mathcal{I}$ سٹرکچر $\Struct{M}$ اور $\Struct{N}$ کے درمیان کے پارشل آئسومورفزموں کا ایک سیٹ ہے۔ ہم یہ بھی مان سکتے ہیں، اور
+اس سے کچھ ہاتھ سے نہیں جاتا، کہ اگر $p \in \mathcal{I}$ اور $q \subseteq p$ ہیں، تو $q \in \mathcal{I}$ بھی ہے۔
+
+سیٹ $\Domain{M}^{<\omega}$ میں $\Domain{M}$ کے !![obl]{element}s کے سارے فائنائٹ سیکوئنس ہیں۔ مان لیجیے
+$\Domain{M}^{<\omega}$ پر $S$ تین جگہوں والا وہ ریلیشن ہے جو سرے سے سرا جوڑنے کو بتاتا ہے: اگر $\mathbf{a}, \mathbf{b},
+\mathbf{c} \in \Domain{M}^{<\omega}$ ہیں، تو $S(\mathbf{a}, \mathbf{b}, \mathbf{c})$ تبھی اور صرف تبھی صحیح ہے جب
+$\mathbf{a}$ اور $\mathbf{b}$ کو سرے سے سرا جوڑنے پر $\mathbf{c}$ بنے۔ اور مان لیجیے $T$ تین جگہوں والا وہ ریلیشن ہے جس میں
+$b \in M$ اور $\mathbf{a}, \mathbf{c} \in \Domain{M}^{<\omega}$ کے لیے $T(\mathbf{a}, b, \mathbf{c})$ تبھی اور صرف
+تبھی صحیح ہے جب $\mathbf{a} = a_1, \dots a_n$ اور $\mathbf{c} = a_1, \dots a_n, b$ ہوں۔ اب تین جگہوں والے نئے
+!!{predicate}s $P$ اور $Q$ لیجیے، اور !!{structure} $\Struct{M}^*$ بنائیے جس کا ڈومین $\Domain{M} \cup
+\Domain{M}^{<\omega}$ ہو، جس میں $\Struct{M}$ ایک ذیلی سٹرکچر ہو، اور جس میں $P$ اور $Q$ کے مطلب سرے سے سرا جوڑنے والے
+ریلیشن $S$ اور $T$ ہوں (یعنی $\Struct{M}^*$ کی !!{language} $\Lang{L} \cup \{ P, Q\}$ ہے)۔
+
+$\Domain{N}^{<\omega}$، $S'$، $T'$، $P'$، $Q'$ اور $\Struct{N}^*$ بھی اسی طرح طے کیجیے۔ ہم نے مانا ہے کہ $\Struct{M}
+\simeq_p \Struct{N}$، اس لیے $\Domain{M}^{<\omega}$ اور $\Domain{N}^{<\omega}$ کے درمیان ایک ایسا ریلیشن $I$ ہے کہ
+$I(\mathbf{a}, \mathbf{b})$ تبھی اور صرف تبھی صحیح ہے جب $\mathbf{a}$ اور $\mathbf{b}$ آئسومورفک ہوں اور
+\olref[bas][pis]{defn:partialisom} کی آنے جانے والی شرط پوری کرتے ہوں۔ اب ایک اور !!{structure} لیجیے، اور اسے بھی
+$\Struct{M}$ کہیے۔ وہ ایسا !!{structure} ہے جس کا !!{domain} $\Struct{M}^*$ اور $\Struct{N}^*$ کے !![obl]{domain}s کا
+یونین ہے، جس میں $\Struct{M}^*$ اور $\Struct{N}^*$ ذیلی !!{structure}s ہیں، اور جس کی !![obl]{language} میں کچھ سمبل اور ہیں: دو جگہوں والا ایک !!{predicate}~$R$، جس کا مطلب
+ریلیشن~$I$ ہے، اور وہ !!{predicate}s جو ڈومینوں $\Domain{M}^*$ اور~$\Domain{N}*$ کے نام ہیں۔
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[node distance=2cm, auto, thick, >=stealth']
+    \draw [rounded corners] (0,0) -- (8,0) -- (8,4) -- (0,4) --  cycle;
+    \draw (2,2) circle (0.5cm);
+    \draw (2,2) circle (1.25cm);
+    \draw (6,2) circle (0.5cm);
+    \draw (6,2) circle (1.25cm);
+    \path node at (0.75,3.5) {\large $\Struct{M}$};
+    \path node at (2,2) {\large $\Struct{M}$};
+    \path node at (6,2) {\large $\Struct{N}$};
+    \path node at (3.5,1) {\large $\Struct{M}^*$};
+    \path node at (7.5,1) {\large $\Struct{N}^*$};
+    \node (Idom) at (2.8,2) {};
+    \node (Irng) at (5.2,2) {};
+    \draw[<->, bend left] (Idom) to node {\large $I$} (Irng) ;
+  \end{tikzpicture} 
+  \caption{!!^{structure}~$\Struct{M}$، جس کے اندر ہی پارشل آئسومورفزم موجود ہے۔}
+\end{figure}
+
+ساری بات اس پر منحصر ہے: !![obl]{structure}~$\Struct{M}$ کی !![obl]{language} میں ایک \emph{فرسٹ آرڈر} !!{sentence} $!D_1$
+ہے جو $\Struct{M}$ میں سچ ہے اور جو کہتا ہے کہ $\Struct{M} \models_L !E$ اور $\Struct{N} \not\models_L !E$ ہیں (اس کے لیے ایک
+حصے تک محدود کرنے والی خاصیت چاہیے)۔ اور ایک \emph{فرسٹ آرڈر} !!{sentence} $!D_2$ بھی ہے جو $\Struct{M}$ میں سچ ہے اور جو کہتا ہے
+کہ پارشل آئسومورفزم~$I$ کی مدد سے $\Struct{M} \simeq_p \Struct{N}$ ہے۔ لووینہائم--سکولم خاصیت سے $!D_1$ اور $!D_2$ کسی
+!!{enumerable} ماڈل $\Struct{M}_0$ میں ساتھ ساتھ سچ ہیں۔ اس میں پارشلی آئسومورفک ذیلی سٹرکچر $\Struct{M}_0$ اور
+$\Struct{N}_0$ ہیں، ایسے کہ $\Struct{M}_0 \models_L !E$ اور $\Struct{N}_0 \not\models_L !E$۔ لیکن جو !!{enumerable}
+!!{structure}s پارشلی آئسومورفک ہوں، وہ \olref[bas][pis]{thm:p-isom1} سے اصل میں آئسومورفک ہی ہوتے ہیں۔ اور یہ نارمل
+ایبسٹریکٹ لاجکوں کی آئسومورفزم والی خاصیت سے ٹکراتا ہے۔
+\end{proof}
+
+\end{document}

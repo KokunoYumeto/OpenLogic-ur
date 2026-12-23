@@ -1,0 +1,118 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: extensionality
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{syn}{ext}
+
+\olsection{فارمولا صرف اپنے سمبلوں پر منحصر ہے}
+
+\begin{explain}
+فارمولے کا صرف اپنے سمبلوں پر منحصر ہونا (extensionality) کبھی کبھی ریلیونس بھی کہلاتا ہے۔ موٹے طور پر بات یہ ہے:
+!!{formula}~$!A$ !!{structure}~$\Struct M$ میں !!{variable} اسائنمنٹ~$s$ پر پورا اترتا ہے یا نہیں، اس پر اثر صرف
+ان باتوں کا پڑتا ہے: !![obl]{domain} کا سائز کتنا ہے، اور زبان کی جو چیزیں~$!A$ میں سچ مچ آتی ہیں، انہیں~$\Struct
+M$ اور~$s$ کیا دیتے ہیں۔
+
+اس سے براہ راست ایک بات نکلتی ہے: اگر دو !!{structure}s~$\Struct M$ اور~$\Struct M'$ کا ڈومین ایک ہی ہو، اور وہ زبان کی ان ساری
+چیزوں پر متفق ہوں جو جملے~$!A$ میں آتی ہیں، تو~$\Struct M$ اور~$\Struct M'$ کو اس پر بھی متفق ہونا پڑے گا کہ خود $!A$
+سچ ہے یا نہیں۔
+\end{explain}
+
+\begin{prop}[فارمولا صرف اپنے سمبلوں پر منحصر ہے]
+  \ollabel{prop:extensionality}
+  مان لیجیے $!A$ ایک !!{formula} ہے، $\Struct M_1$ اور $\Struct M_2$ ایسے !!{structure}s ہیں کہ $\Domain{M_1} =
+  \Domain{M_2}$، اور $s$ اسی ڈومین $\Domain{M_1} = \Domain{M_2}$ پر ایک ویری ایبل اسائنمنٹ ہے۔ اگر~$!A$ میں آنے والے
+  ہر !![obl]{constant}~$c$، ہر ریلیشن سمبل~$R$ اور ہر !!{function} $f$ کے لیے $\Assign{c}{M_1} =
+  \Assign{c}{M_2}$، $\Assign{R}{M_1}=\Assign{R}{M_2}$ اور $\Assign{f}{M_1} = \Assign{f}{M_2}$ ہو، تو
+  $\Sat{M_1}{!A}[s]$ تبھی اور صرف تبھی جب $\Sat{M_2}{!A}[s]$۔
+\end{prop}
+
+\begin{proof}
+  پہلے ($t$ پر انڈکشن سے) ثابت کیجیے کہ ہر ٹرم کے لیے $\Value{t}{M_1}[s] = \Value{t}{M_2}[s]$۔ پھر~$!A$ پر
+  انڈکشن سے پوری بات ثابت کیجیے۔ اس کے پہلے قدم میں (جہاں $!A$ ایٹمک ہے) اسی بات سے کام لیجیے جو ابھی ثابت ہوئی۔
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][ext]{prop:extensionality} کا ثبوت پوری تفصیل کے ساتھ لکھیے۔
+\end{prob}
+
+\begin{cor}[جملہ صرف اپنے سمبلوں پر منحصر ہے]
+  \ollabel{cor:extensionality-sent}
+  مان لیجیے $!A$ ایک !!{sentence} ہے، اور $\Struct{M_1}$، $\Struct{M_2}$ ویسے ہی ہیں جیسے \olref{prop:extensionality}
+  میں۔ تب $\Sat{M_1}{!A}$ تبھی اور صرف تبھی جب $\Sat{M_2}{!A}$۔
+\end{cor}
+
+\begin{proof}
+یہ \olref{prop:extensionality} سے نکلتا ہے، \olref[ass]{cor:sat-sentence} کی مدد لے کر۔
+\end{proof}
+
+اتنا ہی نہیں، ٹرم کی ویلیو کیا ہے، اور !!{formula} کسی !![obl]{structure} میں پورا اترتا ہے یا نہیں، یہ صرف اس کی
+ذیلی ٹرموں (subterm) کی ویلیوز سے طے ہوتا ہے۔
+
+\begin{prop}\ollabel{prop:ext-terms}
+مان لیجیے $\Struct M$ ایک !!{structure} ہے، $t$ اور $t'$ ٹرمیں ہیں، اور $s$ ایک ویری ایبل اسائنمنٹ۔ تب
+$\Value{\Subst{t}{t'}{x}}{M}[s] = \Value{t}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$۔
+\end{prop}
+
+\begin{proof}
+$t$ پر انڈکشن سے۔
+\begin{enumerate}
+\item اگر $t$ کوئی کانسٹنٹ ہے، جیسے $t\ident c$، تو $\Subst{t}{t'}{x} =
+  c$، اور $\Value{c}{M}[s] = \Assign{c}{M} =
+  \Value{c}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$۔
+
+\item اگر $t$ کوئی ایسا ویری ایبل ہے جو~$x$ نہیں ہے، جیسے $t \ident y$، تو
+  $\Subst{t}{t'}{x} = y$، اور $\Value{y}{M}[s] =
+  \Value{y}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$، کیونکہ
+  $\varAssign{s}{\Subst{s}{\Value{t'}{M}[s]}{x}}{x}$۔
+
+\item اگر $t \ident x$، تو $\Subst{t}{t'}{x} = t'$۔ لیکن $\Value{x}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}] = \Value{t'}{M}[s]$، اور یہ $\Subst{s}{\Value{t'}{M}[s]}{x}$ کی تعریف سے ہی نکلتا ہے۔
+
+\item اگر $t \ident \Atom{f}{t_1,\dots,t_n}$، تو:
+\begin{multline*}
+  \Value{\Subst{t}{t'}{x}}{M}[s]  = \\
+  \begin{aligned}[b]
+& = \Value{\Atom{f}{\Subst{t_1}{t'}{x}, \dots, \Subst{t_n}{t'}{x}}}{M}[s]\\
+& \qquad    \text{ $\Subst{t}{t'}{x}$ کی تعریف سے}\\
+& = \Assign{f}{M}(\Value{\Subst{t_1}{t'}{x}}{M}[s], \dots,
+    \Value{\Subst{t_n}{t'}{x}}{M}[s])\\
+    & \qquad  \text{ $\Value{\Atom{f}{\dots}}{M}[s]$ کی تعریف سے}\\
+& = \Assign{f}{M}(\Value{t_1}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}], \dots,
+   \Value{t_n}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}])\\
+& \qquad    \text{ انڈکشن کے مفروضے سے}\\
+& = \Value{t}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]
+    \text{ $\Value{\Atom{f}{\dots}}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$ کی تعریف سے }
+  \end{aligned}
+\end{multline*}
+\end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:ext-formulas} مان لیجیے $\Struct M$ ایک !!{structure} ہے، $!A$ ایک !!{formula} ہے، $t'$~ایک
+ٹرم ہے، اور $s$~ایک ویری ایبل اسائنمنٹ۔ تب $\Sat{M}{\Subst{!A}{t'}{x}}[s]$ تبھی اور صرف تبھی جب
+$\Sat{M}{!A}[\Subst{s}{\Value{t'}{M}[s]}{x}]$۔
+\end{prop}
+
+\begin{proof}
+اس کا ثبوت بھی آپ پر چھوڑتے ہیں۔
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][ext]{prop:ext-formulas} ثابت کیجیے۔
+\end{prob}
+
+\begin{explain}
+  \zcref{fol:syn:ext:prop:ext-terms,fol:syn:ext:prop:ext-formulas} کی اصل بات یہ ہے۔ مان لیجیے ہمارے پاس کوئی ٹرم
+  $t$ یا کوئی !!{formula}~$!A$ ہے، اور ساتھ میں کوئی ٹرم~$t'$۔ ہم جاننا چاہتے ہیں کہ !!{structure}~$\Struct M$ میں
+  !!{variable} اسائنمنٹ~$s$ پر $\Subst{t}{t'}{x}$ کی ویلیو کیا ہے، یا $\Subst{!A}{t'}{x}$ پورا اترتا ہے یا نہیں۔
+  تب ہمارے سامنے دو راستے ہیں۔ ایک یہ کہ پہلے~$x$ کی جگہ~$t'$ رکھ دیں، اور پھر $\Struct{M}$ اور~$s$ کے حساب سے ویلیو یا پورا
+  اترنا دیکھیں۔ دوسرا یہ کہ پہلے $\Struct{M}$ میں~$s$ کے حساب سے $t'$ کی ویلیو~$m = \Value{t'}{M}[s]$ پتا کریں،
+  !!{variable} اسائنمنٹ کو بدل کر~$\Subst{s}{m}{x}$ کر دیں، اور پھر $\Struct{M}$ اور~$\Subst{s}{m}{x}$ کے حساب
+  سے~$t$ کی ویلیو دیکھیں، یا یہ کہ $\Sat{M}{!A}[\Subst{s}{m}{x}]$ ہے یا نہیں۔
+  \zcref[S]{fol:syn:ext:prop:ext-terms,fol:syn:ext:prop:ext-formulas} سے یقینی ہو جاتا ہے کہ کسی بھی راستے چلیں،
+  جواب ایک ہی ملے گا۔
+\end{explain}
+
+\end{document}

@@ -1,0 +1,235 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{ntd}{sou}}
+      {\olfileid[ur]{pl}{ntd}{sou}}
+      
+\olsection{ساؤنڈنس: سسٹم بھروسہ مند ہے}
+
+\begin{explain}
+کوئی !!{derivation} سسٹم، جیسے نیچرل ڈیڈکشن، \emph{بھروسہ مند} ہے اگر اس سے ایسی کوئی چیز نہ نکل سکے جو اصل میں لاجیکل نتیجہ نہ
+ہو۔ تو ساؤنڈنس ایک طرح سے اس بات کی گارنٹی ہے کہ !!{derivation} سسٹم
+ہمیں دھوکہ نہیں دے گا۔ ڈیریویشنوں سے طے ہونے والی کس بات کو ہم دیکھ رہے ہیں،
+اس کے حساب سے ہم اس طرح کی باتیں
+یقینی طور پر جاننا چاہیں گے:
+\begin{enumerate}
+\item جو بھی !!{sentence} نکالا جا سکتا ہے، وہ \iftag{FOL}{ویلیڈ}{ٹاٹولوجی} ہے؛
+\item اگر کوئی !!{sentence} کچھ دوسرے !![obl]{sentence}s سے نکالا جا سکتا ہے، تو وہ
+  ان کا لاجیکل نتیجہ بھی ہے؛
+\item اگر !![obl]{sentence}s کا کوئی سیٹ تضاد والا ہے، تو وہ کہیں پورا نہیں اتر سکتا۔
+\end{enumerate}
+یہ !!{derivation} سسٹم کی اہم خاصیتیں ہیں۔ ان میں سے ایک بھی صحیح نہ ہو، تو !!{derivation} سسٹم میں کھوٹ ہے: اس سے ضرورت سے زیادہ
+نکل آئے گا۔ اس لیے یہ ثابت کرنا بے حد ضروری ہے کہ !!{derivation} سسٹم بھروسہ مند ہے۔
+\end{explain}
+
+\begin{thm}[ساؤنڈنس]
+\ollabel{thm:soundness}
+اگر $!A$ !!{undischarged} مفروضوں $\Gamma$ سے نکالا جا سکتا ہے، تو $\Gamma \Entails !A$۔
+\end{thm}
+
+\begin{proof}
+مان لیجیے $\delta$ جملے $!A$ کی ایک !!{derivation} ہے۔ ہم اس پر انڈکشن کرتے ہیں کہ~$\delta$ میں اصول کل کتنی بار لگے ہیں۔
+
+پہلا قدم یہ ہے کہ یہ تعداد~$0$ ہو، اور ہم دکھاتے ہیں کہ تب دعویٰ صحیح ہے۔ اس کیس میں $\delta$ بس ایک اکیلا !!{sentence}~$!A$ ہے،
+یعنی ایک مفروضہ۔ یہ مفروضہ !!{undischarged} ہے، کیونکہ مفروضے اصولوں سے ہی نمٹتے ہیں، اور یہاں کوئی اصول لگا ہی نہیں۔ تو جس کسی
+\iftag{FOL}{!![obl]{structure}~$\Struct{M}$ میں}{!![obl]{valuation}~$\pAssign{v}$ پر} ڈیریویشن کے سارے !!{undischarged} مفروضے پورے اترتے ہیں، وہاں~$!A$ بھی پورا اترتا ہے۔
+
+اب اگلا قدم۔ مان لیجیے $\delta$ میں اصول~$n$ بار لگے ہیں۔ سب سے نیچے لگے اصول کی بنیادیں (یا اس کی ایک ہی بنیاد) ایسی چھوٹی
+!![obl]{derivation}s سے نکلی ہیں جو $\delta$ کے اندر ہیں اور جن میں سے ہر ایک میں اصول~$n$ سے کم بار لگے ہیں۔ ہم انڈکشن کا مفروضہ
+مان لیتے ہیں: سب سے نیچے لگے اصول کی ہر بنیاد، اس پر ختم ہونے والی ذیلی !![obl]{derivation} کے !!{undischarged} مفروضوں کا
+لاجیکل نتیجہ ہے۔ ہمیں دکھانا ہے کہ نتیجہ~$!A$ پوری ڈیریویشن کے !!{undischarged} مفروضوں کا لاجیکل نتیجہ ہے۔
+
+ہم اس حساب سے کیس بانٹتے ہیں کہ سب سے نیچے کون سا اصول لگا ہے۔ پہلے ان اصولوں کو دیکھتے ہیں جن کی ایک ہی بنیاد ہوتی ہے۔
+
+\begin{enumerate}
+\item مان لیجیے آخری اصول \Intro{\lnot} ہے۔ تب !!{derivation} کی شکل یہ ہے:
+  \begin{prooftree}
+    \AxiomC{$\Gamma, \Discharge{!A}{n}$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$\lfalse$}
+    \DischargeRule{\Intro{\lnot}}{n}
+    \UnaryInfC{$\lnot !A$}
+  \end{prooftree}
+  انڈکشن کے مفروضے سے $\lfalse$ ڈیریویشن~$\delta_1$ کے !!{undischarged} مفروضوں $\Gamma \cup
+  \{!A\}$ کا لاجیکل نتیجہ ہے۔ کوئی بھی \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} لیجیے۔ ہمیں دکھانا ہے کہ اگر $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، تو $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot
+  !A}$۔ الٹا مان کر چلتے ہیں: مان لیجیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ ہے، لیکن $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$، یعنی $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔ اس کا
+  مطلب ہوگا کہ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma \cup \{!A\}}$۔ اور یہ ہماری انڈکشن کے مفروضے سے ٹکراتا ہے۔ اس لیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot
+  !A}$۔
+
+\item آخری اصول \Elim{\land} ہے۔ اس کی دو صورتیں ہیں: بنیاد $!A \land !B$ سے $!A$ نکالا گیا ہو سکتا
+  ہے، یا $!B$۔ پہلا کیس دیکھیے۔ !!{derivation}~$\delta$ ایسی نظر آتی ہے:
+  \begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A \land !B$}
+    \RightLabel{\Elim{\land}}
+    \UnaryInfC{$!A$}
+  \end{prooftree}
+  انڈکشن کے مفروضے سے $!A \land !B$ ڈیریویشن~$\delta_1$ کے !!{undischarged} مفروضوں~$\Gamma$
+  کا لاجیکل نتیجہ ہے۔ کوئی بھی !!{structure}~\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} لیجیے۔ ہمیں دکھانا ہے کہ اگر $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، تو
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔ مان لیجیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$۔ انڈکشن کے مفروضے ($\Gamma \Entails !A \land !B$) سے ہمیں پتا
+  ہے کہ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$۔ اور تعریف سے، $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$ تبھی اور صرف تبھی جب $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ اور $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$
+  دونوں ہوں۔ (جس کیس میں $!A \land !B$ سے $!B$ نکالا گیا ہے، وہ بھی ایسے ہی چلتا ہے۔)
+  
+\item آخری اصول \Intro{\lor} ہے۔ اس کی دو صورتیں ہیں: $!A \lor !B$ بنیاد~$!A$ سے نکالا گیا ہو سکتا ہے،
+  یا بنیاد~$!B$ سے۔ پہلا کیس دیکھیے۔ !!{derivation} کی شکل یہ ہے:
+  \begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A$}
+    \RightLabel{\Intro{\lor}}
+    \UnaryInfC{$!A \lor !B$}
+  \end{prooftree}
+  انڈکشن کے مفروضے سے $!A$ ڈیریویشن~$\delta_1$ کے !!{undischarged} مفروضوں~$\Gamma$ کا لاجیکل
+  نتیجہ ہے۔ کوئی بھی \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} لیجیے۔ ہمیں دکھانا ہے کہ اگر $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، تو $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$۔ مان لیجیے
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$۔ تب $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$، کیونکہ $\Gamma \Entails !A$ (یہی انڈکشن کا مفروضہ ہے)۔ اس لیے لازماً $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$ بھی ہے۔ (جس کیس میں $!A \lor !B$ کو~$!B$ سے نکالا گیا ہے، وہ بھی ایسے ہی چلتا
+  ہے۔)
+  
+\item آخری اصول \Intro{\lif} ہے۔ تب $!A \lif !B$ ایک ایسی ذیلی ڈیریویشن سے نکالا گیا ہے جس کا
+  مفروضہ~$!A$ ہے اور نتیجہ~$!B$، یعنی:
+  \begin{prooftree}
+    \AxiomC{$\Gamma, \Discharge{!A}{n}$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!B$}
+    \DischargeRule{\Intro{\lif}}{n}
+    \UnaryInfC{$!A \lif !B$}
+  \end{prooftree}
+  انڈکشن کے مفروضے سے $!B$ ڈیریویشن~$\delta_1$ کے !!{undischarged} مفروضوں کا لاجیکل نتیجہ ہے،
+  یعنی $\Gamma \cup \{!A\} \Entails !B$۔ کوئی بھی \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} لیجیے۔~$\delta$ کے !!{undischarged}
+  مفروضے بس $\Gamma$ ہیں، کیونکہ $!A$ آخری اصول پر نمٹ جاتا ہے۔ تو ہمیں دکھانا ہے کہ $\Gamma
+  \Entails !A \lif !B$۔ الٹا مان کر چلتے ہیں: مان لیجیے کسی \iftag{FOL}{!![obl]{structure}~$\Struct{M}$}{!![obl]{valuation}~$\pAssign{v}$} کے لیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ ہے، لیکن
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$۔ تب $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ ہے اور $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$۔ لیکن انڈکشن کے مفروضے سے $!B$ سیٹ $\Gamma \cup \{!A\}$
+  کا لاجیکل نتیجہ ہے، یعنی $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$، اور یہ تضاد ہے۔ اس لیے $\Gamma \Entails !A \lif !B$۔
+
+\item آخری اصول \FalseInt{} ہے۔ یہاں $\delta$ یوں ختم ہوتی ہے:
+  \begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$\lfalse$}
+    \RightLabel{\FalseInt}
+    \UnaryInfC{$!A$}
+  \end{prooftree}
+  انڈکشن کے مفروضے سے $\Gamma \Entails \lfalse$۔ ہمیں دکھانا ہے کہ $\Gamma \Entails !A$۔ مان
+  لیجیے ایسا نہیں ہے۔ تب کسی~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ کے لیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ ہے اور
+    $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$۔ لیکن $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$ تو ہمیشہ صحیح ہے۔ تو اس کا مطلب ہوگا کہ $\Gamma \Entails/
+    \lfalse$، اور یہ انڈکشن کے مفروضے سے ٹکراتا ہے۔
+
+\item آخری اصول \FalseCl{} ہے: یہ سوال آپ کے لیے ہے۔
+
+\iftag{FOL}{
+\item آخری اصول \Intro{\lforall} ہے۔ تب $\delta$ کی شکل یہ ہے:
+  \begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A(a)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x)]$}
+  \end{prooftree}
+  انڈکشن کے مفروضے سے بنیاد $!A(a)$ !!{undischarged} مفروضوں $\Gamma$ کا لاجیکل نتیجہ ہے۔ کوئی ایسا
+  سٹرکچر $\Struct{M}$ لیجیے کہ $\Sat{M}{\Gamma}$۔ ہمیں دکھانا ہے کہ
+  $\Sat{M}{\lforall[x][!A(x)]}$۔ $\lforall[x][!A(x)]$ !!{sentence} ہے، اس لیے اس کا مطلب ہے کہ ہمیں
+  ہر ویری ایبل اسائنمنٹ~$s$ کے لیے $\Sat{M}{!A(x)}[s]$ دکھانا ہے
+  (\olref[syn][ass]{prop:sat-quant})۔ $\Gamma$ میں سب کے سب جملے ہی ہیں، اس لیے
+  \olref[syn][sat]{defn:satisfaction} سے ہر $!B \in \Gamma$ کے لیے $\Sat{M}{!B}[s]$ ہے۔ مان
+  لیجیے $\Struct{M'}$ ہوبہو $\Struct{M}$ جیسا ہے، بس اس میں $\Assign{a}{M'} = s(x)$ ہے۔ $a$
+  سیٹ~$\Gamma$ میں کہیں نہیں آتا، اس لیے \olref[syn][ext]{cor:extensionality-sent} سے
+  $\Sat{M'}{\Gamma}$۔ $\Gamma \Entails !A(a)$ ہے، اس لیے $\Sat{M'}{!A(a)}$۔ $!A(a)$
+  !!{sentence} ہے، اس لیے \olref[syn][ass]{prop:sentence-sat-true} سے $\Sat{M'}{!A(a)}[s]$۔
+  \olref[syn][ext]{prop:ext-formulas} سے $\Sat{M'}{!A(x)}[s]$ تبھی اور صرف تبھی جب
+  $\Sat{M'}{!A(a)}$ (یاد کیجیے کہ $!A(a)$ بس $\Subst{!A(x)}{a}{x}$ ہی ہے)۔ اس لیے
+  $\Sat{M'}{!A(x)}[s]$۔ $a$ فارمولے~$!A(x)$ میں نہیں آتا، اس لیے
+  \olref[syn][ext]{prop:extensionality} سے $\Sat{M}{!A(x)}[s]$۔ لیکن $s$ کوئی بھی ویری ایبل
+  اسائنمنٹ ہو سکتی تھی، اس لیے $\Sat{M}{\lforall[x][!A(x)]}$۔
+  
+\item آخری اصول \Intro{\lexists} ہے: یہ سوال آپ کے لیے ہے۔
+
+\item آخری اصول \Elim{\forall} ہے: یہ سوال آپ کے لیے ہے۔
+}{}
+\end{enumerate}
+
+اب ان اصولوں کو دیکھتے ہیں جن کی ایک سے زیادہ بنیادیں ہوتی ہیں: \Elim{\lor}، \Intro{\land}، \iftag{FOL}{\Elim{\lif} اور
+  \Elim{\lexists}}{اور \Elim{\lif}}۔
+\begin{enumerate}
+
+\item آخری اصول \Intro{\land} ہے۔ تب $!A \land !B$ بنیادوں $!A$ اور $!B$ سے نکالا گیا ہے، اور
+  $\delta$ کی شکل یہ ہے:
+  \begin{prooftree}
+    \AxiomC{$\Gamma_1$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A$}
+    \AxiomC{$\Gamma_2$}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!B$}
+    \RightLabel{\Intro{\land}}
+    \BinaryInfC{$!A \land !B$}
+  \end{prooftree}
+  انڈکشن کے مفروضے سے $!A$ ڈیریویشن~$\delta_1$ کے !!{undischarged} مفروضوں~$\Gamma_1$ کا لاجیکل
+  نتیجہ ہے، اور $!B$ ڈیریویشن~$\delta_2$ کے !!{undischarged} مفروضوں~$\Gamma_2$ کا۔~$\delta$ کے
+  !!{undischarged} مفروضے $\Gamma_1 \cup \Gamma_2$ ہیں، اس لیے ہمیں دکھانا ہے کہ $\Gamma_1 \cup
+  \Gamma_2 \Entails !A \land !B$۔ \iftag{FOL}{ایسا کوئی !!{structure}~$\Struct{M}$}{ایسی کوئی !!{valuation}~$\pAssign{v}$} لیجیے جس کے لیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$ ہو۔
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1}$ ہے اور $\Gamma_1 \Entails !A$، اس لیے لازماً $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ ہے۔ اور $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_2}$ ہے
+  اور $\Gamma_2 \Entails !B$، اس لیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$۔ دونوں کو ملا کر $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$۔
+  
+\item آخری اصول \Elim{\lor} ہے: یہ سوال آپ کے لیے ہے۔
+
+\item آخری اصول \Elim{\lif} ہے۔ تب $!B$ بنیادوں $!A \lif !B$ اور~$!A$ سے نکالا گیا ہے۔
+  !!{derivation}~$\delta$ ایسی نظر آتی ہے:
+  \begin{prooftree}
+    \AxiomC{$\Gamma_1$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A \lif !B$}
+    \AxiomC{$\Gamma_2$}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!A$}
+    \RightLabel{\Elim{\lif}}
+    \BinaryInfC{$!B$}
+  \end{prooftree}
+  انڈکشن کے مفروضے سے $!A \lif !B$ ڈیریویشن~$\delta_1$ کے !!{undischarged} مفروضوں~$\Gamma_1$
+  کا لاجیکل نتیجہ ہے، اور $!A$ ڈیریویشن~$\delta_2$ کے !!{undischarged} مفروضوں~$\Gamma_2$ کا۔ کوئی
+  بھی \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} لیجیے۔ ہمیں دکھانا ہے کہ اگر $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$، تو $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$۔ مان لیجیے
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$۔ $\Gamma_1 \Entails !A \lif !B$ ہے، اس لیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$۔
+  $\Gamma_2 \Entails !A$ ہے، اس لیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔ اس کا مطلب ہے کہ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$۔ (کیونکہ اگر $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$ ہوتا، تو
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ ہونے سے $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$ بھی ہوتا، اور یہ~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$ سے ٹکراتا ہے۔)
+
+\item آخری اصول \Elim{\lnot} ہے: یہ سوال آپ کے لیے ہے۔
+  
+\tagitem{FOL}{آخری اصول \Elim{\lexists} ہے: یہ سوال آپ کے لیے ہے۔}{}
+\end{enumerate}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][ntd][sou]{thm:soundness} کا ثبوت پورا کیجیے۔
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][ntd][sou]{thm:soundness} کا ثبوت پورا کیجیے۔
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+اگر $\Proves !A$، تو $!A$ \iftag{FOL}{ویلیڈ}{ٹاٹولوجی} ہے۔
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+اگر $\Gamma$ پورا اتر سکتا ہے، تو وہ تضاد سے پاک ہے۔
+\end{cor}
+
+\begin{proof}
+ہم اس کا کانٹراپازیٹیو ثابت کرتے ہیں: جو تضاد سے پاک نہیں، وہ پورا بھی نہیں اتر سکتا۔ مان لیجیے $\Gamma$ تضاد سے پاک نہیں ہے۔ تب
+$\Gamma \Proves \lfalse$، یعنی $\lfalse$ کی ایک ایسی !!{derivation} ہے جس کے !!{undischarged} مفروضے~$\Gamma$ میں ہیں۔
+\olref{thm:soundness} سے جس بھی \iftag{FOL}{!![obl]{structure}~$\Struct{M}$ میں}{!![obl]{valuation}~$\pAssign{v}$ پر} $\Gamma$ پورا اترے، وہاں $\lfalse$ کو بھی پورا اترنا پڑے گا۔ لیکن ہر \iftag{FOL}{!![obl]{structure}~$\Struct{M}$}{!![obl]{valuation}~$\pAssign{v}$} کے لیے
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$ ہے۔ اس لیے $\Gamma$ کسی بھی \iftag{FOL}{$\Struct{M}$ میں}{$\pAssign{v}$ پر} پورا نہیں اتر سکتا، یعنی $\Gamma$ کہیں پورا نہیں اتر سکتا۔
+\end{proof}
+
+\end{document}

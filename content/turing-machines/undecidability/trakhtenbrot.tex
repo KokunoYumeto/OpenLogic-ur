@@ -1,0 +1,148 @@
+% Part: turing-machines
+% Chapter: undecidability
+% Section: trakhtenbrot
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{tur}{und}{tra}
+\olsection{ٹراخٹنبروٹ کی تھیورم: فائنائٹ ماڈل لینے سے بھی کام آسان نہیں ہوتا}
+
+\begin{explain}
+  \olref[rep]{sec} میں ہم نے ٹیورنگ مشین~$M$ اور انپٹ سٹرنگ~$w$ کے لیے دو !!{sentence}s بنائے، $!T(M,w)$ اور~$!E(M,w)$۔ پھر \olref[ver]{lem:valid-if-halt} اور \olref[ver]{lem:halt-if-valid} میں ہم نے دکھایا کہ $!T(M,w) \lif !E(M,w)$ تبھی اور صرف تبھی ویلیڈ ہے جب انپٹ~$w$ پر چلانے سے $M$ کبھی نہ کبھی رکتی ہو۔ رکنے کا مسئلہ اَن ڈیسائیڈیبل ہے، اس لیے اس سے نکلتا ہے کہ فرسٹ آرڈر لاجک کے !![obl]{sentence}s کے بارے میں یہ
+  دونوں سوال بھی اَن ڈیسائیڈیبل ہیں: جملہ ویلیڈ ہے یا نہیں، اور وہ پورا اتر سکتا ہے یا نہیں
+  (\zcref{tur:und:uns:thm:decision-prob,tur:und:uns:cor:undecidable-sat})۔
+
+  لیکن جملوں کے ویلیڈ ہونے اور پورا اتر سکنے کی تعریف میں ہر طرح کے !!{structure}s آتے ہیں، فائنائٹ بھی اور لامتناہی بھی۔ آپ کو لگ سکتا ہے کہ یہ فیصلہ کرنا زیادہ آسان ہوگا کہ کوئی !!a{sentence} کسی فائنائٹ !!{structure} میں پورا اتر سکتا ہے یا نہیں (یا سارے فائنائٹ !![obl]{structure}s میں ویلیڈ ہے یا نہیں)۔ فیصلے کا مسئلہ حل نہیں ہو سکتا، اس کے ثبوت کو ہم تھوڑا بدل کر دکھا سکتے ہیں کہ ایسا نہیں ہے۔
+
+  پہلے، اگر آپ \olref[ver]{lem:halt-if-valid} کے ثبوت پر واپس جائیں، تو دیکھیں گے کہ وہاں ہم نے~$!T(M,w)$ کا ایک ماڈل~$\Struct M$ بنایا تھا، جو ٹھیک ٹھیک بتاتا ہے کہ انپٹ~$w$ پر چلانے سے مشین~$M$ کیا کیا کرتی ہے۔ اس ماڈل کا ڈومین~$\Nat$ تھا، یعنی لامتناہی۔ لیکن اگر $M$ انپٹ~$w$ پر سچ مچ رکتی ہے، تو ہم اسی طرح ایک فائنائٹ ماڈل~$\Struct M'$ بنا سکتے ہیں۔ مان لیجیے انپٹ~$w$ پر چلانے سے $M$ ٹھیک~$k$ قدموں کے بعد رکتی ہے۔ ڈومین~$\Domain{M'}$ کے لیے سیٹ
+  $\{0, \dots, n\}$ لیجیے، جہاں $n$ ان دونوں میں سے جو بڑا ہو، وہ ہے: $k$، اور~$w$ کی لمبائی۔ اور مان لیجیے
+  \[
+    \Assign{\prime}{M'}(x) = 
+    \begin{cases}
+      x + 1 &\text{اگر $x < n$}\\
+      n &\text{ورنہ،}
+    \end{cases}
+  \]
+  اور $\tuple{x,y} \in \Assign{<}{M'}$ تبھی اور صرف تبھی جب $x < y$ یا $x = y = n$۔ باقی سب میں $\Struct{M'}$ کی تعریف ٹھیک ویسی ہی ہے جیسی~$\Struct{M}$ کی۔ سٹرکچر~$\Struct{M'}$ کی تعریف سے، ٹھیک ویسے ہی جیسے \olref[ver]{lem:halt-if-valid} کے ثبوت میں، $\Sat{M'}{!T(M,w)}$ ہے۔ اور ہم نے مانا ہے کہ $M$ انپٹ~$w$ پر رکتی ہے، اس لیے $\Sat{M'}{!E(M,w)}$ بھی ہے۔ تو جملے~$!T(M,w) \land !E(M,w)$ کا ایک فائنائٹ ماڈل مل گیا، $\Struct{M'}$ (غور کیجیے، ہم نے $\lif$ کی جگہ~$\land$ رکھ دیا ہے)۔
+
+  ہم آدھے راستے تک پہنچ گئے: ہم نے دکھا دیا کہ اگر $M$ انپٹ~$w$ پر رکتی ہے، تو $!T(M,w) \land !E(M,w)$ کا ایک فائنائٹ ماڈل ہے۔ افسوس، الٹی سمت میں یہ بات صحیح نہیں ہے۔ یعنی ایسی ٹیورنگ مشینیں ہیں جو کسی انپٹ~$w$ پر نہیں رکتیں، لیکن $!T(M,w) \land !E(M,w)$ کا پھر بھی ایک فائنائٹ ماڈل ہے۔ مثلاً، وہ مشین~$M$ لیجیے جس میں ایک ہی سٹیٹ $q_0$ ہے اور ہدایت $\delta(q_0,\TMblank) = \tuple{q_0,\TMblank,\TMstay}$ ہے۔ خالی انپٹ~$w = \emptyseq$
+  پر چلائیں، تو یہ مشین کبھی نہیں رکتی: وہ کبھی نہ ختم ہونے والے چکر میں پھنسی ہے، لیکن نہ ٹیپ پر کچھ بدلتی ہے، نہ ہیڈ کو کھسکاتی ہے۔ اس کی پوری حالت ہر قدم پر وہی رہتی ہے (وہی سٹیٹ، ہیڈ کی وہی جگہ، ٹیپ پر وہی لکھا ہوا)۔ ہم ایک ایسا فائنائٹ !!{structure}~$\Struct{M''}$ بنا سکتے ہیں جس میں $!T(M,\emptyseq) \land !E(M,\emptyseq)$ پورا اترتا ہو (یہ سوال آپ کے لیے ہے)۔ لیکن ہم~$!T(M,w)$ کو ٹھیک انداز سے بدل سکتے ہیں، تاکہ ایسے !!{structure}s باہر ہو
+  جائیں۔
+
+  \begin{prob}
+    مان لیجیے $M$ ایسی ٹیورنگ مشین ہے جس میں ایک ہی سٹیٹ $q_0$ ہے اور ایک ہی ہدایت $\delta(q_0,\TMblank) = \tuple{q,\TMblank,\TMstay}$ ہے۔ مان لیجیے $\Domain{M''} = \{0, 1, 2\}$، $\Assign{\prime}{M''}(0) = \Assign{\prime}{M'}(1) = 1$ اور $\Assign{\prime}{M''}(2) = 2$، اور $\Assign{<}{M''} = \{\tuple{0,1}, \tuple{1,1}, \tuple{2,2}\}$۔ $\Assign{\Obj Q_{q_0}}{M''}$، $\Assign{\Obj S_{\TMblank}}{M''}$ اور $\Assign{\Obj S_{\TMendtape}}{M''}$ کی تعریف ایسے
+    دیجیے کہ $!T(M,\emptyseq)$ اور $!E(M,\emptyseq)$ سچ ہو جائیں، اور سمجھائیے کہ وہ سچ کیوں ہیں۔ اشارہ: دیکھیے کہ $\delta(q_0, \TMendtape)$ کی ویلیو نہیں ہے۔ جانچ لیجیے کہ
+    \begin{align*}
+    & \Obj Q_{q_0}(\num{1}, \num{n}) \land \Obj S_{\TMendtape}(\num{0}, \num{n})
+      \land 
+      \lforall[x][(\num{0} < x \lif \Obj S_\TMblank(x, \num{n}))] \text{\quad ہر $n \in \Nat$ کے لیے}\\
+    & \lexists[y][(\Obj Q_{q_0}(\num{0}, y) \land \Obj S_{\TMendtape}(\num{0}, y))]
+    \end{align*}
+    یہ دونوں~$\Struct{M''}$ میں سچ ہوں۔
+  \end{prob}
+\end{explain}
+
+انپٹ $w = \sigma_{i_1}\dots\sigma_{i_k}$ پر ٹیورنگ مشین~$M$ کیسے چلتی ہے، یہ بتانے والے یہ !!{sentence}s دیکھیے:
+\begin{enumerate}
+\item نمبروں اور~$<$ کے بارے میں ایکسیوم (ٹھیک ویسے ہی جیسے \olref[rep]{sec} میں~$!T(M,w)$ کی تعریف میں)۔
+\item انپٹ والی پوری حالت کے بارے میں ایکسیوم: ٹھیک ویسے ہی جیسے~$!T(M,w)$ کی تعریف میں۔
+\item اس بارے میں ایکسیوم کہ ایک پوری حالت سے اگلی کیسے بنتی ہے:
+
+آگے کے لیے مان لیجیے $!A(x, y)$ وہی ہے جو پہلے تھا، اور
+\[
+  !B(y) \ident \lforall[x][(x < y \lif \eq/[x][y])].
+\]
+\begin{enumerate}
+\item \ollabel{rep-right} ہر ہدایت $\delta(q_i, \sigma) = \tuple{q_j, \sigma', \TMright}$ کے لیے یہ !!{sentence}:
+\begin{align*}
+& \lforall[x][\lforall[y][(
+   (\Obj Q_{q_i}(x, y) \land \Obj S_{\sigma}(x, y)) \lif {}]] \\
+&\qquad   (\Obj Q_{q_j}(x', y') \land \Obj S_{\sigma'}(x, y') \land
+!A(x, y) \land !B(y')))
+\end{align*}
+\item \ollabel{rep-left} ہر ہدایت $\delta(q_i, \sigma) = \tuple{q_j, \sigma', \TMleft}$ کے لیے یہ !!{sentence}:
+\begin{align*}
+& \lforall[x][\lforall[y][
+    ((\Obj Q_{q_i}(x', y) \land \Obj S_{\sigma}(x', y)) \lif {}]]\\
+& \qquad   (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x', y') \land
+!A(x, y))) \land {}\\
+& \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
+    y)) \lif {}]\\
+& \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0},
+  y') \land !A(\num{0}, y) \land !B(y')))
+\end{align*}
+\item \ollabel{rep-stay} ہر ہدایت $\delta(q_i, \sigma) = \tuple{q_j, \sigma', \TMstay}$ کے لیے یہ !!{sentence}:
+\begin{align*}
+& \lforall[x][\lforall[y][(
+   (\Obj Q_{q_i}(x, y) \land \Obj S_{\sigma}(x, y)) \lif {}]] \\
+&\qquad (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x, y') \land
+!A(x, y) \land !B(y')))
+\end{align*}
+\end{enumerate}
+آپ دیکھ سکتے ہیں کہ $M$ کا ایک پوری حالت سے اگلی میں جانا بتانے والے !!{sentence}s وہی ہیں جو~$!T(M,w)$ میں تھے، بس ہم نے آخر میں $!B(y')$ جوڑ دیا ہے۔ $!B(y')$ یہ یقینی بناتا ہے کہ ``اگلی'' پوری حالت کا نمبر $y'$ پچھلے سارے نمبروں $\Obj 0$، $\Obj 0'$، \dots\ سے الگ ہو۔
+\end{enumerate}
+مان لیجیے $!T'(M, w)$ ٹیورنگ مشین~$M$ اور انپٹ~$w$ کے لیے اوپر کے سارے !![obl]{sentence}s کو ``اور'' سے جوڑنے پر بنا جملہ ہے۔
+
+\begin{lem}\ollabel{lem:halts-sat}
+  اگر انپٹ~$w$ پر چلانے سے $M$ رکتی ہے، تو $!T'(M,w) \land !E(M,w)$ کا ایک فائنائٹ ماڈل ہے۔
+\end{lem}
+
+\begin{proof}
+  مان لیجیے $\Struct{M'}$ ویسا ہی ہے جیسا \olref[ver]{lem:halt-if-valid} کے ثبوت میں تھا، بس اتنا چھوڑ کر کہ
+  \begin{align*}
+    \Domain{M'} & = \{0, \dots, n\},\\
+    \Assign{\prime}{M'}(x) & = 
+    \begin{cases}
+      x + 1 &\text{اگر $x < n$}\\
+      n &\text{ورنہ،}
+    \end{cases} \\
+    \tuple{x,y} \in \Assign{<}{M'} &\text{تبھی اور صرف تبھی جب $x < y$ یا $x = y = n$ ہو،}
+  \end{align*}
+  جہاں $n = \max(k,\len{w})$ ہے، اور $k$ وہ سب سے چھوٹا نمبر ہے جس کے لیے انپٹ~$w$ پر چلانے سے~$k$ قدموں کے بعد $M$ رک چکی ہو۔ $\Sat{M'}{!T'(M,w) \land !E(M,w)}$ ہے، اس کی جانچ ہم سوالوں کے لیے چھوڑتے ہیں۔
+\end{proof}
+
+\begin{prob}
+  $\Sat{M'}{!T(M,w) \land E(M,w)}$ ثابت کر کے \olref[tur][und][tra]{lem:halts-sat} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+\begin{lem}\ollabel{lem:sat-halts}
+  اگر $!T'(M,w) \land !E(M,w)$ کا کوئی فائنائٹ ماڈل ہے، تو انپٹ~$w$ پر چلانے سے $M$ رکتی ہے۔
+\end{lem}
+
+\begin{proof}
+  ہم کانٹراپازیٹیو دکھاتے ہیں: اگر $M$ رکتی نہیں، تو کوئی فائنائٹ ماڈل بھی نہیں ہے۔ مان لیجیے~$w$ پر چلانے سے $M$ نہیں رکتی۔ اگر $!T'(M,w) \land !E(M,w)$ کا کوئی ماڈل ہے ہی نہیں، تو کام ہو گیا۔ تو مان لیجیے جملے~$!T(M,w) \land !E(M, w)$ کا ایک ماڈل $\Struct{M}$ ہے۔ ہمیں دکھانا ہے کہ وہ فائنائٹ نہیں ہو سکتا۔
+
+  ٹھیک \olref[ver]{lem:config} کی طرح ہم ثابت کر سکتے ہیں کہ اگر انپٹ~$w$ پر چلانے سے~$n$ قدموں کے بعد~$M$ رکی نہیں ہے، تو $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$۔ انپٹ~$w$ پر چلانے سے $M$ رکتی ہی نہیں، اس لیے ہر~$n \in \Nat$ کے لیے $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$ ہے۔ غور کیجیے کہ \olref[rep]{prop:mlessk} سے ہر~$k < n$ کے لیے $!T'(M,w) \Entails \num{k} < \num{n}$ ہے۔ اور $!B(\num{n}) \Entails \num{k} <
+  \num{n} \lif \eq/[\num{k}][\num{n}]$ بھی ہے۔ تو ہر~$k < n$ کے لیے $\Sat{M}{\eq/[\num{k}][\num{n}]}$ ہے، یعنی لامتناہی ٹرمیں~$\num{k}$ ہیں، اور~$\Struct{M}$ میں سب کی ویلیو ضرور الگ الگ ہوگی۔ لیکن اس کے لیے ضروری ہے کہ $\Domain{M}$ لامتناہی ہو۔ اس لیے $\Struct{M}$، یعنی جملے~$!T'(M,w) \land !E(M, w)$ کا یہ ماڈل، فائنائٹ نہیں ہو سکتا۔
+\end{proof}
+
+\begin{prob}
+  \olref[tur][und][tra]{lem:sat-halts} کا ثبوت پورا کیجیے۔ اس کے لیے ثابت کیجیے کہ اگر انپٹ~$w$ پر چلانے سے~$n$ قدموں کے بعد~$M$ رکی نہیں ہے، تو $!T'(M,w) \Entails !B(\num{n})$۔
+\end{prob}
+
+\begin{thm}[ٹراخٹنبروٹ کی تھیورم]
+  \ollabel{thm:trakhtenbrodt}
+  فرسٹ آرڈر لاجک کا کوئی بھی !!{sentence} دیا ہو، اس کا کوئی فائنائٹ ماڈل ہے یا نہیں (یعنی وہ فائنائٹ ماڈل میں پورا اتر سکتا ہے (finitely satisfiable) یا نہیں)، یہ سوال اَن ڈیسائیڈیبل ہے۔
+\end{thm}
+
+\begin{proof}
+  مان لیجیے ایک ایسی ٹیورنگ مشین~$F$ ہوتی جو فائنائٹ ماڈل میں پورا اتر سکنے کے سوال کا فیصلہ کر دے۔ تب کوئی بھی ٹیورنگ مشین~$M$ اور انپٹ~$w$ دیا ہو، ہم جملہ~$!T'(M,w) \land !E(M,w)$ نکال سکتے تھے، اور~$F$ سے فیصلہ کروا سکتے تھے کہ اس کا کوئی فائنائٹ ماڈل ہے یا نہیں۔ \zcref{tur:und:tra:lem:halts-sat,tur:und:tra:lem:sat-halts} سے، ایسا ماڈل تبھی اور صرف تبھی ہے جب انپٹ~$w$ پر چلانے سے $M$ رکتی ہو۔ تو $F$ سے ہم رکنے کا مسئلہ حل کر لیتے، اور ہم
+  جانتے ہیں کہ وہ حل نہیں ہو سکتا۔
+\end{proof}
+
+\begin{cor}\ollabel{cor:fproof-incomp}
+  ایسا کوئی !!{derivation} سسٹم نہیں ہو سکتا جو \emph{فائنائٹ} معنی میں ویلیڈ ہونے کے لیے بھروسہ مند (sound) بھی ہو اور کمپلیٹ بھی، یعنی ایسا !!a{derivation} سسٹم جس میں $\Proves !B$ تبھی اور صرف تبھی ہو جب ہر فائنائٹ !!{structure}~$\Struct{M}$ کے لیے $\Sat{M}{!B}$ ہو۔
+\end{cor}
+
+\begin{proof}
+  اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+\begin{prob}
+  \olref[tur][und][tra]{cor:fproof-incomp} ثابت کیجیے۔ دیکھیے کہ $!B$ ہر فائنائٹ !!{structure} میں تبھی اور صرف تبھی پورا اترتا ہے جب $\lnot !B$ فائنائٹ ماڈل میں پورا نہیں اتر سکتا۔ سمجھائیے کہ فائنائٹ ماڈل میں پورا اتر سکنا \olref[tur][und][uns]{thm:valid-ce} والے معنی میں سیمی ڈیسائیڈیبل کیوں ہے۔ اس سے یہ دلیل دیجیے کہ اگر فائنائٹ معنی میں ویلیڈ ہونے کے لیے کوئی !!a{derivation} سسٹم ہوتا، تو فائنائٹ ماڈل میں پورا اتر سکنا ڈیسائیڈیبل ہوتا۔
+\end{prob}
+
+
+\end{document}

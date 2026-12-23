@@ -1,0 +1,158 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: compactness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{com}{com}}
+      {\olfileid[ur]{pl}{com}{com}}
+
+\olsection{کمپیکٹنس تھیورم}
+
+کمپلیٹنس تھیورم سے نکلنے والی ایک اہم بات ہے کمپیکٹنس تھیورم (compactness theorem)۔ وہ کہتی ہے کہ اگر !![obl]{sentence}s
+کے کسی سیٹ کا ہر \emph{فائنائٹ} ذیلی سیٹ پورا اتر سکتا ہے، تو پورا سیٹ بھی پورا اتر سکتا ہے، چاہے سیٹ خود لامتناہی ہی کیوں نہ ہو۔ یہ بات
+صاف تو بالکل نہیں ہے۔ کم سے کم پہلی نظر میں ایسا کچھ نظر نہیں آتا جس سے یہ گنجائش ختم ہو جائے کہ !![obl]{sentence}s کے ایسے لامتناہی
+سیٹ ہوں جن میں تضاد تو ہو، لیکن وہ، یوں کہیے، پیدا ہی اس سے ہوتا ہو کہ جملے تعداد میں لامتناہی ہیں۔ کمپیکٹنس تھیورم کہتی ہے کہ ایسا نہیں ہو سکتا:
+!![obl]{sentence}s کا ایسا کوئی لامتناہی سیٹ نہیں ہے جو خود تو کہیں پورا نہ اتر سکے، مگر جس کا ہر فائنائٹ ذیلی سیٹ پورا اتر سکے۔
+کمپلیٹنس تھیورم کی طرح اس کی بھی ایک صورت لاجیکل نتیجے کے بارے میں ہے: اگر کوئی بات !![obl]{sentence}s کے کسی لامتناہی سیٹ کا لاجیکل
+نتیجہ ہے، تو وہ اس کے کسی فائنائٹ ذیلی سیٹ کا بھی لاجیکل نتیجہ ہے۔
+
+\begin{defn}
+  !![obl]{formula}s کا سیٹ $\Gamma$ تبھی اور صرف تبھی \emph{فائنائٹ حصوں میں پورا اتر سکتا ہے}
+  (finitely satisfiable) جب ہر فائنائٹ $\Gamma_0 \subseteq \Gamma$ پورا اتر سکے۔
+\end{defn}
+
+\begin{thm}[کمپیکٹنس تھیورم]
+\ollabel{thm:compactness}
+جملوں کا سیٹ $\Gamma$ اور جملہ $!A$ چاہے جو بھی ہوں، یہ باتیں صحیح ہیں:
+\begin{enumerate}
+  \item $\Gamma \Entails !A$ تبھی اور صرف تبھی جب ایسا کوئی فائنائٹ $\Gamma_0
+    \subseteq \Gamma$ ہو کہ $\Gamma_0 \Entails !A$۔
+  \item $\Gamma$ تبھی اور صرف تبھی پورا اتر سکتا ہے جب وہ فائنائٹ حصوں میں پورا اتر سکے۔
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+ہم (2) ثابت کرتے ہیں۔ اگر $\Gamma$ پورا اتر سکتا ہے، تو \iftag{FOL}{ایسا کوئی !!{structure}~$\Struct{M}$}{ایسی کوئی !!{valuation}~$\pAssign{v}$} ہے کہ ہر $!A \in \Gamma$ کے لیے
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔ ظاہر ہے، یہی $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ سیٹ~$\Gamma$ کے ہر فائنائٹ
+ذیلی سیٹ کے سارے جملوں کو بھی سچ \iftag{FOL}{کرتا}{کرتی} ہے، اس لیے $\Gamma$ فائنائٹ حصوں میں پورا اتر سکتا ہے۔
+
+اب مان لیجیے کہ $\Gamma$ فائنائٹ حصوں میں پورا اتر سکتا ہے۔ تب ہر فائنائٹ ذیلی سیٹ~$\Gamma_0 \subseteq \Gamma$ پورا اتر سکتا
+ہے۔ ساؤنڈنس سے
+(\iftag{FOL}{
+  \tagrefs{prfAX/{fol:axd:sou:cor:consistency-soundness},
+    prfSC/{fol:seq:sou:cor:consistency-soundness},
+    prfND/{fol:ntd:sou:cor:consistency-soundness},
+    prfTab/{fol:tab:sou:cor:consistency-soundness}}}{
+  \tagrefs{prfAX/{pl:axd:sou:cor:consistency-soundness},
+    prfSC/{pl:seq:sou:cor:consistency-soundness},
+    prfND/{pl:ntd:sou:cor:consistency-soundness},
+    prfTab/{pl:tab:sou:cor:consistency-soundness}}})
+ہر فائنائٹ ذیلی سیٹ تضاد سے پاک ہے۔ تب
+\iftag{FOL}{
+  \tagrefs{prfAX/{fol:axd:ptn:prop:proves-compact},
+    prfSC/{fol:seq:ptn:prop:proves-compact},
+    prfND/{fol:ntd:ptn:prop:proves-compact},
+    prfTab/{fol:tab:ptn:prop:proves-compact}}}{
+  \tagrefs{prfAX/{pl:axd:ptn:prop:proves-compact},
+    prfSC/{pl:seq:ptn:prop:proves-compact},
+    prfND/{pl:ntd:ptn:prop:proves-compact},
+    prfTab/{pl:tab:ptn:prop:proves-compact}}}
+سے خود $\Gamma$ کو بھی تضاد سے پاک ہونا پڑے گا۔ اور $\Gamma$~تضاد سے پاک ہے، اس لیے کمپلیٹنس (\olref[cth]{thm:completeness}) سے
+وہ پورا اتر سکتا ہے۔
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][com][com]{thm:compactness} کی بات (1) ثابت کیجیے۔
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][com][com]{thm:compactness} کی بات (1) ثابت کیجیے۔
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{
+\begin{ex}
+کسی تھیوری~$\Gamma$ کے ہر ماڈل~$\Struct{M}$ میں ہر ٹرم~$t$، ظاہر ہے، $\Domain{M}$ کے کسی !![obl]{element} کی طرف اشارہ کرتی ہے۔ کیا ہم اس کی بھی گارنٹی دے سکتے ہیں کہ~$\Domain{M}$ کے ہر !![obl]{element} کی طرف کوئی نہ کوئی ٹرم اشارہ کرے؟ دوسرے لفظوں
+میں، کیا ایسی تھیوریاں~$\Gamma$ ہیں جن کے سارے ماڈل ناموں والے ہوں؟ کمپیکٹنس تھیورم دکھاتی ہے کہ اگر $\Gamma$ کے لامتناہی ماڈل
+ہیں، تو ایسا نہیں ہے۔ اسے یوں دیکھیے: مان لیجیے $\Struct{M}$ تھیوری~$\Gamma$ کا ایک لامتناہی ماڈل ہے، اور $c$ ایسا !!{constant} ہے
+جو~$\Gamma$ کی زبان میں نہیں ہے۔ مان لیجیے $\Delta$ ان سارے جملوں $\eq/[c][t]$ کا سیٹ ہے جن میں $t$ تھیوری~$\Gamma$ کی
+زبان~$\Lang{L}$ کی کوئی ٹرم ہے، یعنی
+  \[
+  \Delta = \Setabs{\eq/[c][t]}{t \in \Trm[L]}.
+  \]
+$\Gamma \cup \Delta$ کے کسی بھی فائنائٹ ذیلی سیٹ کو $\Gamma' \cup \Delta'$ لکھا جا سکتا ہے، جہاں $\Gamma' \subseteq \Gamma$ اور
+$\Delta' \subseteq \Delta$۔ $\Delta'$ فائنائٹ ہے، اس لیے اس میں آنے والی ٹرموں کی تعداد بھی فائنائٹ ہی ہو سکتی ہے۔ مان لیجیے $a \in \Domain{M}$
+ڈومین $\Domain{M}$ کا ایسا !!{element} ہے جس کی طرف ان میں سے کوئی ٹرم اشارہ نہیں کرتی۔ اور مان لیجیے $\Struct{M'}$ ایسا
+!!{structure} ہے جو ہوبہو $\Struct{M}$ جیسا ہے، بس اس میں $\Assign{c}{M'} = a$ بھی ہے۔ $\Delta'$ میں آنے والے ہر~$t$ کے لیے $a
+\neq \Value{t}{M}$ ہے، اس لیے $\Sat{M'}{\Delta'}$۔ اور $\Sat{M}{\Gamma}$ ہے، $\Gamma' \subseteq \Gamma$ ہے، اور
+تھیوری~$\Gamma$ میں $c$ نہیں آتا، اس لیے $\Sat{M'}{\Gamma'}$ بھی ہے۔ دونوں کو ملا کر، $\Gamma \cup \Delta$ کے ہر فائنائٹ ذیلی سیٹ
+$\Gamma' \cup \Delta'$ کے لیے $\Sat{M'}{\Gamma' \cup \Delta'}$۔ تو $\Gamma \cup \Delta$ کا ہر فائنائٹ ذیلی سیٹ پورا اتر سکتا ہے۔
+کمپیکٹنس سے خود $\Gamma \cup \Delta$ پورا اتر سکتا ہے۔ تو ایسے ماڈل ہیں کہ $\Sat{M}{\Gamma \cup \Delta}$ ہے۔ ایسا ہر $\Struct{M}$
+تھیوری~$\Gamma$ کا ماڈل ہے، لیکن وہ ناموں والا نہیں ہے، کیونکہ~$\Lang{L}$ کی ہر ٹرم~$t$ کے لیے $\Value{c}{M} \neq
+\Value{t}{M}$ ہے۔
+\end{ex}
+
+\begin{ex}
+ایک ایسی !!{language} $\Lang{L}$ دیکھیے جس میں !!{predicate}~$<$ ہے، !!{constant}s $\Obj{0}$ اور $\Obj{1}$ ہیں، اور !!{function}s
+$+$، $\times$ اور $-$ ہیں۔ مان لیجیے $\Gamma$ اس !![obl]{language} کے ان سارے !![obl]{sentence}s کا سیٹ ہے جو
+!![obl]{structure}~$\Struct{Q}$ میں سچ ہیں، جس کا ڈومین~$\Rat$ ہے اور جس میں سمبلوں کے مطلب وہی ہیں جو سب سے پہلے ذہن میں آتے ہیں۔
+یعنی $\Gamma$ زبان~$\Lang{L}$ کے ان سارے !![obl]{sentence}s کا سیٹ ہے جو ریشنل نمبروں کے بارے میں سچ ہیں۔ ظاہر ہے،~$\Rat$ میں
+(اور~$\Real$ میں بھی) ایسا کوئی نمبر~$r$ نہیں ہے جو~$0$ سے بڑا ہو، لیکن ہر $k \in \PosInt$ کے لیے $1/k$ سے چھوٹا ہو۔ ایسا نمبر
+ہوتا، تو اسے \emph{بے انتہا چھوٹا} (infinitesimal) نمبر کہتے: صفر نہیں، مگر چھوٹا اتنا کہ کوئی حد نہیں۔ کمپیکٹنس تھیورم سے
+دکھایا جا سکتا ہے کہ~$\Gamma$ کے ایسے ماڈل ہیں جن میں بے انتہا چھوٹے نمبر ہوتے ہیں۔ ہماری زبان میں تقسیم کا کوئی !!{function} نہیں
+ہے (صفر پر تقسیم کرنے کا کوئی مطلب نہیں، اور !![obl]{function}s کا مطلب ٹوٹل فنکشن ہی ہو سکتا ہے)۔ پھر بھی ہم یہ کہہ سکتے ہیں کہ $r
+< 1/k$، کیونکہ یہ تبھی اور صرف تبھی ہوتا ہے جب $r \cdot k < 1$ ہو۔ اب مان لیجیے $c$ ایک نیا !!{constant} ہے، اور $\Delta$ یہ
+سیٹ ہے:
+\[
+\{\Obj{0} < c\}
+\cup \Setabs{ c \times \num k < \Obj{1} }{k \in \PosInt}
+\]
+(یہاں $\num{k} = (\Obj{1} + (\Obj{1} + \dots + (\Obj{1} + \Obj{1})\dots))$ ہے، جس میں $\Obj{1}$ کل $k$~بار آتا ہے۔)
+$\Delta$ کا فائنائٹ ذیلی سیٹ~$\Delta_0$ کوئی بھی ہو، اس کے لیے ایک ایسا~$K$ ہے کہ~$\Delta_0$ کے ہر !![obl]{sentence} $c \times
+\num{k} < \Obj{1}$ میں $k < K$ ہے۔ اگر ہم $\Struct{Q}$ کی ایسی ایکسپینشن~$\Struct{Q'}$ لیں جس میں $\Assign{c}{Q'} = 1/K$
+ہو، تو ہر فائنائٹ $\Gamma_0 \subseteq \Gamma$ کے لیے $\Sat{Q'}{\Gamma_0 \cup \Delta_0}$ ہے۔ اس لیے $\Gamma \cup \Delta$
+فائنائٹ حصوں میں پورا اتر سکتا ہے (سوال: اسے پوری تفصیل کے ساتھ ثابت کیجیے)۔ کمپیکٹنس سے $\Gamma \cup \Delta$ پورا اتر سکتا
+ہے۔ اور $\Gamma \cup \Delta$ کا ماڈل~$\Struct{S}$ چاہے جو بھی ہو، اس میں ایک بے انتہا چھوٹا نمبر ہے، یعنی~$\Assign{c}{S}$۔
+\end{ex}
+}{}
+
+\tagprob{FOL}
+\begin{prob}
+علمِ حساب کے سٹینڈرڈ ماڈل~$\Struct{N}$ میں ایسا کوئی !!{element}~$k \in \Domain{N}$ نہیں ہے جو~$\num{n} < x$ کی شکل کے ہر
+فارمولے پر پورا اترے (یہاں $\num{n}$ کا مطلب $\Obj{0}^{\prime\dots\prime}$ ہے، جس میں $\prime$ کل $n$ بار آتا ہے)۔
+کمپیکٹنس تھیورم سے دکھائیے کہ علمِ حساب کی زبان کے جو !!{sentence}s سٹینڈرڈ ماڈل $\Struct{N}$ میں سچ ہیں، وہ سب ایسے کسی
+!![obl]{structure}~$\Struct{N'}$ میں بھی سچ ہیں جس میں ایک !!{element} $\num{n} < x$ کی شکل کے ہر فارمولے پر \emph{سچ مچ} پورا
+اترتا ہے۔
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{
+\begin{ex}
+ہم جانتے ہیں کہ !![obl]{identity} والی فرسٹ آرڈر لاجک یہ کہہ سکتی ہے کہ !![obl]{domain} کا سائز کم سے کم اتنا ہو:
+جملہ~$!A_{\ge n}$ (جو کہتا ہے کہ ``کم سے کم $n$ الگ الگ چیزیں ہیں'') صرف ان سٹرکچروں میں سچ ہے جن کے $\Domain{M}$ میں کم
+سے کم~$n$ چیزیں ہوں۔ تو اگر ہم یہ سیٹ لیں
+  \[
+  \Delta = \Setabs{!A_{\ge n}}{n \ge 1}
+  \]
+تو $\Delta$ کے ہر ماڈل کو لامتناہی ہونا پڑے گا۔ اس طرح کسی تھیوری میں~$\Delta$ شامل کر کے ہم گارنٹی دے سکتے ہیں کہ اس کے صرف لامتناہی ماڈل
+ہوں: $\Gamma \cup \Delta$ کے ماڈل~$\Gamma$ کے سارے لامتناہی ماڈل ہیں، اور صرف وہی۔
+
+یعنی فرسٹ آرڈر لاجک یہ کہہ سکتی ہے کہ ڈومین لامتناہی ہے۔ لیکن کمپیکٹنس تھیورم دکھاتی ہے کہ وہ یہ نہیں کہہ سکتی کہ ڈومین فائنائٹ
+ہے۔ وجہ یہ ہے: مان لیجیے جملوں کا کوئی سیٹ $\Lambda$ سارے فائنائٹ !![obl]{structure}s میں پورا اترتا ہے، اور صرف انہی میں۔ تب
+$\Delta \cup \Lambda$ فائنائٹ حصوں میں پورا اتر سکتا ہے۔ کیوں؟ مان لیجیے $\Delta' \cup \Lambda' \subseteq \Delta \cup
+\Lambda$ فائنائٹ ہے، جہاں $\Delta' \subseteq \Delta$ اور $\Lambda' \subseteq \Lambda$۔ مان لیجیے $n$ وہ سب سے بڑا نمبر ہے
+جس کے لیے $!A_{\ge n} \in \Delta'$۔ $\Lambda$ سارے فائنائٹ سٹرکچروں میں پورا اترتا ہے، اس لیے اس کا ایک ایسا
+ماڈل~$\Struct{M}$ ہے جس میں !![obl]{element}s کی تعداد فائنائٹ ہے، لیکن $n$ سے کم نہیں۔ اور تب $\Sat{M}{\Delta' \cup \Lambda'}$۔
+کمپیکٹنس سے $\Delta \cup \Lambda$ کا ایک لامتناہی ماڈل ہے، اور یہ اس مفروضے سے ٹکراتا ہے کہ $\Lambda$ صرف فائنائٹ
+!![obl]{structure}s میں پورا اترتا ہے۔
+\end{ex}
+}{}
+
+\end{document}

@@ -1,0 +1,102 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: truth-at-w
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{aml}{el}{trw}
+
+\olsection{کسی دنیا میں سچ ہونا}
+
+نارمل موڈل لاجک کی طرح ہی، ہر ایپسٹیمک ماڈل طے کر دیتا ہے کہ اس کی کس دنیا میں کون کون سے !!{formula}s سچ گنے
+جائیں گے۔ ریلیشنل سیمینٹکس کی اس بنیادی بات کو ہم یہاں بھی ویسے ہی لکھتے ہیں: ``ماڈل $\mModel{M}$ میں !!{formula}~$!A$
+دنیا~$w$ میں سچ ہے''۔ اس کی تعریف انڈکشن سے دی جاتی ہے، اور جو آپریٹر موڈل نہیں ہیں، ان سب کے لیے وہ ہوبہو نارمل
+موڈل لاجک والی ہی ہے۔
+
+\begin{defn}\ollabel{defn:mmodels}
+  \emph{ماڈل~$\mModel M$ میں !!{formula}~$!A$ دنیا~$w$ میں سچ ہے}، سمبلوں میں $\mSat{M}{!A}[w]$: اس کی تعریف
+  انڈکشن سے یہ ہے:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat{M}{\lfalse}[w]$ کبھی نہیں}۔}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M}{\ltrue}[w]$ ہمیشہ}۔}{}
+  \item $\mSat{M}{p}[w]$ تبھی اور صرف تبھی جب $w \in V(p)$۔
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    $\mSat/{M}{!B}[w]$}۔}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    $\mSat{M}{!B}[w]$ اور $\mSat{M}{!C}[w]$، دونوں ہوں}۔}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    $\mSat{M}{!B}[w]$ یا $\mSat{M}{!C}[w]$} (یا دونوں)۔}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    $\mSat/{M}{!B}[w]$ یا $\mSat{M}{!C}[w]$}۔}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    یا تو $\mSat{M}{!B}[w]$ اور $\mSat{M}{!C}[w]$ دونوں ہوں، یا
+    نہ $\mSat{M}{!B}[w]$ ہو، نہ $\mSat{M}{!C}[w]$}۔}{}
+  \item\ollabel{defn:sub:mmodels-box}
+    \indcase{!A}{\Knows_a !B}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    $R_a ww'$ والے ہر $w' \in W$ کے لیے $\mSat{M}{!B}[w']$ ہو۔}
+  \end{enumerate}
+\end{defn}
+
+لیکن یہیں ہمیں پہنچ کے ریلیشنوں پر شرطیں لگانے کے بارے میں سوچنا پڑتا ہے۔ آخر شرط~\olref{defn:sub:mmodels-box} کے حساب
+سے، جب $R_a ww'$ والا کوئی~$w'$ ہو ہی نہیں، تب !!{formula}~$\Knows_a !B$ دنیا~$w$ میں سچ ہوتا ہے۔ یہ وہی شرط ہے جو نارمل موڈل
+لاجک میں تھی: جس دنیا سے آگے کہیں پہنچ نہ ہو، وہاں $\Box$ والے سارے فارمولے کھوکھلے سچ ہوتے ہیں۔ اگر ہم $\Knows$ کو
+\emph{علم} کا آپریٹر سمجھیں، تو یہ بات حلق سے نہیں اترتی۔ آخر ہم تو یہی سوچتے ہیں کہ ایسی \emph{کوئی} صورت نہیں جس میں
+کسی کو ایک ہی وقت پر $!A$ بھی پتا ہو اور $\lnot !A$ بھی۔
+
+ایک حل یہ ہے کہ ایپسٹیمک لاجک میں ہم پہنچ کے ریلیشن کو ہمیشہ \emph{ریفلیکسیو} رکھیں۔ یہ موٹے طور پر اس خیال سے میل کھاتا ہے کہ
+اصلی دنیا کسی کے علم سے ٹکراتی نہیں۔ اصل میں ایپسٹیمک لاجکوں میں عام طور پر S5 سے کام لیا جاتا ہے، لیکن کچھ لوگ
+اس سے کمزور سسٹم بھی لیتے ہیں؛ یہ اس پر منحصر ہے کہ وہ ریلیشن $\Knows_a$ سے ٹھیک ٹھیک کیا دکھانا چاہتے ہیں۔
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={[align=right]right:\mTrue{p}\\ \mFalse{q}}]{$w_1$}; 
+      \node[world] (w2) [label={[align=right]right:\mTrue{p}\\ \mTrue{q}},
+        above right=of w1]{$w_2$}; 
+      \node[world] (w3) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}},
+        below right=of w1] {$w_3$};
+      \draw[<->] (w1) to node {$a$} (w2);
+      \draw[->,loop left] (w1) to node {$a,b$} (w1);
+      \draw[<->] (w1) to [swap] node {$b$} (w3);
+      \draw[->,loop above] (w2) to node {$a,b$} (w2) ;
+      \draw[->,loop below] (w3) to node {$a,b$} (w3) ;
+    \end{tikzpicture}
+  \end{center}
+  \caption{ایک سیدھا سادا ایپسٹیمک ماڈل۔}
+  \ollabel{fig:simple}
+\end{figure}
+
+\begin{prob}
+  \olref[aml][el][trw]{fig:simple} والا ماڈل دیکھیے۔ ان میں سے کون کون سی باتیں صحیح ہیں؟
+  \begin{enumerate}
+    \item $\mSat{M}{\lnot q}[w_1]$؛
+    \item $\mSat{M}{\Knows_a \lnot q}[w_1]$؛
+    \item $\mSat{M}{\Knows_b \lnot q}[w_1]$؛
+    \item $\mSat{M}{\Knows_b q \lor \Knows_b \lnot q}[w_2]$؛
+    \item $\mSat{M}{\Knows_a( \Knows_b q \lor \Knows_b \lnot q)}[w_2]$؛
+    \item $\mSat{M}{\EKnows_{\{a,b\}} \lnot q}[w_3]$۔
+    \end{enumerate}
+\end{prob}
+
+کسی دنیا میں سچ ہونے کی بنیادی تعریف ہم نے دے دی۔ نارمل موڈل لاجک کی سیمینٹکس کی باقی چیزیں، جیسے موڈل لاجک میں ویلیڈ
+ہونا، اور یہ کہ کون سی بات کس کا لاجیکل نتیجہ ہے، یہاں براہ راست چلی آتی ہیں؛ بس موڈل آپریٹروں کا مطلب اب ہم اس نئے انداز سے لیتے ہیں۔
+
+اب ہم مشترک علم کے آپریٹر~$\CKnows_G$ والے !![obl]{formula}s کے سچ ہونے کی شرطیں بھی دے سکتے ہیں۔ \olref[sfr][rel][ops]{sec} سے یاد کیجیے کہ کسی
+ریلیشن~$R$ کے \emph{ٹرانزیٹیو کلوژر}~$R^+$ کی تعریف یہ ہے:
+\begin{align*}
+  R^+ &= \bigcup_{ n \in \mathbb{N}} R^n, 
+\intertext{جہاں}
+  R^0 & = R \text{ اور }\\ 
+  R^{n+1} & = \Setabs{\tuple{x, z}}{\exists y (R^n xy \land Ryz)}.
+\end{align*}
+اب، جب $G$ لوگوں کا ایک گروپ ہو، تب ہم $R_G = ( \bigcup_{b \in G} R_b )^+$ رکھتے ہیں، یعنی سارے لوگوں کے پہنچ کے
+ریلیشنوں کے یونین کا ٹرانزیٹیو کلوژر۔
+
+\begin{defn}
+اگر $G' \subseteq G$، تو ہم طے کرتے ہیں کہ $\mSat{M}{\CKnows_{G'} !A}[ w]$ تبھی اور صرف تبھی جب $R_{G'} w w'$ والے ہر $w'$
+کے لیے $\mSat{M}{!A}[w']$ ہو۔
+\end{defn}
+
+\end{document}

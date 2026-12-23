@@ -1,0 +1,260 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: translations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pt}{nor}{tr}
+
+\olsection{نارمل \Log{N2i}-\usetoken{P}{proof} اور \Log{G2i}: ایک سے دوسرے میں ترجمہ}
+
+\Log{N2i} کی !![obl]{proof}s کا ترجمہ \Log{G2i} کی !![obl]{proof}s میں کیا جا سکتا ہے، اور \Log{G2i} کی !![obl]{proof}s کا
+\Log{N2i} کی !![obl]{proof}s میں بھی۔ پہلی بات تو یہ کہ \Log{2i} کے بغیر کٹ والی !![obl]{proof}s کا ترجمہ کریں، تو نارمل
+\Log{N2i}-!!{proof}s ملتی ہیں۔
+
+اس نتیجے کو ٹھیک سے کہنے کے لیے پہلے ایک لفظ طے کرنا ہوگا، تاکہ~\Log{N2i} اور~\Log{G2i} کے سیکوئنٹوں کی بائیں طرف کا موازنہ آسانی سے ہو سکے۔ مان لیجیے $\Gamma'$ لیبل والے !![obl]{formula}s کا سیٹ ہے اور $\Gamma$ بغیر لیبل والے !![obl]{formula}s کا
+ملٹی سیٹ۔ ہم کہیں گے کہ سیٹ~$\Gamma'$ ملٹی سیٹ~$\Gamma$ سے \emph{میل کھاتا ہے} (corresponds to)، اگر ہر !![obl]{formula}~$!A$
+کے لیے یہ صحیح ہو: ملٹی سیٹ~$\Gamma$ میں~$!A$ جتنی بار آتا ہے، $\Gamma'$ میں $x : !A$ کی شکل کے !!{element}s اس سے زیادہ نہیں ہیں۔
+
+\begin{cor}
+اگر $\Log{G2i} \Proves \Gamma \Sequent \Delta$، تو $\Gamma' \Sequent !C$ کی ایک نارمل \Log{N2c}-!!{proof}~$\delta$ ہے،
+جس میں لیبل والے !![obl]{formula}s کا سیٹ~$\Gamma'$ ملٹی سیٹ~$\Gamma$ سے میل کھاتا ہے۔ یعنی ہر !![obl]{formula}~$!A$ کے لیے یہ صحیح ہے: ملٹی سیٹ~$\Gamma$ میں~$!A$ جتنی بار آتا ہے (یعنی~$\Gamma$ میں~$!A$ کی جتنی کاپیاں ہیں)، $\Gamma'$ میں $x : !A$ کی شکل کے !!{element}s اس سے زیادہ نہیں ہیں۔
+\end{cor}
+
+\begin{proof}
+\olref[nat][tgi]{prop:G2i-to-N2i} کا ثبوت دیکھیے: وہاں ہم !!{introduction}s اصول !![obl]{proof}s کے آخر میں جوڑتے ہیں، اور
+!!{elimination}s اصول صرف !![obl]{proof}s میں سب سے اوپر۔ اس لیے کبھی ایسا نہیں ہوتا کہ ہم کسی !![obl]{elimination}s اصول
+کے اوپر کوئی !!{introduction} اصول رکھ دیں۔
+\end{proof}
+
+لیکن \olref[nat][tgi]{prop:G2i-to-N2i} میں \Cut{} اصول کا جو ترجمہ دیا ہے، اس سے \Log{N2i}-!![obl]{proof}~$\delta$
+میں کٹ آ سکتے ہیں۔ مان لیجیے \Log{G2i} کی کوئی !!{proof}~\Cut{} پر ختم ہوتی ہے، اور اس کے ٹھیک اوپر کی ذیلی !!{proof}s
+$\pi_1$ اور $\pi_2$ ہیں: $\pi_1$ سیکوئنٹ $\Gamma_1 \Sequent !A$ کی اور $\pi_2$ سیکوئنٹ $!A, \Gamma_2 \Sequent \Delta_2$ کی۔ تب~$\pi_2$ کے ترجمے~$\delta_2$ میں جہاں جہاں ایکسیوم $x:!A \Sequent !A$ آتا ہے، وہاں ہم~$\pi_1$ کے
+ترجمے $\delta_1$ کی قلم لگا دیتے ہیں۔ اگر $\delta_1$ ایسے !![obl]{introduction}s اصول پر ختم ہوتی ہو جس کا مرکزی
+!!{formula}~$!A$ ہے، اور~$\delta_2$ میں ایکسیوم $x:!A \Sequent !A$ کسی !![obl]{elimination}s اصول کی مرکزی بنیاد ہو،
+تو اس سے~$\delta$ میں ایک کٹ بن جائے گا۔
+
+\Log{N2i} کی !![obl]{proof}s کا ترجمہ~\Log{G2i} کی !![obl]{proof}s میں بھی کیا جا سکتا ہے۔
+\olref[nat][tni]{prop:N2-to-G2} کے ثبوت میں \Elim{\land}، \Elim{\lif}، \Elim{\lnot} اور \Elim{\lforall} کے ترجمے سے
+\Log{G2i} کی !![obl]{proof} میں~\Cut{} کے قدم آ جاتے ہیں۔ لیکن جس \Log{N2i}-!![obl]{proof} سے ہم چلیں، وہ نارمل ہو، تو
+اس سے بچا جا سکتا ہے۔
+
+کسی \Log{N2i}-!![obl]{proof}~$\delta$ میں ایسی جگہوں کی لسٹ $S_1$، \dots،~$S_n$ لیجیے جہاں سیکوئنٹ آتے ہیں۔ ہم اسے
+\emph{شاخ} (branch) کہیں گے اگر $S_1$ ایکسیوم ہو، اور جب بھی $S_i$ کسی قدم کی مرکزی بنیاد ہو، تب $S_{i+1}$ اس قدم کا نتیجہ
+ہو۔ دوسرے لفظوں میں، شاخ~$\delta$ میں ایکسیوموں سے شروع کر کے سیکوئنٹوں کے پیچھے پیچھے نیچے اترتی ہے، لیکن
+!![obl]{elimination}s اصولوں کی مددگار بنیادوں پر رک جاتی ہے۔ $\delta$ کی \emph{مرکزی شاخ} (main branch) وہ شاخ ہے جس میں
+$S_n$ آخری سیکوئنٹ ہو۔ ہر !![obl]{proof}~$\delta$ میں کم سے کم ایک مرکزی شاخ ضرور ہوتی ہے، کیونکہ ہر اصول کی کم سے کم ایک مرکزی بنیاد ہوتی ہے (دو صرف \Intro{\land} کی ہوتی ہیں)۔
+
+
+\begin{prop}\ollabel{prop:normal-N2i-to-G2i} اگر $\delta$ سیکوئنٹ~$\Gamma \Sequent !A$ کی نارمل $\Log{N2c}$- یا
+$\Log{N2i}$-!!{proof} ہے، تو $\Gamma' \Sequent \Delta$ کی ایک (بغیر کٹ والی) $\Log{G2c}$-!!{proof}
+($\Log{G2i}$-!!{proof})~$\pi$ ہے۔ یہاں $\Gamma'$ ان !![obl]{formula}s کا ملٹی سیٹ ہے جو $\Gamma$ سے لیبل ہٹانے پر ملتے
+ہیں۔ اور $!A$ اگر~$\lfalse$ نہ ہو، تو $\Delta = \{!A\}$ ہے، اور اگر ہو، تو $\Delta = \emptyset$۔
+\end{prop}
+
+\begin{proof}
+اس بار انڈکشن اس پر ہے کہ $\Gamma \Sequent !A$ کی !![obl]{proof}~$\delta$ میں کتنے قدم ہیں۔ اگر~$\delta$ میں ایک بھی قدم
+نہیں ہے، تو وہ ایکسیوم $x:!A \Sequent !A$ ہے، اور $\pi$ اس سے میل کھانے والا ایکسیوم $!A \Sequent !A$ ہے، یا، اگر $!A \ident \lfalse$ ہو، تو
+$\lfalse \Sequent \ $۔
+
+اگر $\delta$ کے آخر میں کوئی اصول لگا ہے، تو ہم کیس بانٹتے ہیں:
+\begin{enumerate}
+  \item اگر $R$ کوئی !!{introduction} اصول یا~\FalseInt{} ہے، تو ترجمہ ٹھیک ویسے ہی چلتا ہے جیسے
+  \olref[nat][tni]{prop:N2-to-G2} کے ثبوت میں، اور اس میں~\Cut{} کی ضرورت نہیں پڑتی۔
+
+  \item اگر~$\delta$ کا آخری اصول~$R$ کوئی !!{elimination} اصول ہے، تو ان باتوں پر غور کیجیے:
+  \begin{enumerate}
+    \item $\delta$ کی مرکزی شاخ کسی !![obl]{introduction}s اصول سے ہو کر نہیں جاتی۔ ورنہ مرکزی شاخ پر کہیں کوئی
+    !!{introduction} اصول یا~\FalseInt{} ہوتا اور اس کے بعد کوئی !!{elimination} اصول، اور تب $\delta$ نارمل نہ ہوتا۔
+    \item $\delta$ کی مرکزی شاخوں پر کوئی !!{introduction} اصول نہیں ہے، اس لیے مرکزی شاخ ایک ہی ہے۔ (دو مرکزی بنیادیں صرف \Intro{\land} کی ہوتی ہیں، اس لیے مرکزی شاخیں ایک سے زیادہ ہوتیں، تو انہیں کسی \Intro{\land} اصول کی بنیادوں سے ہو کر
+    جانا پڑتا۔)
+    \item اگر مرکزی شاخ پر \Elim{\lor} یا \Elim{\lexists} کی مرکزی بنیاد آتی ہے، تو ایسا اصول ایک ہی ہے، اور وہ آخری اصول ہے،
+    یعنی~$R$۔ (ورنہ مرکزی شاخ پر ایسا \Elim{\lor} یا \Elim{\lexists} اصول ہوتا جس کا نتیجہ کسی !![obl]{elimination}s
+    اصول کی مرکزی بنیاد ہے۔ تب ہم ادلا بدلی والا کنورژن لگا سکتے، اور !!{proof} نارمل نہ ہوتی۔)
+  \item \Elim{\lor} اور \Elim{\lexists} کو چھوڑ کر کوئی بھی !!{elimination} اصول مفروضہ نہیں نمٹاتا، یعنی سیکوئنٹوں کا بائیں
+  طرف والا کانٹیکسٹ (context) نہیں بدلتا۔ اور \Elim{\lor} اور \Elim{\lexists} بھی صرف وہی مفروضے نمٹاتے ہیں جو کسی
+  مددگار بنیاد کے اوپر ہوں، یعنی وہ صرف اپنی مددگار بنیادوں کا بائیں طرف والا کانٹیکسٹ بدلتے ہیں۔ دوسرے لفظوں میں،
+  اگر~$\delta$ کی مرکزی شاخ پر کسی سیکوئنٹ $S_i$ کا کانٹیکسٹ~$\Gamma_1$ ہے، تو جس قدم کی مرکزی بنیاد $S_i$ ہے، اس کے
+  نتیجے~$S_{i+1}$ کا کانٹیکسٹ $\Gamma_1' \supseteq \Gamma_1$ ہوتا ہے۔
+  \item اس لیے، اگر مرکزی شاخ پر سب سے اوپر والا سیکوئنٹ~$S_1$ یہ ہے: $x: !C \Sequent !C$، تو $x:!C \in \Gamma$۔
+  \end{enumerate}
+  اب ہم~$!C$ کی شکل کے حساب سے کیس بانٹتے ہیں۔ مرکزی شاخ پر ہر $S_i$ کسی !![obl]{elimination}s اصول کی مرکزی بنیاد ہے،
+  اس لیے $x:!C \Sequent !C$ بھی ہے۔
+
+  \item $!C \ident !D \land !E$۔ تب $\delta$ کی شکل یہ ہے:
+  \[
+  \Axiom$x:!D \land !E \fCenter !D \land !E$
+  \RightLabel{\Elim{\land}[1]}
+  \UnaryInf$x:!D \land !E \fCenter !D$
+  \Deduce$x:!D \land !E, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \]
+  مرکزی شاخ پر $x:!D \land !E \Sequent !D$ آتا ہے، اور اس پر نہ \Intro{\lif} یا \Intro{\lnot} کی کوئی مرکزی بنیاد ہے، نہ
+  \Elim{\lor} یا \Elim{\lexists} کی کوئی مددگار بنیاد۔ اس لیے کانٹیکسٹ میں پڑے !!{formula}s ($x:!D \land !E$) پوری مرکزی شاخ پر ویسے کے ویسے رہتے ہیں۔ یہی وجہ ہے کہ آخری سیکوئنٹ کے کانٹیکسٹ میں~$x:!D \land !E$ ضرور ہوتا ہے۔ اس کے
+  علاوہ، ہم !!{proof} $\delta$ کو بدل کر ایک !!{proof}~$\delta_1$ بنا سکتے ہیں: \Elim{\land} پر ختم ہونے والی
+  ذیلی !!{proof} کی جگہ $x:!D \Sequent !D$ رکھ دیجیے، اور مرکزی شاخ کے ہر سیکوئنٹ کے کانٹیکسٹ میں $x:!D \land !E$ کی جگہ
+  $x:!D$۔ یعنی
+  \[
+  \bottomAlignProof
+  \Axiom$x:!D \land !E \fCenter !D \land !E$
+  \RightLabel{\Elim{\land}[1]}
+  \UnaryInf$x:!D \land !E \fCenter !D$
+  \Deduce$x:!D \land !E, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \quad\text{ کو بدل کر }\quad
+  \bottomAlignProof
+  \Axiom$x:!D \fCenter !D$
+  \Deduce$x:!D, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \]
+  بنا دیجیے۔ $\delta_1$ پر انڈکشن کا مفروضہ لاگو ہوتا ہے، کیونکہ $\delta$ میں $\delta'$ سے ٹھیک~$1$ قدم زیادہ ہے۔
+
+  انڈکشن کے مفروضے سے $x:!D, \Gamma_1 \Sequent !A$ کی ایک \Log{G2i}-!!{proof} $\pi_1$ ہے۔ اس پر \LeftR{\land} لگا کر
+  ہمیں !!{proof}~$\pi$ مل جاتی ہے:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter !A$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter !A$
+  \DisplayProof
+  \]
+  اگر $!A \ident \lfalse$، تو ہم بیچ میں ایک \RightR{\Weakening} لگا دیتے ہیں، جیسے:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter $
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter !A$
+  \DisplayProof
+  \]
+  \item اگر $!C \ident !D \lor !E$، تو اسے \Elim{\lor} کی مرکزی بنیاد ہونی ہی ہے، اور یہ قدم مرکزی شاخ کا آخری قدم~$R$ ہی
+  ہو سکتا ہے۔ دوسرے لفظوں میں، $\delta$ کی شکل یہ ہے:
+  \[
+  \Axiom$x:!D \lor !E \fCenter !D \lor !E$
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$y:!D, \Gamma_1 \fCenter!A$
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \Deduce$z:!E, \Gamma_2 \fCenter !A$
+  \RightLabel{\Elim{\lor}}
+  \TrinaryInf$x:!D \lor !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  انڈکشن کا مفروضہ !![obl]{proof}s $\delta_1$ اور $\delta_2$ پر لاگو ہوتا ہے۔ اس سے ہمیں $!D, \Gamma_1' \Sequent !A$ اور $!E, \Gamma_2' \Sequent !A$ کی \Log{G2i}-!!{proof}s $\pi_1$ اور $\pi_2$ ملتی ہیں۔ $\LeftR{\lor}$ لگانے سے~$\pi$ مل جاتی ہے:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter !A$
+  \RightLabel{\LeftR{\lor}}
+  \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  ہو سکتا ہے کہ $\Elim{\lor}$ سے $y: !D$ یا $z: !E$ نہ نمٹتا ہو (یعنی مددگار بنیادوں کے کانٹیکسٹ میں یہ ہوں ہی نہیں)، یا
+  پھر~$!A$ ہی $\lfalse$ ہو۔ تب کچھ \LeftR{\Weakening} اور \RightR{\Weakening} جوڑنے پڑتے ہیں۔ جیسے:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter $
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!D, \Gamma_1' \fCenter $
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma_2' \fCenter $
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!E, \Gamma_2' \fCenter $
+  \RightLabel{\LeftR{\lor}}
+  \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  
+  \item $!C \ident !D \lif !E$۔ تب $\delta$ کی شکل یہ ہے:
+  \[
+  \Axiom$x:!D \lif !E \fCenter !D \lif !E$
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma_1 \fCenter!D$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$x:!D \lif !E, \Gamma_1 \fCenter !E$
+  \RightLabel{$\delta_2$}
+  \Deduce$x:!D \lif !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  یہاں غور کیجیے: مرکزی شاخ پر $x:!D \lif !E, \Gamma_1 \Sequent !E$ آتا ہے، اور اس پر نہ \Intro{\lif} یا \Intro{\lnot}
+  کی کوئی مرکزی بنیاد ہے، نہ \Elim{\lor} یا \Elim{\lexists} کی کوئی مددگار بنیاد۔ اس لیے کانٹیکسٹ میں پڑے !!{formula}s ($x:!D \lif !E, \Gamma_1$) پوری مرکزی شاخ پر ویسے کے ویسے رہتے ہیں۔ یہی وجہ ہے کہ آخری سیکوئنٹ کے کانٹیکسٹ میں~$x:!D
+  \lif !E, \Gamma_1$ ضرور ہوتا ہے۔ اس کے علاوہ، !![obl]{proof} کے ٹکڑے $\delta_2$ کو بدل کر ہم ایک صحیح
+  !!{proof}~$\delta_2'$ بنا سکتے ہیں: \Elim{\lif} پر ختم ہونے والی ذیلی !!{proof} کی جگہ $x:!E \Sequent !E$ رکھ دیجیے، اور
+  مرکزی شاخ کے ہر سیکوئنٹ کے کانٹیکسٹ میں $x:!D \lif !E, \Gamma_1$ کی جگہ $x:!E$۔ یعنی
+  \[
+  \bottomAlignProof
+  \Axiom$x:!D \lif !E, \Gamma_1 \fCenter !E$
+  \RightLabel{$\delta_2$}
+  \Deduce$x:!D \lif !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \quad\text{ کو بدل کر }\quad
+  \bottomAlignProof
+  \Axiom$x:!E \fCenter !E$
+  \RightLabel{$\delta_2'$}
+  \Deduce$x:!E, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  بنا دیجیے۔ $\delta_1$ اور $\delta_2'$ پر انڈکشن کا مفروضہ لاگو ہوتا ہے، کیونکہ $\delta$ کے قدموں کی تعداد $\delta_1$
+  اور~$\delta_2$ کے قدموں کا مجموعہ ہے، اور اوپر سے~$1$، اس \Elim{\lif} والے قدم کے لیے جو مرکزی شاخ کے شروع میں ہے۔ (اگر وہی
+  قدم $\delta$ کا آخری قدم~$R$ بھی ہو، تو $\delta_1$ میں $0$ قدم ہیں۔)
+
+  انڈکشن کے مفروضے سے دو \Log{G2i}-!!{proof}s ہیں: $\Gamma_1 \Sequent !D$ کی $\pi_1$ اور $!E, \Gamma_1' \Sequent !A$ کی $\pi_2$۔ ان پر \LeftR{\lif} لگا کر ہمیں !!{proof}~$\pi$ مل جاتی ہے:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter !D$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter !A$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  اگر $!D$ یا $!A \ident \lfalse$ (یا دونوں)، تو ہم بیچ میں ایک یا دو \RightR{\Weakening} لگا دیتے ہیں، جیسے:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$\Gamma_1' \fCenter !D$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!E, \Gamma_2' \fCenter !A$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+
+\end{enumerate}
+باقی کیس بھی اسی طرح نمٹتے ہیں، اور انہیں آپ خود کر کے دیکھیے۔
+\end{proof}
+
+\begin{cor}
+کسی نارمل \Log{N1i}- یا \Log{N2i}-!![obl]{proof} میں جو بھی !!{formula} آتا ہے، وہ آخری !![obl]{formula} کا یا
+آخری سیکوئنٹ کا ذیلی !!{formula} ہے۔
+\end{cor}
+
+\begin{proof}
+  \olref{prop:normal-N2i-to-G2i} سے، ہر نارمل \Log{N2i}-!![obl]{proof} کا ترجمہ \Log{G2i}-!![obl]{proof} میں کیا جا
+  سکتا ہے۔ اس کا ثبوت دیکھنے سے پتا چلتا ہے کہ \Log{N2i}-!![obl]{proof} میں آنے والا ہر !!{formula}
+  \Log{G2i}-!![obl]{proof} میں بھی آتا ہے۔ \Log{G2i} میں \Cut{} اصول ہے ہی نہیں، اس لیے اس میں ذیلی !![obl]{formula}s والی خاصیت
+  ہے۔
+\end{proof}
+
+\end{document}

@@ -1,0 +1,87 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: Structures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{syn}{str}
+
+\olsection{فرسٹ آرڈر زبانوں کے سٹرکچر}
+
+\begin{explain}
+فرسٹ آرڈر زبانیں اپنے آپ میں \emph{مطلب سے خالی} (uninterpreted) ہوتی ہیں: !![obl]{constant}s، !![obl]{function}s اور !![obl]{predicate}s کے ساتھ کوئی خاص مطلب جڑا نہیں ہوتا۔ مطلب تب ملتا ہے جب ہم ایک \emph{!!{structure}} بتاتے ہیں۔
+!!{structure} \emph{ڈومین} بتاتا ہے، یعنی وہ چیزیں جن کی طرف !!{constant}s اشارہ کرتے ہیں، جن پر !!{function}s کام
+کرتے ہیں، اور جن پر کوانٹیفائر چلتے ہیں۔ اس کے علاوہ وہ یہ بھی بتاتا ہے کہ کون سا !!{constant} کس چیز کی طرف اشارہ کرتا
+ہے، !!{function} کس چیز کو کس چیز پر لے جاتا ہے، اور !!{predicate}s کن چیزوں پر لاگو ہوتے ہیں۔ لاجک میں
+\emph{سیمینٹکس} کی ساری باتیں !![obl]{structure}s پر ہی کھڑی ہیں، جیسے لاجیکل نتیجہ، ویلیڈ ہونا، اور پورا اتر سکنا۔
+کتابوں اور مضامین میں ان کے الگ الگ نام ملتے ہیں: کہیں ``سٹرکچر''، کہیں ``انٹرپریٹیشن''، کہیں ``ماڈل''۔
+\end{explain}
+
+\begin{defn}[سٹرکچر]
+فرسٹ آرڈر لاجک کی کسی زبان $\Lang{L}$ کا \emph{!!{structure}}~$\Struct M$ ان چیزوں سے بنتا ہے:
+\begin{enumerate}
+\item \emph{ڈومین:} ایک سیٹ $\Domain M$، جو خالی نہ ہو
+\item \emph{!![obl]{constant}s کا مطلب} (interpretation): زبان $\Lang{L}$ کے ہر !![obl]{constant}~$c$ کے لیے
+  ایک !!{element} $\Assign{c}{M} \in \Domain M$
+\item \emph{!![obl]{predicate}s کا مطلب:} زبان $\Lang{L}$ کے ہر $n$ جگہوں والے !![obl]{predicate}~$R$ کے لیے
+  ($\eq$ کو چھوڑ کر) $n$ جگہوں والا ایک ریلیشن $\Assign{R}{M} \subseteq \Domain{M}^n$
+\item \emph{!![obl]{function}s کا مطلب:} زبان $\Lang{L}$ کے ہر $n$ جگہوں والے !![obl]{function}~$f$ کے لیے
+  $n$ جگہوں والا ایک فنکشن $\Assign{f}{M}
+  \colon \Domain{M}^n \to \Domain{M}$
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+علمِ حساب کی زبان کا !!{structure}~$\Struct M$ ان چیزوں سے بنتا ہے: ایک سیٹ؛ $\Domain M$ کا ایک ممبر $\Assign{\Obj
+0}{M}$، جو !!{constant}~$\Obj 0$ کا مطلب ہے؛ ایک جگہ والا فنکشن $\Assign{\Obj \prime}{M} \colon \Domain{M} \to
+\Domain M$؛ دو جگہوں والے دو فنکشن $\Assign{\Obj +}{M}$ اور $\Assign{\Obj \times}{M}$، دونوں $\Domain M^2 \to
+\Domain M$؛ اور دو جگہوں والا ایک ریلیشن $\Assign{\Obj <}{M} \subseteq \Domain{M}^2$۔
+
+ایسے سٹرکچر کی جو مثال سب سے پہلے ذہن میں آتی ہے، وہ یہ ہے:
+\begin{enumerate}
+\item $\Domain N = \Nat$
+\item $\Assign{\Obj 0}{N} = 0$
+\item $\Assign{\Obj \prime}{N}(n) = n + 1$، ہر $n \in \Nat$ کے لیے
+\item $\Assign{\Obj +}{N}(n, m) = n + m$، سبھی $n, m \in \Nat$ کے لیے
+\item $\Assign{\Obj \times}{N}(n, m) = n\cdot m$، سبھی $n, m \in \Nat$ کے لیے
+\item $\Assign{\Obj <}{N} = \Setabs{\tuple{n, m}}{n \in \Nat, m \in
+  \Nat, n < m}$
+\end{enumerate}
+زبان $\Lang L_A$ کا اس طرح طے شدہ سٹرکچر~$\Struct N$ \emph{علمِ حساب کا سٹینڈرڈ ماڈل} (standard model) کہلاتا ہے،
+کیونکہ یہ~$\Lang L_A$ کے لاجک سے باہر کے سمبلوں کو ٹھیک وہی مطلب دیتا ہے جس کی آپ امید کریں گے۔
+
+لیکن~$\Lang L_A$ کے اور بھی بہت سے !!{structure}s ہو سکتے ہیں۔ مثلاً، ہم ڈومین کے طور پر~$\Nat$ کی جگہ صحیح عددوں کا
+سیٹ~$\Int$ لے سکتے ہیں، اور $\Obj 0$، $\Obj \prime$، $\Obj +$، $\Obj \times$، $\Obj <$ کے مطلب اسی حساب سے طے کر
+سکتے ہیں۔ لیکن ہم~$\Lang L_A$ کے ایسے سٹرکچر بھی بنا سکتے ہیں جن کا نمبروں سے دور دور تک کوئی واسطہ نہ ہو۔
+\end{ex}
+
+\begin{ex}
+سیٹ تھیوری کی زبان~$\Lang L_Z$ کے سٹرکچر~$\Struct M$ کے لیے بس ایک سیٹ اور دو جگہوں والا ایک ریلیشن چاہیے۔ تو
+تکنیکی طور پر دیکھیں، تو سارے انسانوں کا سیٹ، اور ساتھ میں ریلیشن ``$x$ عمر میں $y$ سے بڑا ہے''، یہ بھی زبان $\Lang
+L_Z$ کا !!{structure} ہو سکتا ہے۔ اور $\Nat$ کے ساتھ $n, m \in \Nat$ کے لیے ریلیشن $n \ge m$ لیں، تو وہ بھی۔
+
+زبان $\Lang L_Z$ کا ایک خاص طور پر دلچسپ !!{structure} وہ ہے جس میں ڈومین کے !!{element}s سچ مچ سیٹ ہیں، اور $\Obj
+\in$ کا مطلب بھی سچ مچ یہی ریلیشن ہے: ``$x$ سیٹ~$y$ کا !!{element} ہے''۔ یہ \emph{اندر تک فائنائٹ سیٹوں} (hereditarily
+finite sets) کا !!{structure}~$\Struct{{HF}}$ ہے:
+\begin{enumerate}
+\item $\Domain{{{HF}}} = \emptyset \cup \Pow{\emptyset} \cup
+  \Pow{\Pow{\emptyset}} \cup \Pow{\Pow{\Pow{\emptyset}}} \cup \dots$؛
+\item $\Assign{\Obj \in}{{{HF}}} = \Setabs{\tuple{x, y}}{x, y \in
+  \Domain{{{HF}}}, x \in y}$۔
+\end{enumerate}
+\end{ex}
+
+\begin{digress}
+ہم کسے !!{structure} مانیں گے، اس پر ہم جو شرطیں رکھتے ہیں، ان کا اثر ہماری لاجک پر پڑتا ہے۔ مثلاً، ہم نے طے
+کیا کہ ڈومین خالی نہیں ہو سکتا۔ کوانٹیفائر والے جملوں کے پورا اترنے (یا سچ ہونے) کا مطلب وہی رکھیں جو عام طور پر رکھا
+جاتا ہے، تو اس شرط سے یہ یقینی ہو جاتا ہے کہ $\lexists[x][(!A(x) \lor \lnot !A(x))]$ ویلیڈ ہے، یعنی لاجک کے حساب
+سے ہی سچ۔ اور یہ شرط کہ ہر !!{constant} ڈومین کی کسی چیز کا نام ہو، یہ یقینی بناتی ہے کہ ``کوئی'' تک پہنچنے کا اصول
+(existential generalization) نتیجہ نکالنے کا بھروسہ مند طریقہ ہے: $!A(a)$، اس لیے $\lexists[x][!A(x)]$۔ اگر ہم ناموں کو
+یہ اجازت دے دیں کہ وہ ڈومین سے باہر کی کسی چیز کے نام ہوں، یا کسی بھی چیز کے نام نہ ہوں، تو ہم \emph{فری لاجک} (free
+logic) کی راہ پر چل پڑیں گے۔ اس میں ``کوئی'' تک پہنچنے کے لیے ایک بنیاد اور چاہیے ہوتی ہے: $!A(a)$ اور
+$\lexists[x][\eq[x][a]]$، اس لیے $\lexists[x][!A(x)]$۔
+\end{digress}
+
+\end{document}

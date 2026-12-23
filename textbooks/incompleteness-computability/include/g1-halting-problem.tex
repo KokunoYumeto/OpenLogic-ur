@@ -1,0 +1,101 @@
+% Part: incompleteness
+% Chapter: computability-incompleteness
+% Section: g1-halting-problem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{inc}{cpi}{hal}
+\olsection{رکنے کے مسئلے سے انکمپلیٹنس تک}
+
+\begin{thm}\ollabel{thm:undecidable}
+اگر $\Th{T}$ ایسی $\omega$-تضاد سے پاک تھیوری ہے جو سارے پریمیٹیو ریکرسیو ریلیشنوں کو ظاہر کرتی ہے، تو $\Th{T}$~اَن ڈیسائیڈیبل ہے۔
+\end{thm}
+
+\begin{proof}
+  $\Th{T}$ سارے پریمیٹیو ریکرسیو فنکشنوں کو ظاہر کرتی ہے، اس لیے خاص طور پر کلینی کے پریڈیکیٹ $T$ کو بھی ظاہر کرتی ہے۔ یعنی ایک ایسا
+  !!{formula}~$!T(e, x, s)$ ہے کہ:
+  \begin{enumerate}
+    \item\ollabel{case:def} اگر $\cfind{e}(n) \fdefined$، تو ایسا کوئی~$k \in \Nat$ ہے کہ $\Th{T} \Proves !T(\num{e}, \num{n},
+    \num{k})$، اور
+    \item\ollabel{case:undef} اگر $\cfind{e}(n) \fundefined$، تو ہر $k \in \Nat$ کے لیے $\Th{T} \Proves \lnot !T(\num{e},
+    \num{n}, \num{k})$۔
+  \end{enumerate}
+  ہم دکھائیں گے کہ اگر تھیوری $\Th{T}$ میں $\omega$-تضاد نہ ہو اور وہ سارے پریمیٹیو ریکرسیو ریلیشنوں کو ظاہر کرے، تو (اس کے ڈیسائیڈیبل ہونے پر) ہم سیٹ $K =
+  \Setabs{e}{\cfind{e}(e) \fdefined}$ کا فیصلہ کر پاتے، یعنی ``خود پر رکنے کے مسئلے'' کا۔
+
+  $\Th{T}$ تھیوری ہے، اس لیے اس کا ہر لاجیکل نتیجہ اسی میں ہے۔ خاص طور پر، اگر $\Th{T} \Proves !T(\num{e}, \num{e}, \num{k})$، تو
+  $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$ بھی۔ اسے~\olref{case:def} کے ساتھ رکھیں، تو مطلب یہ ہے کہ اگر $\cfind{e}(e)
+  \fdefined$، تو $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$۔ دوسری طرف، $\Th{T}$ میں $\omega$-تضاد نہیں ہے، اس لیے یہ دونوں
+  باتیں ایک ساتھ نہیں ہو سکتیں: ہر $k \in \Nat$ کے لیے $\Th{T} \Proves \lnot !T(\num{e}, \num{e}, \num{k})$، اور ساتھ میں $\Th{T}
+  \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$۔ تو \olref{case:undef} سے، اگر $\cfind{e}(e) \fundefined$، تو $\Th{T} \Proves/
+  \lexists[z][!T(\num{e}, \num{n}, z)]$۔ دونوں کو ملا کر: $\cfind{e}(e) \fdefined$ تبھی اور صرف تبھی جب $\Th{T} \Proves
+  \lexists[z][!T(\num{e}, \num{n}, z)]$۔
+
+  اگر $\Th{T}$ ڈیسائیڈیبل ہوتی، تو $\cfind{e}(e)$ کی ویلیو ہے یا نہیں، یعنی $e \in K$ ہے یا نہیں، اس کا جواب ہم یہ فیصلہ کر کے دے دیتے کہ
+  $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$ ہے یا نہیں۔ لیکن $K$ اَن ڈیسائیڈیبل ہے (\olref[cmp][thy][ncp]{thm:K})۔
+\end{proof}
+
+\begin{thm}
+  \ollabel{thm:complete-decidable}
+  اگر\/ $\Th{T}$ ایسی !!{c.e.} تھیوری ہے جو !!{complete} اور تضاد سے پاک بھی ہے، تو $\Th{T}$ ڈیسائیڈیبل ہے۔
+\end{thm}
+
+\begin{proof}
+  پہلے سیدھی سادی زبان میں۔ !!{c.e.} تھیوری کی ساری تھیورموں کی لسٹ ہم حساب لگا کر بنا سکتے ہیں۔ کوئی $!A$ دیا ہو، تو $\Th{T} \Proves !A$ ہے یا
+  نہیں، اس کا فیصلہ کرنے کے لیے ساری تھیورموں کی اس لسٹ میں ڈھونڈتے جائیے، جب تک یا تو $!A$ نہ مل جائے یا~$\lnot !A$۔ $\Th{T}$ !!{complete} ہے،
+  اس لیے کبھی نہ کبھی ایسا ہوگا ہی۔ لسٹ میں $!A$ نظر آ جائے، تو ہم جان گئے کہ $\Th{T} \Proves !A$۔ تھیوری تضاد سے پاک ہے، اس لیے $!A$ اور $\lnot !A$ میں
+  سے کوئی ایک ہی تھیورم ہے۔ تو لسٹ میں $\lnot !A$ نظر آ جائے، تو ہم جان گئے کہ $\Th{T} \Proves/ !A$۔
+
+  اب زیادہ فارمل انداز سے۔ $\Th{T}$ کمپلیٹ ہے، تضاد سے پاک ہے، اور ایک کمپیوٹیبل فنکشن~$f$ اس کی لسٹ بناتا ہے۔ اس لیے $\Th{T}$ کی تھیورموں کے گوڈل
+  نمبروں کے سیٹ کا کمپلیمنٹ یہ ہے:
+  \[\Complement{\Gn{\Th{T}}} = \Setabs{n}{\lexists[k][(\lnot
+  \fn{Sent}(n) \lor (\Gn{\lnot} \concat f(k)) = n)]},\] ($\Gn{!A} \in \Nat \setminus \Gn{\Th{T}}$ تبھی اور صرف تبھی جب $!A$ یا تو جملہ ہی نہ ہو، یا اس کی نفی~$\Th{T}$ کی تھیورم ہو۔)
+  \olref[cmp][thy][eqc]{thm:exists-char} سے $\Complement{\Gn{\Th{T}}}$ !!{c.e.} ہے، اور اس لیے \olref[cmp][thy][cmp]{thm:ce-comp}
+  سے $\Th{T}$ ڈیسائیڈیبل ہے۔
+\end{proof}
+
+\begin{cor}
+  اگر\/ $\Th{T}$ ایسی تھیوری ہے جو $\omega$-تضاد سے پاک اور !!{c.e.} ہے، اور سارے پریمیٹیو ریکرسیو ریلیشنوں کو ظاہر کرتی ہے، تو وہ انکمپلیٹ ہے۔
+\end{cor}
+
+\begin{proof}
+  مان لیجیے $\Th{T}$ کمپلیٹ ہے۔ $\omega$-تضاد سے پاک تھیوریاں تضاد سے پاک ہوتی ہیں، اس لیے $\Th{T}$ تضاد سے پاک ہے، اور
+  \olref{thm:complete-decidable} سے ڈیسائیڈیبل ہے۔ یہ \olref{thm:undecidable} سے ٹکراتا ہے۔
+\end{proof}
+
+گوڈل کی پہلی انکمپلیٹنس تھیورم کا یہ ثبوت ایسے کسی جملے کی مثال نہیں دیتا جس کا فیصلہ نہ ہو سکے۔ فکسڈ پوائنٹ لیما والا ثبوت
+دیتا ہے (دیکھیے \olref[inc][inp][1in]{sec})۔
+
+\begin{thm}\ollabel{thm:g1} مان لیجیے $\Th{T}$ ایسی $\omega$-تضاد سے پاک !!{c.e.} تھیوری ہے جو سارے پریمیٹیو ریکرسیو ریلیشنوں کو ظاہر کرتی ہے۔
+  تب ایک ایسا !!{sentence}~$G$ ہے کہ $\Th{T} \Proves/ G$ اور $\Th{T} \Proves/ \lnot G$۔ اور\/~$\Th{T}$ کی کمپیوٹیبل لسٹ سے
+  $G$~کو صاف صاف بتایا بھی جا سکتا ہے۔
+\end{thm}
+
+\begin{proof}
+  مان لیجیے $f$ تھیوری~$\Th{T}$ کی کمپیوٹیبل لسٹ ہے۔ وہ فنکشن~$g(e)$ دیکھیے جو~$f$ کی مدد سے $\lnot\lexists[z][!T(\num{e}, \num{e}, z)]$ کی
+  ڈیریویشن کی تلاش کرتا ہے: تلاش کامیاب ہو تو $0$ لوٹاتا ہے، اور نہ ہو تو اس کی کوئی ویلیو نہیں ہوتی۔ مان لیجیے $k$ فنکشن~$g$ کا انڈیکس ہے، یعنی
+  $g = \cfind{k}$۔ تب $g$ کی تعریف سے $g(e) \fdefined$ تبھی اور صرف تبھی جب $\Th{T} \Proves \lnot\lexists[z][!T(\num{e}, \num{e},
+  z)]$۔ اس لیے $T(k, e, m)$ والا کوئی $m$ تبھی اور صرف تبھی ہوتا ہے جب $\Th{T} \Proves \lnot\lexists[z][!T(\num{e}, \num{e}, z)]$۔ اب $e
+  = k$ لیں، تو ہمیں ملتا ہے: $T(k, k, m)$ والا کوئی $m$ تبھی اور صرف تبھی ہوتا ہے جب $\Th{T} \Proves \lnot\lexists[z][!T(\num{k}, \num{k},
+  z)]$۔
+
+  مان لیجیے $g(k) \fdefined$، یعنی $\cfind{k}(k) \fdefined$، یعنی کسی $m$ کے لیے $T(k, k, m)$ صحیح ہے۔ تب اوپر کی بات سے $\Th{T} \Proves
+  \lnot\lexists[z][!T(\num{k}, \num{k}, z)]$۔ دوسری طرف، $\Th{T}$ پریڈیکیٹ~$T$ کو ظاہر کرتی ہے، اس لیے $\Th{T} \Proves !T(\num{k},
+  \num{k}, \num{m})$، اور اس لیے $\Th{T} \Proves \lexists[z][!T(\num{k}, \num{k}, z)]$ بھی۔ یہ اس سے ٹکراتا ہے کہ~$\Th{T}$ تضاد سے پاک ہے۔ تو
+  نتیجہ یہ کہ $g(k) \fundefined$، یعنی $\Th{T} \Proves/ \lnot\lexists[z][!T(\num{k}, \num{k}, z)]$۔
+
+  $g(k) \fundefined$ ہے، اس لیے $T(k, k, m)$ کسی بھی~$m$ کے لیے صحیح نہیں ہے۔ $\Th{T}$ پریڈیکیٹ~$T$ کو ظاہر کرتی ہے، اس لیے ہر~$m$ کے لیے $\Th{T}
+  \Proves \lnot !T(\num{k}, \num{k}, \num{m})$۔ $\Th{T}$ میں $\omega$-تضاد نہیں ہے، اس لیے $\Th{T} \Proves/
+  \lexists[z][!T(\num{k}, \num{k}, z)]$۔
+
+  ہم نے دکھا دیا کہ جملہ $G$ ہم $\lnot\lexists[z][!T(\num{k}, \num{k}, z)]$ کو مان سکتے ہیں۔ اگر ہمارے پاس~$g$ کی صاف صاف تفصیل ہے، تو~$g$ کا
+  انڈیکس~$k$ ہم پتا کر سکتے ہیں۔ ساتھ میں~$T$ کی صاف صاف تفصیل ہو، اور اس بات کا ایسا ثبوت بھی جو طریقہ بتا دے کہ~$\Th{T}$ میں~$T$ کو !![obl]{formula}~$!T$ سے ظاہر کیا جا سکتا ہے، تو~$\Th{T}$ کی کمپیوٹیبل لسٹ سے $G$ کو طے شدہ طریقے سے ڈھونڈا جا سکتا ہے۔
+\end{proof}
+
+یاد کیجیے کہ $\lexists[z][!T(\num{e}, \num{k}, z)]$ ``کہتا ہے'' کہ $\cfind{e}(k)\fdefined$۔ اس لیے $\lexists[z][!T(\num{k},
+\num{k}, z)]$ ``کہتا ہے'' کہ $g(k) = \cfind{k}(k)\fdefined$، یعنی $g$ خود پر رکتا ہے۔ تو دوسرے لفظوں میں، $g$ تھیوری~$\Th{T}$ میں اس
+فارمولے کی ڈیریویشن کی تلاش کرتا ہے جو کہتا ہے ``$g$ خود پر نہیں رکتا''؛ ایسی ڈیریویشن ہو تو وہ رک جاتا ہے، اور نہ ہو تو نہیں رکتا۔ 
+
+\end{document}

@@ -1,0 +1,91 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: reduction-alt
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sfr}{siz}{red-alt}
+
+\olsection{ریڈکشن: ایک سوال کو دوسرے میں بدلنا}
+
+\begin{editorial}
+  اس حصے میں اَن کاؤنٹیبل ہونا ریڈکشن سے ثابت کیا گیا ہے، اور نتیجے وہی ہیں جو \olref[nen-alt]{sec} میں تھے۔ اس کی ایک اور، تھوڑی زیادہ کھلی ہوئی صورت \olref[red]{sec} میں ہے، جو \olref[nen]{sec} کے نتیجوں سے میل کھاتی ہے۔
+\end{editorial}
+
+ہم نے ترچھی لائن والی دلیل سے ثابت کیا تھا کہ $\Bin^\omega$ !!{nonenumerable} ہے۔ ویسی ہی ترچھی لائن والی دلیل سے
+ہم نے یہ بھی دکھایا کہ $\Pow{\Nat}$ !!{nonenumerable} ہے۔ لیکن $\Pow{\Nat}$ کا !!{nonenumerable} ہونا ہم ایک اور
+راستے سے بھی ثابت کر سکتے ہیں: دکھائیے کہ \emph{اگر $\Pow{\Nat}$ !!{enumerable} ہے، تو $\Bin^\omega$ بھی
+!!{enumerable} ہے}۔ ہمیں پتا ہے کہ $\Bin^\omega$ !!{nonenumerable} ہے، اس لیے $\Pow{\Nat}$ بھی ویسا ہی ہوگا۔
+
+اسے ایک سوال کو دوسرے سوال میں \emph{بدلنا} (reduction) کہتے ہیں۔ یہاں ہم $\Bin^\omega$ کی لسٹ بنانے کے سوال کو
+$\Pow{\Nat}$ کی لسٹ بنانے کے سوال میں بدل رہے ہیں۔ اگر دوسرا سوال حل ہو جائے، یعنی $\Pow{\Nat}$ کی لسٹ مل جائے،
+تو پہلا بھی حل ہو جائے گا، یعنی $\Bin^\omega$ کی لسٹ بھی مل جائے گی۔
+
+سیٹ~$B$ کی لسٹ بنانے کے سوال کو سیٹ~$A$ کی لسٹ بنانے کے سوال میں بدلنے کے لیے ہم ایسا طریقہ دیتے ہیں جس سے~$A$ کی
+لسٹ~$B$ کی لسٹ میں بدل جائے۔ اس کا سب سے آسان راستہ ایک !!{surjection} $f\colon A \to B$ کی تعریف دینا ہے۔ اگر
+$x_1$، $x_2$، \dots{} سیٹ~$A$ کی لسٹ ہے، تو $f(x_1)$، $f(x_2)$، \dots{} سیٹ~$B$ کی لسٹ ہوگی۔ ہمارے کیس میں
+ہمیں ایک !!{surjection} $f\colon \Pow{\Nat} \to \Bin^\omega$ چاہیے۔
+
+\begin{prob}
+دکھائیے کہ اگر کوئی !!{injective} فنکشن $g\colon B \to A$ ہے اور $B$~!!{nonenumerable} ہے، تو~$A$ بھی ہے۔ اس کے لیے
+دکھائیے کہ~$g$ کی مدد سے~$A$ کی لسٹ کو~$B$ کی لسٹ میں کیسے بدلا جا سکتا ہے۔
+\end{prob}
+
+\begin{proof}[{\olref[nen-alt]{thm:nonenum-pownat}} کا ثبوت، ریڈکشن سے]
+ریڈکشن کے لیے مان لیجیے کہ $\Pow{\Nat}$ !!{enumerable} ہے، اور اس لیے اس کی کوئی لسٹ $N_{1}$، $N_{2}$، $N_{3}$،
+\dots\ ہے۔
+
+فنکشن $f \colon \Pow{\Nat} \to \Bin^\omega$ کی تعریف ایسے دیجیے: $f(N)$ وہ سٹرنگ $s_{k}$ ہے جس میں $s_{k}(n)
+= 1$ تبھی اور صرف تبھی ہو جب $n \in N$، ورنہ $s_k(n) = 0$ ہو۔
+
+صاف ہے کہ اس سے فنکشن بنتا ہے، کیونکہ جب بھی $N \subseteq \Nat$ ہو، کوئی بھی $n \in \Nat$ یا تو $N$ کا !!{element}
+ہے یا نہیں ہے۔ مثلاً، جفت نیچرل نمبروں کا سیٹ $2\Nat = \Setabs{2n}{n \in \Nat} = \{0,2, 4, 6, \dots\}$ سٹرنگ
+$1010101\dots$ پر جاتا ہے؛ $\emptyset$ جاتا ہے $0000\dots$ پر؛ اور $\Nat$ جاتا ہے $1111\dots$ پر۔
+
+یہ !!{surjective} بھی ہے: $0$ اور $1$ کی ہر سٹرنگ نیچرل نمبروں کے کسی نہ کسی سیٹ سے میل کھاتی ہے، یعنی اس سیٹ سے
+جس کے ممبر ٹھیک وہ نیچرل نمبر ہیں جن کی جگہ پر سٹرنگ میں~$1$ ہے۔ ٹھیک ٹھیک کہیں، تو اگر $s \in \Bin^\omega$ ہے،
+تو $N \subseteq \Nat$ کی تعریف ایسے دیجیے:
+\[
+N = \Setabs{n \in \Nat}{s(n) = 1}
+\]
+تب $f(N) = s$ ہے؛~$f$ کی تعریف دیکھ کر اس کی جانچ کی جا سکتی ہے۔
+
+اب یہ لسٹ دیکھیے:
+\[
+f(N_1), f(N_2), f(N_3), \dots
+\]
+$f$ !!{surjective} ہے، اس لیے $\Bin^\omega$ کا ہر ممبر کسی نہ کسی انپٹ پر~$f$ کی ویلیو ہوگا، اور اس لیے اس لسٹ
+میں آئے گا۔ تو اس لسٹ میں پورا~$\Bin^\omega$ لازماً آ جاتا ہے۔
+
+یعنی اگر $\Pow{\Nat}$ !!{enumerable} ہوتا، تو $\Bin^\omega$ بھی !!{enumerable} ہوتا۔ لیکن $\Bin^\omega$ تو
+!!{nonenumerable} ہے (\olref[nen-alt]{thm:nonenum-bin-omega})۔ اس لیے $\Pow{\Nat}$ !!{nonenumerable} ہے۔
+\end{proof}
+
+
+\begin{prob}\label{sfr:siz:red:prob:nat-nat}
+  ریڈکشن والی دلیل سے دکھائیے کہ سارے فنکشنوں $f\colon \Nat \to \Nat$ کا سیٹ~$X$ !!{nonenumerable} ہے۔ (اشارہ: $X$
+  سے~$\Bin^\omega$ پر ایک آن ٹو فنکشن دیجیے۔)
+\end{prob}
+
+\begin{prob}
+ریڈکشن والی دلیل سے دکھائیے کہ نیچرل نمبروں کے جوڑوں کے سارے \emph{سیٹوں کا} سیٹ، یعنی $\Pow{\Nat \times \Nat}$،
+!!{nonenumerable} ہے۔
+\end{prob}
+
+\begin{prob}
+ریڈکشن والی دلیل سے دکھائیے کہ $\Nat^\omega$، یعنی نیچرل نمبروں کے لامتناہی سیکوئنسوں کا سیٹ، !!{nonenumerable} ہے۔
+\end{prob}
+
+
+\begin{prob}
+مان لیجیے $S$ ان سارے !![obl]{surjection}s کا سیٹ ہے جو $\Nat$ سے سیٹ $\{0,1\}$ پر جاتے ہیں، یعنی $S$ میں
+سارے !!{surjection}s~$f \colon \Nat \to \Bin$ ہیں۔ دکھائیے کہ $S$ !!{nonenumerable} ہے۔
+\end{prob}
+
+\begin{prob}
+دکھائیے کہ سارے ریئل نمبروں کا سیٹ~$\Real$ !!{nonenumerable} ہے۔
+\end{prob}
+
+\end{document}

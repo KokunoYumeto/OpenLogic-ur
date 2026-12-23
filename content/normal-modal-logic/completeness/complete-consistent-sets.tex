@@ -1,0 +1,115 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: complete-consistent-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{com}{ccs}
+
+\olsection{کمپلیٹ $\Sigma$-تضاد سے پاک سیٹ}
+
+مان لیجیے $\Sigma$ موڈل !![obl]{formula}s کا ایک سیٹ ہے۔ انہیں آپ کسی نارمل موڈل لاجک کے ایکسیوم سمجھیے، یا وہ
+باتیں جن سے وہ لاجک طے ہوتی ہے۔ سیٹ $\Gamma$ تبھی اور صرف تبھی $\Sigma$-تضاد سے پاک ہے جب
+$\Gamma \Proves/[\Sigma] \lfalse$ ہو، یعنی جب $\Sigma$ سے~$!A_1 \lif (!A_2 \lif \cdots (!A_n \lif
+\lfalse)\dots)$ کی کوئی !!{derivation} نہ ہو، جہاں ہر $!A_i \in \Gamma$ ہے۔ ہم ایک ``کینونیکل'' ماڈل بنائیں گے، جس کی ہر
+دنیا ایک خاص طرح کا $\Sigma$-تضاد سے پاک سیٹ ہوگی: ایسا سیٹ جو صرف $\Sigma$-تضاد سے پاک ہی نہیں، میکسیمل (maximal)
+بھی ہے، اس معنی میں کہ وہ ہر موڈل !![obl]{formula} کی سچ جھوٹ کی ویلیو طے کر دیتا ہے۔ ہر $!A$ کے لیے یا تو
+$!A \in \Gamma$، یا $\lnot !A \in \Gamma$:
+
+\begin{defn}
+  سیٹ $\Gamma$ تبھی اور صرف تبھی \emph{کمپلیٹ $\Sigma$-تضاد سے پاک} ہے جب وہ $\Sigma$-تضاد سے پاک ہو، اور ہر~$!A$ کے
+  لیے یا تو $!A \in \Gamma$ ہو، یا $\lnot !A \in \Gamma$۔
+\end{defn}
+
+کمپلیٹ $\Sigma$-تضاد سے پاک سیٹوں $\Gamma$ کی کئی خاصیتیں ہمارے کام آتی ہیں۔ ایک تو یہ کہ وہ ڈیڈکشن کے تحت بند ہوتے ہیں،
+یعنی اگر $\Gamma \Proves[\Sigma] !A$، تو $!A \in \Gamma$۔ خاص طور پر اس کا مطلب یہ ہے کہ ہر
+!![obl]{formula}~$!A \in \Sigma$ کا ہر نمونہ بھی~$\Gamma$ میں ہے۔ اس کے علاوہ، کیا کیا $\Gamma$ میں ہے، یہ ٹھیک انہی
+شرطوں پر چلتا ہے جن پر پروپوزیشنل آپریٹروں والے فارمولے سچ ہوتے ہیں۔ جب ہم ``کینونیکل ماڈل'' کی تعریف دیں گے، تب یہ
+بات بہت کام آئے گی۔
+
+\begin{prop}\ollabel{prop:ccs-properties}
+  مان لیجیے $\Gamma$ کمپلیٹ $\Sigma$-تضاد سے پاک ہے۔ تب:
+  \begin{enumerate}
+  \item \ollabel{prop:ccs-closed}
+    $\Gamma$ سسٹم~$\Sigma$ میں ڈیڈکشن کے تحت بند ہے۔
+  \item \ollabel{prop:ccs-sigma}
+    $\Sigma \subseteq \Gamma$۔
+  \tagitem{prvFalse}{\ollabel{prop:ccs-lfalse}
+    $\lfalse \notin \Gamma$}{}
+  \tagitem{prvTrue}{\ollabel{prop:ccs-ltrue}
+    $\ltrue \in \Gamma$}{}
+  \item \ollabel{prop:ccs-lnot}
+    $\lnot!A \in \Gamma$ تبھی اور صرف تبھی جب $!A \notin
+    \Gamma$۔
+  \tagitem{prvAnd}{\ollabel{prop:ccs-land}
+    $!A \land !B \in \Gamma$ تبھی اور صرف تبھی جب $!A \in \Gamma$ اور $!B \in \Gamma$، دونوں ہوں}{}
+  \tagitem{prvOr}{\ollabel{prop:ccs-lor}
+    $!A \lor !B \in \Gamma$ تبھی اور صرف تبھی جب $!A \in \Gamma$ یا $!B \in \Gamma$}{}
+  \tagitem{prvIf}{\ollabel{prop:ccs-lif}
+    $!A \lif !B \in \Gamma$ تبھی اور صرف تبھی جب $!A \notin \Gamma$ یا $!B \in \Gamma$}{}
+  \tagitem{prvIff}{\ollabel{prop:ccs-liff}
+    $!A \liff !B \in \Gamma$ تبھی اور صرف تبھی جب یا تو $!A \in \Gamma$ اور $!B \in
+    \Gamma$ ہوں، یا $!A \notin \Gamma$ اور $!B \notin \Gamma$}{}
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item مان لیجیے $\Gamma \Proves[\Sigma] !A$ ہے، لیکن $!A \notin \Gamma$۔ $\Gamma$ کمپلیٹ
+    $\Sigma$-تضاد سے پاک ہے، اس لیے $\lnot!A \in \Gamma$۔ لیکن تب $\Gamma$ تضاد والا ہو جاتا ہے، کیونکہ
+    $!A, \lnot !A \Proves[\Sigma] \lfalse$۔
+
+  \item اگر $!A \in \Sigma$، تو $\Gamma \Proves[\Sigma] !A$، اور $\Gamma$ ڈیڈکشن کے تحت بند ہے، اس لیے
+    $!A \in \Gamma$، یعنی کیس~\olref{prop:ccs-closed} سے۔
+
+  \tagitem{prvFalse}{اگر $\lfalse \in \Gamma$، تو $\Gamma
+    \Proves[\Sigma] \lfalse$، اور تب $\Gamma$ ایک $\Sigma$-تضاد سے پاک سیٹ نہیں رہتا۔}{}
+
+  \tagitem{prvTrue}{$\Gamma \Proves[\Sigma] \ltrue$ ہے، اور $\Gamma$ ڈیڈکشن کے تحت بند ہے، اس لیے $\ltrue \in
+    \Gamma$، یعنی کیس~\olref{prop:ccs-closed} سے۔}{}
+
+\item اگر $\lnot!A \in \Gamma$، تو تضاد سے پاک ہونے کی وجہ سے $!A \notin \Gamma$؛ اور اگر $!A \notin \Gamma$، تو
+    $\lnot !A \in \Gamma$، کیونکہ $\Gamma$ کمپلیٹ $\Sigma$-تضاد سے پاک ہے۔
+
+  \tagitem{prvAnd}{\iftag{probAnd}{یہ سوال آپ کے لیے ہے۔}{مان لیجیے $!A \land !B \in
+      \Gamma$۔ $(!A \land !B) \lif !A$ ٹاٹولوجی کا نمونہ ہے، اور $\Gamma$ ڈیڈکشن کے تحت بند ہے، اس لیے
+      $!A \in \Gamma$، یعنی کیس~\olref{prop:ccs-closed} سے۔ اسی طرح $!B \in \Gamma$ بھی ملتا ہے۔ دوسری
+      طرف، مان لیجیے $!A \in \Gamma$ اور $!B \in \Gamma$، دونوں ہیں۔ تب ڈیڈکشن کے تحت بند ہونے سے
+      $(!A \land !B) \in \Gamma$، کیونکہ $!A \lif (!B \lif (!A \land !B))$ ٹاٹولوجی کا نمونہ ہے۔}}{}
+
+  \tagitem{prvOr}{\iftag{probOr}{یہ سوال آپ کے لیے ہے۔}{مان لیجیے $!A \lor !B \in
+      \Gamma$ ہے، لیکن $!A \notin \Gamma$ اور $!B \notin \Gamma$۔ $\Gamma$ کمپلیٹ $\Sigma$-تضاد سے پاک ہے،
+      اس لیے $\lnot!A \in \Gamma$ اور $\lnot !B \in \Gamma$۔ تب $\lnot(!A \lor !B) \in \Gamma$، کیونکہ
+      $\lnot !A \lif (\lnot !B \lif \lnot (!A \lor !B))$ ٹاٹولوجی کا نمونہ ہے۔ اس کا مطلب ہوا کہ $\Gamma$ ایک
+      $\Sigma$-تضاد سے پاک سیٹ نہیں ہے، اور یہ تضاد ہے۔}}{}
+
+  \tagitem{prvIf}{\iftag{probIf}{یہ سوال آپ کے لیے ہے۔}{مان لیجیے $!A \lif !B \in
+      \Gamma$ اور $!A \in \Gamma$؛ تب $\Gamma \Proves[\Sigma] !B$، اور ڈیڈکشن کے تحت بند ہونے سے
+      $!B \in \Gamma$۔ اب دوسری سمت: اگر $!A \lif !B \notin \Gamma$، تو $\lnot (!A \lif !B) \in \Gamma$،
+      کیونکہ $\Gamma$ کمپلیٹ $\Sigma$-تضاد سے پاک ہے۔ $\lnot(!A \lif !B) \lif !A$ ٹاٹولوجی کا نمونہ ہے،
+      اس لیے ڈیڈکشن کے تحت بند ہونے سے $!A \in \Gamma$۔ اور $\lnot(!A \lif !B) \lif \lnot !B$ بھی ٹاٹولوجی
+      کا نمونہ ہے، اس لیے $\lnot !B \in \Gamma$۔ تب $!B \notin \Gamma$، کیونکہ $\Gamma$ ایک
+      $\Sigma$-تضاد سے پاک سیٹ ہے۔}}{}
+
+  \tagitem{prvIff}{\iftag{probIff}{یہ سوال آپ کے لیے ہے۔}{مان لیجیے $!A \liff !B \in
+      \Gamma$۔ اگر $!A \in \Gamma$، تو $!B \in \Gamma$، کیونکہ
+      $(!A \liff !B) \lif (!A \lif !B)$ ٹاٹولوجی کا نمونہ ہے۔ اسی طرح، اگر $!B \in \Gamma$، تو
+      $!A \in \Gamma$۔ اس لیے یا تو $!A \in \Gamma$ اور $!B \in \Gamma$، دونوں ہیں، یا نہ $!A \in \Gamma$
+      ہے، نہ $!B \in \Gamma$۔
+
+      اب دوسری سمت: مان لیجیے $!A \lif !B \notin \Gamma$۔ $\Gamma$ کمپلیٹ $\Sigma$-تضاد سے پاک ہے، اس لیے
+      $\lnot (!A \liff !B) \in \Gamma$۔ $\lnot(!A \liff !B) \lif (!A \lif \lnot !B)$ ٹاٹولوجی کا نمونہ ہے،
+      اس لیے اگر $!A \in \Gamma$، تو $\lnot !B \in \Gamma$، اور $\Gamma$ ایک $\Sigma$-تضاد سے پاک سیٹ ہے، اس لیے
+      $!B \notin \Gamma$۔ اسی طرح، اگر $!B \in \Gamma$، تو $!A \notin \Gamma$۔ اس لیے نہ تو یہ ہو سکتا ہے کہ
+      $!A \in \Gamma$ اور $!B \in \Gamma$ دونوں ہوں، نہ یہ کہ $!A \notin \Gamma$ اور $!B \notin \Gamma$ دونوں
+      ہوں۔}}{}
+  \end{enumerate}
+\end{proof}
+
+\begin{probtag}{probAnd,probOr,probIf,probIff}
+  \olref[nml][com][ccs]{prop:ccs-properties} کا ثبوت پورا کیجیے۔
+\end{probtag}
+
+\end{document}

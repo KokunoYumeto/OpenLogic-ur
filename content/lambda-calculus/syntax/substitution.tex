@@ -1,0 +1,157 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{lam}{syn}{sub}
+\olsection{ویری ایبل کی جگہ ٹرم رکھنا}
+
+\begin{explain}
+کھلے ویری ایبل ماحول کے ویری ایبلوں کی طرف اشارہ کرتے ہیں۔ اس لیے کھلے ویری ایبل کی جگہ سچ مچ کوئی خاص ویلیو رکھ دینے کی بات بنتی ہے۔ مثلاً، $\lambd[x][f x]$ میں $f$ کی جگہ ہم کوئی خاص ٹرم رکھنا چاہ سکتے ہیں، جیسے آئیڈینٹیٹی فنکشن
+(identity function) $\lambd[y][y]$۔ تب ہمیں $\lambd[x][(\lambd[y][y]) x]$ ملتا ہے۔ کھلے ویری ایبلوں کی جگہ لیمبڈا
+ٹرم رکھنے کے اسی کام کو ``ویری ایبل کی جگہ ٹرم رکھنا'' (substitution) کہتے ہیں۔
+\end{explain}
+
+\begin{defn}[ویری ایبل کی جگہ ٹرم رکھنا] \ollabel{defn:substitution}
+  کسی ٹرم $M$ میں ویری ایبل $x$ کی \emph{جگہ} ٹرم $N$ \emph{رکھنے} پر جو ٹرم $\Subst{M}{N}{x}$ ملتی ہے، وہ قدم بہ قدم اس طرح بنتی ہے:
+  \begin{enumerate}
+    \item $\Subst{x}{N}{x} = N$۔ \ollabel{defn:substitution-1}
+    \item $\Subst{y}{N}{x}  = y$، اگر $x \neq y$۔ \ollabel{defn:substitution-2}
+    \item $\Subst{PQ}{N}{x}  = (\Subst{P}{N}{x}) (\Subst{Q}{N}{x})$۔
+      \ollabel{def:substitution-3}
+    \item $\Subst{(\lambd[y][P])}{N}{x} = \lambd[y][\Subst{P}{N}{x}]$، اگر $x \neq y$ اور $y \notin \FV{N}$؛ ورنہ یہ بنتا ہی نہیں۔
+      \ollabel{defn:substitution-4}
+  \end{enumerate}
+\end{defn}
+
+\begin{explain}
+\olref{defn:substitution}\olref{defn:substitution-4} میں ہم نے $x \neq y$ کی شرط اس لیے رکھی ہے کہ~$M$ میں جن جگہوں
+پر ویری ایبل~$x$ \emph{بندھا} ہے، وہاں ہم اس کی جگہ~$N$ نہیں رکھنا چاہتے۔ مثلاً، اگر ہم $\Subst{\lambd[x][x]}{y}{x}$
+نکالیں، تو جواب $\lambd[x][y]$ نہیں، بس $\lambd[x][x]$ ہونا چاہیے۔
+
+$\lambd[y][P]$ میں~$x$ کی جگہ $N$ رکھتے وقت ہم یہ شرط بھی رکھتے ہیں کہ $y \notin \FV{N}$۔ مثلاً، $\lambd[y][x]$ میں
+$x$ کی جگہ $y$ نہیں رکھا جا سکتا، یعنی $\Subst{\lambd[y][x]}{y}{x}$ نہیں بن سکتا۔ کیونکہ تب ہمیں $\lambd[y][y]$
+ملتا، اور یہ تو اس فنکشن کی ٹرم ہے جو ایک انپٹ لیتا ہے اور اسے جوں کا توں لوٹا دیتا ہے۔ جبکہ ٹرم $\lambd[y][x]$ اس فنکشن کی ہے جو ہمیشہ ٹرم~$x$ لوٹاتا ہے (یا وہ چیز جس کی طرف $x$ اشارہ کرتا ہو)۔ تو اصل میں ہمیں ایسا فنکشن
+چاہیے جو ایک انپٹ لے، اسے چھوڑ دے، اور ماحول کا ویری ایبل~$y$ لوٹائے۔ اسے ٹھیک سے کرنا ہو، تو پہلے بندھے ویری ایبل~$y$ کا
+``نام بدلنا'' پڑے گا۔
+\end{explain}
+
+\begin{prob}
+  ان میں ویری ایبل کی جگہ ٹرم رکھنے پر کیا ملتا ہے؟
+  \begin{enumerate}
+  \item $\Subst{\lambd[y][x(\lambd[w][vwx])]}{(uv)}{x}$
+  \item $\Subst{\lambd[y][x(\lambd[x][x])]}{(\lambd[y][xy])}{x}$
+  \item $\Subst{y(\lambd[v][xv])}{(\lambd[y][vy])}{x}$
+  \end{enumerate}
+\end{prob}
+
+\begin{thm} \ollabel{thm:notinfv}
+  اگر $x \notin \FV{M}$، تو $\FV{\Subst{M}{N}{x}} = \FV{M}$، بشرطیکہ بائیں طرف والا حصہ بنتا ہو۔
+\end{thm}
+
+\begin{proof}
+  $M$ کی بناوٹ پر انڈکشن سے۔
+  \begin{enumerate}
+  \item $M$ ایک ویری ایبل ہے: یہ آپ خود کیجیے۔
+  \item $M$ کی شکل $(PQ)$ ہے: یہ بھی آپ کے لیے ہے۔
+  \item $M$ کی شکل $\lambd[y][P]$ ہے۔ $\Subst{\lambd[y][P]}{N}{x}$ بنتا ہے، اس لیے وہ
+    $\lambd[y][\Subst{P}{N}{x}]$ ہی ہوگا۔ تب $\Subst{P}{N}{x}$ بھی بنتا ہوگا؛ ساتھ ہی $x \neq y$ اور $x \notin
+    \FV{Q}$۔ اب:
+    \begin{multline*}
+      \FV{\Subst{\lambd[y][P]}{N}{x}} \\
+    \begin{aligned}
+      & = \FV{\lambd[y][\Subst{P}{N}{x}]} &&
+      \text{\olref{defn:substitution-4} سے}\\
+      & = \FV{\Subst{P}{N}{x}} \setminus \{y\} &&
+      \text{\olref[fv]{def:fv}\olref[fv]{def:fv2} سے}\\
+      & = \FV{P} \setminus \{y\} && \text{انڈکشن کے مفروضے سے} \\
+      & = \FV{\lambd[y][P]} && \text{\olref[fv]{def:fv}\olref[fv]{def:fv2} سے}
+    \end{aligned}
+    \end{multline*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][sub]{thm:notinfv} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+\begin{thm} \ollabel{thm:infv}
+  اگر $x \in \FV{M}$، تو $\FV{\Subst{M}{N}{x}} = (\FV{M} \setminus \{x\}) \cup \FV{N}$، بشرطیکہ بائیں طرف والا
+  حصہ بنتا ہو۔
+\end{thm}
+
+\begin{proof}
+  $M$ کی بناوٹ پر انڈکشن سے۔
+  \begin{enumerate}
+  \item $M$ ایک ویری ایبل ہے: یہ آپ خود کیجیے۔
+  \item $M$ کی شکل $PQ$ ہے: $\Subst{(PQ)}{N}{y}$ بنتا ہے، اس لیے وہ $(\Subst{P}{N}{x})(\Subst{Q}{N}{x})$ ہی ہوگا،
+    اور اس کے دونوں حصے بنتے ہوں گے۔ ساتھ ہی، $x \in \FV{PQ}$، اس لیے یا تو $x \in \FV{P}$ یا $x \in \FV{Q}$،
+    یا دونوں۔ باقی کا ثبوت آپ کے لیے ہے۔
+  \item $M$ کی شکل $\lambd[y][P]$ ہے۔ $\Subst{\lambd[y][P]}{N}{x}$ بنتا ہے، اس لیے وہ
+    $\lambd[y][\Subst{P}{N}{x}]$ ہی ہوگا، اور تب $\Subst{P}{N}{x}$ بنتا ہے، $x \neq y$ اور $y \notin \FV{N}$۔ ساتھ
+    ہی، $y \in \FV{\lambd[x][P]}$، اس لیے $y \in \FV{P}$ بھی۔ اب:
+    \begin{multline*}
+      \FV{\Subst{(\lambd[y][P])}{N}{x}} \\
+      \begin{aligned}
+      & = \FV{\lambd[y][\Subst{P}{N}{x}]} \\
+      & = \FV{\Subst{P}{N}{x}} \setminus \{y\} \\
+      & = ((\FV{P} \setminus \{y\}) \cup (\FV{N} \setminus \{x\})
+       && \text{انڈکشن کے مفروضے سے} \\
+      & = (\FV{P} \setminus \{x, y\}) \cup \FV{N}
+       && x \notin \FV{N} \\
+      & = (\FV{\lambd[y][P]} \setminus \{x\}) \cup \FV{N}
+      \end{aligned}
+      \end{multline*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][sub]{thm:infv} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+\begin{thm}\ollabel{thm:clr}
+  $x \notin \FV{\Subst{M}{N}{x}}$، اگر دائیں طرف والا حصہ بنتا ہو اور $x \notin \FV{N}$۔
+\end{thm}
+
+\begin{proof}
+  اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][sub]{thm:clr} ثابت کیجیے۔
+\end{prob}
+
+
+\begin{thm}\ollabel{thm:inv}
+  اگر $\Subst{M}{y}{x}$ بنتا ہو اور $y \notin \FV{M}$، تو $\Subst{\Subst{M}{y}{x}}{x}{y} = M$۔
+\end{thm}
+
+\begin{proof}
+  $M$ کی بناوٹ پر انڈکشن سے۔
+  \begin{enumerate}
+  \item $M$ ایک ویری ایبل $z$ ہے: یہ آپ خود کیجیے۔
+  \item $M$ کی شکل $(PQ)$ ہے۔ تب:
+    \begin{align*}
+      \Subst{\Subst{(PQ)}{y}{x}}{x}{y}
+      &=\Subst{((\Subst{P}{y}{x})(\Subst{Q}{y}{x}))}{x}{y} \\
+      &= (\Subst{\Subst{P}{y}{x}}{x}{y})(\Subst{\Subst{Q}{y}{x}}{x}{y}) \\
+      &= (PQ) \text{ انڈکشن کے مفروضے سے }
+    \end{align*}
+  \item $M$ کی شکل $\lambd[z][N]$ ہے۔ $\Subst{\lambd[z][N]}{y}{x}$ بنتا ہے، اس لیے ہم جانتے ہیں کہ $z \neq y$۔ تو:
+    \begin{align*}
+      \Subst{\Subst{(\lambd[z][N])}{y}{x}}{x}{y}\\
+      & = \Subst{(\lambd[z][\Subst{N}{y}{x}])}{x}{y} \\
+      & = \lambd[z][\Subst{\Subst{N}{y}{x}}{x}{y}] \\
+      &= \lambd[z][N] \text{ انڈکشن کے مفروضے سے} 
+    \end{align*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][sub]{thm:inv} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+\end{document}

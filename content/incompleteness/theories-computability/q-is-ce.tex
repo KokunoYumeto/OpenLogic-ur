@@ -1,0 +1,40 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: q-is-ce
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{inc}{tcp}{qce}
+
+\olsection{$\Th{Q}$ سب سے مشکل \printtoken{S}{c.e.} سیٹوں میں سے ایک ہے}
+
+
+\begin{thm}
+$\Th{Q}$ !!{c.e.} ہے، لیکن ڈیسائیڈیبل نہیں۔ اتنا ہی نہیں، وہ سب سے مشکل !!{c.e.} سیٹوں (complete c.e. sets) میں سے ایک ہے۔
+\end{thm}
+
+\begin{proof}
+یہ دیکھنا مشکل نہیں کہ $\Th{Q}$ !!{c.e.} ہے، کیونکہ وہ ان جملوں $y$ (کے کوڈوں) کا سیٹ ہے جن کے لیے $\Th{Q}$ میں $y$ کی کوئی ڈیریویشن $x$ ہے:
+\[
+Q = \Setabs{y}{\lexists[x][\Prf[\Th{Q}](x,y)]}.
+\]
+لیکن ہمیں پتا ہے کہ $\Prf[\Th{Q}](x,y)$ کمپیوٹیبل ہے (اصل میں تو پریمیٹیو ریکرسیو ہے)، اور جو بھی سیٹ اوپر والی شکل میں لکھا جا سکے، وہ c.e.\ ہے۔
+
+وہ سب سے مشکل c.e.\ سیٹوں میں سے ایک ہے، اس کا مطلب
+اتنا ہی ہے کہ $K \leq_m Q$، جہاں $K = \Setabs{x}{!A_x(x) \downarrow}$۔ تو چلیے دکھاتے ہیں کہ سیٹ $K$ سیٹ $\Th{Q}$ پر ریڈیوسیبل ہے۔ کلینی کا پریڈیکیٹ $T(e,x,s)$ پریمیٹیو ریکرسیو ہے، اس لیے وہ $\Th{Q}$ میں ظاہر کیا جا سکتا ہے، مان لیجیے $!A_T$ سے۔ تب ہر $x$ کے لیے
+\begin{align*}
+x \in K & \lif \lexists[s][T(x,x,s)] \\
+& \lif \lexists[s][(\Th{Q} \Proves !A_T(\num x,\num x, \num s))]
+  \\
+& \lif \Th{Q} \Proves \lexists[s][!A_T(\num x, \num x, s)].
+\end{align*}
+اب دوسری سمت: اگر $\Th{Q} \Proves \lexists[s][!A_T(\num x, \num x, s)]$، تو کسی نیچرل نمبر $n$ کے لیے فارمولا $!A_T(\num x,
+\num x, \num n)$ لازماً سچ ہوگا۔ اب اگر $T(x,x,n)$ جھوٹ ہوتا، تو $\Th{Q}$ سے $\lnot !A_T(\num x, \num x, \num n)$ نکلتا، کیونکہ $!A_T$ ریلیشن $T$ کو ظاہر کرتا ہے۔ لیکن تب $\Th{Q}$ سے ایک جھوٹا فارمولا نکلتا ہے، اور یہ تضاد ہے۔ تو $T(x,x,n)$ لازماً سچ ہے، اور اس سے $!A_x(x) \downarrow$ نکلتا ہے۔
+
+مختصر یہ کہ ہر $x$ کے لیے، $x$ سیٹ $K$ میں تبھی اور صرف تبھی ہے جب $\Th{Q}$ سے $\lexists[s][T(\num x,\num x,s)]$ نکلتا ہے۔ تو فنکشن $f$، جو $x$ کو جملے $\lexists[s][T(\num x,
+  \num x, s)]$ (کے کوڈ) پر لے جاتا ہے، $K$ سے $\Th{Q}$ تک کی ایک ریڈکشن ہے۔
+\end{proof}
+
+\end{document}

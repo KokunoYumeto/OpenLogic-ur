@@ -1,0 +1,242 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: permutations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pt}{nor}{per}
+
+\olsection{ادلا بدلی والے کنورژن}
+
+\Log{N1i} میں کٹ وہ سلسلے ہیں جو کسی !![obl]{elimination}s اصول کی مرکزی بنیاد پر ختم ہوتے ہیں۔ نارمل فارم تک لانے کے
+ثبوت میں ایک کیس یہ ہے کہ سب سے بڑے کٹوں کی لمبائی گھٹائی جائے، اور اس کے ساتھ !![obl]{proof} کی کٹ لمبائی بھی۔ $>1$ لمبائی والا کٹ
+کئی طرح سے ختم ہو سکتا ہے۔ ایک تو یہ دیکھنا پڑتا ہے کہ کٹ میں~$!A$ کی آخری جگہ کس کا نتیجہ ہے (\Elim{\lor} کا یا
+\Elim{\lexists} کا)، اور دوسرے یہ کہ وہ کس !![obl]{elimination}s قدم کی مرکزی بنیاد ہے۔
+
+مثلاً، مان لیجیے یہ قدم \Elim{\lor} اور \Elim{\land} ہیں، $!A \ident !B \lor !C$ ہے، اور ایک ذیلی !!{proof}~$\delta_1$ ہے جو
+اس طرح ختم ہوتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B \land !C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!B \land !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DisplayProof
+\]
+کٹ میں !![obl]{formula} کی آخری جگہ~$!A_n$ یہاں~\Elim{\lor} کا نتیجہ ہے، یعنی نیچے والا $!B \land !C$۔ اس سے ٹھیک پہلے
+والی جگہ~$!A_{n-1}$ اسی~\Elim{\lor} کی مددگار بنیادوں میں سے ایک ہے۔
+
+اس کٹ کی لمبائی گھٹانے کے لیے ہم \Elim{\lor} اور \Elim{\land} کے قدموں کی آپس میں ``ادلا بدلی'' (permute) کر سکتے ہیں، یعنی
+ان کی ترتیب بدل سکتے ہیں۔ مطلب یہ کہ~$\delta$ میں ذیلی !!{proof}~$\delta_1$ کی جگہ ہم یہ رکھ دیتے ہیں:
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B$}
+\DisplayProof
+\]
+جو کٹ پہلے \Elim{\lor} کے نیچے والے \Elim{\land} کی بنیاد پر ختم ہوتے تھے، وہ اب \Elim{\lor} کی مددگار بنیادوں کے اوپر والے
+کسی ایک \Elim{\land} کی بنیاد پر ختم ہوتے ہیں۔ یعنی ان میں سے ہر ایک کی لمبائی~$1$ گھٹ گئی ہے۔
+
+اس کے علاوہ، جو کٹ پورا کا پورا $\delta_2$، $\delta_3$ یا $\delta_4$ کے اندر ہے، یا~$\delta$ میں پورا کا پورا~$\delta_1$
+کے باہر ہے، وہ ویسا ہی رہتا ہے جیسا تھا: اس میں اب بھی وہی !!{formula}s ہیں، وہ انہی قدموں سے گزرتا ہے، اور اس لیے خاص طور
+پر اس کی رینک اور لمبائی بھی وہی ہیں جو~$\delta$ میں اسی کٹ کی تھیں۔ تو نئی !![obl]{proof} کی کٹ رینک بڑھی نہیں ہے، اور اس کی
+کٹ لمبائی پرانی !![obl]{proof} کی کٹ لمبائی سے کم ہے۔
+
+\begin{prob}
+ادلا بدلی والے ایک کنورژن کے بعد کم سے کم ایک کٹ کی لمبائی~$1$ گھٹ جاتی ہے۔ اگر ہم \Elim{\land} کو \Elim{\lor} کے پار لے
+جائیں، تو اصل میں کٹ والے دو سلسلوں کی لمبائی گھٹتی ہے، اس لیے اس کیس میں !![obl]{proof} کی کٹ لمبائی کم سے کم~$2$ گھٹتی ہے۔
+کیا ایسی ایک ہی ادلا بدلی سے کسی !![obl]{proof} کی کٹ لمبائی~$2$ سے زیادہ بھی گھٹ سکتی ہے؟ اور کیا اس کی کٹ-\emph{رینک} گھٹ
+سکتی ہے؟
+\end{prob}
+
+کسی !![obl]{elimination}s اصول کو \Elim{\lor} یا \Elim{\lexists} کے اوپر لے جانا \emph{ادلا بدلی والا کنورژن}
+(permutation conversion) کہلاتا ہے۔ اصولوں کی کچھ جوڑیوں کے لیے اس کا سانچہ \olref{tab:permutation-conversions} میں دیا گیا
+ہے۔ (باقی ہم آپ پر چھوڑتے ہیں۔)
+
+
+{\small
+\begin{longtable}{@{}l@{}}
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DisplayProof
+$\longleftarrow$\\[6ex]
+\quad\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B$}
+\DisplayProof
+\\[10ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+$\longleftarrow$\\[6ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!C$}
+\DisplayProof
+\\[10ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\DisplayProof
+\quad$\longleftarrow$\\[8ex]
+\quad\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B(t)$}
+\DisplayProof
+\\
+\caption{\Log{N1i} کے لیے ادلا بدلی والے کچھ کنورژن۔
+  \ollabel{tab:permutation-conversions}}
+\end{longtable}
+}
+
+\begin{prob}
+\Elim{\lor} کے بعد \Elim{\lor} یا \Elim{\lnot} آئے، تو ادلا بدلی والے کنورژن کیا ہوں گے، لکھیے۔
+\end{prob}
+
+\begin{prob}
+\Elim{\lexists} کے بعد \Elim{\exists} آئے، تو ادلا بدلی والے کنورژن کیا ہوں گے، لکھیے۔ سمجھائیے کہ اس میں آئیگن ویری ایبل
+(eigenvariable) کی کوئی شرط کیوں نہیں ٹوٹتی۔
+\end{prob}
+
+یہ تسلی کر لینی چاہیے کہ ادلا بدلی والا کنورژن لگاتے وقت ہم کہیں آئیگن ویری ایبل کی کوئی شرط تو نہیں توڑ
+بیٹھتے۔ اسے دیکھیے:
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{z}
+\BinaryInfC{$!C$}
+\DisplayProof
+\]
+اگر اس کی جگہ ہم یہ رکھ دیں
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{z}
+\BinaryInfC{$!C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{z}
+\BinaryInfC{$!C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!C$}
+\DisplayProof
+\]
+تو یہ فکر ہو سکتی ہے کہ آئیگن ویری ایبل~$c$ کہیں، مثلاً،~$!D$ میں نہ آتا ہو۔ آخر پرانی !![obl]{proof} میں مفروضہ $!D$
+پہلے والے~$\Elim{\lexists}$ کے اوپر ہی نمٹ جاتا ہے۔ اس لیے وہاں $c$ ایسے کسی مفروضے میں نہیں آتا جو~\Elim{\exists} والے
+قدم کی مرکزی بنیاد کے اوپر چالو ہو، اور آئیگن ویری ایبل کی شرط پوری ہو جاتی ہے۔ لیکن نئی !![obl]{proof} میں $!D$~تب جا کر
+نمٹتا ہے جب~\Elim{\lexists} والے قدم ہو چکے ہوتے ہیں، اور تب آئیگن ویری ایبل کی شرط ٹوٹ جائے گی۔ مگر یاد کیجیے، ہم مان کر چل رہے
+ہیں کہ ہماری !!{proof}s ریگولر ہیں: ہر آئیگن ویری ایبل ایک ہی قدم کا آئیگن ویری ایبل ہوتا ہے، اور !![obl]{proof} میں وہ
+\Elim{\lexists} کی مددگار بنیاد کے اوپر ہی آتا ہے، اور کہیں نہیں۔ خاص طور پر، $c$~نہ $\delta_3$ میں آ سکتا ہے، نہ~$\delta_4$
+میں۔
+
+اس مثال سے ایک بات اور نظر آتی ہے۔ غور کیجیے، نئی !![obl]{proof} میں~$\delta_5$ دو بار آ گیا ہے۔ اس کا مطلب ہے کہ اگر
+$\delta_5$ میں کوئی سب سے بڑا کٹ ہو، تو ہم نے کٹ لمبائی گھٹائی ہی \emph{نہیں}!{} اس لیے ہمیں دھیان رکھنا ہوگا کہ ادلا بدلی والا
+کنورژن ہم تبھی لگائیں جب پتا ہو کہ $\delta_5$ میں کوئی سب سے بڑا کٹ نہیں ہے۔ اس کا پکا انتظام ہم یہ کریں گے کہ سب سے بڑے
+کٹوں میں سے ہمیشہ \emph{سب سے اوپر والا} (topmost) کٹ چنیں۔ یعنی سب سے بڑے کٹوں میں سے وہ، جس کی ذیلی !!{proof} میں (یہاں~$\delta_1$ میں) ایسا کوئی اور سب سے بڑا کٹ نہ ہو جو اس ذیلی !!{proof} کے آخری قدم سے اوپر ختم ہوتا ہو۔ تب یہ ہو ہی نہیں سکتا کہ~$\delta_5$ میں (یا
+پھر $\delta_2$، $\delta_3$ یا~$\delta_4$ میں ہی) سب سے بڑا کوئی اور کٹ ہو۔
+
+\end{document}

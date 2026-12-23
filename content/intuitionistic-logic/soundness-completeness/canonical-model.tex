@@ -1,0 +1,55 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: canonical-model
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{int}{sc}{mod}
+
+\olsection{کینونیکل ماڈل}
+
+ہمارے ماڈل کی دنیائیں نیچرل نمبروں کے فائنائٹ سیکوئنس~$\sigma$ ہوں گی، یعنی $\sigma \in \Nat^*$۔ غور کیجیے کہ $\Nat^*$
+انڈکشن سے اس طرح طے ہوتا ہے:
+\begin{enumerate}
+\item $\emptyseq \in \Nat^*$۔
+\item اگر $\sigma \in \Nat^*$ اور $n \in \Nat$، تو $\sigma.n \in
+  \Nat^*$ (یہاں $\sigma.n$ کا مطلب $\sigma \concat \tuple{n}$ ہے، اور $\sigma \concat \sigma'$ وہ سیکوئنس ہے جو $\sigma$ اور $\sigma'$ کو سرے سے سرا جوڑنے پر بنتا ہے)۔
+\item $\Nat^*$ میں اور کچھ نہیں ہے۔
+\end{enumerate}
+اس لیے $\Nat^*$ کی مدد سے ہم انڈکشن سے تعریفیں دے سکتے ہیں۔
+
+مان لیجیے $\tuple{!B_1, !C_1}$، $\tuple{!B_2, !C_2}$، \dots{} !![obl]{formula}s کے سارے جوڑوں کی ایک لسٹ ہے۔
+!![obl]{formula}s کا کوئی سیٹ~$\Delta$ دیا ہو، تو $\Delta(\sigma)$ کو انڈکشن سے اس طرح طے کیجیے:
+\begin{enumerate}
+\item $\Delta(\emptyseq) = \Delta$
+\item $\Delta(\sigma.n) = {}$
+  \[
+  \begin{cases}
+    (\Delta(\sigma) \cup \{!B_n\})^* &
+    \text{اگر $\Delta(\sigma) \cup \{!B_n\} \Proves/ !C_n$ ہو؛} \\
+    \Delta(\sigma) & \text{ورنہ۔}
+  \end{cases}
+  \]
+\end{enumerate}
+یہاں $(\Delta(\sigma) \cup \{!B_n\})^*$ سے ہمارا مطلب !![obl]{formula}s کا وہ پرائم سیٹ ہے جو ہمیں سیٹ
+$\Delta(\sigma) \cup \{!B_n\}$ اور !![obl]{formula}~$!C_n$ پر \olref[lin]{lem:lindenbaum} لگانے سے ملتا ہے۔ غور کیجیے کہ
+اس تعریف کے حساب سے، اگر $\Delta(\sigma) \cup \{!B_n\} \Proves/ !C_n$، تو $\Delta(\sigma.n) \Proves !B_n$ اور
+$\Delta(\sigma.n) \Proves/ !C_n$۔ اس پر بھی غور کیجیے کہ ہر~$n$ کے لیے $\Delta(\sigma) \subseteq \Delta(\sigma.n)$ ہے۔ اگر
+$\Delta$ پرائم ہے، تو ہر~$\sigma$ کے لیے $\Delta(\sigma)$ بھی پرائم ہے۔
+
+\begin{defn}\ollabel{defn:canonical-model}
+  مان لیجیے $\Delta$ پرائم ہے۔ تب $\Delta$ کا \emph{کینونیکل ماڈل} $\mModel{M(\Delta)}$ اس طرح طے ہوتا ہے:
+  \begin{enumerate}
+  \item $W = \Nat^*$، یعنی نیچرل نمبروں کے سارے فائنائٹ سیکوئنسوں کا سیٹ۔
+  \item $R$ وہ پارشل آرڈر ہے جس میں $R\sigma\sigma'$ تبھی اور صرف تبھی ہوتا ہے جب $\sigma$ سیکوئنس~$\sigma'$ کے شروع کا
+    حصہ ہو (یعنی کسی سیکوئنس~$\sigma''$ کے لیے $\sigma' = \sigma \concat \sigma''$ ہو)۔
+  \item $V(p) = \Setabs{\sigma}{p \in \Delta(\sigma)}$۔
+  \end{enumerate}
+\end{defn}
+
+آسانی سے جانچا جا سکتا ہے کہ $R$ واقعی ایک پارشل آرڈر ہے۔ اور $R$ کے ساتھ آگے بڑھنے پر~$V$ کچھ کھوئے نہیں، یہ شرط بھی پوری ہوتی ہے۔ وجہ یہ ہے کہ $\Delta(\sigma) \subseteq \Delta(\sigma.n)$ ہے، اور اس سے~$\sigma$ پر انڈکشن سے ملتا ہے کہ جب بھی
+$R\sigma\sigma'$ ہو، تب $\Delta(\sigma) \subseteq \Delta(\sigma')$ ہوتا ہے۔
+
+\end{document}

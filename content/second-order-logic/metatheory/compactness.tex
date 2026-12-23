@@ -1,0 +1,52 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: compactness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sol}{met}{com}
+
+\olsection{سیکنڈ آرڈر لاجک کمپیکٹ نہیں ہے}
+
+\begin{explain}
+جملوں کے سیٹ~$\Gamma$ کو ہم \emph{فائنائٹ حصوں میں پورا اتر سکنے والا} (finitely satisfiable) کہیں گے، اگر اس کا ہر فائنائٹ ذیلی سیٹ پورا اتر سکتا ہو۔ فرسٹ آرڈر لاجک میں یہ خاصیت ہے: اگر !![obl]{sentence}s کا سیٹ~$\Gamma$ فائنائٹ حصوں میں پورا اتر سکتا ہے، تو وہ سارے کا سارا بھی پورا اتر سکتا ہے۔ اس خاصیت کو \emph{کمپیکٹنس} (compactness) کہتے ہیں۔ یہی بات لاجیکل نتیجے کی مدد سے یوں بھی کہی جا سکتی ہے: اگر $\Gamma \Entails
+!A$، تو کسی فائنائٹ ذیلی سیٹ~$\Gamma_0 \subseteq \Gamma$ کے لیے بھی $\Gamma_0 \Entails
+!A$ ہے۔ اس صورت میں یہ کمپلیٹنس تھیورم سے فوراً نکل آتی ہے: اگر $\Gamma \Entails !A$، تو کمپلیٹنس سے $\Gamma \Proves !A$۔ لیکن کسی بھی !![obl]{derivation} میں~$\Gamma$ کے جو !!{sentence}s کام آتے ہیں، ان کی تعداد فائنائٹ ہی ہوتی ہے۔
+
+سیکنڈ آرڈر لاجک کے لیے کمپیکٹنس سچ نہیں ہے۔ سیکنڈ آرڈر !![obl]{sentence}s کے ایسے سیٹ ہیں جو فائنائٹ حصوں میں تو پورے اتر سکتے ہیں، لیکن پورے پورے نہیں اتر سکتے؛ اور ایسے بھی جن کا لاجیکل نتیجہ کوئی~$!A$ ہے، لیکن~$!A$ ان کے کسی بھی فائنائٹ ذیلی سیٹ کا نتیجہ نہیں ہے۔  
+\end{explain}
+
+
+\begin{thm}
+\ollabel{thm:sol-undecidable}
+سیکنڈ آرڈر لاجک کمپیکٹ نہیں ہے۔
+\end{thm}
+
+\begin{proof}
+یاد کیجیے کہ یہ جملہ 
+\[
+\fn{Inf} \ident \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)]
+      \lif \eq[x][y])]] \land \lexists[y][\lforall[x][\eq/[y][u(x)]]])]
+\]
+کسی !![obl]{structure} میں تبھی اور صرف تبھی سچ ہے جب اس کا ڈومین لامتناہی ہو۔ مان لیجیے $!A^{\ge n}$ ایسا جملہ ہے جو کہتا ہے کہ ڈومین میں کم سے کم $n$ !!{element}s ہیں، جیسے
+\[
+!A^{\ge n} \ident \lexists[x_1][\dots\lexists[x_n][(\eq/[x_1][x_2]
+    \land \eq/[x_1][x_3] \land \dots \land \eq/[x_{n-1}][x_n])]].
+\]
+!![obl]{sentence}s کا یہ سیٹ دیکھیے:
+\[
+\Gamma = \{\lnot \fn{Inf}, !A^{\ge 1}, !A^{\ge 2}, !A^{\ge 3}, \dots\}.
+\]
+یہ فائنائٹ حصوں میں پورا اتر سکتا ہے۔ وجہ یہ ہے کہ ہر فائنائٹ ذیلی سیٹ~$\Gamma_0
+\subseteq \Gamma$ کے لیے ایسا کوئی $k \ge 1$ ہے کہ $n>k$ والا کوئی بھی $!A^{\ge n}$ سیٹ~$\Gamma_0$ میں نہیں ہے۔ اگر $\Domain{M}$ میں $k$ !!{element}s ہیں، تو $\Sat{M}{\Gamma_0}$۔ لیکن پورا $\Gamma$ پورا نہیں اتر سکتا: اگر $\Sat{M}{\lnot \fn{Inf}}$، تو $\Domain{M}$ فائنائٹ ہی ہوگا، مان لیجیے سائز~$k$ کا۔ تب $\Sat/{M}{!A^{\ge k+1}}$۔
+\end{proof}
+
+\begin{prob}
+سیٹ~$\Gamma$ اور !![obl]{sentence}~$!A$ کی ایک ایسی مثال دیجیے کہ $\Gamma \Entails !A$ ہو، لیکن ہر فائنائٹ ذیلی سیٹ~$\Gamma_0 \subseteq
+\Gamma$ کے لیے $\Gamma_0 \Entails/ !A$ ہو۔
+\end{prob}
+
+
+\end{document}

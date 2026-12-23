@@ -1,0 +1,181 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: minimization-representable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{inc}{req}{min}
+\olsection{ریگولر فنکشنوں پر سب سے چھوٹا نمبر ڈھونڈنا $\Th{Q}$ میں ظاہر کیا جا سکتا ہے}
+
+اب بغیر حد کی تلاش کو دیکھتے ہیں۔ مان لیجیے $g(x, z)$ ریگولر ہے اور $\Th{Q}$ میں ظاہر کیا جا سکتا ہے، مان لیجیے !![obl]{formula}~$!A_g(x, z, y)$ سے۔ $f$ کی تعریف $f(z) = \umin{x}{[g(x, z) = 0]}$ ہو۔ ہم ایسا !!a{formula}~$!A_f(z, y)$ ڈھونڈنا چاہتے ہیں جو~$f$ کو ظاہر کرے۔~$f(z)$ کی ویلیو وہ نمبر~$x$ ہے جس کے لیے (a) $g(x, z) = 0$ ہے، اور (b) جو ایسے نمبروں میں سب سے
+چھوٹا ہے، یعنی ہر $w < x$ کے لیے $g(w, z) \neq 0$۔ تو یہ !!{formula} اپنے آپ ذہن میں آتا ہے:
+\[
+!A_f(z,y) \ident !A_g(y, z, \Obj 0) \land \lforall[w][(w < y \lif \lnot
+  !A_g(w, z, \Obj 0))].
+\]
+ظاہر ہے، جہاں اور بھی جگہیں ہوں، وہاں $z$ کی جگہ $z_0$، \dots، $z_k$ رکھنے پڑیں گے۔
+
+ثبوت میں ایک بار پھر کچھ لیما کام آئیں گے۔ وہ بتاتے ہیں کہ $\Th{Q}$ میں کیا کیا نکالنے کی طاقت ہے۔
+
+\begin{lem}
+\ollabel{lem:succ} ہر !!{constant}~$a$ اور ہر نیچرل نمبر~$n$ کے لیے
+\[
+\Th{Q} \Proves \eq[(a' + \num n)][(a + \num n)'].
+\]
+\end{lem}
+
+\begin{proof}
+ثبوت، ہمیشہ کی طرح، $n$ پر انڈکشن سے ہے۔ پہلے قدم میں، یعنی $n = 0$ کے لیے، ہمیں دکھانا ہے کہ $\Th{Q}$ سے $\eq[(a' + \Obj 0)][(a + \Obj
+0)']$ نکلتا ہے۔ دیکھیے:
+\begin{align}
+  \Th{Q} & \Proves \eq[(a' + \Obj 0)][a'] \quad \text{ایکسیوم $Q_4$ سے}
+  \ollabel{step1}\\
+  \Th{Q} & \Proves  \eq[(a + \Obj 0)][a] \quad \text{ایکسیوم $Q_4$ سے}
+  \ollabel{step2} \\
+  \Th{Q} & \Proves \eq[(a + \Obj 0)'][a'] \quad \text{\olref{step2} سے}
+  \ollabel{step3} \\
+  \Th{Q} & \Proves \eq[(a' + \Obj 0)][(a + \Obj 0)'] \quad
+  \text{\olref{step1} اور \olref{step3} سے}\notag
+\end{align}
+اگلے قدم میں ہم مان سکتے ہیں کہ یہ دکھایا جا چکا ہے: $\Th{Q}
+\Proves \eq[(a' + \num n)][(a + \num n)']$۔ $\num{n+1}$ کا مطلب $\num{n}'$ ہے، اس لیے ہمیں دکھانا ہے کہ $\Th{Q}$ سے $\eq[(a' + \num{n}')][(a + \num{n}')']$ نکلتا ہے۔ دیکھیے:
+\begin{align}
+  \Th{Q} & \Proves \eq[(a' + \num n')][(a' + \num n)'] \quad
+  \text{ایکسیوم $!Q_5$ سے} \ollabel{step5}\\
+  \Th{Q} & \Proves \eq[(a' + \num n')][(a + \num n')'] \quad
+  \text{انڈکشن کے مفروضے سے} \ollabel{step6}\\
+  \Th{Q} & \Proves \eq[(a' + \num n)'][(a + \num n')'] \quad
+  \text{\olref{step5} اور \olref{step6} سے۔} \notag
+\end{align}
+\end{proof}
+
+یہاں پھر کہنا بنتا ہے: یہ بات اس دعوے سے کمزور ہے کہ $\Th{Q}$ سے $\lforall[x][\lforall[y][(x' + y) = (x + y)']]$ نکلتا ہے۔ یہ !!{sentence}~$\Struct{N}$ میں سچ تو ہے، لیکن $\Th{Q}$ سے نہیں نکلتا۔
+
+\begin{lem}
+\ollabel{lem:less-zero}
+$\Th{Q} \Proves \lforall[x][\lnot x < \Obj 0]$۔
+\end{lem}
+
+\begin{proof}
+ثبوت ہم عام زبان میں دیتے ہیں (یعنی بس اشارے کرتے ہیں کہ فارمل !!{derivation} کیسے بنے گی)۔
+
+ہمیں کسی بھی~$a$ کے لیے $\lnot a < \Obj 0$ ثابت کرنا ہے۔ $<$ کی تعریف سے، ہمیں $\Th{Q}$ میں $\lnot
+\lexists[y][\eq[(y'+a)][\Obj 0]]$ ثابت کرنا ہے۔ ہم $\lexists[y][\eq[(y'+a)][\Obj 0]]$ مان لیں گے اور تضاد تک پہنچیں گے۔ مان لیجیے $\eq[(b'+a)][\Obj 0]$۔ $!Q_3$ سے $\eq[a][\Obj 0] \lor \lexists[y][\eq[a][y']]$ نکلتا ہے۔ دو کیس ہیں۔
+
+کیس 1: $\eq[a][\Obj 0]$ صحیح ہے۔ $\eq[(b'+a)][\Obj 0]$ سے $\eq[(b' + \Obj 0)][\Obj 0]$ نکلتا ہے۔ $\Th{Q}$ کے ایکسیوم~$!Q_4$ سے $\eq[(b' + \Obj 0)][b']$، اور اس لیے $\eq[b'][\Obj 0]$۔ لیکن ایکسیوم~$!Q_2$ سے $\eq/[b'][\Obj 0]$ بھی ہے، اور یہ تضاد ہے۔
+
+کیس 2: کسی $c$ کے لیے $\eq[a][c']$۔ لیکن تب $\eq[(b' +
+c')][\Obj 0]$۔ ایکسیوم~$!Q_5$ سے $\eq[(b' + c)'][\Obj 0]$ نکلتا ہے، اور یہ پھر ایکسیوم~$Q_2$ سے ٹکراتا ہے۔
+\end{proof}
+
+\begin{lem}
+\ollabel{lem:less-nsucc}
+ہر نیچرل نمبر~$n$ کے لیے
+  \[
+  \Th{Q} \Proves
+  \lforall[x][(x < \num {n+1} \lif (\eq[x][\Obj 0] \lor \dots \lor
+    \eq[x][\num n]))].
+  \]
+\end{lem}
+
+\begin{proof}
+ہم~$n$ پر انڈکشن سے چلتے ہیں۔ پہلا قدم دیکھیے، جہاں $n = 0$ ہے۔ یہاں ہمیں کسی بھی~$a$ کے لیے $a < \num 1 \lif \eq[a][\Obj 0]$ دکھانا ہے۔ مان لیجیے $a < \num 1$۔ تب $<$ کی تعریف والے ایکسیوم سے $\lexists[y][\eq[(y'+a)][\Obj 0']]$ نکلتا ہے (کیونکہ $\num 1 \ident
+\Obj 0'$)۔
+
+مان لیجیے $b$ میں یہ خاصیت ہے، یعنی $\eq[(b'+a)][\Obj 0']$۔ ہمیں $\eq[a][\Obj 0]$ دکھانا ہے۔ ایکسیوم~$!Q_3$ سے یا تو $\eq[a][\Obj 0]$ ہے، یا ایسا کوئی $c$ ہے کہ $\eq[a][c']$۔ پہلے کیس میں دکھانے کو کچھ ہے ہی نہیں۔ تو مان لیجیے $\eq[a][c']$۔ تب $\eq[(b' + c')][\Obj 0']$۔ $\Th{Q}$ کے ایکسیوم~$!Q_5$ سے $\eq[(b'+c)'][\Obj 0']$ نکلتا ہے، اور پھر ایکسیوم~$!Q_1$ سے $\eq[(b' + c)][\Obj
+0]$۔ لیکن ایکسیوم~$!Q_8$ سے اس کا مطلب ہے کہ $c < \Obj 0$، اور یہ \olref{lem:less-zero} سے ٹکراتا ہے۔
+
+اب اگلا قدم۔~$n$ والا کیس مان کر ہم $n+1$ والا کیس ثابت کرتے ہیں۔ تو مان لیجیے $a < \num {n+2}$۔ یہاں بھی $!Q_3$ سے دو کیس بنتے ہیں: $\eq[a][\Obj 0]$، اور کسی $b$ کے لیے $\eq[a][b']$۔ پہلے کیس میں $\eq[a][\Obj 0] \lor \dots \lor
+\eq[a][\num{n+1}]$ تو اپنے آپ مل جاتا ہے۔ دوسرے کیس میں $b'
+< \num {n+2}$، یعنی $b' < \num{n+1}'$۔ ایکسیوم~$!Q_8$ سے، کسی $c$ کے لیے $\eq[(c'+b')][\num{n+1}']$۔ ایکسیوم $!Q_5$ سے $\eq[(c'+b)'][\num{n+1}']$۔ ایکسیوم~$!Q_1$ سے $\eq[(c'+b)][\num{n+1}]$، اور اس لیے ایکسیوم~$!Q_8$ سے $b < \num{n+1}$۔ انڈکشن کے مفروضے سے $\eq[b][\Obj 0] \lor \dots \lor \eq[b][\num{n}]$۔ اس سے لاجک کی مدد سے $\eq[b'][\Obj 0'] \lor \dots
+\lor \eq[b'][\num{n}']$ نکلتا ہے۔ اور $\eq[a][b']$ ہے، اس لیے $\eq[a][\num{1}] \lor \dots \lor \eq[a][\num{n+1}]$۔
+\end{proof}
+
+\begin{lem}
+  \ollabel{lem:trichotomy} ہر نیچرل نمبر~$m$ کے لیے
+  \[
+  \Th{Q} \Proves
+  \lforall[y][((y < \num{m} \lor \num{m} < y) \lor \eq[y][\num{m}])].
+  \]
+\end{lem}
+
+\begin{proof}
+ثبوت~$m$ پر انڈکشن سے ہے۔ پہلے $m=0$ والا کیس دیکھیے۔~$!Q_3$ سے $\Th{Q} \Proves
+\lforall[y][(\eq[y][\Obj 0] \lor \lexists[z][\eq[y][z']])]$۔ $a$ کچھ بھی ہو۔ تب یا تو $\eq[a][\Obj 0]$، یا کسی~$b$ کے لیے $\eq[a][b']$۔ پہلے کیس میں $(a < \Obj 0 \lor \Obj
+0 < a) \lor \eq[a][\Obj 0]$ بھی صحیح ہے۔ اور اگر $\eq[a][b']$ ہے، تو~$\eq$ کی لاجک سے $\eq[(b' +
+\Obj 0)][(a + \Obj 0)]$ نکلتا ہے۔ $!Q_4$ سے $\eq[(a +
+\Obj 0)][a]$ ہے، اس لیے $\eq[(b' + \Obj 0)][a]$، اور اس لیے $\lexists[z][\eq[(z' + \Obj 0)][a]]$۔ $!Q_8$ میں $<$ کی جو تعریف ہے، اس سے $\Obj 0 < a$۔ اگر $\Obj 0 < a$ ہے، تو $(\Obj 0 < a \lor a
+< \Obj 0) \lor \eq[a][\Obj 0]$ بھی صحیح ہے۔
+
+اب مان لیجیے ہمارے ہاتھ میں یہ ہے:
+\begin{align*}
+  \Th{Q} & \Proves \lforall[y][((y < \num{m} \lor \num{m} < y) \lor
+    \eq[y][\num{m}])]
+  \intertext{اور ہمیں دکھانا ہے کہ}
+  \Th{Q} & \Proves \lforall[y][((y < \num{m+1} \lor \num{m+1} < y) \lor
+    \eq[y][\num{m+1}])]
+\end{align*}
+$a$ کچھ بھی ہو۔ $!Q_3$ سے یا تو $\eq[a][\Obj 0]$، یا کسی~$b$ کے لیے $\eq[a][b']$۔ پہلے کیس میں $!Q_4$ سے $\eq[\num{m}' +
+a][\num{m+1}]$، اور اس لیے $!Q_8$ سے $a < \num{m+1}$۔
+
+اب دوسرا کیس دیکھیے، یعنی $\eq[a][b']$۔ انڈکشن کے مفروضے سے $(b < \num{m} \lor \num{m} < b) \lor
+    \eq[b][\num{m}]$۔
+
+``یا'' سے جڑا پہلا حصہ $b < \num{m}$ وہی بات ہے جو ($!Q_8$ سے) $\lexists[z][\eq[(z' + b)][\num{m}]]$ ہے۔ مان لیجیے $c$ میں یہ خاصیت ہے۔ اگر $\eq[(c' + b)][\num{m}]$، تو $\eq[(c' + b)'][\num{m}']$ بھی۔ $!Q_5$ سے $\eq[(c' + b)'][(c' + b')]$۔ اس لیے $\eq[(c' +
+b')][\num{m}']$۔ اب~$c'$ سے ``کوئی'' تک پہنچنے کا اصول لگائیے، اور یاد رکھیے کہ $\num{m}'
+\ident \num{m+1}$؛ اس سے $\lexists[u][\eq[(u' + b')][\num{m+1}]]$ نکلتا ہے۔ اس لیے اگر $b < \num{m}$، تو $b' < \num{m+1}$، اور اس لیے $a < \num{m+1}$۔
+
+اب مان لیجیے $\num{m} < b$، یعنی $\lexists[z][\eq[(z' +
+\num{m})][b]]$۔ مان لیجیے $c$ ایسا ہی ایک~$z$ ہے، یعنی $\eq[(c' +
+\num{m})][b]$۔ لاجک سے $\eq[(c' + \num{m})'][b']$۔ $!Q_5$ سے $\eq[(c' + \num{m}')][b']$۔ $\eq[a][b']$ ہے اور $\num{m}' \ident
+\num{m+1}$، اس لیے $\eq[(c' + \num{m+1})][a]$۔ $!Q_8$ سے $\num{m+1} < a$۔
+
+آخر میں مان لیجیے $\eq[b][\num{m}]$۔ تب لاجک سے $\eq[b'][\num{m}']$، اور اس لیے $\eq[a][\num{m+1}]$۔
+
+تو~$m$ اور~$b$ والے کیس میں ``یا'' سے جڑے ہر حصے سے ہمیں~$m+1$ اور~$a$ والا اس کا جوڑی دار حصہ مل جاتا ہے۔
+\end{proof}
+  
+\begin{prop}
+\ollabel{prop:rep-minimization}
+اگر $!A_g(x, z, y)$ تھیوری~$\Th{Q}$ میں $g(x, z)$ کو ظاہر کرتا ہے، تو
+\[
+!A_f(z,y) \ident !A_g(y, z, \Obj 0) \land \lforall[w][(w < y \lif \lnot
+  !A_g(w, z, \Obj 0))]
+\]
+فنکشن $f(z) = \umin{x}{[g(x, z) = 0]}$ کو ظاہر کرتا ہے۔
+\end{prop}
+
+\begin{proof}
+پہلے ہم دکھاتے ہیں کہ اگر $f(n) = m$، تو $\Th{Q} \Proves !A_f(\num n, \num m)$، یعنی
+\begin{align}
+  \Th{Q} & \Proves !A_g(\num{m}, \num{n}, \Obj 0) \land \lforall[w][(w <
+    \num{m} \lif \lnot !A_g(w, \num{n}, \Obj 0))]. \notag
+  \intertext{$!A_g(x, z, y)$ فنکشن $g(x, z)$ کو ظاہر کرتا ہے، اور $f(n) = m$ ہو تو $g(m, n) = 0$ ہوتا ہے، اس لیے}
+\Th{Q} & \Proves !A_g(\num{m}, \num{n}, \Obj 0). \notag
+\intertext{اگر $f(n) = m$، تو ہر $k < m$ کے لیے $g(k, n) \neq 0$۔ اس لیے}
+\Th{Q} & \Proves \lnot !A_g(\num{k}, \num{n}, \Obj 0). \notag
+\intertext{اس سے نکلتا ہے کہ}
+\Th{Q} & \Proves \lforall[w][(w < \num{m} \lif \lnot
+  !A_g(w, \num{n}, \Obj 0))]. \ollabel{rep-less}
+\end{align}
+اگر $m = 0$ ہے، تو یہ \olref{lem:less-zero} سے نکلتا ہے، ورنہ \olref{lem:less-nsucc} سے۔
+
+اب دکھاتے ہیں کہ اگر $f(n) = m$، تو $\Th{Q} \Proves
+\lforall[y][(!A_f(\num{n}, y) \lif \eq[y][\num{m}])]$۔ یہاں بھی ہم دلیل کا خاکہ عام زبان میں کھینچتے ہیں، اور اسے فارمل شکل دینا آپ پر چھوڑتے ہیں۔
+
+مان لیجیے $!A_f(\num{n}, b)$۔ اس سے نکلتا ہے (a) $!A_g(b, \num{n},
+\Obj 0)$، اور (b) $\lforall[w][(w < b \lif \lnot !A_g(w, \num{n}, \Obj
+  0))]$۔ \olref{lem:trichotomy} سے $(b < \num{m} \lor \num{m} < b)
+\lor \eq[b][\num{m}]$۔ ہم دکھائیں گے کہ $b < \num{m}$ سے بھی تضاد نکلتا ہے اور $\num{m}
+< b$ سے بھی۔
+
+اگر $\num{m} < b$، تو~(b) سے $\lnot !A_g(\num{m}, \num{n}, \Obj 0)$۔ لیکن $m = f(n)$ ہے، اس لیے $g(m, n) = 0$، اور $!A_g$ فنکشن~$g$ کو ظاہر کرتا ہے، اس لیے $\Th{Q} \Proves
+!A_g(\num{m}, \num{n}, \Obj 0)$۔ تو یہ تضاد ہے۔
+
+اب مان لیجیے $b < \num{m}$۔ \olref{rep-less} سے $\Th{Q} \Proves \lforall[w][(w <
+  \num{m} \lif \lnot !A_g(w, \num{n}, \Obj 0))]$، اس لیے $\lnot !A_g(b, \num{n}, \Obj 0)$ نکلتا ہے۔ اور یہ پھر~(a) سے ٹکراتا ہے۔
+\end{proof}
+
+\end{document}

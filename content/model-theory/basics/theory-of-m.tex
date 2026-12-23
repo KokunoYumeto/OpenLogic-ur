@@ -1,0 +1,56 @@
+% Part: model-theory
+% Chapter: basics
+% Section: theory-of-m
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mod}{bas}{thm}
+
+\section{کسی سٹرکچر کی تھیوری}
+
+ہر !!{structure}~$\Struct{M}$ کچھ !![obl]{sentence}s کو سچ کرتا ہے اور کچھ کو جھوٹ۔ جتنے !!{sentence}s اس میں سچ ہیں، ان سب کے سیٹ
+کو اس کی \emph{تھیوری} کہتے ہیں۔ اور وہ سیٹ سچ مچ ایک تھیوری ہے، کیونکہ جو بھی اس کا لاجیکل نتیجہ ہے، اسے اس کے سارے ماڈلوں میں سچ ہونا
+پڑے گا، اور~$\Struct{M}$ بھی ان میں سے ایک ہے۔
+
+\begin{defn}
+  کوئی !!{structure}~$\Struct M$ دیا ہو، تو $\Struct{M}$ کی \emph{تھیوری} ان
+  !![obl]{sentence}s کا سیٹ $\Theory{M}$ ہے جو $\Struct{M}$ میں سچ ہیں، یعنی $\Theory{M} =
+  \Setabs{!A}{\Sat{M}{!A}}$۔
+\end{defn}
+
+لفظ ``تھیوری'' ہم ڈھیلے ڈھالے انداز سے !![obl]{sentence}s کے ایسے سیٹوں کے لیے بھی کہتے ہیں جن کا کوئی خاص مطلب ہمارے ذہن میں ہو، چاہے
+ان کے سارے نتیجے ان میں پہلے سے ہوں یا نہ ہوں۔
+
+\begin{prop}
+$\Struct{M}$ چاہے جو بھی ہو، $\Theory{M}$ کمپلیٹ ہے۔
+\end{prop}
+
+\begin{proof}
+ہر !![obl]{sentence}~$!A$ کے لیے یا تو $\Sat{M}{!A}$ ہے یا $\Sat{M}{\lnot !A}$، اس لیے یا تو $!A \in \Theory{M}$ ہے یا
+$\lnot !A \in \Theory{M}$۔
+\end{proof}
+
+\begin{prop}\ollabel{prop:equiv}
+  اگر ہر $!A \in \Theory{M}$ کے لیے $\Struct{N} \models !A$ ہے، تو
+  $\Struct{M} \elemequiv \Struct{N}$۔
+\end{prop}
+
+\begin{proof}
+ہر $!A \in \Theory{M}$ کے لیے $\Sat{N}{!A}$ ہے، اس لیے $\Theory{M} \subseteq \Theory{N}$۔ اگر $\Sat{N}{!A}$ ہے، تو
+$\Sat/{N}{\lnot !A}$، اس لیے $\lnot !A \notin \Theory{M}$۔ $\Theory{M}$ کمپلیٹ ہے، اس لیے $!A \in \Theory{M}$۔ تو
+$\Theory{N} \subseteq \Theory{M}$، اور اس طرح $\Struct{M} \elemequiv \Struct{N}$۔
+\end{proof}
+
+\begin{rem}\ollabel{remark:R}
+  $\Struct{R} = \langle\Real, <\rangle$ کو دیکھیے۔ اس !![obl]{structure} کا ڈومین ریئل نمبروں
+  کا سیٹ $\Real$ ہے، اور اس کی !![obl]{language} میں دو جگہوں والا بس ایک !!{predicate} ہے، جس کا
+  مطلب ریئل نمبروں پر ریلیشن $<$ ہے۔ ظاہر ہے، $\Struct{R}$ !!{nonenumerable} ہے۔ لیکن
+  صاف ہے کہ $\Theory{R}$ تضاد سے پاک ہے، اس لیے لووینہائم--سکولم تھیورم سے اس کا ایک
+  !!{enumerable} ماڈل ہے۔ اسے $\Struct{S}$ کہیے۔ تب \olref{prop:equiv} سے $\Struct{R}
+  \equiv \Struct{S}$۔ لیکن $\Struct{R}$ اور $\Struct{S}$ آئسومورفک نہیں ہیں۔ تو اس سے پتا چلتا ہے
+  کہ \olref[iso]{thm:isom} الٹی سمت میں ہر بار صحیح نہیں ہوتی۔
+\end{rem}
+
+\end{document}

@@ -1,0 +1,91 @@
+% Part: model-theory
+% Chapter: models-of-arithmetic
+% Section: non-standard-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mod}{mar}{nst}
+\section{نان سٹینڈرڈ ماڈل}
+
+\begin{explain}
+$\Lang{L_A}$ کے کسی !![obl]{structure} کو ہم سٹینڈرڈ کہتے ہیں، اگر وہ~$\Struct{N}$ کے ساتھ آئسومورفک ہو۔ اگر کوئی
+!!{structure}~$\Struct{N}$ کے ساتھ آئسومورفک نہیں ہے، تو اسے نان سٹینڈرڈ کہتے ہیں۔
+\end{explain}
+
+\begin{defn}
+$\Lang{L_A}$ کا کوئی !!{structure}~$\Struct{M}$ \emph{نان سٹینڈرڈ} ہے، اگر وہ~$\Struct{N}$ کے ساتھ آئسومورفک نہ ہو۔ جو
+!!{element}s $x \in \Domain{M}$ کسی $n \in \Nat$ کے لیے $\Value{\num{n}}{M}$ کے برابر ہوں، انہیں ($\Struct{M}$ کے)
+\emph{سٹینڈرڈ نمبر} (standard number) کہتے ہیں، اور باقی سب کو \emph{نان سٹینڈرڈ نمبر}۔
+\end{defn}
+
+\begin{explain}
+\olref[stm]{prop:standard-domain} سے،~$\Lang{L_A}$ کے ہر سٹینڈرڈ !![obl]{structure} میں صرف سٹینڈرڈ !!{element}s ہوتے
+ہیں۔ اس لیے نان سٹینڈرڈ !![obl]{structure} میں کم سے کم ایک نان سٹینڈرڈ ممبر ضرور ہوگا۔ اصل میں ایک نان سٹینڈرڈ
+!![obl]{element} کا ہونا ہی اس کی گارنٹی ہے کہ !!{structure} نان سٹینڈرڈ ہے۔
+\end{explain}
+
+\begin{prop}
+اگر $\Lang{L_A}$ کے !![obl]{structure}~$\Struct{M}$ میں کوئی نان سٹینڈرڈ نمبر ہے، تو $\Struct{M}$ نان سٹینڈرڈ ہے۔
+\end{prop}
+
+\begin{proof}
+الٹا مان کر چلتے ہیں: مان لیجیے $\Struct{M}$ سٹینڈرڈ ہے، لیکن اس میں ایک نان سٹینڈرڈ نمبر~$x$ ہے۔ مان لیجیے $g\colon \Nat \to
+\Domain{M}$ ایک آئسومورفزم ہے۔ ($n$ پر انڈکشن سے) آسانی سے دیکھا جا سکتا ہے کہ $g(\Value{\num{n}}{N}) =
+\Value{\num{n}}{M}$۔ دوسرے لفظوں میں، $g$ سٹرکچر~$\Struct{N}$ کے سٹینڈرڈ نمبروں کو~$\Struct{M}$ کے سٹینڈرڈ نمبروں پر لے جاتا
+ہے۔ اب اگر $\Struct{M}$ میں کوئی نان سٹینڈرڈ نمبر ہے، تو $g$ !!{surjective} نہیں ہو سکتا، جبکہ ہم نے مانا تھا کہ وہ ہے۔
+\end{proof}
+
+\begin{prob}
+یاد کیجیے کہ $\Th{Q}$ میں یہ ایکسیوم ہیں:
+\begin{align*}
+& \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]] \tag{$!Q_1$}\\
+& \lforall[x][\eq/[\Obj 0][x']] \tag{$!Q_2$}\\
+& \lforall[x][(\eq[x][\Obj 0] \lor \lexists[y][\eq[x][y']])] \tag{$!Q_3$}
+\end{align*}
+ایسے !!{structure}s~$\Struct{M_1}$، $\Struct{M_2}$، $\Struct{M_3}$ دیجیے کہ
+\begin{enumerate}
+\item $\Sat{M_1}{!Q_1}$، $\Sat{M_1}{!Q_2}$، $\Sat/{M_1}{!Q_3}$؛
+\item $\Sat{M_2}{!Q_1}$، $\Sat/{M_2}{!Q_2}$، $\Sat{M_2}{!Q_3}$؛ اور
+\item $\Sat/{M_3}{!Q_1}$، $\Sat{M_3}{!Q_2}$، $\Sat{M_3}{!Q_3}$؛
+\end{enumerate}
+ظاہر ہے، آپ کو ہر ایک کے لیے بس~$\Assign{\Obj{0}}{M_i}$ اور $\Assign{\prime}{M_i}$ بتانے ہیں۔
+\end{prob}
+
+\begin{explain}
+$\Lang{L_A}$ کے نان سٹینڈرڈ !!{structure}s بتانا کچھ مشکل نہیں۔ مثلاً، وہ سٹرکچر لیجیے جس کا !!{domain}~$\Int$ ہے اور
+جس میں لاجک سے باہر کے سارے سمبلوں کے مطلب وہی ہیں جو عام طور پر ہوتے ہیں۔ نیگیٹیو نمبر کسی بھی~$n$ کے لیے $\num{n}$ کی ویلیوز نہیں
+ہیں، اس لیے یہ سٹرکچر نان سٹینڈرڈ ہے۔ ظاہر ہے، یہ اس معنی میں علمِ حساب کا \emph{ماڈل} نہیں ہوگا کہ اس میں وہی جملے سچ ہوں
+جو~$\Struct{N}$ میں سچ ہیں۔ مثلاً، $\lforall[x][\eq/[x'][\Obj{0}]]$ جھوٹ ہے۔ لیکن علمِ حساب کے نان سٹینڈرڈ ماڈل ہوتے ہیں، یہ ثابت
+کرنا بھی مشکل نہیں: کمپیکٹنس تھیورم سے کام ہو جاتا ہے۔
+\end{explain}
+
+\begin{prop}
+مان لیجیے $\Th{TA} = \Setabs{!A}{\Sat{N}{!A}}$ سٹرکچر~$\Struct{N}$ کی تھیوری ہے۔ تب $\Th{TA}$ کا ایک !!{enumerable}
+نان سٹینڈرڈ ماڈل ہے۔
+\end{prop}
+
+\begin{proof}
+$\Lang{L_A}$ میں ایک نیا !!{constant}~$c$ جوڑ لیجیے، اور !![obl]{sentence}s کا یہ سیٹ دیکھیے:
+\[
+\Gamma = \Th{TA} \cup \{\eq/[c][\num{0}], \eq/[c][\num{1}],
+\eq/[c][\num{2}], \dots\}
+\]
+$\Gamma$ کا ماڈل~$\Struct{M^c}$ چاہے جو بھی ہو، اس میں ایک !!{element}~$x = \Assign{c}{M}$ ہوگا جو نان سٹینڈرڈ ہے، کیونکہ ہر $n
+\in \Nat$ کے لیے $x \neq \Value{\num{n}}{M}$ ہے۔ اور ظاہر ہے، $\Sat{M^c}{\Th{TA}}$ بھی ہے، کیونکہ $\Th{TA} \subseteq
+\Gamma$۔ اب بس~$c$ کو بھول جائیں، تو $\Struct{M^c}$ زبان $\Lang{L_A}$ کا ایک !!{structure}~$\Struct{M}$ بن جاتا ہے۔ اس کے ڈومین
+میں نان سٹینڈرڈ~$x$ اب بھی ہے، اور~$\Sat{M}{\Th{TA}}$ بھی۔ اس دوسری بات کی گارنٹی اس سے ہے کہ تھیوری~$\Th{TA}$ میں $c$ نہیں آتا۔ تو
+اتنا دکھانا کافی ہے کہ $\Gamma$ کا کوئی ماڈل ہے۔
+
+$\Gamma$ کا ماڈل ہے، یہ ہم کمپیکٹنس تھیورم سے دکھاتے ہیں۔ اگر~$\Gamma$ کا ہر فائنائٹ ذیلی سیٹ پورا اتر سکتا ہے، تو~$\Gamma$ بھی
+اتر سکتا ہے۔ کوئی بھی فائنائٹ ذیلی سیٹ $\Gamma_0 \subseteq \Gamma$ لیجیے۔ $\Gamma_0$ میں~$\Th{TA}$ کے کچھ !!{sentence}s ہو سکتے
+ہیں، اور کچھ~$\eq/[c][\num{n}]$ کی شکل کے، لیکن مجموعی طور پر ان کی تعداد فائنائٹ ہی ہے۔ مان لیجیے $k$ وہ سب سے بڑا نمبر ہے جس کے لیے
+$\eq/[c][\num{k}] \in \Gamma_0$ ہے۔ $\Struct{N_k}$ وہ سٹرکچر ہے جو~$\Struct{N}$ میں $c$ کا
+مطلب~$\Assign{c}{N_k} = k+1$ جوڑنے سے بنتا ہے۔ تب $\Sat{N_k}{\Gamma_0}$۔ دیکھیے کیوں: اگر $!A \in \Th{TA}$ ہے، تو
+$\Sat{N_k}{!A}$، کیونکہ~$c$ کو چھوڑ کر $\Struct{N_k}$ ہر بات میں~$\Struct{N}$ جیسا ہی ہے، اور جملے~$!A$ میں $c$ نہیں آتا۔ اور
+$\Sat{N_k}{\eq/[c][\num{n}]}$ بھی، کیونکہ $n \le k$ ہے اور $\Value{c}{N_k} = k+1$۔ اس طرح~$\Gamma$ کا ہر فائنائٹ ذیلی سیٹ
+پورا اتر سکتا ہے۔
+\end{proof}
+
+\end{document}

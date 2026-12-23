@@ -1,0 +1,41 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: soundness-identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{ntd}{sid}
+
+\olsection{برابری شامل کرنے پر بھی سسٹم بھروسہ مند ہے}
+
+\begin{prop}
+$\eq$ کے اصول شامل کرنے کے بعد بھی نیچرل ڈیڈکشن بھروسہ مند ہے۔
+\end{prop}
+
+\begin{proof}
+$\eq[t][t]$ کی شکل کا ہر !!{formula} ویلیڈ ہے، کیونکہ ہر !![obl]{structure}~$\Struct M$ کے لیے $\Sat{M}{\eq[t][t]}$ ہے۔
+(غور کیجیے کہ ہم ٹرم $t$ کو بند مان رہے ہیں، یعنی اس میں کوئی ویری ایبل نہیں ہے، اس لیے ویری ایبل اسائنمنٹ سے کوئی فرق نہیں پڑتا۔)
+
+مان لیجیے !![obl]{derivation} کا آخری اصول \Elim{\eq} ہے، یعنی !!{derivation} کی شکل یہ ہے:
+\begin{prooftree}
+  \AxiomC{$\Gamma_1$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$\eq[t_1][t_2]$}
+  \AxiomC{$\Gamma_2$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A(t_1)$}
+  \RightLabel{\Elim{\eq}}
+  \BinaryInfC{$!A(t_2)$}
+\end{prooftree}
+بنیاد $\eq[t_1][t_2]$ !!{undischarged} مفروضوں~$\Gamma_1$ سے نکلی ہے، اور بنیاد $!A(t_1)$ !!{undischarged} مفروضوں
+$\Gamma_2$ سے۔ ہمیں دکھانا ہے کہ $!A(t_2)$ سیٹ $\Gamma_1 \cup \Gamma_2$ کا لاجیکل نتیجہ ہے۔ ایسا کوئی
+!!{structure}~$\Struct{M}$ لیجیے کہ $\Sat{M}{\Gamma_1 \cup \Gamma_2}$۔ انڈکشن کے مفروضے سے $\Sat{M}{!A(t_1)}$ اور
+$\Sat{M}{\eq[t_1][t_2]}$۔ اس لیے $\Value{t_1}{M} = \Value{t_2}{M}$۔ مان لیجیے $s$ کوئی بھی ویری ایبل اسائنمنٹ ہے، اور $m =
+\Value{t_1}{M} = \Value{t_2}{M}$۔ \olref[fol][syn][ext]{prop:ext-formulas} سے $\Sat{M}{!A(t_1)}[s]$ تبھی اور صرف تبھی جب
+$\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$، اور یہ تبھی اور صرف تبھی جب $\Sat{M}{!A(t_2)}[s]$۔ $\Sat{M}{!A(t_1)}$ ہے، اس لیے
+$\Sat{M}{!A(t_2)}$ بھی ہے۔
+\end{proof}
+
+\end{document}

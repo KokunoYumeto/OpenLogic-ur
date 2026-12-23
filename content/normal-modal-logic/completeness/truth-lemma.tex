@@ -1,0 +1,117 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: truth-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{com}{tru}
+
+\olsection{سچ کا لیما}
+
+کینونیکل ماڈل~$\mModel{M^\Sigma}$ کی تعریف ہی ایسی ہے کہ $\mSat{M^\Sigma}{!A}[\Delta]$ تبھی اور صرف تبھی جب
+$!A \in \Delta$۔ !![obl]{propositional variable}s کے لیے تو یہ $V^\Sigma$ کی تعریف سے براہ راست مل جاتا ہے۔ لیکن ہمیں
+جانچنا ہے کہ یہ بات سارے !![obl]{formula}s کے لیے صحیح ہے، اور یہ ہم انڈکشن سے کرتے ہیں۔ اگلے قدم میں ہمیں یہ بات دو طرح کے
+!![obl]{formula}s کے لیے ثابت کرنی ہوتی ہے: پروپوزیشنل آپریٹروں والے (یہاں \olref[ccs]{prop:ccs-properties} کام
+آتی ہے)، اور موڈل آپریٹروں والے (یہاں ہم \olref[mod]{sec} کے نتیجوں کا سہارا لیتے ہیں)۔
+
+\begin{prop}[سچ کا لیما]
+  \ollabel{prop:truthlemma}
+  ہر !![obl]{formula}~$!A$ کے لیے $\mSat{M^\Sigma}{!A}[\Delta]$ تبھی اور صرف تبھی جب $!A \in \Delta$۔
+\end{prop}
+
+\begin{proof}
+  $!A$ پر انڈکشن سے۔
+  \begin{enumerate}
+    \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat/{M^\Sigma}{\lfalse}[\Delta]$ ہے (\olref[syn][trw]{defn:mmodels} سے)،
+        اور $\lfalse \notin \Delta$ بھی
+        (\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lfalse} سے)۔}}{}
+
+    \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M^\Sigma}{\ltrue}[\Delta]$ ہے (\olref[syn][trw]{defn:mmodels} سے)،
+        اور $\ltrue \in \Delta$ بھی
+        (\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-ltrue} سے)۔}}{}
+
+    \item \indcase{!A}{p}{$\mSat{M^\Sigma}{p}[\Delta]$ تبھی اور صرف تبھی جب
+      $\Delta \in V^\Sigma(p)$ (\olref[syn][trw]{defn:mmodels} سے)۔ اور $V^\Sigma$ کی تعریف سے $\Delta \in V^\Sigma(p)$ تبھی اور صرف تبھی جب
+      $p \in \Delta$۔}
+
+    \tagitem{prvNot}{\indcase{!A}{\lnot !B}{
+        \iftag{probNot}{یہ سوال آپ کے لیے ہے۔}{$\mSat{M^\Sigma}{\lnot !B}[\Delta]$ تبھی اور صرف تبھی جب
+          $\mSat/{M^\Sigma}{!B}[\Delta]$ (\olref[syn][trw]{defn:mmodels} سے)۔ یہ تبھی اور صرف تبھی جب
+          $!B \notin \Delta$ (انڈکشن کے مفروضے سے)۔ اور یہ تبھی اور صرف تبھی جب $\lnot !B \in \Delta$
+          (\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lnot} سے)۔}}}{}
+
+    \tagitem{prvAnd}{\indcase{!A}{!B \land !C}{
+        \iftag{probAnd}{یہ سوال آپ کے لیے ہے۔}{$\mSat{M^\Sigma}{!B \land
+            !C}[\Delta]$ تبھی اور صرف تبھی جب $\mSat{M^\Sigma}{!B}[\Delta]$ اور
+          $\mSat{M^\Sigma}{!C}[\Delta]$، دونوں ہوں (\olref[syn][trw]{defn:mmodels} سے)۔ یہ تبھی اور صرف تبھی جب
+          $!B \in \Delta$ اور $!C \in \Delta$، دونوں ہوں (انڈکشن کے مفروضے سے)۔ اور یہ تبھی اور صرف تبھی جب
+          $!B \land !C \in \Delta$ (\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-land} سے)۔}}}{}
+
+    \tagitem{prvOr}{\indcase{!A}{!B \lor !C}{
+        \iftag{probOr}{یہ سوال آپ کے لیے ہے۔}{$\mSat{M^\Sigma}{!B \lor
+            !C}[\Delta]$ تبھی اور صرف تبھی جب $\mSat{M^\Sigma}{!B}[\Delta]$ یا
+          $\mSat{M^\Sigma}{!C}[\Delta]$ (\olref[syn][trw]{defn:mmodels} سے)۔ یہ تبھی اور صرف تبھی جب
+          $!B \in \Delta$ یا $!C \in \Delta$ (انڈکشن کے مفروضے سے)۔ اور یہ تبھی اور صرف تبھی جب
+          $!B \lor !C \in \Delta$ (\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lor} سے)۔}}}{}
+
+    \tagitem{prvIf}{\indcase{!A}{!B \lif !C}{
+        \iftag{probIf}{یہ سوال آپ کے لیے ہے۔}{$\mSat{M^\Sigma}{!B \lif
+            !C}[\Delta]$ تبھی اور صرف تبھی جب $\mSat/{M^\Sigma}{!B}[\Delta]$ یا
+          $\mSat{M^\Sigma}{!C}[\Delta]$ (\olref[syn][trw]{defn:mmodels} سے)۔ یہ تبھی اور صرف تبھی جب
+          $!B \notin \Delta$ یا $!C \in \Delta$ (انڈکشن کے مفروضے سے)۔ اور یہ تبھی اور صرف تبھی جب
+          $!B \lif !C \in \Delta$ (\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lif} سے)۔}}}{}
+
+    \tagitem{prvIff}{\indcase{!A}{!B \liff !C}{
+        \iftag{probIff}{یہ سوال آپ کے لیے ہے۔}{$\mSat{M^\Sigma}{!B \liff
+            !C}[\Delta]$ تبھی اور صرف تبھی جب یا تو $\mSat{M^\Sigma}{!B}[\Delta]$ اور
+          $\mSat{M^\Sigma}{!C}[\Delta]$ ہوں، یا
+          $\mSat/{M^\Sigma}{!B}[\Delta]$ اور
+          $\mSat/{M^\Sigma}{!C}[\Delta]$ (\olref[syn][trw]{defn:mmodels} سے)۔ یہ تبھی اور صرف تبھی جب یا تو
+          $!B \in \Delta$ اور $!C \in \Delta$ ہوں، یا $!B \notin \Delta$ اور $!C \notin
+          \Delta$ (انڈکشن کے مفروضے سے)۔ اور یہ تبھی اور صرف تبھی جب $!B \liff !C \in
+          \Delta$ (\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-liff} سے)۔}}}{}
+
+    \tagitem{prvBox}{\indcase{!A}{\Box !B}{
+        \iftag{probBox}{یہ سوال آپ کے لیے ہے۔}{پہلے مان لیجیے کہ
+          $\mSat{M^\Sigma}{\Box !B}[\Delta]$۔ \olref[syn][trw]{defn:mmodels} سے،
+          $R^\Sigma \Delta\Delta'$ والے ہر $\Delta'$ کے لیے $\mSat{M^\Sigma}{!B}[\Delta']$۔ انڈکشن کے
+          مفروضے سے، $R^\Sigma \Delta\Delta'$ والے ہر $\Delta'$ کے لیے $!B \in \Delta'$۔ $R^\Sigma$ کی
+          تعریف سے، $\Box^{-1} \Delta \subseteq \Delta'$ والے ہر $\Delta'$ کے لیے $!B \in \Delta'$۔ اب
+          \olref[mod]{prop:box} سے $\Box !B \in \Delta$۔
+
+          اب مان لیجیے $\Box !B \in \Delta$۔ مان لیجیے $\Delta' \in W^\Sigma$ ایسی دنیا ہے کہ
+          $R^\Sigma \Delta\Delta'$، یعنی $\Box^{-1}\Delta \subseteq \Delta'$۔ $\Box !B \in \Delta$ ہے، اس لیے
+          $!B \in \Box^{-1} \Delta$، اور اس طرح $!B \in \Delta'$۔ انڈکشن کے مفروضے سے
+          $\mSat{M^\Sigma}{!B}[\Delta']$۔ $\Delta'$ کوئی بھی ہو سکتا تھا، بس $R^\Sigma \Delta\Delta'$ ہونا
+          چاہیے تھا۔ اس لیے $R^\Sigma \Delta\Delta'$ والے ہر $\Delta' \in W^\Sigma$ کے لیے
+          $\mSat{M^\Sigma}{!B}[\Delta']$۔ اب \olref[syn][trw]{defn:mmodels} سے
+          $\mSat{M^\Sigma}{\Box !B}[\Delta]$۔}}}{}
+
+    \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{
+        \iftag{probDiamond}{یہ سوال آپ کے لیے ہے۔}{پہلے مان لیجیے کہ
+          $\mSat{M^\Sigma}{\Diamond !B}[\Delta]$۔ \olref[syn][trw]{defn:mmodels} سے،
+          $R^\Sigma \Delta\Delta'$ والے کسی $\Delta'$ کے لیے $\mSat{M^\Sigma}{!B}[\Delta']$۔ انڈکشن کے
+          مفروضے سے، $R^\Sigma \Delta\Delta'$ والے کسی $\Delta'$ کے لیے $!B \in \Delta'$۔
+          $R^\Sigma$ کی تعریف سے،\iftag{prvBox}{ $\Box^{-1} \Delta \subseteq \Delta'$ والے کسی $\Delta'$
+            کے لیے $!B \in \Delta'$۔ \olref[mod]{lem:box-iff-diamond} سے،}{}
+          $\Diamond \Delta' \subseteq \Delta$ والے کسی $\Delta'$ کے لیے $!B \in
+          \Delta'$۔ $!B \in \Delta'$ ہے، اس لیے $\Diamond !B \in \Diamond
+          \Delta'$، اور اس طرح $\Diamond !B \in \Delta$۔
+
+          اب مان لیجیے $\Diamond !B \in \Delta$۔ \olref[mod]{prop:diamond} سے ایسا کمپلیٹ
+          $\Sigma$-تضاد سے پاک $\Delta' \in W^\Sigma$ ہے جس کے لیے $\Diamond \Delta' \subseteq \Delta$ اور
+          $!B \in \Delta'$ ہیں۔\iftag{prvBox}{ \olref[mod]{lem:box-iff-diamond} سے ایسا
+            $\Delta' \in W^\Sigma$ ہے جس کے لیے $\Box^{-1} \Delta \subseteq \Delta'$ اور
+            $!B \in \Delta'$ ہیں۔}{} $R^\Sigma$ کی تعریف سے $R^\Sigma \Delta\Delta'$ ہے۔ اس لیے ایسا
+          $\Delta' \in W^\Sigma$ ہے جس کے لیے $R^\Sigma \Delta\Delta'$ اور $!B \in \Delta'$ ہیں۔ اب
+          \olref[syn][trw]{defn:mmodels} سے $\mSat{M^\Sigma}{\Diamond !B}[\Delta]$۔}}}{}
+  \end{enumerate}
+\end{proof}
+
+\begin{probtag}{probFalse,probTrue,probNot,probAnd,probOr,probIf,probIff,probBox,probDiamond}
+  \olref[nml][com][tru]{prop:truthlemma} کا ثبوت پورا کیجیے۔
+\end{probtag}
+
+\end{document}

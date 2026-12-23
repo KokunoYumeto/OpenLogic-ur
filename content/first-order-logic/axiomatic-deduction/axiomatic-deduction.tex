@@ -1,0 +1,58 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+
+\documentclass[../../../include/open-logic-chapter]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olchapter{fol}{axd}{ایکسیوموں والی ڈیریویشنیں}}
+      {\olchapter{pl}{axd}{ایکسیوموں والی ڈیریویشنیں}}
+
+\begin{editorial}
+  کچھ ٹیگ یہ بتاتے ہیں کہ کون سے آپریٹر اور کوانٹیفائر بنیادی ہیں اور کون سے
+  تعریف سے بنے۔ اس باب کا مواد ان ٹیگوں کے حساب سے چلتا ہے یا نہیں، اس پر ابھی
+  کوئی محنت نہیں ہوئی ہے: سب کو بنیادی مانا گیا ہے، سوائے $\liff$ کے، جسے تعریف سے بنا ہوا
+  مانا گیا ہے۔ اگر FOL ٹیگ چالو ہو، تو باب کوانٹیفائروں کے ساتھ بنتا ہے، ورنہ ان کے
+  بغیر۔
+\end{editorial}
+
+\olimport{rules-and-proofs}
+
+\olimport{axioms-rules-propositional}
+
+\iftag{FOL}{
+  \olimport{axioms-rules-quantifiers}
+}{}
+
+\olimport{proving-things}
+
+\iftag{FOL}{
+  \olimport{proving-things-quant}
+}{}
+
+\olimport{proof-theoretic-notions}
+
+\olimport{deduction-theorem}
+
+\iftag{FOL}{
+  \olimport{deduction-theorem-quantifiers}
+}{}
+
+\olimport{provability-consistency}
+
+\olimport{provability-propositional}
+
+\iftag{FOL}{
+  \olimport{provability-quantifiers}
+}{}
+
+\olimport{soundness}
+
+\iftag{FOL}{
+  \olimport{identity}
+}{}
+
+\OLEndChapterHook
+
+\end{document}

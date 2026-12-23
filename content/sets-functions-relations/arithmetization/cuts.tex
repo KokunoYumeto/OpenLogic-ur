@@ -1,0 +1,95 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: cuts
+%
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sfr}{arith}{cuts}
+\olsection{$\Rat$ سے $\Real$ تک}
+
+اصل میں کمپلیٹنس کی خاصیت یہ دکھاتی ہے کہ ریئل نمبروں کی لائن کا کوئی بھی نقطہ $\alpha$ لیں، وہ اس لائن کو بڑی صفائی سے دو
+حصوں میں بانٹ دیتا ہے: ایک وہ جس کی سب سے چھوٹی اوپری حد $\alpha$ ہے، اور دوسرا وہ جس کی سب سے بڑی نچلی حد $\alpha$ ہے۔
+ریشنل نمبروں سے ریئل نمبر \emph{بنانے} کے لیے ڈیڈیکنڈ نے یہ سجھایا: ریئل نمبروں کو ہم بس وہ \emph{کٹ} مان لیں جو ریشنل
+نمبروں کا بٹوارا کرتے ہیں۔ یعنی $\sqrt{2}$ وہی \emph{کٹ} ہے جو $< \sqrt{2}$ والے ریشنل نمبروں کو $> \sqrt{2}$ والے
+ریشنل نمبروں سے الگ کرتا ہے۔
+
+چلیے، اسے ذرا سلیقے سے کہتے ہیں۔ اگر ہم ریشنل نمبروں کو کاٹ کر دو حصے کر دیں، تو صرف \emph{نیچے} والا حصہ دیکھ کر
+ہی پکا پتا چل جاتا ہے کہ بٹوارا کون سا تھا۔ تو اب ٹھیک ٹھیک تعریف یہ ہے:
+
+\begin{defn}[کٹ]
+\emph{کٹ} (cut) $\alpha$ ریشنل نمبروں کے شروع کا ایسا حصہ ہے جو خالی نہ ہو، جو سارے ریشنل نمبر نہ سمیٹ لے، اور جس میں
+سب سے بڑا ممبر کوئی نہ ہو۔ یعنی $\alpha$ تبھی اور صرف تبھی کٹ ہے جب:
+\begin{enumerate}
+	\item \emph{نہ خالی، نہ پورا}: $\emptyset \neq \alpha \subsetneq \Rat$
+	\item \emph{شروع کا حصہ}: سبھی $p,q \in \Rat$ کے لیے: اگر $p < q \in \alpha$، تو $p \in \alpha$
+	\item \emph{سب سے بڑا کوئی نہیں}: ہر $p \in \alpha$ کے لیے ایسا کوئی $q \in \alpha$ ہے کہ $p < q$
+\end{enumerate}
+تب $\Real$ سارے کٹوں کا سیٹ ہے۔
+\end{defn}
+
+تو اب ہم کہہ سکتے ہیں کہ $\sqrt{2} = \Setabs{p \in \Rat}{p^2 < 2\text{ یا }p < 0}$۔ ظاہر ہے، ہمیں جانچنا ہوگا
+کہ یہ سچ مچ کٹ \emph{ہے}، لیکن وہ ہم نے \olref[check]{sec} کے حوالے کر دیا ہے۔
+
+پہلے کی طرح، چیزوں کی تعریف دے دی، تو اب ان پر بنیادی فنکشنوں اور ریلیشنوں کی تعریف بھی دینی ہے۔ شروعات ایک آسان
+والے سے کرتے ہیں:
+\begin{align*}
+	\alpha \leq \beta \text{ تبھی اور صرف تبھی جب }\alpha \subseteq \beta
+\end{align*}
+آرڈر کی اس تعریف سے ہم وہ نتیجہ \emph{کہہ} پاتے ہیں جس پر یہ سب ٹکا ہے: کٹوں کے سیٹ میں کمپلیٹنس کی خاصیت ہے۔ پورا
+کھول کر کہیں، تو بات کی شکل یہ ہے: اگر $S$ کٹوں کا ایسا سیٹ ہے جو خالی نہیں ہے اور جس کی کوئی اوپری حد ہے، تو $S$ کی ایک
+سب سے چھوٹی اوپری حد بھی ہے۔ اور تفصیل سے: ایک ایسا کٹ $\lambda$ ہے جو $S$ کی اوپری حد ہے، یعنی $(\forall \alpha \in S)\alpha
+\subseteq \lambda$، اور $\lambda$ ایسے کٹوں میں سب سے چھوٹا ہے، یعنی $(\forall \beta \in \Real)((\forall \alpha \in
+S)\alpha \subseteq \beta \lif \lambda \subseteq \beta)$۔ اب اس نتیجے کا ثبوت دیکھیے:
+
+\begin{thm}\ollabel{realcompleteness}
+کٹوں کے سیٹ میں کمپلیٹنس کی خاصیت ہے۔
+\end{thm}
+
+\begin{proof}
+مان لیجیے $S$ کٹوں کا کوئی بھی ایسا سیٹ ہے جو خالی نہیں ہے اور جس کی کوئی اوپری حد ہے۔ مان لیجیے $\lambda = \bigcup S$۔
+پہلے ہمارا دعویٰ یہ ہے کہ $\lambda$ ایک کٹ ہے:
+\begin{enumerate}
+\item $S$ خالی نہیں ہے، اس لیے $S$ میں کم سے کم ایک کٹ ہے، تو $\emptyset \neq \lambda$۔ $S$ کٹوں کا سیٹ ہے، اس لیے
+$\lambda \subseteq \Rat$۔ $S$ کی کوئی اوپری حد ہے، اس لیے کوئی ایسا $p \in \Rat$ ہے جو کسی بھی کٹ $\alpha \in S$ میں
+نہیں ہے۔ تو $p\notin \lambda$، اور اس لیے $\lambda \subsetneq \Rat$۔
+\item مان لیجیے $p < q \in \lambda$۔ تو ایسا کوئی $\alpha \in S$ ہے کہ $q \in \alpha$۔ $\alpha$ کٹ ہے، اس لیے $p
+\in \alpha$۔ تو $p \in \lambda$۔
+\item مان لیجیے $p \in \lambda$۔ تو ایسا کوئی $\alpha \in S$ ہے کہ $p \in \alpha$۔ $\alpha$ کٹ ہے، اس لیے ایسا کوئی
+$q \in \alpha$ ہے کہ $p < q$۔ تو $q \in \lambda$۔
+\end{enumerate}
+دعویٰ ثابت ہوا۔ اور یہ بھی صاف ہے کہ $(\forall \alpha \in S)\alpha \subseteq \bigcup S = \lambda$، یعنی
+$\lambda$ سیٹ $S$ کی اوپری حد ہے۔ اب مان لیجیے $\beta \in \mathbb{R}$ بھی ایک اوپری حد ہے، یعنی $(\forall \alpha \in
+S)\alpha \subseteq \beta$۔ کوئی بھی $p \in \Rat$ لیں، اگر $p \in \lambda$، تو ایسا کوئی $\alpha \in S$ ہے کہ $p
+\in \alpha$، اور اس لیے $p \in \beta$۔ یہ ایسے ہر نمبر کے لیے صحیح ہے، تو $\lambda \subseteq \beta$۔ اس لیے $\lambda$
+سیٹ $S$ کی \emph{سب سے چھوٹی} اوپری حد ہے۔
+\end{proof}
+
+تو ہمارے پاس چیزوں کی ایک ایسی ٹولی ہے جس میں کمپلیٹنس کی خاصیت ہے۔ اسے یوں بھی کہہ سکتے ہیں: ہمارے کٹوں کے درمیان کوئی ``خالی
+جگہ'' نہیں ہے۔ (تو: اب ریشنل نمبروں کی جگہ ریئل نمبروں کے ``کٹ'' لینے لگیں، تو ان سے کوئی دلچسپ نئی چیز نہیں ملے گی۔)
+
+اب ہمیں ریئل نمبروں پر کچھ آپریشنوں کی تعریف دینی ہے۔ پہلے ہم ریشنل نمبروں کو ریئل نمبروں کے اندر بٹھاتے ہیں۔ اس کے لیے
+ہم طے کر دیتے ہیں کہ ہر ایک $p \in \Rat$ کے لیے $p_\Real = \Setabs{q \in \Rat}{q < p}$ ہے۔ پھر تعریفیں یہ ہیں:
+\begin{align*}
+	\alpha + \beta &= \Setabs{p + q}{p \in \alpha \land q \in \beta}\\
+	\alpha \times \beta &= 
+	\Setabs{p \times q}{0 \leq p \in \alpha \land 0 \leq q \in \beta} \cup 0^\mathbb{R} & \text{اگر $\alpha, \beta \geq 0_\Real$}
+\end{align*}
+ضرب کے باقی کیسوں کے لیے پہلے یہ مان لیتے ہیں:
+\begin{align*}
+	-\alpha &= \Setabs{p - q}{p < 0 \land q \notin \alpha}
+\end{align*}
+اور پھر طے کر دیتے ہیں:
+\begin{align*}
+	\alpha \times \beta &\defis 
+	\begin{cases}
+		\mathord{-}\alpha \times \mathord{-}\beta &\text{اگر $\alpha < 0_\Real$ اور $\beta < 0_\Real$}\\
+		\mathord{-}(\mathord{-}\alpha \times \beta) &\text{اگر $\alpha < 0_\Real$ اور $\beta > 0_\Real$}\\
+		\mathord{-}(\alpha \times \mathord{-}\beta) &\text{اگر $\alpha > 0_\Real$ اور $\beta < 0_\Real$}
+	\end{cases}
+\end{align*}
+اس کے بعد ہمیں جانچنا ہے کہ ان میں سے ہر ایک تعریف سے ہمیشہ کٹ ہی ملتا ہے۔ اور آخر میں ہمیں ایک آسان (لیکن لمبے چوڑے)
+ثبوت سے گزرنا ہے کہ اس طرح بنائے گئے کٹ ٹھیک ویسے ہی چلتے ہیں جیسے انہیں چلنا چاہیے۔ لیکن وہ سب ہم نے \olref[check]{sec}
+کے حوالے کر دیا ہے۔
+\end{document}

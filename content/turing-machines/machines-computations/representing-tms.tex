@@ -1,0 +1,207 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: representing-tms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{tur}{mac}{rep}
+\olsection{ٹیورنگ مشین کی تصویر اور اس کی ٹیبل}
+
+\begin{explain}
+ٹیورنگ مشین کو آنکھوں سے دیکھنا ہو، تو اس کی \emph{سٹیٹوں کی تصویر} (state diagram) بنا لیجیے۔ تصویر میں سٹیٹوں کے گولے ہوتے ہیں، جو تیروں سے جڑے ہوتے ہیں۔ جیسا آپ سوچ ہی رہے ہوں گے، ہر گولا مشین کی ایک سٹیٹ ہے۔ ہر تیر ایک ہدایت ہے جو اس سٹیٹ سے چلائی جا سکتی ہے، اور ہدایت میں کیا کیا
+کرنا ہے، یہ تیر کے اوپر یا نیچے لکھا ہوتا ہے۔ یہ مشین دیکھیے، جس میں اندر کی صرف دو سٹیٹیں ہیں، $q_0$ اور $q_1$، اور ایک ہی ہدایت:
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]   (A)              {$q_0$};
+  \node[state]   (B) [right of=A] {$q_1$};
+
+  \path (A) edge  node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (B);
+\end{tikzpicture}
+\]
+یاد کیجیے کہ ٹیورنگ مشین کا ایک پڑھنے لکھنے والا ہیڈ ہوتا ہے اور ایک ٹیپ، جس پر انپٹ لکھا ہوتا ہے۔ اس ہدایت کو ایسے پڑھ سکتے ہیں: \emph{مشین سٹیٹ $q_0$ میں~$\TMblank$ پڑھے، تو~$\TMstroke$ لکھے، دائیں طرف جائے، اور سٹیٹ $q_1$ میں چلی جائے}۔ دوسرے لفظوں میں، ٹرانزیشن فنکشن
+$\tuple{q_0, \TMblank}$ کو $\tuple{q_1, \TMstroke, \TMright}$ پر لے جاتا ہے۔
+\end{explain}
+
+\begin{ex}
+\emph{جفت جانچنے والی مشین}: یہ ٹیورنگ مشین تبھی اور صرف تبھی رکتی ہے جب ٹیپ پر $\TMstroke$ کی تعداد جفت ہو (ہم مان کر چلتے ہیں کہ ٹیپ پر سارے $\TMstroke$ پہلے $\TMblank$ سے پہلے آ جاتے ہیں)۔
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (B)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A);
+\end{tikzpicture}
+\]
+
+سٹیٹوں کی اس تصویر کا ٹرانزیشن فنکشن یہ ہے:
+\begin{align*}
+\delta(q_0, \TMstroke) & = \tuple{q_1, \TMstroke, \TMright},\\
+\delta(q_1, \TMstroke) & = \tuple{q_0, \TMstroke, \TMright},\\
+\delta(q_1, \TMblank)  & = \tuple{q_1, \TMblank, \TMright}
+\end{align*}
+\end{ex}
+
+\begin{explain}
+اوپر والی مشین صرف تبھی رکتی ہے جب انپٹ میں لکیروں کی تعداد جفت ہو۔ ورنہ مشین (کم سے کم کاغذ پر) ہمیشہ چلتی ہی رہتی ہے۔ مشین کوئی بھی ہو اور انپٹ کوئی بھی، آؤٹ پٹ پتا کرنے کے لیے ہم مشین کی \emph{پوری حالتوں} (configuration) کو ایک ایک کر کے دیکھتے جا سکتے ہیں۔ پوری حالت کی باقاعدہ تعریف ہم بعد میں دیں گے۔ ابھی کے
+لیے انہیں تصویروں کی ایک قطار سمجھ لیجیے، جو دکھاتی ہیں کہ چلتے چلتے کس لمحے مشین کس حال میں ہے۔ پوری حالت دکھاتی ہے کہ ٹیپ پر کیا لکھا ہے، مشین کس سٹیٹ میں ہے، اور ہیڈ کہاں ہے۔
+
+چلیے، جفت جانچنے والی مشین کو انپٹ میں چار $\TMstroke$ دے کر چلاتے ہیں اور اس کی پوری حالتوں کو ایک ایک کر کے دیکھتے ہیں۔ یہاں ہمیں امید ہے کہ مشین رکے گی۔ اس کے بعد ہم اسے انپٹ میں تین $\TMstroke$ دے کر چلائیں گے، اور تب مشین ہمیشہ چلتی رہے گی۔
+
+مشین سٹیٹ~$q_0$ سے شروع کرتی ہے، اور ہیڈ سب سے بائیں~$\TMstroke$ کو دیکھ رہا ہے۔ شروع میں مشین کا حال ہم ایسے لکھ سکتے ہیں:
+\[
+\TMendtape \TMstroke_0 \TMstroke \TMstroke \TMstroke \TMblank \ldots
+\]
+اس پوری حالت کو پڑھنا سیدھا ہے۔ جیسا نظر آ رہا ہے، مشین سٹیٹ ایک میں شروع کرتی ہے اور سب سے بائیں~$\TMstroke$ کو دیکھ رہی ہے۔ اسے دکھانے کے لیے پہلے~$\TMstroke$ کے نیچے سٹیٹ کا نام چھوٹا کر کے لکھا ہے۔ اس جگہ جو ہدایت لاگو ہوتی ہے، وہ $\delta(q_0, \TMstroke) = \tuple{q_1, \TMstroke, \TMright}$ ہے، اس لیے مشین
+ٹیپ پر دائیں طرف جاتی ہے اور سٹیٹ~$q_1$ میں آ جاتی ہے۔
+\[
+\TMendtape \TMstroke \TMstroke_1 \TMstroke \TMstroke \TMblank \ldots
+\]
+اب مشین سٹیٹ~$q_1$ میں ہے اور~$\TMstroke$ کو دیکھ رہی ہے، اس لیے ہمیں ہدایت $\delta(q_1, \TMstroke) = \tuple{q_0, \TMstroke, \TMright}$ ``ماننی'' ہے۔ اس سے یہ پوری حالت بنتی ہے:
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke_0 \TMstroke \TMblank \ldots
+\]
+مشین آگے چلتی ہے، تو وہی اصول اسی ترتیب میں پھر لگتے ہیں، اور یہ دو پوری حالتیں بنتی ہیں:
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke \TMstroke_1 \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke \TMstroke \TMblank_0 \ldots
+\]
+اب مشین سٹیٹ~$q_0$ میں ہے اور~$\TMblank$ کو دیکھ رہی ہے۔ تصویر میں آسانی سے نظر آ جاتا ہے کہ یہاں کرنے کو کوئی ہدایت نہیں ہے، اور اس لیے مشین رک گئی۔ اس کا مطلب ہے کہ انپٹ منظور (accept) ہو گیا۔
+
+اب مان لیجیے ہم مشین کو انپٹ میں تین $\TMstroke$ دے کر شروع کرتے ہیں۔ پہلی کچھ پوری حالتیں ویسی ہی ہیں، کیونکہ ہدایتیں وہی چل رہی ہیں؛ بس ٹیپ کے انپٹ میں ذرا سا فرق ہے:
+\[
+\TMendtape \TMstroke_0 \TMstroke \TMstroke \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke_1 \TMstroke \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke_0 \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke \TMblank_1 \ldots
+\]
+مشین اب سارے $\TMstroke$ پار کر چکی ہے، اور سٹیٹ~$q_1$ میں~$\TMblank$ پڑھ رہی ہے۔ جیسا تصویر میں نظر آتا ہے، یہاں ایک ہدایت ہے، اور وہ $\delta(q_1, \TMblank) =\tuple{q_1, \TMblank, \TMright}$ کی شکل کی ہے۔ ٹیپ پر دائیں طرف $\TMblank$ ہی $\TMblank$ ہیں، جو کبھی ختم نہیں ہوتے۔ اس لیے مشین یہی ہدایت
+\emph{ہمیشہ} چلاتی رہے گی: سٹیٹ~$q_1$ میں ہی رہے گی اور دائیں طرف آگے، اور آگے جاتی رہے گی۔ مشین کبھی نہیں رکے گی، اور یہ انپٹ منظور نہیں ہوتا۔
+\end{explain}
+
+\begin{explain}
+یہ دھیان رکھنا ضروری ہے کہ ہر مشین رک ہی جائے، ایسا نہیں ہے۔ اگر رکنے کا مطلب یہ ہے کہ مشین کے پاس چلانے کو کوئی ہدایت نہیں بچی، تو کبھی نہ رکنے والی مشین بنانے کے لیے بس اتنا یقینی بنانا ہے کہ ہر سٹیٹ سے ہر سمبل کے لیے ایک تیر نکلتا ہو۔ جفت جانچنے والی مشین کو بھی ایسا بنایا جا سکتا ہے کہ وہ ہمیشہ چلتی رہے: بس~$q_0$ میں $\TMblank$ نظر آنے
+کے لیے ایک ہدایت شامل کر دیجیے۔
+\end{explain}
+
+\begin{ex}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+
+  \path
+  (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+      edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (A)
+  (B) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (B)
+      edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A);
+\end{tikzpicture}
+\]
+\end{ex}
+
+\begin{explain}
+ٹیورنگ مشین کو دکھانے کا ایک اور طریقہ ہے مشین کی ٹیبل (machine table)۔ ٹیبل میں ٹیپ کے حروفِ تہجی $x$-محور پر لکھے ہوتے ہیں، اور مشین کی سٹیٹوں کا سیٹ $y$-محور پر۔ ٹیبل کے اندر، جہاں کوئی سٹیٹ اور کوئی سمبل ملتے ہیں، وہاں ہدایت کا باقی حصہ لکھا ہوتا ہے: نئی سٹیٹ، نیا سمبل، اور کس طرف جانا ہے۔ مشین کی ٹیبل سے یہ آسانی سے پتا چل
+جاتا ہے کہ مشین کس سٹیٹ میں اور کس سمبل پر رکتی ہے۔ ٹیبل میں جہاں بھی خانہ خالی ہے، وہاں مشین رک سکتی ہے۔ سٹیٹوں کی تصویر میں اور ہدایتوں کے سیٹ میں یہ ہمیشہ فوراً نظر نہیں آتا کہ مشین کہاں رکتی ہے۔ لیکن مشین کی ٹیبل میں خالی خانے ڈھونڈیے، اور رکنے کی ساری جگہیں جھٹ سے مل جاتی ہیں۔
+\end{explain}
+
+\begin{ex}
+جفت جانچنے والی مشین کی ٹیبل یہ ہے:
+\[
+\centering
+\begin{tabular}{lllll}
+\cline{2-4}
+\multicolumn{1}{l|}{}      & \multicolumn{1}{c|}{$\TMblank$}                
+& \multicolumn{1}{c|}{$\TMstroke$}     & \multicolumn{1}{c|}{$\TMendtape$}   &  \\ \cline{1-4}
+\multicolumn{1}{|l|}{$q_0$} & \multicolumn{1}{l|}{}                          
+& \multicolumn{1}{l|}{\TMtrans{\TMstroke}{q_1}{\TMright}} & 
+\multicolumn{1}{l|}{\phantom{\TMtrans{\TMstroke}{q_1}{\TMright}}} &  \\ \cline{1-4}
+\multicolumn{1}{|l|}{$q_1$} & \multicolumn{1}{l|}{\TMtrans{\TMblank}{q_1}{\TMright}} 
+& \multicolumn{1}{l|}{\TMtrans{\TMstroke}{q_0}{\TMright}} & 
+\multicolumn{1}{l|}{\phantom{\TMtrans{\TMstroke}{q_1}{\TMright}}} &  \\ \cline{1-4}
+\end{tabular}
+\]
+جیسا ہم دیکھ سکتے ہیں، سٹیٹ~$q_0$ میں~$\TMblank$ نظر آئے، تو مشین رک جاتی ہے۔
+\end{ex}
+
+\begin{explain}
+اب تک ہم نے صرف ایسی مشینیں دیکھی ہیں جو انپٹ پڑھتی ہیں اور اسے منظور کرتی ہیں۔ لیکن ٹیورنگ مشینیں پڑھ بھی سکتی ہیں اور لکھ بھی سکتی ہیں۔ ایسی مشین کی ایک مثال (حالانکہ مثالیں تو ڈھیروں ہیں، ڈھیروں) ہے \emph{دوگنا کرنے والی مشین} (doubler)۔ اسے ٹیپ پر لگاتار~$n$ بار $\TMstroke$ لکھ کر چلائیے، تو وہ آؤٹ پٹ میں لگاتار~$2n$ بار $\TMstroke$ لکھتی ہے۔
+\end{explain}
+
+\begin{ex}
+  \ollabel{ex:doubler} دوگنا کرنے والی مشین بنانے سے پہلے یہ سوچنا ضروری ہے کہ سوال کو حل کرنے کی \emph{حکمتِ عملی} کیا ہوگی۔ ہم نے مشین کو جیسا بنایا ہے، اس میں وہ یاد نہیں رکھ سکتی کہ کتنے $\TMstroke$ پڑھ چکی ہے۔ اس لیے ہمیں کوئی ایسا طریقہ نکالنا ہوگا جس سے ٹیپ کے سارے $\TMstroke$ کا حساب رہے۔ ایک طریقہ یہ ہے کہ آؤٹ پٹ اور
+  انپٹ کے درمیان ایک~$\TMblank$ چھوڑ دیں۔ تب مشین انپٹ کا پہلا $\TMstroke$ مٹا سکتی ہے، باقی انپٹ کو پار کر سکتی ہے، ایک $\TMblank$ چھوڑ سکتی ہے، اور دو نئے $\TMstroke$ لکھ سکتی ہے۔ اس کے بعد مشین واپس جائے گی، انپٹ کا دوسرا $\TMstroke$ ڈھونڈے گی، اور اسے بھی دوگنا کر دے گی۔ انپٹ کے ہر ایک $\TMstroke$ کے لیے وہ آؤٹ پٹ کے
+  دو $\TMstroke$ لکھے گی۔ مشین چلتے چلتے انپٹ مٹاتی جاتی ہے، اس لیے یقینی ہے کہ نہ کوئی $\TMstroke$ چھوٹے گا اور نہ کوئی دو بار دوگنا ہوگا۔ جب پورا انپٹ مٹ چکا ہوگا، تب ٹیپ پر کل $2n$ بار $\TMstroke$ بچا ہوگا۔ اس طرح جو ٹیورنگ مشین بنتی ہے، اس کی سٹیٹوں کی تصویر \olref{fig:doubler} میں ہے۔
+  \begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (1)              {$q_0$};
+  \node[state]         (2) [right of=1] {$q_1$};
+  \node[state]         (3) [right of=2] {$q_2$};
+  \node[state]         (4) [below of=3] {$q_3$};
+  \node[state]         (5) [left of=4]  {$q_4$};
+  \node[state]         (6) [left of=5]  {$q_5$};
+
+  \path (1) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMright}} (2)
+    (2) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (2)
+      edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (3)
+    (3) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (3)
+        edge node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (4)
+    (4) edge [loop below] node {\TMtrans{\TMblank}{\TMstroke}{\TMleft}} (4)
+        edge node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+    (5) edge [loop below]  node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (6)
+    (6) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (6)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (1);
+\end{tikzpicture}
+\]
+\caption{دوگنا کرنے والی مشین}
+\ollabel{fig:doubler}
+\end{figure}
+\end{ex}
+
+\begin{prob}
+اپنی مرضی کا کوئی انپٹ چنیے، اور \olref[tur][mac][rep]{ex:doubler} والی دوگنا کرنے والی مشین کی پوری حالتوں کو ایک ایک کر کے لکھتے جائیے۔
+\end{prob}
+
+\begin{prob}
+حروفِ تہجی $\{\TMendtape,\TMblank, A, B\}$ والی ایک ٹیورنگ مشین بنائیے جو $A$ اور $B$ سے بنی ہر اس سٹرنگ کو منظور کرے، یعنی اس پر رک جائے، جس میں $A$ کی تعداد اور $B$ کی تعداد ایک ہی ہو \emph{اور} سارے $A$ سارے $B$ سے پہلے آتے ہوں۔ اور ہر ایسی سٹرنگ کو نامنظور کرے، یعنی اس پر نہ رکے، جس میں $A$ کی تعداد~$B$ کی تعداد کے
+برابر نہ ہو یا سارے $A$ سارے~$B$ سے پہلے نہ آتے ہوں۔ (مثلاً، مشین کو $AABB$ اور $AAABBB$ منظور کرنے چاہییں، لیکن $AAB$ اور $AABBAABB$ دونوں نامنظور۔)
+\end{prob}
+
+\begin{prob}
+حروفِ تہجی $\{\TMendtape,\TMblank, A, B\}$ والی ایک ٹیورنگ مشین بنائیے جو انپٹ میں $A$ اور $B$ سے بنی کوئی بھی سٹرنگ $\alpha$ لے اور اسے دہرا کر $\alpha\alpha$ کی شکل کا آؤٹ پٹ دے۔ (مثلاً، انپٹ $ABBA$ پر آؤٹ پٹ $ABBAABBA$ آنا چاہیے۔)
+\end{prob}
+
+\begin{prob}
+\emph{حروفِ تہجی کی ترتیب میں ہے؟:} حروفِ تہجی $\{\TMendtape,\TMblank, A, B\}$ والی ایک ٹیورنگ مشین بنائیے جو انپٹ میں $A$ اور $B$ کا کوئی فائنائٹ سیکوئنس ملنے پر جانچے کہ سارے $A$ سارے $B$ کی بائیں طرف ہیں یا نہیں۔ مشین کو انپٹ والی سٹرنگ ٹیپ پر ویسی ہی چھوڑنی ہے۔ اگر سٹرنگ ``حروفِ تہجی کی ترتیب میں'' ہو، تو اسے رک جانا ہے،
+اور نہ ہو، تو ہمیشہ چکر کاٹتے رہنا ہے۔
+\end{prob}
+
+\begin{prob}
+\emph{حروفِ تہجی کی ترتیب میں لگانے والی مشین:} حروفِ تہجی $\{\TMendtape,\TMblank, A, B\}$ والی ایک ٹیورنگ مشین بنائیے جو انپٹ میں $A$ اور $B$ کا کوئی فائنائٹ سیکوئنس لے اور انہیں ایسی ترتیب سے رکھ دے کہ سارے $A$ سارے~$B$ کی بائیں طرف آ جائیں۔ (مثلاً، سیکوئنس $BABAA$ کو سیکوئنس $AAABB$ بن جانا چاہیے، اور سیکوئنس $ABBABB$ کو سیکوئنس $AABBBB$۔)
+\end{prob}
+
+\end{document}

@@ -1,0 +1,200 @@
+% Part: turing-machines 
+% Chapter: undecidability 
+% Section: verification
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{tur}{und}{ver}
+\olsection{کیا جملہ سچ مچ مشین کا حال بتاتا ہے؟}
+
+\begin{explain}
+ہمارا طریقہ کام کرتا ہے یا نہیں، یہ جانچنے کے لیے ہمیں دو باتیں ثابت کرنی ہیں۔ پہلے یہ دکھانا ہے کہ اگر $M$ انپٹ~$w$ پر رکتی ہے، تو $!T(M, w) \lif !E(M, w)$ ویلیڈ ہے۔ پھر یہی بات الٹی سمت میں دکھانی ہے: اگر $!T(M, w) \lif !E(M, w)$ ویلیڈ ہے، تو انپٹ~$w$ پر چلانے سے $M$ سچ مچ کبھی نہ کبھی رکتی ہے۔
+
+دونوں کو ثابت کرنے کی حکمتِ عملی بالکل الگ الگ ہے۔ پہلے نتیجے کے لیے ہمیں دکھانا ہے کہ فرسٹ آرڈر لاجک کا ایک !!a{sentence} (یعنی $!T(M, w) \lif !E(M, w)$) ویلیڈ ہے۔ اس کا سب سے آسان طریقہ ہے ایک !!a{derivation} دے دینا۔ لیکن ہمارے ثبوت کو ہر $M$ اور ہر $w$ کے لیے چلنا ہے۔ اس لیے ایسا نہیں ہے کہ ایک ہی !![obl]{sentence} کی !!a{derivation} دینی ہے؛ ایسے جملے تو لامتناہی ہیں۔ تو ہم زیادہ سے زیادہ یہی کر سکتے ہیں کہ انڈکشن سے ثابت کریں کہ $M$ اور~$w$ چاہے جیسے ہوں، اور انپٹ~$w$ پر رکنے میں $M$ کو چاہے جتنے قدم لگیں، $!T(M, w) \lif !E(M, w)$ کی کوئی نہ کوئی !!a{derivation} ہوگی۔
+
+ظاہر ہے، ہماری انڈکشن اس پر چلے گی کہ رکنے والی پوری حالت (halting configuration) تک پہنچنے میں $M$ کتنے قدم لیتی ہے۔ انڈکشن والے ثبوت میں ہم دکھائیں گے کہ انپٹ~$w$ پر $M$ کی چال کے ہر قدم~$n$ کے لیے $!T(M, w) \Entails !C(M, w, n)$، جہاں $!C(M, w, n)$ صحیح صحیح بتاتا ہے کہ~$w$ پر چلانے سے~$n$ قدموں کے بعد $M$ کی پوری حالت کیا ہے۔ اب مان لیجیے $M$ انپٹ~$w$ پر $n$ قدموں کے بعد رکتی ہے۔ تب تو
+$!C(M, w, n)$ ایک رکنے والی پوری حالت بتائے گا۔ ہم یہ بھی دکھائیں گے کہ جب بھی $!C(M, w, n)$ کوئی رکنے والی پوری حالت بتاتا ہو، تب $!C(M, w, n) \Entails !E(M, w)$ ہوتا ہے۔ تو اگر $M$ انپٹ~$w$ پر رکتی ہے، تو کسی~$n$ کے لیے $n$~قدموں کے بعد $M$ رکنے والی پوری حالت میں ہوگی۔ اس لیے $!T(M, w) \Entails !C(M, w, n)$، جہاں $!C(M, w, n)$ ایک رکنے والی پوری حالت بتاتا ہے۔ اور تب $!C(M, w, n) \Entails
+!E(M, w)$ ہے، اس لیے ہمیں $!T(M, w) \Entails !E(M, w)$ ملتا ہے، یعنی $\Entails !T(M, w) \lif !E(M, w)$۔
+
+الٹی سمت کے لیے حکمتِ عملی بالکل دوسری ہے۔ یہاں ہم مانتے ہیں کہ $\Entails !T(M, w) \lif !E(M, w)$، اور ثابت کرنا ہے کہ $M$ انپٹ~$w$ پر رکتی ہے۔ جو مانا ہے، اس سے نکلتا ہے کہ $!T(M, w) \Entails !E(M, w)$، یعنی جس بھی !!{structure} میں $!T(M, w)$ سچ ہے، اس میں $!E(M, w)$ بھی سچ ہے۔ تو ہم ایک ایسا !!a{structure}~$\Struct{M}$ بتائیں گے جس میں $!T(M, w)$ سچ ہو: اس کا ڈومین $\Nat$ ہوگا، اور سارے $\Obj Q_q$ اور
+$\Obj S_\sigma$ کا مطلب انپٹ~$w$ پر~$M$ کی چال کی پوری حالتوں سے طے ہوگا۔ مثلاً، $\Sat{M}{\Obj Q_q(\num{m}, \num{n})}$ تبھی اور صرف تبھی جب $T$ کو انپٹ~$w$ پر $n$ قدم چلانے کے بعد وہ سٹیٹ~$q$ میں ہو اور خانے~$m$ کو دیکھ رہی ہو۔ اب ہم نے مانا ہے کہ $!T(M, w) \Entails !E(M, w)$، اور سٹرکچر جس طرح بنا ہے، اس سے $\Sat{M}{!T(M, w)}$ ہے، اس لیے $\Sat{M}{!E(M, w)}$ ہے۔ لیکن $\Sat{M}{!E(M, w)}$ تبھی اور صرف
+تبھی ہوتا ہے جب ایسا کوئی $n \in \Domain{M} = \Nat$ ہو کہ انپٹ~$w$ پر چلانے سے~$n$ قدموں کے بعد $M$ رکنے والی پوری حالت میں ہو۔
+\end{explain}
+
+\begin{defn}
+مان لیجیے $!C(M, w, n)$ یہ !!{sentence} ہے:
+\[ 
+\Obj Q_q(\num{m}, \num{n}) \land \Obj S_{\sigma_0}(\num{0}, \num{n})
+\land \dots \land \Obj S_{\sigma_k}(\num{k}, \num{n}) \land
+\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}))]
+\]
+جہاں $q$ وہ سٹیٹ ہے جس میں $M$ لمحے~$n$ پر ہے، لمحے~$n$ پر $M$ خانے~$m$ کو دیکھ رہی ہے، $0 \le i \le k$ کے لیے لمحے~$n$ پر خانے~$i$ میں سمبل~$\sigma_i$ ہے، اور $k$ ان دونوں میں سے جو بڑا ہو، وہ ہے: لمحے~$0$ پر ٹیپ کا سب سے دایاں خانہ جو خالی نہیں ہے، یا وہ سب سے دایاں خانہ جس پر $n$ قدموں میں ہیڈ جا چکا ہے۔
+\end{defn}
+
+\begin{lem}\ollabel{lem:halt-config-implies-halt}
+اگر انپٹ~$w$ پر چلانے سے $n$ قدموں کے بعد $M$ رکنے والی پوری حالت میں ہے، تو $!C(M, w, n) \Entails !E(M, w)$۔
+\end{lem}
+
+\begin{proof}
+مان لیجیے $M$ انپٹ~$w$ پر $n$ قدموں کے بعد رکتی ہے۔ تب کوئی سٹیٹ~$q$، کوئی خانہ~$m$ اور کوئی سمبل~$\sigma$ ایسے ہیں کہ:
+\begin{enumerate}
+\item $n$ قدموں کے بعد $M$ سٹیٹ~$q$ میں ہے اور خانے~$m$ کو دیکھ رہی ہے، جس میں~$\sigma$ لکھا ہے۔
+\item ٹرانزیشن فنکشن $\delta(q, \sigma)$ کی ویلیو نہیں ہے۔
+\end{enumerate}
+$!C(M, w, n)$ اسی پوری حالت کی تفصیل ہے، اور اس میں $\Obj Q_{q}(\num{m}, \num{n})$ اور $\Obj S_{\sigma}(\num{m}, \num{n})$ والے حصے ہوں گے۔ ان دونوں حصوں کو ملا کر $!E(M, w)$ ملتا ہے:
+\[
+\lexists[x][\lexists[y][(\bigvee_{\tuple{q, \sigma} \in
+      X}(\Obj Q_q(x, y) \land \Obj S_\sigma(x, y)))]]
+\]
+کیونکہ $\Obj Q_{q'}(\num{m}, \num{n}) \land S_{\sigma'}(\num{m}, \num{n}) \Entails \bigvee_{\tuple{q, \sigma} \in X} (\Obj Q_q(\num{m}, \num{n}) \land \Obj S_{\sigma}(\num{m}, \num{n}))$ ہے، اور اس کی وجہ یہ ہے کہ $\tuple{q',\sigma'} \in X$۔
+\end{proof}
+
+\begin{explain}
+تو اگر $M$ انپٹ $w$ پر رکتی ہے، تو ایسا کوئی~$n$ ہے کہ $!C(M, w, n) \Entails !E(M,w)$۔ اب ہم دکھائیں گے کہ لمحہ~$n$ کوئی بھی ہو، $!T(M, w) \Entails !C(M, w, n)$۔
+\end{explain}
+
+\begin{lem}
+\ollabel{lem:config}
+ہر $n$ کے لیے، اگر $n$ قدموں کے بعد $M$ رکی نہیں ہے، تو $!T(M, w) \Entails !C(M, w, n)$۔
+\end{lem}
+
+\begin{proof}
+پہلا قدم (induction basis): اگر $n = 0$ ہے، تو $!C(M, w, 0)$ کے ``اور'' والے سارے حصے $!T(M, w)$ کے بھی حصے ہیں، اس لیے وہ اس کا لاجیکل نتیجہ ہے۔
+
+انڈکشن کا مفروضہ (inductive hypothesis): اگر $M$ اپنے $n$ویں قدم سے پہلے رکی نہیں ہے، تو $!T(M,w) \Entails !C(M, w, n)$۔ ہمیں دکھانا ہے کہ $!T(M, w) \Entails !C(M, w, n+1)$ (جب تک $!C(M, w, n)$ کسی رکنے والی پوری حالت کو نہ بتاتا ہو)۔
+
+مان لیجیے $n > 0$ ہے، اور $w$ پر چلانے سے $n$ قدموں کے بعد $M$ سٹیٹ~$q$ میں ہے اور خانے~$m$ کو دیکھ رہی ہے۔ $M$ اپنے $n$ قدموں کے بعد رکتی نہیں، اس لیے~$M$ کے پروگرام میں ان تین میں سے کسی ایک شکل کی ہدایت ضرور ہوگی:
+
+\begin{enumerate}
+\item \ollabel{right} $\delta(q, \sigma) = \tuple{q', \sigma', \TMright}$
+
+\item \ollabel{left} $\delta(q, \sigma) = \tuple{q', \sigma', \TMleft}$
+
+\item \ollabel{stay} $\delta(q, \sigma) = \tuple{q', \sigma', \TMstay}$
+\end{enumerate}
+
+ان تینوں کیسوں کو ہم ایک ایک کر کے دیکھیں گے۔
+
+\begin{enumerate}
+\item مان لیجیے~\olref{right} کی شکل کی ہدایت ہے۔ \olref[rep]{defn:tm-descr}\olref[rep]{rep-right} سے اس کا مطلب ہے کہ
+\begin{align*} 
+& \lforall[x][\lforall[y][((\Obj Q_{q}(x,
+  y) \land \Obj S_\sigma(x, y)) \lif {}]]\\
+& \qquad (\Obj Q_{q'}(x',
+  y') \land \Obj S_{\sigma'}(x, y') \land !A(x, y)))  
+\intertext{جملے $!T(M,w)$ کا ایک ``اور'' والا حصہ ہے۔ اس سے یہ !!{sentence} نکلتا ہے (``ہر'' کا ایک نمونہ، universal instantiation: $x$ کی جگہ $\num{m}$ اور~$y$ کی جگہ $\num{n}$):}
+& (\Obj Q_{q}(\num{m}, \num{n}) \land \Obj S_{\sigma}(\num{m},
+\num{n})) \lif {}\\
+& \qquad (\Obj Q_{q'}(\num{m}', \num{n}') \land
+\Obj S_{\sigma'}(\num{m}, \num{n}') \land !A(\num{m}, \num{n})).
+\intertext{انڈکشن کے مفروضے سے $!T(M, w) \Entails !C(M, w, n)$، یعنی}
+& \Obj Q_q(\num{m}, \num{n}) \land \Obj S_{\sigma_0}(\num{0}, \num{n})
+\land \dots \land \Obj S_{\sigma_k}(\num{k}, \num{n}) \land \\
+& \qquad\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}))]\\
+\intertext{$n$ قدموں کے بعد ٹیپ کے خانے~$m$ میں~$\sigma$ ہے، اس لیے وہاں والا حصہ~$\Obj S_\sigma(\num{m}, \num{n})$ ہے، اور اس سے ملتا ہے:}
+& \Obj Q_{q}(\num{m}, \num{n}) \land \Obj S_{\sigma}(\num{m},
+   \num{n})
+\intertext{اب ہمیں ملتا ہے}
+& \Obj Q_{q'}(\num{m}', \num{n}') \land \Obj S_{\sigma'}(\num{m},
+  \num{n}') \land {}\\
+& \qquad\Obj S_{\sigma_0}(\num{0}, \num{n}') \land \dots \land
+  \Obj S_{\sigma_k}(\num{k}, \num{n}') \land {}\\
+& \qquad \lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}'))]
+\end{align*}
+اور یہ اس طرح: پہلی لائن پچھلے کنڈیشنل کے دوسرے حصے سے، موڈس پونینس کے ذریعے، براہ راست نکل آتی ہے۔ بیچ والی لائن میں $\Obj S_{\sigma_m}(\num{m},\num{n}')$ نہیں ہے، اور اس کا ہر حصہ~$!C(M, w, n)$ کے اسی جگہ والے حصے اور $!A(\num{m}, \num{n})$ کو ملا کر نکلتا ہے۔
+
+اگر $m < k$ ہے، تو $!T(M,w) \Proves \num{m} < \num {k}$ (\olref[rep]{prop:mlessk})، اور~$<$ کے ٹرانزیٹیو ہونے سے ہمیں $\lforall[x][(\num{k} < x \lif \num{m} < x)]$ ملتا ہے۔ اگر $m = k$ ہے، تو $\lforall[x][(\num{k} < x \lif \num{m} < x)]$ صرف لاجک سے ہی نکل آتا ہے۔ تب آخری لائن ان تین سے نکلتی ہے: $!C(M, w, n)$ کا اسی جگہ والا حصہ، $\lforall[x][(\num{k} < x \lif \num{m} < x)]$، اور $!A(\num{m},
+\num{n})$۔ اگر $m<k$ ہے، تو یہی $!C(M, w, n+1)$ ہے۔
+
+اب مان لیجیے $m=k$۔ تب $n+1$ قدموں کے بعد ہیڈ خانے~$k+1$ پر بھی جا چکا ہے، اور اب وہی سب سے دایاں خانہ ہے جس پر ہیڈ گیا ہے۔ اس لیے $!C(M, w, n+1)$ میں ایک نیا حصہ ہے، $\Obj S_\TMblank(\num{k}',\num{n}')$، اور اس کا آخری حصہ $\lforall[x][(\num{k}' < x \lif \Obj S_\TMblank(x, \num{n}'))]$ ہے۔ ہمیں جانچنا ہے کہ یہ دو !!{sentence}s بھی نکل آتے ہیں۔
+
+$\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}'))]$ ہمیں پہلے ہی مل چکا ہے۔ خاص طور پر، اس سے $\num{k} < \num{k}' \lif \Obj S_\TMblank(\num{k}', \num{n}')$ ملتا ہے۔ ایکسیوم $\lforall[x][x < x']$ سے $\num{k} < \num{k}'$ ملتا ہے۔ اور موڈس پونینس سے $\Obj S_\TMblank(\num{k}',\num{n}')$ مل جاتا ہے۔
+
+اور $!T(M,w) \Proves \num{k} < \num{k}'$ ہے، اس لیے~$<$ کے ٹرانزیٹیو ہونے والے ایکسیوم سے $\lforall[x][(\num{k}' < x \lif \Obj S_\TMblank(x, \num{n}'))]$ بھی مل جاتا ہے۔ (اس کی جانچ ہم سوالوں کے لیے چھوڑتے ہیں۔)
+
+\item مان لیجیے~\olref{left} کی شکل کی ہدایت ہے۔ تب \olref[rep]{defn:tm-descr}\olref[rep]{rep-left} سے
+\begin{align*} 
+& \lforall[x][\lforall[y][((\Obj Q_{q}(x', y) \land \Obj
+    S_{\sigma}(x', y)) \lif {}]]\\
+& \qquad (\Obj Q_{q'}(x, y') \land \Obj
+  S_{\sigma'}(x', y') \land !A(x, y))) \land {}\\
+& \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
+    y)) \lif {}]\\
+& \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
+  \land !A(\num{0}, y)))
+\intertext{جملے $!T(M,w)$ کا ایک ``اور'' والا حصہ ہے۔ اگر $m>0$ ہے، تو مان لیجیے $l = m - 1$ (یعنی $m = l+1$)۔ اوپر کے !![obl]{sentence} کے پہلے حصے سے یہ نکلتا ہے:}
+& (\Obj Q_{q}(\num{l}', \num{n}) \land \Obj S_{\sigma}(\num{l}', \num{n}))
+\lif {} \\
+& \qquad (\Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{l}',
+\num{n}') \land !A(\num{l}, \num{n}))
+\intertext{ورنہ مان لیجیے $l = m = 0$، اور یہ !!{sentence} دیکھیے، جو دوسرے حصے سے نکلتا ہے:}
+& ((\Obj Q_{q_i}(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
+& \qquad   (\Obj Q_{q_j}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
+!A(\num{0}, \num{n}))) 
+\intertext{دونوں میں سے کسی بھی جملے سے نکلتا ہے}
+&  \Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{m},
+  \num{n}') \land {}\\
+&\qquad  \Obj S_{\sigma_0}(\num{0}, \num{n}')\land \dots \land
+  \Obj S_{\sigma_k}(\num{k}, \num{n}')  \land {} \\
+& \qquad  \lforall[x][(\num{k} < x
+  \lif \Obj S_\TMblank(x, \num{n}'))]
+\end{align*}
+جیسے پہلے ہوا تھا۔ (غور کیجیے کہ پہلے کیس میں $\num{l}' \ident \num{l+1} \ident \num{m}$ ہے اور دوسرے کیس میں $\num{l} \ident \num{0}$۔) لیکن یہی تو $!C(M, w, n+1)$ ہے۔
+
+\item کیس \olref{stay} آپ کے لیے چھوڑا ہے۔
+\end{enumerate}
+ہم نے دکھا دیا کہ ہر~$n$ کے لیے $!T(M, w) \Entails !C(M, w, n)$۔
+\end{proof}
+
+\begin{prob}
+\olref[tur][und][ver]{lem:config} کے ثبوت کا کیس~\olref[tur][und][ver]{stay} پورا کیجیے۔
+\end{prob}
+
+\begin{prob}
+$\Obj S_{\sigma_i}(\num{i}, \num{n})$ اور $!A(m, n)$ سے $\Obj S_{\sigma_i}(\num{i}, \num{n}')$ کی !!a{derivation} دیجیے (یہ مان کر کہ $i \neq m$ ہے، یعنی یا تو $i < m$ یا $m < i$)۔
+\end{prob}
+
+\begin{prob}
+$\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}'))]$، $\lforall[x][x < x']$ اور $\lforall[x][\lforall[y][\lforall[z][ ((x < y \land y < z) \lif x < z)]]]$ سے $\lforall[x][(\num{k}' < x \lif \Obj S_\TMblank(x, \num{n}'))]$ کی !!a{derivation} دیجیے۔
+\end{prob}
+
+
+\begin{lem}
+\ollabel{lem:valid-if-halt}
+اگر $M$ انپٹ~$w$ پر رکتی ہے، تو $!T(M, w) \lif !E(M, w)$ ویلیڈ ہے۔
+\end{lem}
+
+\begin{proof}
+\olref{lem:config} سے ہم جانتے ہیں کہ لمحہ~$n$ کوئی بھی ہو، لمحے~$n$ پر $M$ کی پوری حالت کی تفصیل، یعنی~$!C(M, w, n)$، جملے~$!T(M, w)$ کا لاجیکل نتیجہ ہے۔ مان لیجیے $M$ ٹھیک $k$ قدموں کے بعد رکتی ہے۔ اس وقت وہ کسی~$m \in \Nat$ کے لیے خانے~$m$ کو دیکھ رہی ہوگی۔ تب مشین~$M$ کی ایک رکنے والی پوری حالت $!C(M, w, k)$ سے بیان ہوتی ہے، یعنی اس کے ``اور'' والے حصوں میں $\Obj Q_q(\num{m}, \num{k})$ اور $\Obj S_\sigma(\num{m}, \num{k})$ دونوں ہیں،
+اور $\delta(q,\sigma)$ کی ویلیو نہیں ہے۔ اس لیے \olref{lem:halt-config-implies-halt} سے $!C(M, w, k) \Entails !E(M, w)$۔ لیکن $!T(M, w) \Entails !C(M, w, k)$ ہے، اس لیے $!T(M, w) \Entails !E(M, w)$ ملتا ہے، اور اس لیے $!T(M, w) \lif !E(M, w)$ ویلیڈ ہے۔
+\end{proof}
+
+
+\begin{explain}
+اپنے دعوے کی جانچ پوری کرنے کے لیے ہمیں دوسری طرف کی بات بھی ثابت کرنی ہے: اگر $!T(M, w) \lif !E(M, w)$ ویلیڈ ہے، تو انپٹ~$w$ پر چلانے سے $M$ سچ مچ رکتی ہے۔
+\end{explain}
+
+\begin{lem}
+\ollabel{lem:halt-if-valid}
+اگر $\Entails !T(M, w) \lif !E(M, w)$، تو $M$ انپٹ~$w$ پر رکتی ہے۔
+\end{lem}
+
+\begin{proof}
+زبان $\Lang L_M$ کا وہ !!{structure}~$\Struct M$ دیکھیے جس کا ڈومین~$\Nat$ ہے، اور جس میں $\Obj 0$ کا مطلب~$0$ ہے، $\prime$ کا مطلب اگلا نمبر دینے والا فنکشن، اور $<$ کا مطلب ``سے چھوٹا'' والا ریلیشن۔ پریڈیکیٹ $\Obj Q_q$ اور~$\Obj S_\sigma$ کا مطلب اس میں یہ ہے:
+\begin{align*}
+  \Assign{\Obj Q_q}{M} & =
+\Setabs{\tuple{m, n}}{\begin{array}{ll}\text{انپٹ~$w$ پر چلانے سے، $n$ قدموں کے بعد}\\ \text{$M$ سٹیٹ $q$ میں ہے اور خانے~$m$ کو دیکھ رہی ہے}\end{array}} \\
+\Assign{\Obj S_\sigma}{M} & = \Setabs{\tuple{m, n}}{\begin{array}{ll}
+\text{انپٹ~$w$ پر چلانے سے، $n$ قدموں کے بعد}\\ \text{$M$ کے خانے~$m$ میں سمبل~$\sigma$ ہے}\end{array}}
+\end{align*}
+دوسرے لفظوں میں، ہم !!{structure}~$\Struct{M}$ کو ایسے بناتے ہیں کہ وہ بتائے کہ انپٹ~$w$ پر چلانے سے $M$ ایک ایک قدم پر سچ مچ کیا کرتی ہے۔ صاف ہے کہ $\Sat{M}{!T(M, w)}$۔ اگر $\Entails !T(M, w) \lif !E(M, w)$ ہے، تو $\Sat{M}{!E(M, w)}$ بھی ہے، یعنی
+\[
+\Sat{M}{\lexists[x][\lexists[y][(\bigvee_{\tuple{q, \sigma} \in
+      X}(\Obj Q_q(x, y) \land \Obj S_\sigma(x, y)))]]}.
+\]
+$\Domain{M} = \Nat$ ہے، اس لیے ایسے $m$، $n \in \Nat$ ضرور ہوں گے کہ کسی~$q$ اور~$\sigma$ کے لیے $\Sat{M}{\Obj Q_q(\num{m}, \num{n}) \land \Obj S_\sigma(\num{m}, \num{n})}$ ہو اور $\delta(q, \sigma)$ کی ویلیو نہ ہو۔ سٹرکچر~$\Struct M$ کی تعریف سے اس کا مطلب یہ ہے کہ انپٹ~$w$ پر چلانے سے~$n$ قدموں کے بعد $M$ سٹیٹ~$q$ میں ہے اور سمبل~$\sigma$ پڑھ رہی ہے، اور وہاں ٹرانزیشن فنکشن کی ویلیو نہیں ہے، یعنی $M$ رک گئی ہے۔
+\end{proof}
+
+\end{document}

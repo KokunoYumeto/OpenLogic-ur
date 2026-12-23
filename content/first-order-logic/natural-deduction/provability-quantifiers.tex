@@ -1,0 +1,59 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: provability-quantifiers
+
+% verification of properties of provability needed for maximally
+% consistent sets in the completeness chapter.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{ntd}{qpr}
+
+\olsection{نکالا جا سکنا اور کوانٹیفائر}
+
+\begin{explain}
+  کمپلیٹنس تھیورم کے لیے یہ بھی ضروری ہے کہ نیچرل ڈیڈکشن کے اصولوں سے~$\Proves$ کے بارے میں
+  وہ باتیں ملیں جو ہم اس سیکشن میں ثابت کر رہے ہیں۔
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:strong-generalization} اگر $c$ ایسا کانسٹنٹ ہے جو نہ $\Gamma$ میں آتا ہے، نہ $!A(x)$ میں، اور $\Gamma \Proves
+!A(c)$، تو $\Gamma \Proves \lforall[x][!A(x)]$۔
+\end{thm}
+
+\begin{proof}
+مان لیجیے $\delta$ سیٹ $\Gamma$ سے $!A(c)$ کی !!{derivation} ہے۔ اس کے نیچے \Intro{\lforall} اصول لگا دیں، تو ہمیں
+$\lforall[x][!A(x)]$ کی !!{derivation} مل جاتی ہے۔ $c$ نہ $\Gamma$ میں آتا ہے، نہ $!A(x)$ میں، اس لیے آئیگن ویری ایبل کی شرط پوری
+ہوتی ہے۔
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$۔}{}
+
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$۔}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{یہ~$!A(t)$ سے~$\lexists[x][!A(x)]$ کی !!{derivation} ہے:
+\begin{prooftree}
+\AxiomC{$!A(t)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!A(x)]$}
+\end{prooftree}}{}
+
+\tagitem{prvAll}{یہ~$\lforall[x][!A(x)]$ سے~$!A(t)$ کی !!{derivation} ہے:
+\begin{prooftree}
+\AxiomC{$\lforall[x][!A(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!A(t)$}
+\end{prooftree}}{}
+\end{tagenumerate}
+\end{proof}
+
+\end{document}

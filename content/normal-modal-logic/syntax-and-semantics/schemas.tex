@@ -1,0 +1,161 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: schemas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{syn}{sch}
+
+\olsection{سانچے، اور وہ کب ویلیڈ ہیں}
+
+\begin{defn}
+  \emph{سانچہ} !![obl]{formula}s کا ایسا سیٹ ہے جس میں کسی موڈل !![obl]{formula}~$!C$ کے بدلنے سے بنے سارے نمونے
+  ہوں، اور ان کے سوا کچھ نہ ہو، یعنی
+  \[
+  \Setabs{!B}{\lexists[!D_1], \dots, \lexists[!D_n] \left(!B =
+  \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \right) }.
+  \]
+  !![obl]{formula}~$!C$ کو سانچے کا \emph{پہچان والا} (characteristic) !!{formula} کہتے ہیں، اور !![obl]{propositional
+  variable}s کے نام بدلنے کو نہ گنیں، تو وہ ایک ہی ہے۔ !!{formula}~$!A$ سانچے کا \emph{نمونہ} ہے اگر وہ اس سیٹ کا
+  ممبر ہو۔
+\end{defn}
+
+سانچے کو میٹا زبان (metalanguage) میں لکھنا آسان پڑتا ہے: $!C$ کے ایٹمک حصوں کی جگہ ``$!A$''، ``$!B$''،~\dots\ رکھ
+دیجیے، تو جو ایکسپریشن ملے، اسی کو سانچے کا نام مان لیتے ہیں۔ مثلاً، یہ سانچوں کے نام ہیں: ``$!A$''،
+``$!A \lif \Box!A$''، ``$!A \lif (!B \lif !A)$''۔ ان کے پہچان والے !!{formula}s یہ ہیں: $p$، $p \lif \Box p$،
+$p \lif (q \lif p)$۔ سانچہ ``$!A$'' \emph{سارے} !![obl]{formula}s کا سیٹ ہے۔
+
+\begin{defn}
+  سانچہ کسی ماڈل میں تبھی اور صرف تبھی \emph{سچ} ہے جب اس کے سارے نمونے اس ماڈل میں سچ ہوں۔ اور سانچہ تبھی اور صرف
+  تبھی \emph{ویلیڈ} ہے جب وہ ہر ماڈل میں سچ ہو۔
+\end{defn}
+
+\begin{prop}\ollabel{prop:Kvalid}
+  یہ سانچہ \Ax{K} ویلیڈ ہے:
+  \begin{equation*}
+  \Box(!A \lif !B) \lif (\Box !A \lif \Box !B). \tag{\Ax{K}}
+  \end{equation*}
+\end{prop}
+
+\begin{proof}
+  ہمیں دکھانا ہے کہ سانچے کے سارے نمونے ہر ماڈل کی ہر دنیا میں سچ ہیں۔ تو کوئی بھی $\mModel{M} = \tuple{W,R,V}$ اور کوئی
+  بھی $w \in W$ لیجیے۔ کنڈیشنل کسی دنیا میں سچ ہے، یہ دکھانے کے لیے ہم مان لیتے ہیں کہ اس کا پہلا حصہ سچ ہے، اور
+  دکھاتے ہیں کہ تب دوسرا حصہ بھی سچ ہے۔ یہاں، مان لیجیے $\mSat{M}{\Box(!A \lif !B)}[w]$ اور
+  $\mSat{M}{\Box !A}[w]$، دونوں صحیح ہیں۔ ہمیں دکھانا ہے کہ $\mSat{M}{\Box !B}[w]$۔ تو $Rww'$ والا کوئی بھی $w'$
+  لیجیے۔ تب پہلے مفروضے سے $\mSat{M}{!A \lif !B}[w']$، اور دوسرے مفروضے سے $\mSat{M}{!A}[w']$۔ اس سے
+  $\mSat{M}{!B}[w']$ ملتا ہے۔ اور $w'$ کوئی بھی ہو سکتا تھا، اس لیے $\mSat{M}{\Box !B}[w]$۔
+\end{proof}
+
+\begin{prop}\ollabel{prop:Dual-valid}
+  یہ سانچہ \Dual{} ویلیڈ ہے:
+  \begin{equation*}
+  \Diamond !A \liff \lnot\Box\lnot !A. \tag{\Dual}
+  \end{equation*}
+\end{prop}
+
+\begin{proof}
+  یہ سوال آپ کے لیے ہے۔
+\end{proof}
+
+\begin{prob}
+  \olref[nml][syn][sch]{prop:Dual-valid} ثابت کیجیے۔
+\end{prob}
+
+\begin{prop}\ollabel{prop:soundMP}
+  اگر $!A$ اور $!A \lif !B$ کسی ماڈل کی کسی دنیا میں سچ ہوں، تو $!B$ بھی اس دنیا میں سچ ہے۔ اس لیے ویلیڈ
+  !!{formula}s موڈس پونینس (modus ponens) کے تحت بند ہیں۔
+\end{prop}
+
+\begin{prop}\ollabel{prop:valid-instances}
+  !!{formula}~$!A$ تبھی اور صرف تبھی ویلیڈ ہے جب اس کے بدلنے سے بنے سارے نمونے ویلیڈ ہوں۔ یعنی سانچہ تبھی اور صرف تبھی
+  ویلیڈ ہے جب اس کا پہچان والا !!{formula} ویلیڈ ہو۔
+\end{prop}
+
+\begin{proof}
+  ایک سمت تو ظاہر ہے: سارے نمونے ویلیڈ ہوں، تو $!A$ بھی ویلیڈ ہے، کیونکہ $!A$ خود بھی اپنا ایک نمونہ ہے۔
+
+  دوسری سمت یہ ہے کہ $!A$ صرف تبھی ویلیڈ ہے جب اس کے سارے نمونے ویلیڈ ہوں۔ اسے ثابت کرنے کے لیے ہم یہ دکھاتے ہیں:
+  مان لیجیے $\mModel{M} = \tuple{W, R, V}$ ایک موڈل ماڈل ہے، اور $!B \ident
+  \SSubst{!A}{\subst{!D_1}{p_1},\dots,\subst{!D_n}{p_n}}$ فارمولے~$!A$ کے بدلنے سے بنا ہوا ایک نمونہ ہے۔ اب ماڈل
+  $\mModel{M'} = \tuple{W, R, V'}$ لیجیے، جس میں $V'(p_i) = \Setabs{w}{\mSat{M}{!D_i}[w]}$ ہو۔ تب ہر~$w \in W$ کے
+  لیے $\mSat{M}{!B}[w]$ تبھی اور صرف تبھی جب $\mSat{M'}{!A}[w]$۔ (اس کا ثبوت ہم سوال کے طور پر آپ کے لیے چھوڑتے ہیں۔)
+  اب مان لیجیے کہ $!A$ تو ویلیڈ تھا، لیکن~$!A$ کے بدلنے سے بنا ہوا ایک نمونہ $!B$ ویلیڈ نہیں تھا۔ تب کسی
+  $\mModel{M} = \tuple{W, R, V}$ اور کسی $w \in W$ کے لیے $\mSat/{M}{!B}[w]$۔ لیکن تب اس دعوے سے
+  $\mSat/{M'}{!A}[w]$، یعنی $!A$ ویلیڈ نہیں ہے، اور یہ تضاد ہے۔
+\end{proof}
+
+\begin{prob}
+  \olref[nml][syn][sch]{prop:valid-instances} کے ثبوت میں ``صرف تبھی'' والی سمت کے لیے جو دعویٰ کیا گیا ہے، اسے
+  ثابت کیجیے۔ (اشارہ: $!A$ پر انڈکشن کیجیے۔)
+\end{prob}
+
+لیکن غور کیجیے، یہ بات صحیح نہیں ہے کہ سانچہ کسی ماڈل میں تبھی اور صرف تبھی سچ ہے جب اس کا پہچان والا فارمولا
+اس میں سچ ہو۔ بے شک اس کی ``صرف تبھی'' والی سمت صحیح ہے: اگر $!A$ کا ہر نمونہ~$\mModel{M}$ میں سچ ہے، تو خود
+$!A$~بھی~$\mModel{M}$ میں سچ ہے۔ لیکن ایسا ہو سکتا ہے کہ $!A$ تو~$\mModel{M}$ میں سچ ہو، اور~$!A$ کا کوئی ایک نمونہ~$\mModel{M}$ کی کسی دنیا میں جھوٹ ہو۔ اس کے ایک بہت سیدھے سادے توڑ کے لیے ایسے ماڈل میں~$p$ لیجیے جس میں
+ایک ہی دنیا~$w$ ہے اور $V(p) = \{w\}$، تاکہ $p$ دنیا~$w$ میں سچ ہو۔ لیکن $\lfalse$ بھی~$p$ کا ایک نمونہ ہے، اور
+وہ~$w$ میں سچ نہیں ہے۔
+
+\begin{prob}
+  دکھائیے کہ ان میں سے کوئی بھی !!{formula} ویلیڈ نہیں ہے:
+  \begin{enumerate}
+    \item[\Ax{D}:] \quad $\Box p \lif \Diamond p$;
+    \item[\Ax{T}:] \quad $\Box p \lif p$;
+    \item[\Ax{B}:] \quad $p \lif \Box\Diamond p$;
+    \item[\Ax{4}:] \quad $\Box p \lif \Box \Box p$;
+    \item[\Ax{5}:] \quad $\Diamond p \lif \Box \Diamond
+      p$۔
+  \end{enumerate}
+\end{prob}
+
+\begin{table}[t]
+    \centering
+    \begin{tabular}{| l || l |}
+      \hline
+      {\emph{ویلیڈ سانچے}} & {\emph{اِن ویلیڈ سانچے}} \\
+      \hline\hline
+      $\Box(!A \lif !B) \lif (\Diamond !A \lif \Diamond !B)$
+      & $\Box (!A \lor !B) \lif (\Box !A \lor \Box !B)$ \\
+      $\Diamond (!A \lif !B) \lif (\Box !A \lif \Diamond
+      !B)$
+      & $(\Diamond !A \land \Diamond !B) \lif \Diamond (!A
+      \land !B)$\\
+      $\Box (!A \land !B) \liff (\Box !A \land \Box !B)$
+      & $!A \lif \Box !A$ \\
+      $\Box !A \lif \Box (!B \lif !A)$
+      & $\Box \Diamond !A \lif !B$ \\
+      $\lnot \Diamond !A \lif \Box (!A \lif !B)$
+      & $\Box \Box !A \lif \Box !A$ \\
+      $\Diamond (!A \lor !B) \liff (\Diamond !A \lor
+      \Diamond !B)$
+      & $\Box \Diamond !A \lif \Diamond \Box !A$۔ \\
+      \hline
+    \end{tabular}
+    \caption{ویلیڈ اور (یا؟) اِن ویلیڈ سانچے۔}
+    \ollabel{tab:valid-invalidSchemas}
+\end{table}
+
+\begin{prob}
+  ثابت کیجیے کہ \olref[nml][syn][sch]{tab:valid-invalidSchemas} کے پہلے کالم کے سانچے ویلیڈ ہیں اور دوسرے کالم کے
+  سانچے ویلیڈ نہیں ہیں۔
+\end{prob}
+
+\begin{prob}
+  پتا کیجیے کہ یہ سانچے ویلیڈ ہیں یا اِن ویلیڈ:
+  \begin{enumerate}
+  \item $(\Diamond !A \lif \Box !B) \lif (\Box !A \lif \Box
+    !B)$؛
+  \item $\Diamond(!A \lif !B) \lor \Box(!B \lif !A)$۔
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+  نیچے کے ہر سانچے کے لیے ایسا ماڈل $\mModel{M}$ ڈھونڈیے کہ اس !![obl]{formula} کا ہر نمونہ $\mModel{M}$ میں سچ ہو:
+  \begin{enumerate}
+  \item $p \lif \Diamond\Diamond p$؛
+  \item $\Diamond p \lif \Box p$۔
+  \end{enumerate}
+\end{prob}
+
+\end{document}

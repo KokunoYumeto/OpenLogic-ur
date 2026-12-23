@@ -1,0 +1,39 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: abbreviated-syntax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{lam}{syn}{abb}
+\olsection{ٹرموں کو مختصر طور پر لکھنا}
+
+\olref[trm]{defn:term} والی ٹرمیں لکھنے میں کبھی کبھی بھاری پڑتی ہیں، اس لیے لکھنے کا کوئی چھوٹا طریقہ رکھنا کام کی بات
+ہے۔ ظاہر ہے، یہ دھیان رکھنا ہوگا کہ مختصر طور پر لکھی ہوئی ٹرمیں بھی ایک ہی طرح سے پڑھی جا سکیں۔ ایک طریقہ جو بہت چلتا ہے، اور
+جس کی ٹرموں کو \emph{مختصر شکل والی ٹرمیں} (abbreviated terms) کہتے ہیں، یہ ہے۔
+
+\begin{enumerate}
+\item جہاں بریکٹ نہ لکھے ہوں، وہاں ایپلیکیشن بائیں سے دائیں چلتی ہے۔ مثلاً، اگر $M$، $N$، $P$ اور~$Q$ ٹرمیں ہیں، تو
+  $(((MN)P)Q)$ کو مختصر طور پر $MNPQ$ لکھتے ہیں۔
+\item اسی طرح، جہاں بریکٹ نہ لکھے ہوں، وہاں لیمبڈا ایبسٹریکشن کا دائرہ جتنا بڑا ہو سکے، اتنا بڑا لیا
+  جاتا ہے۔ مثلاً، $\lambd[x][MNP]$ کو $(\lambd[x][MNP])$ پڑھتے ہیں۔
+\item ایک ہی لیمبڈا سے کئی ویری ایبلوں کی ایبسٹریکشن کی جا سکتی ہے۔ مثلاً، $\lambd[x][\lambd[y][\lambd[z][M]]]$
+  کو مختصر طور پر $\lambd[xyz][M]$ لکھتے ہیں۔
+\end{enumerate}
+
+مثلاً،
+\[
+\lambd[xy][xxyx \lambd[z][xz]]
+\]
+کو پورا لکھیں، تو یہ ہوگا:
+\[
+(\lambd[x][(\lambd[y][((((xx)y)x)(\lambd[z][(xz)]))])]).
+\]
+
+\begin{prob}
+مختصر شکل والی ٹرم $\lambd[g][(\lambd[x][g (x x)])
+  \lambd[x][g (x x)]]$ کو پورا لکھیے۔
+\end{prob}
+
+\end{document}

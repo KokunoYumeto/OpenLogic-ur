@@ -1,0 +1,144 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: sigma1-completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{inc}{inp}{s1c}
+\olsection{\texorpdfstring{$\Sigma_1$}{Sigma-1} کمپلیٹنس}
+
+$\Th{Q}$، اور اسے بڑھا کر بنی تضاد سے پاک، ایکسیومیٹائزیبل تھیوریاں، یعنی اس کی ایکسٹینشنیں (extension)، انکمپلیٹ تو ہیں، لیکن ہم دیکھ چکے ہیں کہ نیومرلوں کے بارے میں بہت سی بنیادی باتیں $\Th{Q}$ سے نکل آتی ہیں۔ اصل میں یہ بات کافی دور تک جاتی ہے۔~$\Th{Q}$ سے کہاں تک نکالا جا سکتا ہے، یہ سمجھنے کے لیے ہم $\Delta_0$، $\Sigma_1$ اور $\Pi_1$ والے !![obl]{formula}s کی بات لاتے ہیں۔ موٹے طور پر،
+$\Sigma_1$ !![obl]{formula} کی شکل $\lexists[x][!B(x)]$ ہوتی ہے، جہاں $!B$ صرف پروپوزیشنل لاجک کے آپریٹروں اور حد والے کوانٹیفائروں سے بنا ہے۔ ہم دکھائیں گے کہ اگر $!A$ ایسا $\Sigma_1$ !!{sentence} ہے جو $\Struct{N}$ میں سچ ہے، تو $\Th{Q} \Proves !A$ (\olref{thm:sigma1-completeness})۔
+
+\begin{defn}
+\ollabel{defn:bd-quant}
+\emph{حد کے ساتھ ``کوئی'' والا !!{formula}} (bounded existential formula) وہ ہے جس کی شکل $\lexists[x][(x < t \land !A(x))]$ ہو، جہاں $t$ کوئی بھی ٹرم ہے؛ اسے ہم $\bexists{x < t}{!A(x)}$ لکھا کرتے ہیں۔ \emph{حد کے ساتھ ``ہر'' والا !!{formula}} (bounded universal formula) وہ ہے جس کی شکل $\lforall[x][(x < t \lif !A(x))]$ ہو، جہاں $t$ کوئی بھی ٹرم ہے؛ اسے ہم
+$\bforall{x < t}{!A(x)}$ لکھا کرتے ہیں۔
+\end{defn}
+
+\begin{defn}
+\ollabel{defn:delta0-sigma1-pi1-frm}
+!![obl]{formula} $!B$ کو ہم $\Delta_0$ کہتے ہیں، اگر وہ ایٹمک !![obl]{formula}s سے صرف پروپوزیشنل لاجک کے آپریٹروں اور حد والے کوانٹیفائروں سے بنا ہو۔
+!![obl]{formula} $!A$ کو ہم $\Sigma_1$ کہتے ہیں، اگر $!A \ident \lexists[x][!B(x)]$ ہو، جہاں $!B$ ایک $\Delta_0$ !!{formula} ہے۔
+!![obl]{formula} $!A$ کو ہم $\Pi_1$ کہتے ہیں، اگر $!A \ident \lforall[x][!B(x)]$ ہو، جہاں $!B$ ایک $\Delta_0$ !!{formula} ہے۔
+\end{defn}
+
+\begin{lem}
+\ollabel{lem:q-proves-clterm-id} مان لیجیے $t$ ایسی بند ٹرم ہے کہ $\Value{t}{N} = n$۔ تب $\Th{Q} \Proves \eq[t][\num n]$۔
+\end{lem}
+
+\begin{proof}
+یہ ہم~$t$ کی پیچیدگی پر انڈکشن سے ثابت کرتے ہیں۔ پہلے قدم کے لیے: $\Value{\Obj 0}{N} = 0$ ہے، اور $\Th{Q} \Proves \eq[\Obj 0][\num 0]$، کیونکہ $\num 0 \ident \Obj 0$۔ اگلے قدم کے لیے مان لیجیے $t_1$ اور $t_2$ ایسی ٹرمیں ہیں کہ $\Value{t_1}{N} = n_1$، $\Value{t_2}{N} = n_2$، $\Th{Q} \Proves \eq[t_1][\num n_1]$، اور $\Th{Q} \Proves \eq[t_2][\num n_2]$۔
+
+تب $\Value{(t_1')}{N} = n_1 + 1$۔ برابری کے فرسٹ آرڈر اصول انڈکشن کے مفروضے اور !![obl]{formula} $\eq[\num{n_1}'][\num{n_1}']$ پر لگانے سے $\Th{Q} \Proves
+\eq[t_1'][{\num n_1}']$ نکلتا ہے، اور اس لیے نیومرلوں کی تعریف سے $\Th{Q} \Proves \eq[t_1'][\num{n_1 + 1}]$۔
+
+جمع کے لیے:
+\[
+      \Value{(t_1 + t_2)}{N}
+    = \Value{t_1}{N} + \Value{t_2}{N}
+    = n_1 + n_2.
+\]
+انڈکشن کے مفروضے اور برابری کے اصولوں سے $\Th{Q} \Proves \eq[t_1 + t_2][\num{n_1} + t_2]$، اور پھر برابری کے اصول ایک بار اور لگانے سے $\Th{Q} \Proves \eq[t_1 + t_2][\num{n_1} + \num{n_2}]$۔ \olref[inc][req][bre]{lem:q-proves-add} سے $\Th{Q} \Proves \eq[\num{n_1} + \num{n_2}][\num{n_1 + n_2}]$، اس لیے $\Th{Q} \Proves \eq[t_1 + t_2][\num{n_1 + n_2}]$۔
+
+ضرب کے سمبل~$\times$ کے لیے بھی ایسی ہی دلیل چلتی ہے، جس میں \olref[inc][req][bre]{lem:q-proves-mult} کام آتا ہے۔ علمِ حساب کی بند ٹرمیں بس اتنی ہی طرح کی ہیں، اس لیے ہر اس بند ٹرم~$t$ کے لیے جس میں $\Value{t}{N} = n$ ہے، $\Th{Q} \Proves \eq[t][\num n]$۔
+\end{proof}
+
+\begin{prob}
+\olref{lem:q-proves-clterm-id} کا~$\times$ والا حصہ تفصیل سے ثابت کیجیے۔
+\end{prob}
+
+\begin{lem}
+\ollabel{lem:atomic-completeness}
+مان لیجیے $t_1$ اور $t_2$ بند ٹرمیں ہیں۔ تب
+\begin{enumerate}
+\item اگر $\Value{t_1}{N} = \Value{t_2}{N}$، تو $\Th{Q} \Proves \eq[t_1][t_2]$۔
+\item اگر $\Value{t_1}{N} \neq \Value{t_2}{N}$، تو $\Th{Q} \Proves \eq/[t_1][t_2]$۔
+\item اگر $\Value{t_1}{N} < \Value{t_2}{N}$، تو $\Th{Q} \Proves t_1 < t_2$۔
+\item اگر $\Value{t_2}{N} \leq \Value{t_1}{N}$، تو $\Th{Q} \Proves \lnot(t_1 < t_2)$۔
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+ٹرمیں $t_1$ اور $t_2$ دی ہوئی ہیں؛ ہم $n = \Value{t_1}{N}$ اور $m = \Value{t_2}{N}$ طے کر لیتے ہیں۔
+
+مان لیجیے $!A \ident t_1 = t_2$۔ \olref{lem:q-proves-clterm-id} سے $\Th{Q} \Proves \eq[t_1][\num n]$ اور $\Th{Q} \Proves \eq[t_2][\num n]$۔ اگر $n = m$، تو $\Th{Q} \Proves \eq[\num n][\num m]$، اور برابری ٹرانزیٹیو ہے، اس لیے $\Th{Q} \Proves \eq[t_1][t_2]$۔ اگر $n \neq m$، تو $\Th{Q} \Proves \eq/[\num n][\num m]$، اور پھر برابری کے ٹرانزیٹیو ہونے سے ہی $\Th{Q} \Proves
+\eq/[t_1][t_2]$۔
+
+اب $!A \ident t_1 < t_2$ لیجیے۔ دونوں کیسوں میں ہم ایکسیوم~$!Q_8$ کی مدد سے چلتے ہیں، جو سبھی $x,y$ کے لیے یہ کہتا ہے: $x < y \liff \lexists[z][\eq[z' + x][y]]$۔
+
+مان لیجیے $\Sat{N}{t_1 < t_2}$۔ تب ایسا کوئی $k \in \Nat$ ہے کہ $n + k + 1 = m$۔ \olref{lem:q-proves-clterm-id} سے $\Th{Q} \Proves \eq[t_1][\num n]$ اور $\Th{Q} \Proves \eq[t_2][\num m]$، اور اس لیما کے پہلے حصے سے $\Th{Q} \Proves \eq[\num n + {\num k}'][\num m]$۔ برابری ٹرانزیٹیو ہے، اس لیے $\Th{Q} \Proves \eq[{\num k}' + t_1][t_2]$، اور اس لیے $\Th{Q} \Proves
+\lexists[z][\eq[z' + t_1][t_2]]$۔~$!Q_8$ کی دائیں سے بائیں سمت سے $\Th{Q} \Proves t_1 < t_2$۔
+
+اب الٹا مان لیجیے کہ $\Sat/{N}{t_1 < t_2}$، یعنی $m \leq n$۔ ہم~$\Th{Q}$ کے اندر کام کرتے ہیں اور مان لیتے ہیں کہ $t_1 < t_2$۔~$!Q_8$ کی بائیں سے دائیں سمت سے ایسا کوئی~$z$ ہے کہ $\eq[z' + t_1][t_2]$۔ $\Th{Q} \Proves \eq[t_1][\num n]$ اور $\Th{Q} \Proves \eq[t_2][\num m]$ ہیں، اس لیے $\eq[z' + \num n][\num m]$۔~$m$ پر باہر سے انڈکشن کر کے، اور~$!Q_5$ سے کام لے کر،
+$\eq[z' + \num{n - m}][\Obj 0]$ نکلتا ہے۔ اگر $m = n$ ہے، تو $\eq/[z'][\Obj 0]$، اور~$!Q_3$ سے تضاد نکل آتا ہے۔ اگر $m < n$ ہے، تو ایک بار پھر~$!Q_5$ سے $\eq[(z' + \num{n - m - 1})'][\Obj 0]$، اور~$!Q_3$ سے تضاد نکل آتا ہے۔ تو $\Th{Q} \Proves \lnot(t_1 < t_2)$۔
+\end{proof}
+
+\begin{lem}
+\ollabel{lem:bounded-quant-equiv}
+مان لیجیے $!A$ !!a{formula} ہے، $t$ ایک بند ٹرم ہے، اور $k=\Value{t}{N}$ ہے۔ تب
+\begin{enumerate}
+\item $\Th{Q} \Proves \bforall{x<t}{!A(x)}$ تبھی اور صرف تبھی جب $\Th{Q} \Proves
+    !A(\num 0) \land \dots \land !A(\num{k-1})$۔
+\item $\Th{Q} \Proves \bexists{x<t}{!A(x)}$ تبھی اور صرف تبھی جب $\Th{Q} \Proves
+    !A(\num 0) \lor \dots \lor !A(\num{k-1})$۔
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+    ہم حد والے ``ہر'' کا کیس ثابت کرتے ہیں۔ اگر $\Value{t}{N} = 0$ ہے، تو بائیں طرف والی بات~$\Th{Q}$ سے نکل آتی ہے، کیونکہ \olref[inc][req][min]{lem:less-zero} سے ایسا کوئی $x<\num 0$ ہے ہی نہیں۔ اسی طرح، ``اور'' سے جوڑنے کو جب کچھ نہ ہو، تو اسے ہم بس $\ltrue$ مان سکتے ہیں، اور وہ بھی~$\Th{Q}$ سے نکلتا ہے۔ اس لیے ہم مان لیتے ہیں کہ کسی نیچرل نمبر~$k$ کے لیے
+    $\Value{t}{N} = k+1$ ہے۔ \olref{lem:q-proves-clterm-id} سے ہم مان سکتے ہیں کہ ہمارے سامنے کا !!{formula} $\bforall{x<\num{k+1}}{!A(x)}$ کی شکل کا ہے۔
+    
+    مان لیجیے $\Th{Q} \Proves \bforall{x<\num{k+1}}{!A(x)}$، اور $n \leq k$ ہے۔ \olref{lem:atomic-completeness} سے $\Th{Q} \Proves \num n < \num{k+1}$، اس لیے لاجک سے $\Th{Q} \Proves !A(\num n)$ نکلتا ہے۔ ہر $n \leq k$ کے لیے، یعنی کل $k+1$ بار، یہی کرنے پر ہمیں وہ مل جاتا ہے جو چاہیے تھا: $\Th{Q} \Proves !A(\num 0)
+    \land \dots \land !A(\num k)$۔
+    
+    دوسری سمت کے لیے مان لیجیے کہ $\Th{Q} \Proves
+    !A(\num 0) \land \dots \land !A(\num k)$۔ $\Th{Q}$ کے اندر کام کرتے ہوئے مان لیجیے $x < \num{k+1}$۔ \olref[inc][req][min]{lem:less-nsucc} سے $x = \num 0 \lor \dots \lor x = \num k$ ہے، اس لیے لاجک سے~$!A(x)$ نکلتا ہے، اور اس سے ``ہر'' والا دعویٰ $\bforall{x<\num{k+1}}{!A(x)}$۔
+    
+    حد کے ساتھ ``کوئی'' والے !![obl]{formula}s کے لیے ثبوت اسی طرح چلتا ہے۔
+\end{proof}
+
+\begin{prob}
+\olref{lem:bounded-quant-equiv} کے ``کوئی'' والے کیس کا پورا ثبوت تفصیل سے دیجیے۔
+\end{prob}
+
+\begin{lem}
+\ollabel{lem:delta0-completeness}
+اگر $!A$ ایسا $\Delta_0$ !!{sentence} ہے جو $\Struct{N}$ میں سچ ہے، تو $\Th{Q} \Proves !A$۔
+\end{lem}
+
+\begin{proof}
+یہ ہم !![obl]{formula} کی پیچیدگی پر انڈکشن سے ثابت کرتے ہیں۔ پہلا قدم \olref{lem:atomic-completeness} سے مل جاتا ہے، اس لیے سیدھے اگلے قدم پر چلتے ہیں۔ آسانی کے لیے ``نہیں'' والے کیس کو ہم چھوٹے کیسوں میں بانٹ لیتے ہیں، اس حساب سے کہ ``نہیں'' جس !![obl]{formula} پر لگا ہے اس کی بناوٹ کیا ہے۔
+
+\begin{enumerate}
+\item مان لیجیے $(!A \land !B)$ سٹرکچر $\Struct{N}$ میں سچ ہے۔ تو $!A$ اور $!B$ دونوں~$\Struct{N}$ میں سچ ہیں۔ انڈکشن کے مفروضے سے $\Th{Q} \Proves !A$ اور $\Th{Q} \Proves !B$، اس لیے لاجک سے $\Th{Q} \Proves (!A \land !B)$۔
+\item مان لیجیے $\lnot (!A \land !B)$ سٹرکچر $\Struct{N}$ میں سچ ہے۔ تو $\lnot !A$ یا $\lnot !B$ میں سے کوئی ایک $\Struct{N}$ میں سچ ہے۔ کوئی ایک کیس دیکھنا کافی ہے؛ مان لیجیے پہلا جملہ سچ ہے۔ انڈکشن کے مفروضے سے $\Th{Q} \Proves \lnot !A$، اور اس لیے لاجک سے $\Th{Q} \Proves \lnot (!A \land !B)$۔
+\item مان لیجیے $(!A \lor !B)$ سٹرکچر $\Struct{N}$ میں سچ ہے۔ تو یا تو $!A$ سٹرکچر $\Struct{N}$ میں سچ ہے، یا $!B$ سٹرکچر $\Struct{N}$ میں سچ ہے۔ یہاں بھی ایک کیس دیکھنا کافی ہے؛ مان لیجیے پہلی بات صحیح ہے۔ انڈکشن کے مفروضے سے $\Th{Q} \Proves !A$، اور اس لیے لاجک سے $\Th{Q} \Proves (!A \lor !B)$۔
+\item مان لیجیے $\lnot(!A \lor !B)$ سٹرکچر $\Struct{N}$ میں سچ ہے۔ تو $\lnot !A$ اور $\lnot !B$ دونوں $\Struct{N}$ میں سچ ہیں۔ تب انڈکشن کے مفروضے سے $\Th{Q} \Proves \lnot !A$ اور $\Th{Q} \Proves \lnot !B$۔ اس لیے لاجک سے $\Th{Q} \Proves \lnot(!A \lor !B)$۔
+\item مان لیجیے $\bforall{x<t}{!A(x)}$ سٹرکچر~$\Struct{N}$ میں سچ ہے، جہاں $t$ ایک بند ٹرم ہے اور $k=\Value{t}{N}$۔ انڈکشن کے مفروضے اور لاجک سے، اگر ہر $n < \Value{t}{N}$ کے لیے $!A(\num n)$ سٹرکچر~$\Struct{N}$ میں سچ ہے، تو $\Th{Q} \Proves
+!A(\num 0) \land \dots \land !A(\num{k-1})$۔ \olref{lem:bounded-quant-equiv} سے اس کا مطلب ہے کہ $\Th{Q} \Proves \bforall{x<t}{!A(x)}$۔
+\item حد کے ساتھ ``کوئی'' والا کیس، جس میں !![obl]{sentence} کی شکل $\bexists{x < t}{!A(x)}$ ہے، ویسا ہی ہے جیسا حد کے ساتھ ``ہر'' والا کیس۔
+\item مان لیجیے $\lnot \bforall{x<t}{!A(x)}$ سٹرکچر~$\Struct{N}$ میں سچ ہے، جہاں $t$ ایک بند ٹرم ہے۔ یہ !!{sentence} اور !!{sentence} $\bexists{x<t}{\lnot !A(x)}$ ایک ہی بات کہتے ہیں، اور یہ~$\Th{Q}$ سے نکالا بھی جا سکتا ہے۔ اس لیے ہم حد کے ساتھ ``کوئی'' والی دلیل لگا سکتے ہیں۔
+\item اسی طرح مان لیجیے $\lnot \bexists{x<t}!A(x)$ سٹرکچر $\Struct{N}$ میں سچ ہے، جہاں $t$ ایک بند ٹرم ہے۔ $\Th{Q}$ میں یہ !!{sentence} اور $\bforall{x<t}{\lnot!A(x)}$ ایک ہی بات ہیں، اس لیے ہم حد کے ساتھ ``ہر'' والی دلیل لگا سکتے ہیں۔
+\item آخر میں مان لیجیے $\lnot !A$ سٹرکچر $\Struct{N}$ میں سچ ہے۔ اب دو ہی کیس بچے ہیں: یا تو $!A$ ایٹمک ہے، یا کسی $\Delta_0$ !![obl]{sentence} $!B$ کے لیے $\lnot !A \ident \lnot\lnot !B$ ہے۔ اگر $!A$ ایٹمک ہے، تو \olref{lem:atomic-completeness} سے $\Th{Q} \Proves \lnot !A$۔ اگر $\lnot !A \ident \lnot\lnot !B$ ہے، تو لاجک سے~$\Th{Q}$ میں یہ نکالا جا سکتا ہے کہ
+وہ اور~$!B$ ایک ہی بات ہیں، اور $!B$ سٹرکچر~$\Struct{N}$ میں سچ ہے، کیونکہ $\lnot !A$ سٹرکچر~$\Struct{N}$ میں سچ ہے۔ تو انڈکشن کے مفروضے سے $\Th{Q} \Proves \lnot !A$۔
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+\olref{lem:delta0-completeness} کے ``کوئی'' والے کیس کا پورا ثبوت تفصیل سے دیجیے۔
+\end{prob}
+
+\begin{thm}
+\ollabel{thm:sigma1-completeness}
+اگر $!A$ ایسا $\Sigma_1$ !!{sentence} ہے جو~$\Struct{N}$ میں سچ ہے، تو $\Th{Q} \Proves !A$۔
+\end{thm}
+
+\begin{proof}
+اگر $\lexists{x}!A(x)$ ایسا $\Sigma_1$ !!{sentence} ہے جو~$\Struct{N}$ میں سچ ہے، تو ایک ایسا نیچرل نمبر~$n$ اور ایک ایسی ویری ایبل اسائنمنٹ~$s$ ہے کہ $s(x) = n$ اور $\Sat{N}{!A(x)}[s]$۔ پورا اترنے کے بارے میں جو عام باتیں ہم جانتے ہیں، ان سے $\Sat{N}{!A(\num n)}$ نکلتا ہے۔ لیکن $!A(\num n)$ ایک $\Delta_0$ !!{formula} ہے، اس لیے \olref{lem:delta0-completeness} سے $\Th{Q}
+\Proves !A(\num n)$، اور اس لیے لاجک سے $\Th{Q} \Proves \lexists[x][!A(x)]$ بھی۔
+\end{proof}
+
+\end{document}

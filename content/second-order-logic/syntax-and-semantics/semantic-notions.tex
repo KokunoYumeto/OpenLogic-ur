@@ -1,0 +1,29 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sol}{syn}{sem}
+\olsection{ویلیڈ ہونا، لاجیکل نتیجہ، اور پورا اتر سکنا}
+
+\begin{explain}
+لاجک کی سب سے اہم باتیں، یعنی \emph{ویلیڈ ہونا}، \emph{لاجیکل نتیجہ ہونا} اور \emph{پورا اتر سکنا}، سیکنڈ آرڈر لاجک میں ویسے ہی طے ہوتی ہیں جیسے فرسٹ آرڈر لاجک میں؛ فرق بس یہ ہے کہ یہاں بات سیکنڈ آرڈر !![obl]{formula}s کے پورا اترنے کی ہے۔ اور ظاہر ہے، سیکنڈ آرڈر !!{sentence} وہ !!{formula} ہے جس میں سارے ویری ایبل، یعنی ریلیشن ویری ایبل اور فنکشن ویری ایبل بھی، بندھے ہوں۔
+\end{explain}
+
+\begin{defn}[ویلیڈ ہونا]
+جملہ $!A$ تبھی اور صرف تبھی \emph{ویلیڈ} (valid) ہے جب ہر !!{structure}~$\Struct M$ کے لیے $\Sat{M}{!A}$ ہو۔ اسے ہم $\Entails !A$ لکھتے ہیں۔
+\end{defn}
+
+\begin{defn}[لاجیکل نتیجہ]
+جملہ~$!A$ تبھی اور صرف تبھی جملوں کے سیٹ~$\Gamma$ کا \emph{لاجیکل نتیجہ} (entailment) ہے جب ہر اس !![obl]{structure}~$\Struct M$ کے لیے جس میں $\Sat{M}{\Gamma}$ ہے، $\Sat{M}{!A}$ بھی ہو۔ اسے ہم $\Gamma
+\Entails !A$ لکھتے ہیں۔
+\end{defn}
+
+\begin{defn}[پورا اتر سکنا]
+جملوں کا سیٹ~$\Gamma$ \emph{پورا اتر سکتا ہے} (satisfiable)، اگر کسی !!{structure}~$\Struct M$ کے لیے $\Sat{M}{\Gamma}$ ہو۔ اگر ایسا نہیں ہے، تو ہم کہتے ہیں کہ $\Gamma$ \emph{کہیں پورا نہیں اتر سکتا} (unsatisfiable)۔
+\end{defn}
+
+\end{document}

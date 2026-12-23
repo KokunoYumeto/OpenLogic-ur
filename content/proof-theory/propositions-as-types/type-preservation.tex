@@ -1,0 +1,90 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: type-preservation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{int}{pty}{tpr}
+
+\olsection{ٹائپ کا برقرار رہنا}
+
+ریڈکشن اور ادلا بدلی والے جو کنورژن ہم نے دیکھے، ان کی تعریف براہ راست سسٹم \Log{tN2i} اور \Log{tN3i} کے لیے بھی دی جا سکتی ہے۔
+سسٹم \Log{tN3i} میں، کانٹیکسٹ~$\Gamma$ کے حساب سے $\lambd$-ٹرم~$N$ کا ٹائپ وہ !!{formula}~$!A$ ہے جس کے لیے
+\Log{tN3i} میں $\Gamma \Sequent N : !A$ کی !!a{proof} ہو۔ $\lambd$-ٹرموں کی $\beta$-ریڈکشن کے اصول !![obl]{proof}s
+کی ریڈکشن اور ادلا بدلی والے کنورژن کی ہوبہو پرچھائیں ہیں۔ اس کا ایک اہم نتیجہ یہ ہے: $\beta$-کنورژن کے بعد بھی کسی
+کانٹیکسٹ~$\Gamma$ کے حساب سے $\lambd$-ٹرم کا ٹائپ وہی رہتا ہے۔ اس خاصیت کو \emph{ٹائپ کا برقرار رہنا} (type preservation)
+کہتے ہیں۔
+
+\begin{prop}
+اگر $\Gamma$ کے حساب سے $N$ کا ٹائپ~$!A$ ہے اور $N \redone N'$، تو~$\Gamma$ کے حساب سے $N'$ کا ٹائپ بھی~$!A$ ہے۔
+\end{prop}
+
+\begin{proof}
+  $N$ پر اور $\Gamma \Sequent N : !A$ کی !![obl]{proof}~$\delta$ کی اونچائی پر انڈکشن سے یہ بات آسانی سے دکھائی جا سکتی ہے:
+  اگر $M$ ٹرم~$N$ کی ذیلی ٹرم ہے، تو $\delta$ میں ایسی ذیلی !!{proof}~$\delta_1$ ہے جو $\Gamma' \Sequent M : !B$ پر ختم ہوتی ہے۔ اگر $M$ ریڈیکس ہے، تو~$\delta_1$ پر کوئی کنورژن لگتا ہے۔ $\delta_1$ پر یہ ریڈکشن لگانے سے ہمیں $\Gamma'
+  \Sequent M' : !B$ کی !!a{proof}~$\delta_1'$ ملتی ہے۔ \Log{tN3i} کے کنورژن دیکھنے سے پتا چلتا ہے کہ $M'$ ٹرم~$M$ کا
+  ریڈکٹم ہے۔ اب~$\delta$ میں $\delta_1$ کی جگہ $\delta_1'$ رکھ دیں، تو $\Gamma \Sequent N' : !A$ کی !!a{proof}~$\delta'$
+  ملتی ہے، جہاں $N'$ وہ ٹرم ہے جو~$N$ میں ذیلی ٹرم~$M$ کی جگہ~$M'$ رکھنے سے بنتی ہے۔
+
+  مثلاً،~\Intro{\land} کے بعد \Elim{\land} آنے پر جو ریڈکشن والا کنورژن لگتا ہے، اسے دیکھیے:
+  \[
+  \bottomAlignProof
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_1 : !B_1$
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_2 : !B_2$
+  \RightLabel{\Intro{\land}}
+  \BinaryInf$\Gamma \fCenter \pair{N_1}{N_2} : !B_1 \land !B_2$
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInf$\Gamma \fCenter \proj{i}{\pair{N_1}{N_2}} : !B_i$
+  \DisplayProof
+  \quad\redone\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_i : !B_i$
+  \DisplayProof
+  \]
+  ہم دیکھتے ہیں کہ دائیں طرف کی !![obl]{proof} کی، یعنی $\delta_1'$ کی، پروف ٹرم $N_i$ ہے۔ اور بائیں طرف کی
+  !![obl]{proof}~($\delta_1$) کی پروف ٹرم $\proj{i}{\pair{N_1}{N_2}}$ پر $\beta$-کنورژن لگانے سے ٹھیک یہی ملتا ہے۔
+
+  یا پھر \Intro{\lif} کے بعد \Elim{\lif} کا قدم لیجیے، اور ان پر لگنے والا ریڈکشن والا کنورژن:
+  \begin{multline*}
+  \bottomAlignProof
+  \AxiomC{$\delta_2$}
+  \Deduce$x: !B_1, \Gamma \fCenter N : !B_2$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter \lambd[\typeof{x}{!B_1}][N] : !B_1 \lif !B_2$
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \Deduce$\Gamma \fCenter M : !B_1$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$\Gamma \fCenter (\lambd[\typeof{x}{!B_1}][N] M) : !B_2$
+  \DisplayProof
+  \quad\redone\\
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \Deduce$\Gamma \fCenter M : !B_1$
+  \RightLabel{$\Subst{\delta_2}{\delta_3}{x:!B_1}$}
+  \Deduce$\Gamma \fCenter \Subst{N}{M}{x} : !B_2$
+  \DisplayProof
+  \end{multline*}
+  یہاں بھی دائیں طرف کی !![obl]{proof} کی پروف ٹرم ٹھیک وہی ہے جو بائیں طرف کی !![obl]{proof} کی پروف ٹرم کو
+  $\beta$-ریڈیوس کرنے سے ملتی ہے۔ ظاہر ہے، ایک بات دھیان سے جانچنی ہوگی ($\delta_2$ کی اونچائی پر انڈکشن سے): اگر
+  ہم~$\delta_2$ میں $\Gamma' \Sequent x:!B_1$ کی شکل کے سارے ایکسیوموں کی جگہ $\Gamma \Sequent M:!B_1$ کی
+  !!{proof}~$\delta_3$ رکھ دیں، تو اس سے سچ مچ $\Gamma \Sequent \Subst{N}{M}{x} : !B_2$ کی !!a{proof}
+  $\Subst{\delta_2}{\delta_3}{x:!B_1}$ ملتی ہے۔
+\end{proof}
+
+!![obl]{proof}s اور $\lambd$-ٹرموں کے اس پکے میل کا ایک اور نتیجہ ہے۔ مان لیجیے $N$ ایسی $\lambd$-ٹرم ہے جس کا ٹائپ
+کانٹیکسٹ~$\Gamma$ کے حساب سے $!A$ ہے، اور اس میں کوئی ریڈیکس~$M$ آتا ہے (یعنی وہ نارمل فارم نہیں ہے)۔ تب $\Gamma \Sequent N : !A$ کی جو \Log{tN3i}-!!{proof}~$\delta$ اس ٹرم سے میل کھاتی ہے، اس میں ایک ایسی ذیلی !!{proof} ہے (جو $\Gamma' \Sequent M: !B$ پر ختم ہوتی ہے) جس پر کوئی کنورژن لگایا جا سکتا ہے۔ اگر $M$ کی جگہ اس کا ریڈکٹم رکھنے سے $N \redone N'$ ہو،
+تو~$\delta$ پر اس سے میل کھانے والی ریڈکشن لگانے سے $\Gamma \Sequent N' : !A$ کی !!a{proof} ملتی ہے۔ اس لیے جو بھی $\lambd$-ٹرم
+نارمل فارم میں نہیں ہے، وہ $\beta$-ریڈیوس ہو کر کوئی دوسری ٹرم بنتی ہے۔ اس خاصیت کو \emph{آگے بڑھ سکنا} (progress) کہتے ہیں۔
+
+آگے بڑھ سکنا اور ٹائپ کا برقرار رہنا، یہ دونوں مل کر یقینی بناتے ہیں کہ $\lambd$-ٹرموں کی $\beta$-ریڈکشن کہیں ``اٹکتی'' نہیں: اگر
+کوئی ٹرم ٹھیک ٹائپ والی ہے اور نارمل فارم میں نہیں ہے، تو وہ ریڈیوس ہو کر ایک اور ٹھیک ٹائپ والی ٹرم بنتی ہے (اور اس ٹرم کا ٹائپ
+بھی وہی ہوتا ہے)۔
+
+\end{document}

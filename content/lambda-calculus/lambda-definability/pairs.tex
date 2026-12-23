@@ -1,0 +1,49 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: pairs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{lam}{ldf}{pai}
+\olsection{جوڑے اور پچھلا نمبر}
+
+\begin{defn}
+$M$ اور $N$ کا جوڑا (جسے $\tuple{M,N}$ لکھتے ہیں) یہ ہے:
+\[
+\tuple{M,N} \ident \lambd[f][fMN].
+\]
+\end{defn}
+
+یوں سمجھیے کہ یہ ایک فنکشن ہے جو کوئی فنکشن لیتا ہے اور اسے جوڑے کے دونوں ممبروں پر لگا دیتا ہے۔ اسی سوچ سے ہمیں
+جوڑا بنانے والی ٹرم ملتی ہے، جو دو ٹرمیں لیتی ہے اور ان کا جوڑا لوٹاتی ہے:
+\[
+  \fn{Pair} \ident \lambd[mn][\lambd[f][fmn]]
+\]
+جوڑا ہاتھ میں ہو، تو اس کے ممبر واپس بھی چاہیے ہوں گے۔ اس کے لیے دو فنکشن چاہییں، جو انپٹ میں جوڑا لیں اور اس کا پہلا یا
+دوسرا ممبر لوٹا دیں:
+\begin{align*}
+  \fn{Fst} & \ident \lambd[p][p(\lambd[mn][m])]\\
+  \fn{Snd} & \ident \lambd[p][p(\lambd[mn][n])]
+\end{align*}
+
+\begin{prob}
+  سمجھائیے کہ ممبر نکالنے والے فنکشن $\fn{Fst}$ اور $\fn{Snd}$ کام کیوں کرتے ہیں۔
+\end{prob}
+
+اب جوڑے آ گئے، تو پچھلا نمبر دینے والا فنکشن (predecessor function) بھی لیمبڈا میں لکھا جا سکتا ہے:
+\[
+  \fn{Pred} \ident \lambd[n][\fn{Fst}(n (\lambd[p][\tuple{\fn{Snd}\, {p}, \fn{Succ}(\fn{Snd}\, {p})}]) \tuple{\num 0, \num 0})]
+\]
+یاد کیجیے کہ $\num n\, f x$ ریڈیوس ہو کر $f^{n}(x)$ بنتا ہے۔ یہاں $f$ وہ فنکشن ہے جو ایک جوڑا $p$ لیتا ہے اور ایک نیا
+جوڑا لوٹاتا ہے، جس میں پہلے $p$ کا دوسرا ممبر ہے اور پھر اس دوسرے ممبر کا اگلا نمبر؛ اور $x$ جوڑا $\tuple{0,0}$
+ہے۔ اس طرح $n=0$ ہو، تو $\tuple{0,0}$ ملتا ہے، ورنہ $\tuple{\num{n-1}, \num n}$۔ پھر $\fn{Pred}$ اس کا پہلا
+ممبر لوٹا دیتا ہے۔
+
+گھٹانے کا مطلب ہے $a$ پر $\fn{Pred}$ کو $b$ بار لگانا:
+\[
+\fn{Sub} \ident \lambd[ab][b \fn{Pred}\, a].
+\]
+    
+\end{document}

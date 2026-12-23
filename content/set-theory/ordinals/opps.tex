@@ -1,0 +1,80 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{ordinals}{opps}
+\olsection{سکسیسر اور لمٹ آرڈینل}
+
+اگلے کچھ بابوں میں ہم آرڈینلوں سے بہت کام لیں گے۔ تو کچھ سیدھی سی باتیں طے کر لیں، تو آسانی رہے گی۔
+
+\begin{defn}
+آرڈینل $\alpha$ کوئی بھی ہو، اس کا \emph{ٹھیک اگلا} آرڈینل (successor) $\ordsucc{\alpha} =\alpha \cup \{\alpha\}$ ہے۔ ہم
+کہتے ہیں کہ $\alpha$ ایک \emph{سکسیسر} آرڈینل ہے، اگر کسی آرڈینل~$\beta$ کے لیے $\ordsucc{\beta} = \alpha$ ہو۔ ہم کہتے
+ہیں کہ $\alpha$ تبھی اور صرف تبھی ایک \emph{لمٹ} آرڈینل (limit ordinal) ہے جب $\alpha$ نہ خالی ہو، نہ سکسیسر آرڈینل۔
+\end{defn}
+\noindent
+یہ نتیجہ دکھاتا ہے کہ \emph{ٹھیک اگلا} کہنے کا صحیح مطلب یہی ہے:
+
+\begin{prop}
+آرڈینل $\alpha$ کوئی بھی ہو:
+\begin{enumerate}
+	\item $\alpha \in \ordsucc{\alpha}$؛
+	\item $\ordsucc{\alpha}$ ایک آرڈینل ہے؛
+	\item ایسا کوئی آرڈینل $\beta$ نہیں ہے کہ $\alpha \in \beta \in \ordsucc{\alpha}$۔
+	\end{enumerate}
+\end{prop}
+
+\begin{proof}
+$\alpha \in \alpha \cup \{\alpha\} = \ordsucc{\alpha}$، یہ تو صاف ہی ہے۔ اتنی ہی آسانی سے، $\ordsucc{\alpha}$
+آرڈینلوں کا ٹرانزیٹیو سیٹ ہے، اور اس لیے \olref[basic]{corordtransitiveord} سے آرڈینل ہے۔ اور $\alpha \in \beta \in
+\ordsucc{\alpha}$ ہو نہیں سکتا، کیونکہ تب یا تو $\beta \in \alpha$ ہوگا یا $\beta = \alpha$، اور یہ
+\olref[basic]{ordordered} سے ٹکراتا ہے۔
+\end{proof}
+\noindent
+اس سے لامتناہی کے پار انڈکشن والے ثبوت کی ایک دوسری صورت بھی مل جاتی ہے:
+
+\begin{thm}[لامتناہی کے پار سیدھی انڈکشن]\ollabel{simpletransrecursion}
+مان لیجیے $\phi(x)$ ایسا فارمولا ہے کہ:
+\begin{enumerate}
+	\item $\phi(\emptyset)$؛ اور
+	\item آرڈینل $\alpha$ کوئی بھی ہو، اگر $\phi(\alpha)$، تو $\phi(\ordsucc{\alpha})$؛ اور
+	\item اگر $\alpha$ لمٹ آرڈینل ہے اور $(\forall \beta \in \alpha)\phi(\beta)$، تو $\phi(\alpha)$۔
+\end{enumerate}
+تب $\forall \alpha \phi(\alpha)$۔
+\end{thm}
+
+\begin{proof}
+ہم کانٹراپازیٹیو ثابت کرتے ہیں۔ تو مان لیجیے کوئی ایسا آرڈینل ہے جس پر $\lnot\phi$ سچ ہے؛ ایسے آرڈینلوں میں سب سے چھوٹے کو
+$\gamma$ کہیے۔ تب یا تو $\gamma = \emptyset$ ہے، یا کسی ایسے $\alpha$ کے لیے $\gamma = \ordsucc{\alpha}$ ہے جس پر
+$\phi(\alpha)$ سچ ہے؛ یا $\gamma$ لمٹ آرڈینل ہے اور $(\forall \beta \in \gamma)\phi(\beta)$۔
+\end{proof}
+\noindent
+لکھنے کا ایک آخری انداز آگے چل کر کام آئے گا:
+
+\begin{defn}\ollabel{defsupstrict}
+اگر $X$ آرڈینلوں کا سیٹ ہے، تو $\supstrict(X) = \bigcup_{\alpha \in X} \ordsucc{\alpha}$۔
+\end{defn}
+\noindent
+یہاں ``lsub'' کا مطلب ہے ``سب سے چھوٹی سٹرکٹ اوپری حد'' (least strict upper bound)۔\footnote{کچھ کتابیں اس کے لیے
+``$\text{sup}(X)$'' لکھتی ہیں۔  لیکن دوسری کتابیں ``$\text{sup}(X)$'' سب سے چھوٹی \emph{نان سٹرکٹ} اوپری حد کے لیے لکھتی
+ہیں، یعنی بس $\bigcup X$ کے لیے۔ اگر $X$ میں سب سے بڑا ممبر $\alpha$ ہو، تو دونوں باتیں الگ ہو جاتی ہیں: سب سے چھوٹی
+\emph{سٹرکٹ} اوپری حد $\ordsucc{\alpha}$ ہے، جبکہ سب سے چھوٹی \emph{نان سٹرکٹ} اوپری حد بس $\alpha$ ہے۔}  اس کا مطلب اس
+نتیجے سے صاف ہوتا ہے:
+
+\begin{prop}
+اگر $X$ آرڈینلوں کا سیٹ ہے، تو $\supstrict(X)$ وہ سب سے چھوٹا آرڈینل ہے جو $X$ کے ہر آرڈینل سے بڑا ہے۔
+\end{prop}
+
+\begin{proof}
+مان لیجیے $Y = \Setabs{\ordsucc{\alpha}}{\alpha \in X}$، یعنی $\supstrict(X) = \bigcup Y$۔ آرڈینل ٹرانزیٹیو ہوتے
+ہیں اور آرڈینل کا ہر ممبر آرڈینل ہوتا ہے، اس لیے $\supstrict(X)$ آرڈینلوں کا ٹرانزیٹیو سیٹ ہے، اور اس طرح
+\olref[basic]{corordtransitiveord} سے آرڈینل ہے۔
+
+اگر $\alpha \in X$، تو $\ordsucc{\alpha} \in Y$، تو $\ordsucc{\alpha} \subseteq \bigcup Y = \supstrict(X)$،
+اور اس لیے $\alpha \in \supstrict(X)$۔ اس لیے $\supstrict(X)$ سیٹ $X$ کے ہر آرڈینل سے بڑا ہے، برابر نہیں۔
+
+اب الٹی سمت: اگر $\alpha \in \supstrict(X)$، تو کسی $\beta \in X$ کے لیے $\alpha \in \ordsucc{\beta} \in Y$، اور
+اس طرح $\alpha \leq \beta \in X$۔ اس لیے $\supstrict(X)$ ہی $X$ کی \emph{سب سے چھوٹی} سٹرکٹ اوپری حد ہے۔
+\end{proof}
+
+\end{document}

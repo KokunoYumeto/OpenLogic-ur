@@ -1,0 +1,222 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: formation-sequences
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{syn}{fseq}
+
+\olsection{ٹرم اور فارمولے کے بننے کا سیکوئنس}
+
+!![obl]{formula}s کو انڈکشن والی تعریف سے طے کرنا، اور اسی سے میل کھاتا یہ طریقہ کہ !![obl]{formula}s کی خاصیتیں بھی انڈکشن سے ثابت کی جائیں: یہ خوبصورت بھی ہے اور اس میں محنت بھی کم لگتی ہے۔ لیکن کبھی کبھی !![obl]{formula}s کا بننا نیچے
+سے اوپر کی طرف، قدم بہ قدم دیکھنا بھی کام آتا ہے۔ یہاں ہم یہی کریں گے، اور اس کے لیے \emph{بننے کا سیکوئنس} لیں گے۔ ہمیں دکھانا ہے کہ ٹرمیں اور !!{formula}s اس طرح بھی طے کیے جا سکتے ہیں، ان کی انڈکشن والی تعریفوں کا سہارا لیے بغیر۔ اس لیے
+پہلے ہم یہ طے کرتے ہیں کہ کسی زبان~$\Lang L$ کے سمبلوں سے بنی ``سٹرنگ'' ہم کسے کہیں گے۔
+
+\begin{defn}[سٹرنگ]
+\ollabel{defn:string}
+مان لیجیے $\Lang L$ ایک فرسٹ آرڈر زبان ہے۔ زبان~$\Lang L$ کے سمبلوں کے کسی بھی فائنائٹ سیکوئنس کو \emph{$\Lang
+L$-سٹرنگ} (string) کہتے ہیں۔ جہاں بات سے ہی صاف ہو کہ زبان~$\Lang L$ کون سی ہے، وہاں ہم $\Lang L$-سٹرنگ کو
+اکثر بس \emph{سٹرنگ} کہیں گے۔
+\end{defn}
+
+\begin{ex}
+فرسٹ آرڈر زبان $\Lang L$ کوئی بھی ہو، سارے $\Lang L$-!!{formula}s $\Lang L$-سٹرنگیں ہیں، لیکن ہر $\Lang
+L$-سٹرنگ $\Lang L$-!!{formula} نہیں ہے۔ مثلاً،
+\[)(\Obj v_0\lif\lexists\]
+ایک $\Lang L$-سٹرنگ ہے، لیکن $\Lang L$-!!{formula} نہیں۔
+\end{ex}
+
+\begin{defn}[ٹرم کے بننے کا سیکوئنس]
+\ollabel{defn:fseq-trm}
+$\Lang L$-سٹرنگوں کا ایک فائنائٹ سیکوئنس $\tuple{t_0,\dotsc,t_n}$ لیجیے۔ یہ ٹرم $t$ کے \emph{بننے کا سیکوئنس} ہے،
+اگر $t \ident t_n$ ہو، اور ہر $i \leq n$ کے لیے یا تو $t_i$ کوئی !!{variable} یا !!{constant} ہو، یا زبان~$\Lang L$
+میں $k$ جگہوں والا کوئی !!{function}~$f$ ہو اور ایسے $m_0,\dotsc,m_k < i$ ہوں کہ $t_i \ident
+f(t_{m_0},\dotsc,t_{m_k})$۔ جہاں فرق کرنا ضروری ہو، وہاں ہم اسے \emph{ٹرم کے بننے کا سیکوئنس} (term formation
+sequence) کہیں گے۔
+\end{defn}
+
+\begin{ex}
+یہ سیکوئنس
+\[
+    \tuple{\Obj c_0, \Obj v_0, \Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}, \Atom{\Obj f^1_0}{\Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}}}
+\]
+ٹرم $\Atom{\Obj f^1_0}{\Atom{\Obj
+f^2_0}{\Obj c_0, \Obj v_0}}$ کے بننے کا سیکوئنس ہے، اور یہ بھی:
+\[
+    \tuple{\Obj v_0, \Obj c_0, \Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}, \Atom{\Obj f^1_0}{\Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}}}.
+\]
+\end{ex}
+
+\begin{defn}[فارمولے کے بننے کا سیکوئنس]
+\ollabel{defn:fseq-frm}
+$\Lang L$-سٹرنگوں کا ایک فائنائٹ سیکوئنس $\tuple{!A_0,\dotsc,!A_n}$ لیجیے۔ یہ~$!A$ کے \emph{بننے کا سیکوئنس} ہے،
+اگر $!A \ident !A_n$ ہو، اور ہر $i \leq n$ کے لیے یا تو $!A_i$ ایٹمک !!{formula} ہو، یا ایسے $j,k < i$ اور ایسا
+!!{variable}~$x$ ہوں جن کے لیے ان میں سے کوئی ایک بات صحیح ہو:
+\begin{enumerate}
+    \tagitem{prvNot}{$!A_i \ident \lnot !A_j$۔}{}
+    \tagitem{prvAnd}{$!A_i \ident (!A_j \land !A_k)$۔}{}
+    \tagitem{prvOr}{$!A_i \ident (!A_j \lor !A_k)$۔}{}
+    \tagitem{prvIf}{$!A_i \ident (!A_j \lif !A_k)$۔}{}
+    \tagitem{prvIff}{$!A_i \ident (!A_j \liff !A_k)$۔}{}
+    \tagitem{prvAll}{$!A_i \ident \lforall[x][!A_j]$۔}{}
+    \tagitem{prvEx}{$!A_i \ident \lexists[x][!A_j]$۔}{}
+\end{enumerate}
+جہاں فرق کرنا ضروری ہو، وہاں ہم اسے \emph{فارمولے کے بننے کا سیکوئنس} (formula formation sequence) کہیں گے۔
+\end{defn}
+
+\begin{ex}
+یہ سیکوئنس
+\[
+\tuple{
+    \Atom{\Obj A^1_0}{\Obj v_0},
+    \Atom{\Obj A^1_1}{\Obj c_1},
+    (\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0}),
+    \lexists[\Obj v_0][(\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0})]
+}
+\]
+فارمولے $\lexists[\Obj v_0][(\Atom{\Obj A^1_1}{\Obj
+c_1} \land \Atom{\Obj A^1_0}{\Obj v_0})]$ کے بننے کا سیکوئنس ہے، اور یہ بھی:
+\begin{multline*}
+\tuple{
+    \Atom{\Obj A^1_0}{\Obj v_0},
+    \Atom{\Obj A^1_1}{\Obj c_1},
+    (\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0}),
+    \Atom{\Obj A^1_1}{\Obj c_1},\\
+    \lforall[\Obj v_1][\Atom{\Obj A^1_0}{\Obj v_0}],
+    \lexists[\Obj v_0][(\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0})]
+}.
+\end{multline*}
+دوسری مثال سے نظر آتا ہے کہ بننے کے سیکوئنس میں ``کچرا'' بھی ہو سکتا ہے: ایسے !!{formula}s جو فالتو ہیں یا بنانے میں جن کی کوئی ضرورت نہیں پڑتی۔
+\end{ex}
+
+\begin{prop}\ollabel{prop:formed}
+$\Frm[L]$ کے ہر !![obl]{formula}~$!A$ کے بننے کا کوئی سیکوئنس ہوتا ہے۔
+\end{prop}
+
+\begin{proof}
+مان لیجیے $!A$ ایٹمک ہے۔ تب سیکوئنس $\tuple{!A}$ ہی~$!A$ کے بننے کا سیکوئنس ہے۔
+اب مان لیجیے کہ $!B$ کے بننے کا سیکوئنس $\tuple{!B_0,\dotsc,!B_n}$ ہے، اور~$!C$ کے بننے کا سیکوئنس
+$\tuple{!C_0,\dotsc,!C_m}$۔
+\begin{enumerate}
+  \tagitem{prvNot}{اگر $!A \ident \lnot !B$،
+      تو~$!A$ کے بننے کا سیکوئنس یہ ہے: $\tuple{!B_0,\dotsc,!B_n,\lnot !B_n}$۔}{}
+  \tagitem{prvAnd}{اگر $!A \ident (!B \land !C)$،
+      تو~$!A$ کے بننے کا سیکوئنس یہ ہے: $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \land !C_m)}$۔}{}
+  \tagitem{prvOr}{اگر $!A \ident (!B \lor !C)$،
+      تو~$!A$ کے بننے کا سیکوئنس یہ ہے: $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lor !C_m)}$۔}{}
+  \tagitem{prvIf}{اگر $!A \ident (!B \lif !C)$،
+      تو~$!A$ کے بننے کا سیکوئنس یہ ہے: $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lif !C_m)}$۔}{}
+  \tagitem{prvIff}{اگر $!A \ident (!B \liff !C)$،
+      تو~$!A$ کے بننے کا سیکوئنس یہ ہے: $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \liff !C_m)}$۔}{}
+  \tagitem{prvAll}{اگر $!A \ident \lforall[x][!B]$،
+      تو~$!A$ کے بننے کا سیکوئنس یہ ہے: $\tuple{!B_0,\dotsc,!B_n,\lforall[x][!B_n]}$۔}{}
+  \tagitem{prvEx}{اگر $!A \ident \lexists[x][!B]$،
+      تو~$!A$ کے بننے کا سیکوئنس یہ ہے: $\tuple{!B_0,\dotsc,!B_n,\lexists[x][!B_n]}$۔}{}
+\end{enumerate}
+اس لیے !![obl]{formula}s پر انڈکشن کے اصول سے ہر !![obl]{formula} کے بننے کا کوئی سیکوئنس ہوتا ہے۔
+\end{proof}
+
+یہی بات ہم الٹی سمت میں بھی ثابت کر سکتے ہیں۔ یہ ضروری ہے، کیونکہ اس سے پتا چلتا ہے کہ فارمولوں کو طے کرنے کے ہمارے دونوں
+طریقے برابر کے ہیں: دونوں سے بالکل ایک ہی فارمولے ملتے ہیں۔ اس کا یہ مطلب بھی ہے کہ فارمولوں کے بارے میں تھیورمیں ہم بننے کے
+سیکوئنس کی لمبائی پر سیدھی سادی انڈکشن سے ثابت کر سکتے ہیں۔
+
+\begin{lem}
+\ollabel{lem:fseq-init}
+مان لیجیے کہ $\tuple{!A_0,\dotsc,!A_n}$ فارمولے~$!A_n$ کے بننے کا سیکوئنس ہے، اور $k \leq n$۔ تب
+$\tuple{!A_0,\dotsc,!A_k}$ فارمولے~$!A_k$ کے بننے کا سیکوئنس ہے۔
+\end{lem}
+
+\begin{proof}
+یہ سوال آپ کے لیے ہے۔
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][fseq]{lem:fseq-init} ثابت کیجیے۔
+\end{prob}
+
+\begin{thm}
+\ollabel{thm:fseq-frm-equiv}
+$\Frm[L]$ ایسی ساری $\Lang L$-سٹرنگوں~$!A$ کا سیٹ ہے کہ~$!A$ کے لیے فارمولے کے بننے کا کوئی سیکوئنس موجود ہو۔
+\end{thm}
+
+\begin{proof}
+مان لیجیے $F$ ان ساری سٹرنگوں کا سیٹ ہے جو زبان~$\Lang L$ کے سمبلوں سے بنی ہوں اور جن کے بننے کا کوئی سیکوئنس
+ہو۔ \olref[fol][syn][fseq]{prop:formed} میں ہم دیکھ چکے ہیں کہ $\Frm[L] \subseteq F$۔ تو اب دوسری سمت ثابت کرتے ہیں۔
+
+مان لیجیے $!A$ کے بننے کا سیکوئنس $\tuple{!A_0,\dotsc,!A_n}$ ہے۔ ہم~$n$ پر سٹرانگ انڈکشن سے ثابت کریں گے کہ $!A
+\in \Frm[L]$۔ ہماری انڈکشن کا مفروضہ یہ ہے: سمبلوں کی جس سٹرنگ کے بننے کا کوئی سیکوئنس ہو اور اس کی لمبائی $m <
+n$ ہو، وہ سٹرنگ $\Frm[L]$ میں ہے۔ بننے کے سیکوئنس کی تعریف سے، یا تو $!A \ident !A_n$ ایٹمک ہے، یا ایسے $j,k
+< n$ ضرور ہوں گے جن کے لیے ان میں سے کوئی ایک بات صحیح ہو:
+\begin{enumerate}
+    \tagitem{prvNot}{$!A \ident \lnot !A_j$۔}{}
+    \tagitem{prvAnd}{$!A \ident (!A_j \land !A_k)$۔}{}
+    \tagitem{prvOr}{$!A \ident (!A_j \lor !A_k)$۔}{}
+    \tagitem{prvIf}{$!A \ident (!A_j \lif !A_k)$۔}{}
+    \tagitem{prvIff}{$!A \ident (!A_j \liff !A_k)$۔}{}
+    \tagitem{prvAll}{$!A \ident \lforall[x][!A_j]$۔}{}
+    \tagitem{prvEx}{$!A \ident \lexists[x][!A_j]$۔}{}
+\end{enumerate}
+اب ایک ایک کیس دیکھتے ہیں۔ اگر $!A$ ایٹمک ہے، تو $!A_n \in \Frm[L_0]$۔ اب اس کی جگہ مان لیجیے کہ
+$!A \equiv (!A_j \land !A_k)$۔ \olref[fol][syn][fseq]{lem:fseq-init} سے، $!A_j$ کے بننے کا سیکوئنس
+$\tuple{!A_0,\dotsc,!A_j}$ ہے اور~$!A_k$ کے بننے کا سیکوئنس $\tuple{!A_0,\dotsc,!A_k}$۔ یہ دونوں~$!A$ کے بننے کے
+سیکوئنس کے شروع کے پراپر حصے ہیں، اس لیے دونوں کی لمبائی~$n$ سے چھوٹی ہے۔ اس لیے انڈکشن کے مفروضے سے $!A_j$
+اور~$!A_k$ دونوں~$\Frm[L_0]$ میں ہیں، اور !![obl]{formula} کی تعریف سے $(!A_j \land !A_k)$ بھی اس میں ہے۔ باقی
+کیسوں میں بھی یہی دلیل چلتی ہے۔
+\end{proof}
+
+ٹرموں کے بننے کے سیکوئنسوں میں بھی ویسی ہی خاصیتیں ہوتی ہیں جیسی !![obl]{formula}s والوں میں۔
+
+\begin{prop}
+\ollabel{prop:fseq-trm-equiv}
+$\Trm[L]$ ایسی ساری $\Lang L$-سٹرنگوں $t$ کا سیٹ ہے کہ~$t$ کے لیے ٹرم کے بننے کا کوئی سیکوئنس موجود ہو۔
+\end{prop}
+
+\begin{proof}
+اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][fseq]{prop:fseq-trm-equiv} ثابت کیجیے۔
+اشارہ: ویسی ہی ترکیب لگائیے جیسی \olref[fol][syn][fseq]{thm:fseq-frm-equiv} کے ثبوت میں لگی تھی۔
+\end{prob}
+
+بننے کے سیکوئنس میں دو طرح کا ``کچرا'' آ سکتا ہے: ایسی چیزیں جو دوبارہ آ گئیں، اور ایسی چیزیں جن کا !![obl]{formula} یا
+ٹرم کے بننے سے کوئی لینا دینا نہیں۔ دونوں سے ہم چھٹکارا پا سکتے ہیں، اگر ہم بننے کے سب سے چھوٹے سیکوئنس لیں۔
+
+\begin{defn}[بننے کا سب سے چھوٹا سیکوئنس]
+\ollabel{defn:minimal-fseq}
+فارمولے~$!A$ کے بننے کا سیکوئنس $\tuple{!A_0, \ldots, !A_n}$ تب~$!A$ کے \emph{بننے کا سب سے چھوٹا سیکوئنس} (minimal
+formation sequence) کہلاتا ہے جب یہ بات صحیح ہو: اگر~$!A$ کے بننے کا کوئی بھی دوسرا سیکوئنس~$s$ لیں، تو~$s$ کی لمبائی~$n+1$ سے بڑی یا اس کے
+برابر ہو۔
+
+اسی طرح، ٹرم~$t$ کے بننے کا سیکوئنس $\tuple{t_0, \ldots, t_n}$ تب~$t$ کے \emph{بننے کا سب سے چھوٹا سیکوئنس} کہلاتا ہے
+جب یہ بات صحیح ہو: اگر~$t$ کے بننے کا کوئی بھی دوسرا سیکوئنس~$s$ لیں، تو~$s$ کی لمبائی~$n+1$ سے بڑی یا اس کے برابر ہو۔
+\end{defn}
+
+غور کیجیے کہ کسی فارمولے یا ٹرم کے بننے کے سب سے چھوٹے سیکوئنس ایک سے زیادہ بھی ہو سکتے ہیں، لیکن ان سب میں سٹرنگیں ہوبہو ایک ہی ہوں گی۔
+
+\begin{prop}
+\ollabel{prop:subformula-equivs}
+یہ ساری باتیں ایک ساتھ سچ یا ایک ساتھ جھوٹ ہیں:
+\begin{enumerate}
+    \item $!B$ فارمولے~$!A$ کا ذیلی !!{formula} ہے۔
+    \item $!B$ فارمولے~$!A$ کے بننے کے ہر سیکوئنس میں آتا ہے۔
+    \item $!B$ فارمولے~$!A$ کے بننے کے کسی سب سے چھوٹے سیکوئنس میں آتا ہے۔
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+اس کا ثبوت آپ پر چھوڑتے ہیں۔
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][fseq]{prop:subformula-equivs} ثابت کیجیے۔
+\end{prob}
+
+\begin{history}
+بننے کے سیکوئنس پہلی بار ریمنڈ سملیان اپنی کتاب \emph{First-Order Logic} \citep{Smullyan1968} میں لائے تھے۔ ان کی کچھ اور خاصیتیں \citet{Zuckerman1973} نے ثابت کیں۔
+\end{history}
+
+\end{document}

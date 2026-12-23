@@ -1,0 +1,206 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{tab}{cpl}
+
+\olsection{کمپلیٹنس: \Log{K} کے ٹیبلو کوئی نتیجہ نہیں چھوڑتے}
+
+\begin{explain}
+  !![obl]{tableau}s کا طریقہ کوئی نتیجہ نہیں چھوڑتا، یہ دکھانے کے لیے ہمیں یہ دکھانا ہے: جب بھی $\Gamma \Proves !A$ دکھانے والا
+  کوئی بند !!{tableau} نہ ہو، تب $\Gamma \Entails/ !A$ ہوتا ہے، یعنی توڑ والا کوئی ماڈل ہوتا ہے۔ لیکن ``کوئی بند !!{tableau}
+  نہیں ہے'' کا مطلب ہے کہ اسے بنانے کی ہم جتنی بھی طرح سے کوشش کریں، ہر کوشش میں کوئی شاخ کھلی رہ ہی جائے گی۔ اصلی ترکیب یہ دیکھ
+  لینے میں ہے کہ اگر ہر طریقہ ناکام رہتا ہے، تو ایک خاص طریقہ بھی ناکام رہے گا، جو \emph{ترتیب سے چلتا ہے اور کچھ نہیں چھوڑتا}۔ اور
+  اگر کوئی بند !!{tableau} ہوتا ہے، تو ترتیب سے چلنے اور کچھ نہ چھوڑنے والے اس طریقے سے بھی بند ٹیبلو ہی بنے گا۔ اس ایک ٹیبلو کی کھلی
+  شاخوں میں وہ ساری معلومات ہوں گی جو توڑ والا ماڈل طے کرنے کے لیے چاہییں۔ ٹیبلو کی کسی کھلی شاخ سے جو توڑ والا ماڈل ملتا ہے،
+  اس کی دنیائیں وہ سارے پریفکس ہوں گے جو اس شاخ پر استعمال ہوئے ہیں، اور !!{propositional variable}~$p$ دنیا $\sigma$ میں
+  تبھی اور صرف تبھی سچ ہوگا جب $\sFmla{\True}{p}[\sigma]$ اس شاخ پر آتا ہو۔
+\end{explain}
+
+\begin{defn}
+  !![obl]{tableau} کی شاخ کو ہم پوری بن چکی (complete) کہتے ہیں، اگر یہ بات صحیح ہو: جب بھی اس میں پریفکس والا کوئی ایسا
+  !!{formula} $\sFmla{S}{!A}[\sigma]$ ہو جس پر کوئی اصول لگ سکتا ہے، تب اس میں یہ بھی ہو:
+  \begin{enumerate}
+    \item اگر وہ پروپوزیشنل لاجک کا ایسا اصول ہے جو نتیجہ ایک کے نیچے ایک لکھتا ہے (stacking)، تو نتیجے کے سارے پریفکس والے !!{formula}s؛
+    \item اگر وہ پروپوزیشنل لاجک کا ایسا اصول ہے جس سے شاخ بٹتی ہے (branching)، تو نتیجے کے !![obl]{formula}s میں سے ایک؛
+    \item اگر وہ ایسا موڈل اصول ہے جسے نیا پریفکس چاہیے، تو اس سے مل سکنے والے
+      نتیجوں میں سے کم سے کم ایک؛
+    \item اگر وہ ایسا موڈل اصول ہے جسے پہلے سے استعمال ہو چکا پریفکس چاہیے، تو
+      شاخ پر آنے والے ہر پریفکس کے لیے اس اصول کا نتیجہ۔
+  \end{enumerate}
+\end{defn}
+
+\begin{explain}
+مثلاً، پوری بن چکی شاخ میں جب بھی $\sFmla{\True}{!B
+  \land !C}$ ہو، تب $\sFmla{\True}{!B}[\sigma]$
+اور $\sFmla{\True}{!C}[\sigma]$ دونوں ہوتے ہیں۔ اگر اس میں $\sFmla{\True}{!B \lor !C}[\sigma]$ ہو، تو
+$\sFmla{\False}{!B}[\sigma]$ اور
+$\sFmla{\True}{!C}[\sigma]$ میں سے کم سے کم ایک ہوتا ہے۔ اگر اس میں \iftag{prvBox}
+{$\sFmla{\False}{\Box}[\sigma]$} {$\sFmla{\True}{\Diamond}[\sigma]$}
+ہو، تو کم سے کم ایک~$n$ کے لیے \iftag{prvBox} {$\sFmla{\False}{\Box}[\sigma.n]$}
+{$\sFmla{\True}{\Diamond}[\sigma.n]$} بھی ہوتا ہے۔ اور
+جب بھی اس میں \iftag{prvBox} {$\sFmla{\True}{\Box}[\sigma]$}
+{$\sFmla{\False}{\Diamond}[\sigma]$} ہو، تب \iftag{prvBox}
+{$\sFmla{\True}{\Box}[\sigma.n]$}
+{$\sFmla{\False}{\Diamond}[\sigma.n]$} بھی ہوتا ہے، اور وہ ہر اس~$n$ کے لیے جس کے لیے $\sigma.n$ اس شاخ پر استعمال ہو چکا ہے۔
+\end{explain}
+
+\begin{prop}\ollabel{prop:complete-tableau}
+  ہر فائنائٹ $\Gamma$ کا ایسا !!{tableau} ہوتا ہے جس کی ہر شاخ پوری بن چکی ہو۔
+\end{prop}
+
+\begin{proof}
+  $\Gamma$ کے کسی !![obl]{tableau} کی کوئی کھلی شاخ لیجیے۔ شاخ میں پریفکس والے ایسے !!{formula}s تعداد میں فائنائٹ ہی ہیں جن پر کوئی
+  اصول لگ سکتا ہے۔ انہیں کسی طے شدہ ترتیب میں لیجیے (جیسے اوپر سے نیچے)۔ پریفکس والے جس جس !![obl]{formula} کے لیے شرطیں
+  (1)--(4) پہلے سے پوری نہیں ہیں، اس پر جو اصول لگ سکتے ہیں وہ لگائیے، اور اس طرح شاخ کو آگے بڑھائیے۔ کبھی کبھی اس سے شاخ بٹ جائے گی؛
+  تب پریفکس والے باقی سارے !![obl]{formula}s کا اصول ہر بنی ہوئی شاخ کے سرے پر لگائیے۔ پریفکس والے !![obl]{formula}s کی تعداد فائنائٹ ہے، اور شاخ پر استعمال ہوئے پریفکسوں کی بھی۔ اس لیے اس طریقے سے آخرکار ایسی (شاید بہت سی) شاخیں مل جاتی ہیں جو پہلی
+  شاخ کو آگے بڑھاتی ہیں۔ ان میں سے ہر ایک پر یہی طریقہ چلائیے، اور پھر دہرائیے۔ لیکن بنانے کے انداز سے ہی، ہر شاخ بند ہے۔
+\end{proof}
+
+\begin{thm}[کمپلیٹنس]
+  \ollabel{thm:tableau-completeness}
+  اگر $\Gamma$ کا کوئی بند !!{tableau} نہیں ہے، تو $\Gamma$ پورا اتر سکتا ہے۔
+\end{thm}
+
+\begin{proof}
+اوپر والی پروپوزیشن سے $\Gamma$ کا ایک ایسا !!{tableau} ہے جس کی ہر شاخ پوری بن چکی ہے۔ اس کا کوئی بند !!{tableau} نہیں ہے،
+اس لیے اس کا ایک ایسا !!{tableau} ہے جس میں کم سے کم ایک شاخ کھلی بھی ہے اور پوری بن چکی بھی۔ مان لیجیے $\Delta$ اس شاخ کے پریفکس
+والے !![obl]{formula}s کا سیٹ ہے، اور $P(\Delta)$ اس میں آنے والے پریفکسوں کا سیٹ۔
+
+ہم ایک ماڈل~$\mModel{M(\Delta)} = \tuple{P(\Delta), R, V}$ بناتے ہیں۔ اس کی دنیائیں~$\Delta$ میں آنے والے پریفکس ہیں، اور
+پہنچ کا ریلیشن یہ ہے:
+\[
+R\sigma\sigma' \quad \text{تبھی اور صرف تبھی جب کسی~$n$ کے لیے} \quad
+\sigma'=\sigma.n
+\]
+اور
+\[
+V(p) = \Setabs{\sigma}{\sFmla{\True}{p}[\sigma] \in \Delta}.
+\]
+ہم~$!A$ پر انڈکشن سے دکھاتے ہیں کہ اگر $\sFmla{\True}{!A}[\sigma] \in
+\Delta$، تو $\mSat{M(\Delta)}{!A}[\sigma]$، اور اگر
+$\sFmla{\False}{!A}[\sigma] \in \Delta$، تو
+$\mSat/{M(\Delta)}{!A}[\sigma]$۔
+
+\begin{enumerate}
+  \item \indcase{!A}{p}{اگر $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$،
+    تو ($V$~کی تعریف سے) $\sigma \in V(p)$، اور اس لیے
+    $\mSat{M(\Delta)}{\indfrm}[\sigma]$۔
+
+    اگر $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$، تو
+    $\sFmla{\True}{\indfrm}[\sigma] \notin \Delta$، ورنہ شاخ
+    بند ہوتی۔ اس لیے $\sigma \notin V(p)$، اور اس طرح
+    $\mSat/{M(\Delta)}{\indfrm}[\sigma]$۔}
+  \item \indcase{!A}{\lnot !B}{\iftag{probNot}{یہ سوال آپ کے لیے ہے۔}{اگر
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$، تو
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$، کیونکہ شاخ پوری
+      بن چکی ہے۔ انڈکشن کے مفروضے سے
+      $\mSat/{M(\Delta)}{!B}[\sigma]$، اور اس طرح
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$۔
+
+      اگر $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$، تو
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$، کیونکہ شاخ پوری
+      بن چکی ہے۔ انڈکشن کے مفروضے سے
+      $\mSat{M(\Delta)}{!B}[\sigma]$، اور اس طرح
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$۔}}
+  \item \indcase{!A}{!B \land !C}{\iftag{probAnd}{یہ سوال آپ کے لیے ہے۔}{اگر
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$، تو
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$ اور
+      $\sFmla{\True}{!C}[\sigma] \in \Delta$ دونوں ہیں، کیونکہ شاخ پوری
+      بن چکی ہے۔ انڈکشن کے مفروضے سے
+      $\mSat{M(\Delta)}{!B}[\sigma]$ اور
+      $\mSat{M(\Delta)}{!C}[\sigma]$۔ اس طرح
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$۔
+
+      اگر $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$، تو یا تو
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$ یا
+      $\sFmla{\False}{!C}[\sigma] \in \Delta$، کیونکہ شاخ پوری
+      بن چکی ہے۔ انڈکشن کے مفروضے سے یا تو
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ یا
+      $\mSat/{M(\Delta)}{!B}[\sigma]$۔ اس طرح
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$۔}}
+  \item \indcase{!A}{!B \lor !C}{\iftag{probOr}{یہ سوال آپ کے لیے ہے۔}{اگر
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$، تو یا تو
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$ یا
+      $\sFmla{\True}{!C}[\sigma] \in \Delta$، کیونکہ شاخ پوری
+      بن چکی ہے۔ انڈکشن کے مفروضے سے یا تو
+      $\mSat{M(\Delta)}{!B}[\sigma]$ یا
+      $\mSat{M(\Delta)}{!C}[\sigma]$۔ اس طرح
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$۔
+
+      اگر $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$، تو
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$ اور
+      $\sFmla{\False}{!C}[\sigma] \in \Delta$ دونوں ہیں، کیونکہ شاخ پوری
+      بن چکی ہے۔ انڈکشن کے مفروضے سے
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ اور
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ دونوں ہیں۔ اس طرح
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$۔}}
+  \item \indcase{!A}{!B \lif !C}{\iftag{probIf}{یہ سوال آپ کے لیے ہے۔}{اگر
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$، تو یا تو
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$ یا
+      $\sFmla{\True}{!C}[\sigma] \in \Delta$، کیونکہ شاخ پوری
+      بن چکی ہے۔ انڈکشن کے مفروضے سے یا تو
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ یا
+      $\mSat{M(\Delta)}{!C}[\sigma]$۔ اس طرح
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$۔
+
+      اگر $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$، تو
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$ اور
+      $\sFmla{\False}{!C}[\sigma] \in \Delta$ دونوں ہیں، کیونکہ شاخ پوری
+      بن چکی ہے۔ انڈکشن کے مفروضے سے
+      $\mSat{M(\Delta)}{!B}[\sigma]$ اور
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ دونوں ہیں۔ اس طرح
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$۔}}
+  \item \indcase{!A}{\Box !B}{\iftag{probBox}{یہ سوال آپ کے لیے ہے۔}{اگر
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$، تو، شاخ پوری
+      بن چکی ہے، اس لیے ہر اس $\sigma.n$ کے لیے، جو شاخ پر استعمال ہو چکا ہے،
+      $\sFmla{\True}{!B}[\sigma.n] \in \Delta$ ہے، یعنی ہر اس $\sigma'
+      \in P(\Delta)$ کے لیے جس تک $\sigma$ سے پہنچ ہے: $R\sigma\sigma'$۔ انڈکشن کے
+      مفروضے سے، جس جس $\sigma'$ کے لیے $R\sigma\sigma'$ ہے، اس کے لیے
+      $\mSat{M(\Delta)}{!B}[\sigma']$ بھی ہے۔ اس لیے
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$۔
+
+      اگر $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$، تو کسی
+      $\sigma.n$ کے لیے $\sFmla{\False}{!B}[\sigma.n] \in \Delta$، کیونکہ
+      شاخ پوری بن چکی ہے۔ انڈکشن کے مفروضے سے
+      $\mSat/{M(\Delta)}{!B}[\sigma.n]$۔ $R\sigma(\sigma.n)$ ہے،
+      اس لیے ایسا کوئی~$\sigma'$ ہے جس کے لیے $\mSat/{M(\Delta)}{!B}[\sigma']$ ہے۔ اس طرح
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$۔}}
+  \item \indcase{!A}{\Diamond !B}{\iftag{probDiamond}{یہ سوال آپ کے لیے ہے۔}{اگر
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$، تو کسی
+      $\sigma.n$ کے لیے $\sFmla{\True}{!B}[\sigma.n] \in \Delta$، کیونکہ
+      شاخ پوری بن چکی ہے۔ انڈکشن کے مفروضے سے
+      $\mSat{M(\Delta)}{!B}[\sigma.n]$۔ $R\sigma(\sigma.n)$ ہے،
+      اس لیے ایسا کوئی~$\sigma'$ ہے جس کے لیے $\mSat{M(\Delta)}{!B}[\sigma']$ ہے۔ اس طرح
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$۔
+
+      اگر $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$، تو، شاخ پوری
+      بن چکی ہے، اس لیے ہر اس $\sigma.n$ کے لیے، جو شاخ پر استعمال ہو چکا ہے،
+      $\sFmla{\False}{!B}[\sigma.n] \in \Delta$ ہے، یعنی ہر اس
+      $\sigma' \in P(\Delta)$ کے لیے جس تک $\sigma$ سے پہنچ ہے: $R\sigma\sigma'$۔ انڈکشن کے
+      مفروضے سے، جس جس $\sigma'$ کے لیے $R\sigma\sigma'$ ہے، اس کے لیے
+      $\mSat/{M(\Delta)}{!B}[\sigma']$ بھی ہے۔ اس لیے
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$۔}}
+\end{enumerate}
+$\Gamma \subseteq \Delta$ ہے، اس لیے $\mSat{M(\Delta)}{\Gamma}$۔
+\end{proof}
+
+\begin{prob}
+\olref[nml][tab][cpl]{thm:tableau-completeness} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+\begin{cor}
+\ollabel{cor:entailment-completeness}
+اگر $\Gamma \Entails !A$، تو $\Gamma \Proves !A$۔
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:weak-completeness}
+اگر $!A$ سارے ماڈلوں میں سچ ہے، تو $\Proves !A$۔
+\end{cor}
+
+\end{document}

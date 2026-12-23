@@ -1,0 +1,127 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: primitive-recursion
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{lam}{int}{pr}
+\olsection{\usetoken{S}{lambda definable} فنکشن پریمیٹیو ریکرژن کے تحت بند ہیں}
+
+پریمیٹیو ریکرژن پر آ کر آخرکار ہمیں تھوڑی محنت کرنی پڑے گی۔ ہم ٹکڑوں میں آگے بڑھیں گے۔ پہلے کی طرح مان لیتے
+ہیں کہ ہمارے پاس ایسی ٹرمیں $G$ اور $H$ پہلے سے ہیں جن سے اسی ترتیب میں فنکشن $g$ اور~$h$ لیمبڈا میں لکھے جاتے ہیں۔ اب ہمیں ایسی ٹرم $H$ چاہیے جس سے یہ فنکشن~$f$ لیمبڈا میں لکھا جائے:
+\begin{align*}
+f(0, \vec z) & = g(\vec z) \\
+f(x+1, \vec z) & = h(z, f(x,\vec z), \vec z).
+\end{align*}
+تو لیمبڈا ٹرمیں $G'$ اور~$H'$ کوئی بھی دی ہوں، ایسی ٹرم~$F$ ڈھونڈنا کافی ہے کہ
+\begin{align*}
+F(\num{0}, \vec z) & \equiv G(\vec z) \\
+F(\overline{n+1}, \vec z) & \equiv H(\num{n}, F(\num{n}, \vec z), \vec z)
+\end{align*}
+اور یہ ہر نیچرل نمبر~$n$ کے لیے صحیح ہو۔ $G'$ اور~$H'$ سے فنکشن $g$ اور~$h$ لیمبڈا میں لکھے جاتے ہیں، اس لیے جب بھی
+ہم $\vec z$ کی جگہ نیومرل $\num{\vec m}$ ڈالیں گے، تو $F(\num{n+1}, \num{\vec m})$ نارمل فارم تک پہنچ کر صحیح
+جواب ہی دے گا۔
+
+لیکن اس کے لیے تو ایسی ٹرم~$F$ ڈھونڈنا کافی ہے جس کے لیے یہ صحیح ہو:
+\begin{align*}
+F(\num 0) & \equiv G \\
+F(\overline {n+1}) & \equiv H(\num{n},F(\num{n}))
+\intertext{اور یہ ہر نیچرل نمبر $n$ کے لیے صحیح ہو۔ یہاں}
+G & = \lambd[\vec z][G'(\vec z)] \text{ اور}\\
+H(u,v) & = \lambd[\vec z][H'(u,v(u,\vec z),\vec z)].
+\end{align*}
+دوسرے لفظوں میں، لیمبڈا کی تھوڑی سی چالاکی سے ہمیں باقی پیرامیٹروں $\vec z$ کی فکر نہیں کرنی پڑتی: وہ بس
+لیمبڈا نوٹیشن میں سما جاتے ہیں۔
+
+ٹرم $F$ بنانے سے پہلے ہمیں ترتیب والے جوڑوں سے کام لینے کا کوئی انتظام چاہیے۔ وہ انتظام اگلا لیما کرتا ہے۔
+
+\begin{lem}
+ایک ایسی لیمبڈا ٹرم $D$ ہے کہ لیمبڈا ٹرموں $M$ اور~$N$ کے ہر جوڑے کے لیے $D(M,N)(\num{0}) \red M$ اور
+$D(M,N)(\num{1}) \red N$۔
+\end{lem}
+
+\begin{proof}
+پہلے لیمبڈا ٹرم $K$ کی تعریف ایسے دیجیے:
+\[
+K(y) = \lambd[x][y].
+\]
+یعنی $K$ ٹرم $\lambd[y][\lambd[x][y]]$ ہے۔ دوسری طرح سے دیکھیں، تو ہر $M$ کے لیے $K(M)$ ایک کانسٹنٹ فنکشن
+(constant function) ہے: انپٹ کوئی بھی ہو، وہ~$M$ ہی لوٹاتا ہے۔
+
+اب $D(x,y,z)$ کی تعریف ایسے دیجیے: $D(x,y,z) = z (K(y))x$۔ تب ہمیں ملتا ہے
+\begin{align*}
+D(M,N,\num 0) & \red \num 0 (K(N)) M \red M \text{ اور }\\
+D(M,N,\num 1) & \red \num 1 (K(N)) M \red K(N) M \red N,
+\end{align*}
+اور یہی چاہیے تھا۔
+\end{proof}
+
+سوچ یہ ہے کہ $D(M,N)$ جوڑے $\tuple{M, N}$ کا کام کرتا ہے۔ اور اگر مان لیں کہ $P$ ایسے کسی جوڑے کا کام کر رہا ہے،
+تو $P(\num 0)$ اور $P(\num 1)$ سے ہمیں اس کا بایاں اور دایاں ممبر ملتا ہے۔ آگے ہم انہیں $(P)_0$ اور $(P)_1$ ہی لکھیں گے۔
+
+\begin{lem}
+!!{lambda definable} فنکشن پریمیٹیو ریکرژن کے تحت بند ہیں۔
+\end{lem}
+
+\begin{proof}
+ہمیں دکھانا ہے کہ ٹرمیں $G$ اور $H$ کوئی بھی دی ہوں، ہم ایسی ٹرم $F$ ڈھونڈ سکتے ہیں کہ
+\begin{align*}
+F(\num{0}) & \equiv G \\
+F(\num{n+1}) & \equiv H(\num{n}, F(\num{n}))
+\end{align*}
+اور یہ ہر نیچرل نمبر~$n$ کے لیے صحیح ہو۔ موٹے طور پر ترکیب یہ ہے کہ نیومرلوں سے دہرانے کا کام لے کر \emph{جوڑوں} کا
+یہ سیکوئنس بنایا جائے:
+\[
+\tuple{\num 0, F(\num 0)}, \tuple{\num 1, F(\num 1)}, \dots,
+\]
+غور کیجیے کہ پہلا جوڑا بس $\tuple{\num 0, G}$ ہے۔ اگر جوڑا $\tuple{\num{n}, F(\num{n})}$ مل چکا ہو، تو اگلا
+جوڑا $\tuple{\num{n+1}, F(\num{n+1})}$ اور $\tuple{\num{n+1}, H(\num{n}, F(\num{n}))}$ ایکویولینٹ ہونے چاہییں۔ ہم
+ایسی لیمبڈا ٹرم~$T$ بنائیں گے جو یہ ایک قدم پورا کر دے۔
+
+اب پوری تفصیل۔ $T(u)$ کی تعریف یہ ہے:
+\[
+T(u) = \tuple{S((u)_0), H((u)_0,(u)_1)}.
+\]
+اب یہ آسانی سے جانچا جا سکتا ہے کہ ہر نمبر~$n$ کے لیے
+\[
+T(\tuple{\num{n}, M}) \red \tuple{\num{n+1}, H(\num{n}, M)}.
+\]
+جیسا اوپر کہا تھا، $G$ اور $H$ دیے ہوں، تو~$F(u)$ کی تعریف ایسے دیجیے:
+\[
+F(u) = (u(T,\tuple{\num 0, G}))_1.
+\]
+دوسرے لفظوں میں، انپٹ~$\num{n}$ ملنے پر $F$ جوڑے $\tuple{\num 0, G}$ پر $T$ کو $n$ بار لگاتا ہے، اور پھر دوسرا
+ممبر لوٹا دیتا ہے۔ شروع میں ہمارے پاس یہ ہیں:
+\begin{enumerate}
+\item $\num{0} (T, \tuple{\num 0, G}) \equiv \tuple{\num{0}, G}$
+\item $F(\num{0}) \equiv G$
+\end{enumerate}
+$n$ پر انڈکشن سے ہم دکھا سکتے ہیں کہ ہر نیچرل نمبر کے لیے یہ دونوں باتیں صحیح ہیں:
+\begin{enumerate}
+\item $\num{n+1}(T, \tuple{\num{0}, G}) \equiv \tuple{\num{n+1}, F(\num{n+1})}$
+\item $F(\num{n+1}) \equiv H(\num{n}, F(\num{n}))$
+\end{enumerate}
+دوسری بات کے لیے:
+\begin{align*}
+F(\num{n+1}) & \red (\num{n+1}(T, \tuple{\num 0, G}))_1 \\
+& \equiv (T(\num{n} (T, \tuple{\num 0, G})))_1 \\
+& \equiv (T(\tuple{\num{n}, F(\num{n})}))_1 \\
+& \equiv (\tuple{\num{n+1}, H(\num{n}, F(\num{n}))})_1 \\
+& \equiv H(\num{n}, F(\num{n})).
+\end{align*}
+یہاں آخر سے دوسری لائن میں ہم نے انڈکشن کا مفروضہ لگایا ہے۔ پہلی بات کے لیے:
+\begin{align*}
+\num{n+1} (T, \tuple{\num 0, G}) &
+\equiv T(\num{n} (T, \tuple{\num 0, G})) \\
+& \equiv T( \tuple{\num{n}, F(\num{n})}) \\
+& \equiv \tuple{\num{n+1}, H(\num{n}, F(\num{n}))} \\
+& \equiv \tuple{\num{n+1}, F(\num{n+1})}.
+\end{align*}
+یہاں آخری لائن میں ہم نے دوسری بات لگائی ہے۔ تو ہم نے دکھا دیا کہ $F(\num 0) \equiv G$، اور ہر $n$ کے لیے $F(\num
+{n+1}) \equiv H(\num n, F(\num{n}))$۔ ہمیں ٹھیک یہی چاہیے تھا۔
+\end{proof}
+
+\end{document}
+

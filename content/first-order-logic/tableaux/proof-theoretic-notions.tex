@@ -1,0 +1,167 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{tab}{ptn}}
+      {\olfileid[ur]{pl}{tab}{ptn}}
+      
+\olsection{تھیورم، نکالا جا سکنا، اور تضاد سے پاک ہونا}
+
+\begin{editorial}
+اس سیکشن میں ٹیبلو کے لیے دو تعریفیں اکٹھی ہیں: کیا کس سے
+نکالا جا سکتا ہے، اور تضاد سے پاک ہونا کیا ہے۔
+\end{editorial}
+
+\begin{explain}
+سیمینٹکس کی کئی اہم باتوں کی تعریف ہم دے چکے ہیں (ویلیڈ ہونا، لاجیکل نتیجہ، پورا اتر سکنا)۔ اب انہی سے میل کھاتی ایسی باتیں طے کرتے ہیں جو \emph{ڈیریویشنوں سے طے ہوتی ہیں} (proof-theoretic notions)۔ ان کی تعریف میں یہ نہیں دیکھا جاتا کہ
+!!{sentence}s !![obl]{structure}s میں پورے اترتے ہیں یا نہیں۔ دیکھا یہ جاتا ہے کہ کچھ خاص بند !!{tableau}s موجود ہیں یا نہیں۔
+یہ ایک اہم دریافت تھی کہ دونوں طرف کی یہ باتیں ایک ہی جگہ پہنچتی ہیں۔ \emph{ساؤنڈنس تھیورم} اور \emph{کمپلیٹنس تھیورم} یہی کہتی
+ہیں۔
+\end{explain}
+
+
+\begin{defn}[تھیورم]
+!!{sentence}~$!A$ \emph{تھیورم} ہے، اگر~$\sFmla{\False}{!A}$ کا کوئی بند !!{tableau} ہو۔ اگر $!A$ تھیورم ہے، تو ہم $\Proves !A$
+لکھتے ہیں، اور اگر نہیں ہے، تو $\Proves/ !A$۔
+\end{defn}
+
+\begin{defn}[نکالا جا سکنا]
+!!{sentence} $!A$ !![obl]{sentence}s کے سیٹ~$\Gamma$ \emph{سے !!{derivable} ہے}، $\Gamma \Proves !A$، تبھی اور صرف تبھی جب ایسا
+کوئی فائنائٹ سیٹ $\{!B_1, \dots, !B_n\} \subseteq \Gamma$ ہو کہ اس سیٹ کا کوئی بند !!{tableau} ہو:
+\[
+\{
+  \sFmla{\False}{!A},
+  \sFmla{\True}{!B_1}, \dots,
+  \sFmla{\True}{!B_n}
+  \}.
+\]
+اگر $!A$ سیٹ $\Gamma$ سے نہیں نکالا جا سکتا، تو ہم $\Gamma \Proves/ !A$ لکھتے ہیں۔
+\end{defn}
+
+\begin{defn}[تضاد سے پاک ہونا]
+!![obl]{sentence}s کا سیٹ~$\Gamma$ تبھی اور صرف تبھی \emph{تضاد والا} ہے جب ایسا کوئی فائنائٹ سیٹ $\{!B_1, \dots, !B_n\}
+\subseteq \Gamma$ ہو کہ اس سیٹ کا کوئی بند !!{tableau} ہو:
+\[
+\{
+  \sFmla{\True}{!B_1}, \dots,
+  \sFmla{\True}{!B_n}  
+  \}.
+\]
+اگر $\Gamma$ تضاد والا نہیں ہے، تو ہم اسے \emph{تضاد سے پاک} کہتے ہیں۔
+\end{defn}
+
+\begin{prop}[ریفلیکسیو ہونا]
+\ollabel{prop:reflexivity}
+اگر $!A \in \Gamma$، تو $\Gamma \Proves !A$۔
+\end{prop}
+
+\begin{proof}
+اگر $!A \in \Gamma$ ہے، تو $\{!A\}$ سیٹ~$\Gamma$ کا ایک فائنائٹ ذیلی سیٹ ہے، اور یہ !!{tableau} بند ہے:
+\begin{oltableau}
+  [\sFmla{\False}{\formula{A}}, just = \TAss
+    [\sFmla{\True}{\formula{A}}, just = \TAss,close]
+  ]
+\end{oltableau}
+\end{proof}
+  
+
+\begin{prop}[مونوٹونیسیٹی]
+\ollabel{prop:monotonicity}
+اگر $\Gamma \subseteq \Delta$ اور $\Gamma \Proves !A$، تو $\Delta \Proves !A$۔
+\end{prop}
+
+\begin{proof}
+$\Gamma$ کا ہر فائنائٹ ذیلی سیٹ~$\Delta$ کا بھی فائنائٹ ذیلی سیٹ ہے۔
+\end{proof}
+
+\begin{prop}[ٹرانزیٹیو ہونا]
+\ollabel{prop:transitivity}
+اگر $\Gamma \Proves !A$ اور $\{!A\} \cup \Delta \Proves !B$، تو $\Gamma \cup \Delta \Proves !B$۔
+\end{prop}
+
+\begin{proof}
+اگر $\{!A\} \cup \Delta \Proves !B$ ہے، تو ایسا کوئی فائنائٹ ذیلی سیٹ $\Delta_0 = \{!C_1, \dots, !C_n\} \subseteq \Delta$ ہے کہ اس سیٹ کا ایک بند !!{tableau} ہے:
+\begin{align*}
+\{\sFmla{\False}{!B}, & \sFmla{\True}{!A}, \sFmla{\True}{!C_1},
+\dots, \sFmla{\True}{!C_n}\}
+\intertext{اگر $\Gamma \Proves !A$ ہے، تو ایسے $!D_1$، \dots، $!D_m \subseteq \Gamma$ ہیں کہ اس سیٹ کا بھی ایک بند !!{tableau} ہے:}
+\{\sFmla{\False}{!A}, & \sFmla{\True}{!D_1},
+\dots, \sFmla{\True}{!D_m}\}
+\end{align*}
+
+اب اس !![obl]{tableau} کو دیکھیے جس کے مفروضے یہ ہیں:
+\[
+\sFmla{\False}{!B},
+\sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_n},
+\sFmla{\True}{!D_1}, \dots, \sFmla{\True}{!D_m}.
+\]
+$!A$ کو لے کر \Cut{} اصول لگائیے۔ اس سے دو شاخیں بنتی ہیں: ایک میں $\sFmla{\True}{!A}$ ہے، دوسری میں $\sFmla{\False}{!A}$۔ اس
+طرح ایک شاخ پر ہمارے پاس یہ سب ہیں:
+\[
+\{\sFmla{\False}{!B}, \sFmla{\True}{!A},
+\sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_n}\}
+\]
+ان مفروضوں کا ایک بند !!{tableau} ہے، اس لیے اسے ہم اس شاخ کے نیچے لگا سکتے ہیں۔ تب $\sFmla{\True}{!A}$ سے گزرنے والی ہر شاخ
+بند ہو جاتی ہے۔ دوسری شاخ پر ہمارے پاس یہ سب ہیں:
+\[
+\{\sFmla{\False}{!A}, \sFmla{\True}{!D_1}, \dots,
+\sFmla{\True}{!D_m}\}
+\]
+تو اس طرف کو بھی ہم پورا کر سکتے ہیں، اور ہمیں ایک بند !!{tableau} مل جاتا ہے۔ یہ دکھاتا ہے کہ $\Gamma \cup \Delta \Proves !B$۔
+\end{proof}
+
+غور کیجیے کہ اس کا ایک خاص مطلب یہ ہے: اگر $\Gamma \Proves !A$ اور $!A \Proves !B$، تو $\Gamma \Proves !B$۔ اس سے یہ بھی نکلتا ہے کہ اگر $!A_1, \dots, !A_n \Proves !B$ ہے، اور ہر~$i$ کے لیے $\Gamma \Proves !A_i$ ہے، تو $\Gamma \Proves !B$ ہے۔
+
+\begin{prop}
+\ollabel{prop:incons}
+$\Gamma$ تبھی اور صرف تبھی تضاد والا ہے جب ہر !![obl]{sentence}~$!A$ کے لیے $\Gamma \Proves !A$ ہو۔
+\end{prop}
+
+\begin{proof}
+یہ سوال آپ کے لیے ہے۔
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][tab][ptn]{prop:incons} ثابت کیجیے۔
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][tab][ptn]{prop:incons} ثابت کیجیے۔
+\end{prob}
+\tagendprob
+
+\begin{prop}[کمپیکٹنس]
+  \ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item اگر $\Gamma \Proves !A$، تو ایسا کوئی فائنائٹ ذیلی سیٹ $\Gamma_0
+    \subseteq \Gamma$ ہے کہ $\Gamma_0 \Proves !A$۔
+  \item اگر~$\Gamma$ کا ہر فائنائٹ ذیلی سیٹ تضاد سے پاک ہے، تو $\Gamma$ تضاد سے پاک ہے۔
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item اگر $\Gamma \Proves !A$ ہے، تو ایسا کوئی فائنائٹ ذیلی سیٹ
+      $\Gamma_0 = \{!B_1, \dots, !B_n\}$ ہے کہ اس سیٹ کا ایک بند !!{tableau} ہے:
+      \[
+      \{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+      \]
+      یہی !!{tableau} یہ بھی دکھاتا ہے کہ $\Gamma_0 \Proves !A$۔
+    \item اگر $\Gamma$ تضاد والا ہے، تو کسی فائنائٹ ذیلی سیٹ
+      $\Gamma_0 = \{!B_1, \dots, !B_n\}$ کے لیے اس سیٹ کا ایک بند !!{tableau} ہے:
+      \[
+      \{\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+      \]
+      یہ بند !!{tableau} دکھاتا ہے کہ $\Gamma_0$ تضاد والا ہے۔
+  \end{enumerate}
+\end{proof}
+
+\end{document}

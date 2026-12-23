@@ -1,0 +1,78 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: sublogics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mvl}{syn}{sub}
+
+\olsection{کئی ویلیوز والی لاجکیں کلاسیکل لاجک~$\LogCL$ کی ذیلی لاجکیں ہیں}
+
+کئی ویلیوز والی جو لاجکیں عام طور پر ملتی ہیں، ان سب کے میٹرکس میں ایک بات ایک سی ہے: انپٹ $\{\True, \False\}$ میں سے
+ہوں، تو سچ جھوٹ کے فنکشنوں کی ویلیو وہی ہوتی ہے جو کلاسیکل فنکشنوں کی۔ ٹھیک ٹھیک کہیں، تو ان لاجکوں میں، اگر $x
+\in \{\True, \False\}$، تو $\tf{\lnot}[\Log L](x) = \tf{\lnot}[\LogCL](x)$؛ اور $\star$ کی جگہ $\land$، $\lor$، $\lif$
+میں سے کوئی بھی لیں، اگر $x, y \in \{\True, \False\}$، تو $\tf{\star}[\Log L](x,y) = \tf{\star}[\LogCL](x,y)$۔ دوسرے
+لفظوں میں، $\lnot$، $\land$، $\lor$، $\lif$ کے فنکشنوں کو $\{\True,\False\}$ تک محدود کر دیں، تو ٹھیک کلاسیکل
+سچ جھوٹ کے فنکشن ہی ملتے ہیں۔
+
+\begin{prop}\ollabel{prop:mvl-cl}
+  مان لیجیے کئی ویلیوز والی لاجک~$\Log L$ کی زبان میں آپریٹر $\lnot$، $\land$، $\lor$، $\lif$ ہیں، $\True, \False \in
+  V$، اور اس کے سچ جھوٹ کے فنکشن یہ شرطیں پوری کرتے ہیں:
+  \begin{enumerate}
+    \item\ollabel{prop:not} $\tf{\lnot}[\Log L](x) = \tf{\lnot}[\LogCL](x)$، اگر $x =
+    \True$ یا $x = \False$؛
+    \item\ollabel{prop:land} $\tf{\land}[\Log L](x,y) = \tf{\land}[\LogCL](x,y)$،
+    \item\ollabel{prop:lor} $\tf{\lor}[\Log L](x,y) = \tf{\lor}[\LogCL](x,y)$،
+    \item\ollabel{prop:lif} $\tf{\lif}[\Log L](x,y) = \tf{\lif}[\LogCL](x,y)$،
+    اگر $x, y \in \{\True, \False\}$۔
+  \end{enumerate}
+  تب~$V$ میں ایسی کوئی بھی ویلیوایشن $\pAssign v$ لیں جس میں ہر~$p$ کے لیے $\pAssign v(p) \in \{\True,\False\}$، تو $\pValue v[\Log L](!A) = \pValue
+  v[\LogCL](!A)$۔
+\end{prop}
+
+\begin{proof}
+  $!A$ پر انڈکشن سے۔
+  \begin{enumerate}
+  \item اگر $!A \ident p$ ایٹمک ہے، تو $\pValue v[\Log L](!A) =
+  \pAssign v(p) = \pValue
+  v[\LogCL](!A)$۔
+  \item اگر $!A \ident \lnot !B$، تو ہمیں ملتا ہے
+  \begin{align*}
+    \pValue v[\Log L](!A) & = \tf{\lnot}[\Log L](\pValue v[\Log L](!B)) & &\text{\olref[val]{defn:pValue} سے}\\
+    & = \tf{\lnot}[\Log L](\pValue v[\LogCL](!B)) && \text{انڈکشن کے مفروضے سے}\\
+    & = \tf{\lnot}[\LogCL](\pValue v[\LogCL](!B)) 
+&&\text{شرط \olref{prop:not} سے،}\\
+&&&\text{کیونکہ $\pValue v[\LogCL](!B) \in \{\True, \False\}$،}\\
+& = \pValue v[\LogCL](!A) &&\text{\olref[val]{defn:pValue} سے۔}
+\end{align*}
+\item اگر $!A \ident (!B \land !C)$، تو ہمیں ملتا ہے
+\begin{align*}
+  \pValue v[\Log L](!A) & = \tf{\land}[\Log L](\pValue v[\Log L](!B), \pValue v[\Log L](!C)) & &\text{\olref[val]{defn:pValue} سے}\\
+  & = \tf{\land}[\Log L](\pValue v[\LogCL](!B),\pValue v[\LogCL](!C)) && \text{انڈکشن کے مفروضے سے}\\
+  & = \tf{\land}[\LogCL](\pValue v[\LogCL](!B),\pValue v[\LogCL](!C)) 
+&&\text{شرط \olref{prop:land} سے،}\\
+&&&\text{کیونکہ $\pValue v[\LogCL](!B),\pValue v[\LogCL](!C) \in \{\True, \False\}$،}\\
+& = \pValue v[\LogCL](!A) &&\text{\olref[val]{defn:pValue} سے۔}
+\end{align*}
+\end{enumerate}
+جن کیسوں میں $!A \ident (!B \lor !C)$ اور $!A \ident (!B \lif !C)$ ہیں، وہ بھی ایسے ہی ہیں۔
+\end{proof}
+
+\begin{cor}
+  اگر کئی ویلیوز والی کوئی لاجک \olref{prop:mvl-cl} کی شرطیں پوری کرتی ہے، $\True \in V^+$ اور $\False \notin V^+$، تو
+  ${\Entails[\Log L]} \subseteq {\Entails[\LogCL]}$، یعنی اگر $\Gamma
+  \Entails[\Log L] !B$، تو $\Gamma \Entails[\LogCL] !B$۔ اسی معنی میں $\Log L$ کلاسیکل لاجک کی ذیلی لاجک ہے، یعنی اس کے اندر کی لاجک۔ خاص طور پر، $\Log L$ کی ہر ٹاٹولوجی کلاسیکل لاجک کی بھی
+  ٹاٹولوجی ہے۔
+\end{cor}
+
+\begin{proof}
+  ہم اس کا کانٹراپازیٹیو (contrapositive) ثابت کرتے ہیں۔ مان لیجیے $\Gamma \Entails/[\LogCL] !B$۔ تب ایسی کوئی
+  !!{valuation}~$\pAssign v\colon \PVar \to \{\True, \False\}$ ہے کہ ہر $!A \in \Gamma$ کے لیے $\pValue v[\LogCL](!A)
+  = \True$، اور $\pValue v[\LogCL](!B) = \False$۔ کیونکہ $\True, \False \in V$، اس لیے !!{valuation}~$\pAssign v$
+  لاجک~$\Log L$ کے لیے بھی !!a{valuation} ہے۔ \olref{prop:mvl-cl} سے ہر $!A \in \Gamma$ کے لیے $\pValue v[\Log L](!A) =
+  \True$، اور $\pValue v[\Log L](!B) = \False$۔ کیونکہ $\True \in V^+$ اور $\False \notin V^+$، اس کا مطلب ہے کہ
+  $\pAssign v \Entails[\Log L] \Gamma$ اور $\pAssign v \Entails/[\Log L] !B$، یعنی $\Gamma \Entails/[\Log L] !B$۔
+\end{proof}
+\end{document}

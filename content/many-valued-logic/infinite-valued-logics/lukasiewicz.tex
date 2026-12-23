@@ -1,0 +1,101 @@
+% Part: many-valued-logic
+% Chapter: infinite-valued-logics
+% Section: lukasiewicz
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mvl}{inf}{luk}
+
+\olsection{لوکاشیویچ لاجک}
+
+\begin{editorial}
+  لامتناہی ویلیوز والی لوکاشیویچ لاجک پر یہ سیکشن ابھی ادھورا ہے، بس شروعات ہوئی ہے۔
+\end{editorial}
+
+\begin{defn}\ollabel{def:lukasiewicz} لامتناہی ویلیوز والی لوکاشیویچ لاجک~$\LogLuk[\infty]$ اس میٹرکس سے بنتی ہے:
+\begin{enumerate}
+  \item پروپوزیشنل لاجک کی عام زبان $\Lang L_0$، جس میں
+  $\lnot$، $\land$، $\lor$، $\lif$ ہیں۔
+  \item سچ جھوٹ کی ویلیوز کا سیٹ $V_\infty$۔
+  \item سچ گنی جانے والی ویلیو صرف $1$ ہے، یعنی $V^+ = \{1\}$۔
+  \item سچ جھوٹ کے فنکشن یہ ہیں:
+  \begin{align*}
+    \tf{\lnot}[\LogLuk](x) & = 1 - x\\
+    \tf{\land}[\LogLuk](x,y) & = \min(x,y)\\
+    \tf{\lor}[\LogLuk](x,y) & = \max(x,y)\\
+    \tf{\lif}[\LogLuk](x,y) & = \min(1,1-(x-y)) = \begin{cases}
+      1 & \text{اگر $x \le y$}\\
+      1-(x-y) & \text{باقی ہر کیس میں۔}
+    \end{cases}
+    \end{align*}
+\end{enumerate}
+$m$ ویلیوز والی لوکاشیویچ لاجک بھی ایسے ہی بنتی ہے، بس اس میں $V = V_m$۔
+\end{defn}
+
+\begin{prop}
+  \olref[thr][luk]{def:lukasiewicz} والی $\LogLuk[3]$ اور \olref{def:lukasiewicz} والی $\LogLuk[3]$ ایک ہی لاجک ہیں۔
+\end{prop}
+
+\begin{proof}
+  \olref[thr][luk]{def:lukasiewicz} میں آپریٹروں کی جو ٹیبلیں دی گئی ہیں، ان کا موازنہ ان ٹیبلوں سے کیجیے جو
+  \olref{def:lukasiewicz} کی مساواتوں سے بنتی ہیں:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $1$ & $0$ \\ 
+      $1/2$ & $1/2$ \\
+      $0$ & $1$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1/2$ & $1/2$ & $0$\\ 
+      $0$ & $0$ & $0$ & $0$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1$ & $1$ \\ 
+      $1/2$ & $1$ & $1/2$ & $1/2$ \\
+      $0$ & $1$ & $1/2$ & $0$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1$ & $1$ & $1/2$  \\ 
+      $0$ & $1$ & $1$ & $1$ 
+    \end{tabular}
+  \end{center}
+\end{proof}
+
+\begin{prop}\ollabel{prop:luk-infty-m}
+  اگر $\Gamma \Entails[\LogLuk[\infty]] !B$، تو ہر~$m \ge 2$ کے لیے $\Gamma
+  \Entails[\LogLuk[m]] !B$۔
+\end{prop}
+
+\begin{proof}
+  اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+\begin{prob}
+  \olref[mvl][inf][luk]{prop:luk-infty-m} ثابت کیجیے۔
+\end{prob}
+
+اور تو اور، یہ بات الٹی سمت میں بھی صحیح ہے۔
+
+لامتناہی ویلیوز والی لوکاشیویچ لاجک سب سے زیادہ چلنے والی فزی لاجک ہے۔ فزی لاجک کی کتابوں اور مضامین میں کنڈیشنل کو
+اکثر $\lnot !A \lor !B$ رکھا جاتا ہے۔ اس سے جو لاجک بنتی ہے، وہ لامتناہی ویلیوز والی مضبوط کلینی لاجک ہے۔
+
+\begin{prob}
+  دکھائیے کہ $(p \lif q) \lor (q \lif p)$ لاجک~$\LogLuk[\infty]$ کی ٹاٹولوجی ہے۔
+\end{prob}
+
+\end{document}

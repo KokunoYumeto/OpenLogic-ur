@@ -1,0 +1,83 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: terms-to-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{int}{pty}{tp}
+
+\olsection{پروف ٹرموں سے واپس ڈیریویشنوں تک}
+
+اب دوسری سمت دیکھتے ہیں: پروف ٹرم~$N$ کا واپس \Log{N2i} کی !![obl]{proof} میں ترجمہ۔ ہر ٹرم کے لیے یہ تبھی ہو سکتا ہے جب ساتھ
+میں ایک کانٹیکسٹ بھی ہو، جس میں دی ہوئی پروف ٹرم کے ہر کھلے ویری ایبل~$x$ کے لیے ایک جوڑی $x : !A$ ہو۔ لیکن شروع ہم ایسی مثال
+سے کرتے ہیں جس میں کوئی کھلا ویری ایبل نہیں ہے، یعنی اس ٹرم سے:
+\[
+\lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}]
+\]
+اس کی شکل $\lambd[\typeof{x}{!A \land !B}][N_1]$ ہے۔ \Log{tN2i} میں ایسی شکل کی ٹرم صرف ایک ہی اصول سے بنتی ہے،~\Intro{\lif} سے۔ اس لیے ہم جانتے ہیں کہ~$N$ جس !![obl]{proof} کا کوڈ ہے، اسے~\Intro{\lif} پر ہی ختم ہونا ہے، یعنی اس کا آخری حصہ یہ ہے:
+  \[
+  \Axiom$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif !C$
+  \DisplayProof
+  \]
+$!C$ کیا ہے، یہ ہم ابھی نہیں جانتے۔ لیکن اتنا جانتے ہیں کہ پہلا حصہ $!A \land !B$ ہے، اور بنیاد کے کانٹیکسٹ میں $x:!A \land !B$ ضرور ہے۔
+
+اب بنیاد کے ساتھ والی پروف ٹرم تو پہلے سے طے ہے: $\pair{\proj{2}{x}}{\proj{1}{x}}$۔ \emph{وہ} جس !![obl]{proof} کا کوڈ ہے،
+اسے \Intro{\land} پر ختم ہونا ہے۔ $!C$ کیا ہے، یہ ہم اب بھی نہیں جانتے، لیکن وہ~\Intro{\land} کا نتیجہ ہے، اس لیے وہ
+``اور'' والا فارمولا ہی ہوگا، یعنی $!C \ident (!C_1 \land !C_2)$۔ چلیے، آگے بناتے چلتے ہیں:
+  \[
+  \Axiom$x : !A\land !B \fCenter \proj{2}{x} : !C_1$
+  \Axiom$x : !A\land !B \fCenter \proj{1}{x} : !C_2$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C_1 \land !C_2$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!C_1 \land !C_2)$
+  \DisplayProof
+  \]
+پروف ٹرم $\pi_2(x)$ کا مطلب ہے کہ بائیں طرف کا سب سے اوپر والا سیکوئنٹ \Elim{\land}[2] سے ملا تھا، یعنی اس کی بنیاد کی شکل $!D
+\land !C_1$ ہے۔ دائیں طرف ہم یہ طے کر سکتے ہیں کہ $!C_2$ تک پہنچانے والا قدم \Elim{\land}[1] ہی ہے، اور اس کی بنیاد کی شکل
+$!C_2 \land !E$ ہے۔
+  \[
+  \Axiom$x : !A\land !B \fCenter x: !D\land !C_1$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !C_1$
+  \Axiom$x : !A\land !B \fCenter x: !C_2\land !E$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !C_2$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C_1 \land !C_2$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!C_1 \land !C_2)$
+  \DisplayProof
+  \]
+سب سے اوپر کے سیکوئنٹوں کی پروف ٹرمیں اب ویری ایبل ہیں، اس لیے ہم جانتے ہیں کہ یہ سیکوئنٹ ایکسیوم ہی ہوں گے۔ اس سے $!C_1$، $!C_2$،
+$!D$ اور $!E$ طے ہو جاتے ہیں: $!D \ident !A$ اور $!C_1 \ident !B$، ورنہ بائیں طرف کا سیکوئنٹ ایکسیوم نہیں ہے؛ اور $!C_2
+\ident !A$ اور $!E \ident !B$، ورنہ دائیں طرف کا نہیں ہے۔ لیجیے، پوری !!{proof} واپس مل گئی:
+  \[
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !B$
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !A$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !B \land !A$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!B \land !A)$
+  \DisplayProof
+  \]
+
+
+\end{document}

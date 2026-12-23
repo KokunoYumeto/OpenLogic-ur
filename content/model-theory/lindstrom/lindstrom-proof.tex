@@ -1,0 +1,90 @@
+% Part: model-theory
+% Chapter: lindstrom
+% Section: lindstrom-proof
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mod}{lin}{prf}
+
+\olsection{لنڈسٹروم کی تھیورم کا ثبوت}
+
+\begin{lem}
+\ollabel{lem:lindstrom}
+مان لیجیے $!E \in L(\Lang{L})$ ہے اور $\Lang{L}$ فائنائٹ ہے۔ یہ بھی مان لیجیے کہ ایک ایسا $n \in \Nat$ ہے کہ کسی بھی دو
+!![obl]{structure}s $\Struct{M}$ اور~$\Struct{N}$ کے لیے، اگر $\Struct{M} \equiv_n \Struct{N}$ اور $\Struct{M}
+\models_L !E$ ہیں، تو $\Struct{N} \models_L !E$ بھی ہے۔ تب $!E$ کسی فرسٹ آرڈر !![obl]{sentence} کے ساتھ ایکویولینٹ ہے،
+یعنی ایک ایسا فرسٹ آرڈر $!D$ ہے کہ $\Mod(L){!E} = \Mod(L){!D}$۔
+\end{lem}
+
+\begin{proof} 
+مان لیجیے $n$ ایسا ہے کہ جو بھی دو !!{structure}s $\Struct{M}$ اور $\Struct{N}$ آپس میں $n$-ایکویولینٹ ہوں، وہ اس پر متفق ہیں
+کہ~$!E$ سچ ہے یا جھوٹ۔ \olref[bas][pis]{prop:qr-finite} یاد کیجیے: کسی فائنائٹ !![obl]{language} میں جن فرسٹ آرڈر
+!![obl]{sentence}s کی کوانٹیفائر رینک~$n$ سے زیادہ نہیں ہے، ان کی تعداد فائنائٹ ہی ہے، بشرطیکہ لاجک میں ایکویولینٹ جملوں کو ایک
+ہی گنا جائے۔ اب کوئی بھی ایک !!{structure}~$\Struct{M}$ لیجیے، اور ان سارے فرسٹ آرڈر !![obl]{sentence}s~$!E$ کو ``اور'' سے
+جوڑ دیجیے جو~$\Struct{M}$ میں سچ ہیں اور جن کے لیے $\QuantRank{!E} \le n$ ہے۔ جو جملہ بنا، اسے $!D_{\Struct{M}}$ کہیے (جوڑے
+گئے جملوں کی تعداد فائنائٹ ہے)۔ تب $\Struct{N} \models !D_{\Struct{M}}$ تبھی اور صرف تبھی جب
+$\Struct{N} \equiv_n \Struct{M}$۔ اب $!D = \textstyle\bigvee \Setabs{!D_{\Struct{M}}}{\Struct{M} \models_L !E}$
+رکھیے۔ ``یا'' سے جڑے ان جملوں کی تعداد بھی فائنائٹ ہے (یہاں بھی ایکویولینٹ جملوں کو ایک ہی گنا گیا ہے)۔
+
+اس سے $\Mod(L){!E} = \Mod(L){!D}$ مل جاتا ہے۔ دیکھیے کیسے: اگر $\Struct{N} \models_L !D$ ہے، تو کسی $\Struct{M} \models_L
+!E$ کے لیے $\Struct{N} \models !D_{\Struct{M}}$ ہے، اور اس لیے $\Struct{N} \models_L !E$ بھی (لیما میں ہم نے یہی مانا
+ہے)۔ اب دوسری طرف سے: اگر $\Struct{N} \models_L !E$ ہے، تو $!D$ میں ``یا'' سے جڑے جملوں میں ایک $!D_\Struct{N}$ ہے۔ اور
+$\Struct{N} \models !D_\Struct{N}$ ہے، اس لیے $\Struct{N} \models_L !D$ بھی ہے۔
+\end{proof}
+
+\begin{thm}[لنڈسٹروم کی تھیورم]
+  \ollabel{thm:lindstrom} مان لیجیے $\tuple{L, \models_L}$ میں کمپیکٹنس والی خاصیت اور لووینہائم--سکولم خاصیت، دونوں ہیں۔
+  تب $\tuple{L, \models_L} \le \tuple{F, \models}$ ہے (یعنی $\tuple{L, \models_L}$ فرسٹ آرڈر لاجک کے ساتھ
+  ایکویولینٹ ہے)۔
+\end{thm}
+
+\begin{proof}
+\olref{lem:lindstrom} سے اتنا دکھانا کافی ہے: ہر $!E \in L(\Lang{L})$ کے لیے، جہاں $\Lang{L}$ فائنائٹ ہے، ایسا $n \in
+\Nat$ ہے کہ کسی بھی دو !![obl]{structure}s $\Struct{M}$ اور~$\Struct{N}$ کے لیے، اگر $\Struct{M} \equiv_n
+\Struct{N}$ ہے، تو جملے~$!E$ پر $\Struct{M}$ اور $\Struct{N}$ متفق ہیں۔ اتنا کافی اس لیے ہے کہ تب $!E$ کسی فرسٹ آرڈر !![obl]{sentence} کے
+ساتھ ایکویولینٹ ہے، اور اس سے $\tuple{L, \models_L} \le \tuple{F, \models}$ مل جاتا ہے۔ ہم ایک فائنائٹ !![obl]{language}
+میں کام کر رہے ہیں جس میں صرف ریلیشن ہیں۔ اس لیے \olref[bas][pis]{thm:b-n-f} سے ہم ``$\Struct{M} \equiv_n \Struct{N}$''
+کی جگہ اس سے جڑی الجبرا والی بات رکھ سکتے ہیں: $I_n(\emptyset,\emptyset)$۔
+
+کوئی جملہ $!E$ دیا ہو۔ اب الٹا مان کر چلتے ہیں: مان لیجیے ہر $n$ کے لیے ایسے !!{structure}s $\Struct{M}_n$ اور $\Struct{N}_n$
+ہیں کہ $I_n(\emptyset, \emptyset)$ تو ہے، لیکن $\Struct{M}_n \models_L !E$ ہے جبکہ $\Struct{N}_n \not\models_L
+!E$ (یا اس کا الٹا)۔ آئسومورفزم والی خاصیت سے ہم مان سکتے ہیں کہ زبان کے ہر کانسٹنٹ کا مطلب سارے $\Struct{M}_n$ میں ایک ہی چیز
+ہے۔ اور زبان میں ایٹمک !![obl]{sentence}s کی تعداد فائنائٹ ہے، اس لیے ہم یہ بھی مان سکتے ہیں کہ ان سب میں ہوبہو وہی ایٹمک
+!!{sentence}s پورے اترتے ہیں (نہ اترتے ہوں، تو $\Struct{M}_n$ کے سیکوئنس میں سے کچھ کو چھانٹ کر ایسا ذیلی سیکوئنس لے سکتے ہیں)۔ مان لیجیے $\Struct{M}$ سارے
+$\Struct{M}_n$ کا یونین ہے، یعنی وہ واحد سب سے چھوٹا !!{structure} جس میں ہر $\Struct{M}_n$ ایک ذیلی سٹرکچر ہے۔ جیسے
+\olref[lsp]{thm:abstract-p-isom} کے ثبوت میں کیا تھا، مان لیجیے $\Struct{M}^*$ سٹرکچر $\Struct{M}$ کی وہ ایکسٹینشن ہے جس کا
+!!{domain} $\Domain{M} \cup \Domain{M}^{<\omega}$ ہے، اور جس کی بڑھی ہوئی !![obl]{language} میں سرے سے سرا جوڑنے والے
+پریڈیکیٹ $P$ اور~$Q$ بھی ہیں۔
+
+اسی طرح $\Struct{N}_n$، $\Struct{N}$ اور $\Struct{N}^*$ بھی طے کیجیے۔ اب ایک اور !!{structure} لیجیے، اور اسے بھی
+$\Struct{M}$ کہیے۔ اس کے !![obl]{domain} میں $\Struct{M}^*$ اور $\Struct{N}^*$ کے !!{domain}s ہیں، اور ان کے ساتھ نیچرل
+نمبر~$\Nat$ بھی، اپنے جانے پہچانے آرڈر~$\le$ کے ساتھ۔ اس کی !![obl]{language} میں کچھ پریڈیکیٹ اور ہیں۔ کچھ !![obl]{domain}s $\Domain{M}$، $\Domain{N}$،
+$\Domain{M}^{<\omega}$ اور $\Domain{N}^{<\omega}$ کو بتاتے ہیں، اور کچھ $\Struct{M}_n$ اور $\Struct{N}_n$ کے ڈومینوں کا
+کوڈ ہیں، اس معنی میں:
+\begin{align*}
+  \Domain{M_n} & = \Setabs{a \in \Domain{M}}{R(a, n)}; & 
+  \Domain{N_n} & = \Setabs{a \in \Domain{N}}{S(a,n)}; \\
+  \Domain{M}^{<\omega}_n & = \Setabs{a \in \Domain{M}^{<\omega}}{R(a,n)}; &
+  \Domain{N}^{<\omega}_n & = \Setabs{a \in \Domain{N}^{<\omega}}{S(a,n)}. 
+\end{align*}
+!!^{structure}~$\Struct{M}$ میں تین جگہوں والا ایک ریلیشن $J$ بھی ہے، ایسا کہ $J(n, \mathbf{a}, \mathbf{b})$ تبھی اور صرف تبھی
+صحیح ہے جب $I_n(\mathbf{a}, \mathbf{b})$ ہو۔
+
+اب !![obl]{language}~$\Lang{L}$ میں $R$، $S$، $J$ وغیرہ شامل کر لیں، تو اس میں ایک ایسا !!{sentence}~$!D$ ہے جو یہ باتیں کہتا ہے:
+$\le$ ایک ایسا لینیئر آرڈر ہے جس میں ممبر ایک ایک کر کے آتے ہیں (discrete)، جس میں پہلا ممبر ہے لیکن آخری کوئی نہیں؛ $\Struct{M}_n
+\models !E$ ہے اور $\Struct{N}_n \not\models !E$ بھی؛ اور اس آرڈر کے ہر $n$ کے لیے $J(n, \mathbf{a}, \mathbf{b})$ تبھی
+اور صرف تبھی صحیح ہے جب $I_n(\mathbf{a}, \mathbf{b})$ ہو۔
+
+کمپیکٹنس والی خاصیت سے ہمیں $!D$ کا ایک ایسا ماڈل $\Struct{M}^*$ مل جاتا ہے جس کے آرڈر میں ایک نان سٹینڈرڈ ممبر~$n^*$ ہے۔ تب خاص
+طور پر $\Struct{M^*}$ میں ایسے ذیلی !!{structure}s $\Struct{M_{n^*}}$ اور $\Struct{N_{n^*}}$ ہوں گے کہ
+$\Struct{M_{n^*}} \models_L !E$ ہے، جبکہ $\Struct{N_{n^*}} \not\models_L !E$۔ لیکن اب ہم $\Domain{M_{n^*}}$ اور
+$\Domain{N_{n^*}}$ سے لیے گئے $k$-ٹپلوں کی جوڑیوں کا ایک سیٹ $\mathcal{I}$ اس طرح طے کر سکتے ہیں: $\tuple{\mathbf{a},
+\mathbf{b}} \in \mathcal{I}$ تبھی اور صرف تبھی جب $J(n^*-k, \mathbf{a}, \mathbf{b})$ ہو، جہاں $k$ سیکوئنس $\mathbf{a}$ اور
+$\mathbf{b}$ کی لمبائی ہے۔ $n^*$ نان سٹینڈرڈ ہے، اس لیے ہر سٹینڈرڈ $k$ کے لیے $n^* - k >0$ ہے، اور سیٹ $\mathcal{I}$ اس بات کا
+گواہ ہے کہ $\Struct{M_{n^*}} \simeq_p \Struct{N_{n^*}}$۔ لیکن \olref[lsp]{thm:abstract-p-isom} سے $\Struct{M_{n^*}}$
+اور $\Struct{N_{n^*}}$ آپس میں $L$-ایکویولینٹ ہیں، یعنی $L$ میں ہوبہو وہی جملے سچ کرتے ہیں۔ اور یہ تضاد ہے۔
+\end{proof}
+
+\end{document}

@@ -1,0 +1,80 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: coding-symbols
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{inc}{art}{cod}
+\olsection{سمبلوں کے کوڈ}
+
+فرسٹ آرڈر لاجک کی بنیادی زبان~$\Lang L$ میں یہ سمبل ہیں:
+\[
+\lfalse \quad \lnot \quad \lor \quad \land \quad \lif \quad \lforall
+\quad \lexists \quad \eq \quad ( \quad ) \quad ,
+\]
+اور ان کے ساتھ ویری ایبلوں اور !![obl]{constant}s کے !!{enumerable} سیٹ، اور !![obl]{function}s اور !![obl]{predicate}s کے !!{enumerable} سیٹ، چاہے ان میں جتنی بھی جگہیں ہوں۔ ان میں سے ہر سمبل کو ہم ایک \emph{کوڈ} دے سکتے ہیں، اس طرح کہ ہر سمبل کو اس کے کوڈ کے طور پر ایک ہی نمبر ملے، اور دو الگ سمبلوں کو کبھی ایک نمبر نہ ملے۔ ہمیں پتا ہے کہ یہ ہو سکتا ہے: سارے سمبلوں کا سیٹ !!{enumerable} ہے، اس لیے اس کے اور نیچرل نمبروں کے سیٹ کے درمیان ایک !!{bijection} ہے۔ لیکن ہم یہ بھی چاہتے ہیں کہ کوڈ سے سمبل واپس پایا جا سکے (اور اس کے بارے میں کچھ معلومات بھی، جیسے !![obl]{function} کی جگہوں کی تعداد)، اور
+وہ بھی کمپیوٹیبل انداز سے۔ ظاہر ہے، ایسا کرنے کے بہت سے طریقے ہیں۔ ایک طریقہ یہ رہا، جس میں پریمیٹیو ریکرسیو فنکشن کام آتے ہیں۔ (یاد کیجیے کہ $\tuple{n_0, \dots, n_k}$ وہ نمبر ہے جو نمبروں کے سیکوئنس $n_0$، \dots، $n_k$ کا کوڈ ہے۔)
+
+\begin{defn}
+اگر $s$ زبان~$\Lang L$ کا کوئی سمبل ہے، تو اس کے \emph{سمبل کوڈ}~$\scode s$ کی تعریف یہ ہے:
+\begin{enumerate}
+\item اگر $s$ لاجک کے سمبلوں میں سے ہے، تو $\scode s$ نیچے کی ٹیبل سے ملتا ہے:
+\[
+\begin{array}{cccccccccc}
+  \lfalse & \lnot & \lor & \land & \lif & \lforall \\
+\tuple{0, 0} & \tuple{0, 1} & \tuple{0, 2} & \tuple{0, 3} &
+\tuple{0, 4} & \tuple{0, 5} \\
+\lexists & \eq & ( & ) & ,\\
+\tuple{0, 6} & \tuple{0, 7} &
+\tuple{0, 8} & \tuple{0, 9} & \tuple{0, 10}
+\end{array}
+\]
+\item اگر $s$ ویری ایبلوں میں $i$واں ہے، یعنی $\Obj v_i$، تو $\scode s = \tuple{1, i}$۔
+\item اگر $s$ !![obl]{constant}s میں $i$واں ہے، یعنی~$\Obj c_i$، تو $\scode s = \tuple{2, i}$۔
+\item اگر $s$ ان !![obl]{function}s میں $i$واں ہے جو $n$ جگہوں والے ہیں، یعنی~$\Obj f_i^n$، تو $\scode s = \tuple{3, n, i}$۔
+\item اگر $s$ ان !![obl]{predicate}s میں $i$واں ہے جو $n$ جگہوں والے ہیں، یعنی~$\Obj P_i^n$، تو $\scode s = \tuple{4, n, i}$۔
+\end{enumerate}
+\end{defn}
+
+\begin{prop}
+یہ ریلیشن پریمیٹیو ریکرسیو ہیں:
+\begin{enumerate}
+\item $\fn{Fn}(x, n)$، تبھی اور صرف تبھی جب $x$ کسی~$i$ کے لیے $\Obj f^n_i$ کا کوڈ ہے، یعنی $x$ کسی $n$ جگہوں والے !![obl]{function} کا کوڈ ہے۔
+\item $\fn{Pred}(x, n)$، تبھی اور صرف تبھی جب $x$ کسی~$i$ کے لیے $\Obj P^n_i$ کا کوڈ ہے، یا $x$ سمبل $\eq$ کا کوڈ ہے اور $n = 2$ ہے؛ یعنی $x$ کسی $n$ جگہوں والے !![obl]{predicate} کا کوڈ ہے۔
+\end{enumerate}
+\end{prop}
+
+\begin{defn}
+اگر $s_0, \dots, s_{n-1}$ سمبلوں کا سیکوئنس ہے، تو اس کا \emph{گوڈل نمبر} (Gödel number) $\tuple{\scode{s_0}, \dots, \scode{s_{n-1}}}$ ہے۔
+\end{defn}
+
+\begin{explain}
+غور کیجیے کہ \emph{کوڈ} اور \emph{گوڈل نمبر} الگ الگ چیزیں ہیں۔ مثلاً، ویری ایبل~$\Obj v_5$ کا کوڈ~$\scode{\Obj v_5} = \tuple{1, 5} = 2^2\cdot 3^6$ ہے۔ لیکن ویری ایبل~$\Obj v_5$ کو ٹرم مانیں، تو وہ سمبلوں کا ایک سیکوئنس بھی ہے (جس کی لمبائی~$1$ ہے)۔ \emph{ٹرم}~$\Obj v_5$ کا \emph{گوڈل
+نمبر}~$\Gn{\Obj v_5}$ یہ ہے: $\tuple{\scode{\Obj v_5}} = 2^{\scode{\Obj v_5} + 1} = 2^{2^2\cdot 3^6 + 1}$۔
+\end{explain}
+
+\begin{ex}
+یاد کیجیے: اگر $k_0$، \dots، $k_{n-1}$ نمبروں کا سیکوئنس ہے، تو پرائم نمبروں کی پاوروں والے طریقے میں سیکوئنس $\tuple{k_0, \dots, k_{n-1}}$ کا کوڈ یہ ہے:
+\[
+2^{k_0+1}\cdot3^{k_1+1}\cdot \dots \cdot p_{n-1}^{k_{n-1}+1},
+\]
+یہاں $p_i$ کا مطلب ہے $i$واں پرائم نمبر (گنتی $p_0 = 2$ سے شروع ہوتی ہے)۔ تو، مثلاً، فارمولا $\eq[\Obj v_0][\Obj 0]$، یا کھل کر لکھیں تو ${\eq}(\Obj v_0,\Obj c_0)$، کا گوڈل نمبر یہ ہے:
+\[
+\tuple{\scode{\eq},\scode{(},\scode{\Obj v_0},\scode{,}, \scode{\Obj
+    c_0},\scode{)}}.
+\]
+یہاں $\scode{\eq}$ کی ویلیو $\tuple{0,7} = 2^{0+1}\cdot 3^{7+1}$ ہے، $\scode{\Obj v_0}$ کی ویلیو $\tuple{1,0} = 2^{1+1}\cdot3^{0+1}$، وغیرہ۔ تو $\Gn{=(\Obj v_0,\Obj c_0)}$ یہ ہے:
+\begin{multline*}
+2^{\scode{=} + 1}\cdot 3^{\scode{(}+1}\cdot 5^{\scode{\Obj v_0}+1}
+\cdot 7^{\scode{,} + 1} \cdot 11^{\scode{\Obj c_0}+1} \cdot
+13^{\scode{)}+1} = \\
+2^{2^1\cdot 3^8 + 1}\cdot 3^{2^1\cdot 3^9+1}\cdot 5^{2^2\cdot 3^1+1}
+\cdot 7^{2^1\cdot 3^{11} + 1} \cdot 11^{2^3\cdot3^1+1} \cdot
+13^{2^1\cdot3^{10}+1} = \\
+2^{13\,123}\cdot 3^{39\,367}\cdot 5^{13}\cdot 7^{354\,295}\cdot11^{25}\cdot13^{118\,099}.
+\end{multline*}
+\end{ex}
+
+\end{document}

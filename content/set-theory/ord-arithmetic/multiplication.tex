@@ -1,0 +1,97 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{ord-arithmetic}{mult}
+
+\olsection{آرڈینلوں کی ضرب}
+
+اب ہم آرڈینلوں کی ضرب پر آتے ہیں، اور یہاں بھی کافی کچھ ویسے ہی چلتے ہیں جیسے آرڈینلوں کی جمع میں چلے تھے۔ تو مان لیجیے ہم $\alpha$
+کو~$\beta$ سے ضرب دینا چاہتے ہیں۔ اس کے لیے آپ ایک مستطیل جالی سوچ سکتے ہیں، جس کی چوڑائی $\alpha$ اور اونچائی $\beta$ ہے؛
+$\alpha$ اور $\beta$ کا حاصل ضرب اب وہ ہے جو ایک لائن پار کر کے، پھر اگلی لائن پار کر کے\ldots\ تب تک چلتے جانے سے ملتا ہے جب تک آپ
+پوری جالی پار نہ کر لیں۔ دوسرے لفظوں میں، $\beta$ کے \emph{ہر ایک} ممبر کی جگہ $\alpha$ کی ایک نقل رکھ دیں، تو $\alpha$ اور
+$\beta$ کا حاصل ضرب مل جاتا ہے۔
+
+اسے فارمل صورت دینے کے لیے ہم $\alpha$ اور $\beta$ کے کارٹیشین پروڈکٹ پر بس وہی الٹی طرف سے چلنے والا ڈکشنری کا آرڈر رکھ دیتے
+ہیں:
+
+\begin{defn}
+آرڈینل $\alpha, \beta$ کوئی بھی ہوں، ان کا حاصل ضرب $\alpha \ordtimes \beta = \ordtype{\alpha \times \beta,
+\rlexless}$ ہے۔
+\end{defn}
+\noindent
+پھر سے ہمیں یہ یقینی بنانا ہوگا کہ یہ تعریف ٹھیک سے بنی ہے:
+
+\begin{lem}\ollabel{ordtimeslessiswo}
+آرڈینل $\alpha$ اور $\beta$ کوئی بھی ہوں، $\tuple{\alpha \times \beta, \rlexless}$ ایک ویل آرڈرنگ ہے۔
+\end{lem}
+
+\begin{proof}
+ٹھیک ویسے ہی جیسے \olref[add]{ordsumlessiswo} میں۔
+\end{proof}
+\noindent
+اور یہ ثابت کرنا مشکل نہیں ہے کہ ضرب ایسے چلتی ہے:
+
+\begin{lem}\ollabel{ordtimesrecursion}
+آرڈینل $\alpha, \beta$ کوئی بھی ہوں:
+\begin{align*}
+	\alpha \ordtimes 0 &= 0\\
+	\alpha \ordtimes (\beta \ordplus 1) &= 
+		(\alpha \ordtimes \beta) \ordplus \alpha\\
+	\alpha  \ordtimes \beta &= 
+		\supstrict_{\delta < \beta}(\alpha \ordtimes \delta) && 
+		\text{جب $\beta$ لمٹ آرڈینل ہو۔}
+\end{align*}
+\end{lem}
+
+\begin{proof}
+اس کا ثبوت ہم آپ پر چھوڑتے ہیں۔
+\end{proof}
+
+اصل میں ٹھیک جمع کی طرح، سیدھی تعریف دینے کے بجائے ہم ریکرژن کی انہی مساواتوں سے بھی آرڈینلوں کی ضرب کی تعریف دے سکتے تھے۔ اور جمع
+کی ہی طرح، یہاں بھی کچھ باتیں جانی پہچانی ہیں:
+
+\begin{lem}\ollabel{ordinalmultiplicationisnice}
+اگر $\alpha, \beta, \gamma$ آرڈینل ہیں، تو:
+\begin{enumerate}
+	\item\ollabel{ordtimes1} اگر $\alpha \neq 0$ اور $\beta < \gamma$، تو $\alpha \ordtimes \beta < \alpha
+	\ordtimes \gamma$؛
+	\item\ollabel{ordtimes2} اگر $\alpha \neq 0$ اور $\alpha \ordtimes \beta = \alpha\ordtimes\gamma$، تو
+	$\beta = \gamma$؛
+	\item\ollabel{ordtimes3}  $\alpha \ordtimes (\beta \ordtimes \gamma) = (\alpha \ordtimes \beta) \ordtimes
+	\gamma$؛
+	\item\ollabel{ordtimes4}  اگر $\alpha \leq \beta$، تو $\alpha \ordtimes \gamma \leq \beta \ordtimes
+	\gamma$؛
+	\item\ollabel{ordtimes5}  $\alpha \ordtimes (\beta \ordplus \gamma) = (\alpha \ordtimes \beta )\ordplus
+	(\alpha\ordtimes \gamma)$۔
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+اور بھی نتیجے آپ جی بھر کر ثابت کر سکتے ہیں (یا کہیں دیکھ سکتے ہیں)۔ لیکن \olref[ord-arithmetic][add]{ordsumnotcommute} کے
+بعد اس پر آپ کو حیرانی نہیں ہونی چاہیے:
+
+\begin{prop}
+آرڈینلوں کی ضرب کمیوٹیٹیو نہیں ہے: $2 \ordtimes \omega  = \omega < \omega \ordtimes 2$
+\end{prop}
+
+\begin{proof}
+$2 \ordtimes \omega = \supstrict_{n < \omega}(2\ordtimes  n) = \omega \in \supstrict_{n < \omega}(\omega
+\ordplus n) = \omega \ordplus \omega = \omega \ordtimes 2$۔
+\end{proof}
+\noindent
+اس کے پیچھے کی فطری سمجھ بھی کافی آسان ہے۔ $2 \ordtimes \omega$ کے لیے آپ ہر نیچرل نمبر کی جگہ دو چیزیں رکھتے ہیں۔ آپ کو وہی
+آرڈر ٹائپ ملے گا اگر آپ نیچرل نمبروں کے درمیان سارے ``آدھے'' نمبر بھی گھسا دیں، یعنی $\Setabs{\nicefrac{n}{2}}{n \in \omega}$
+کو اس کی عام ترتیب میں دیکھیں۔ اور بات یوں رکھی جائے، تو صاف ہے کہ یہ آرڈر ٹائپ خود $\omega$ والا ہی ہے۔ لیکن $\omega \ordtimes 2$
+کے لیے آپ $\omega$ کی دو نقلیں رکھتے ہیں، ایک کے پیچھے دوسری۔
+
+\begin{prob}
+\olref[sth][ord-arithmetic][mult]{ordtimeslessiswo}،
+\olref[sth][ord-arithmetic][mult]{ordtimesrecursion} اور
+\olref[sth][ord-arithmetic][mult]{ordinalmultiplicationisnice} ثابت کیجیے۔
+\end{prob}
+
+\end{document}

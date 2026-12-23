@@ -1,0 +1,83 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: provability-quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{tab}{qpr}
+\olsection{نکالا جا سکنا اور کوانٹیفائر}
+
+\begin{explain}
+  کمپلیٹنس تھیورم کے لیے یہ بھی ضروری ہے کہ ٹیبلو کے اصولوں سے~$\Proves$ کے بارے میں وہ باتیں
+  ملیں جو ہم اس سیکشن میں ثابت کر رہے ہیں۔
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:strong-generalization} اگر $c$ ایسا کانسٹنٹ ہے جو نہ $\Gamma$ میں آتا ہے، نہ~$!A(x)$ میں، اور $\Gamma \Proves
+!A(c)$، تو $\Gamma \Proves \lforall[x][!A(x)]$۔
+\end{thm}
+
+\begin{proof}
+مان لیجیے $\Gamma \Proves !A(c)$، یعنی ایسے $!B_1$، \dots، $!B_n \in \Gamma$ ہیں کہ اس سیٹ کا ایک بند !!{tableau} ہے:
+\begin{align*}
+\{ \sFmla{\False}{!A(c)}, &
+\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n} \}.
+\intertext{ہمیں دکھانا ہے کہ اس سیٹ کا بھی ایک بند !!{tableau} ہے:}
+\{ \sFmla{\False}{\lforall[x][!A(x)]}, &
+\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n} \}.
+\end{align*}
+بند !!{tableau} لیجیے، اس کے پہلے مفروضے کی جگہ $\sFmla{\False}{\lforall[x][!A(x)]}$ رکھ دیجیے، اور مفروضوں کے ٹھیک بعد
+$\sFmla{\False}{!A(c)}$ لکھ دیجیے۔
+\begin{center}
+\begin{tableau}{not line numbering}
+  [\sFmla{\False}{\formula{A}(c)}
+    [\sFmla{\True}{\formula{B}_1}
+      [\vdots
+      [\sFmla{\True}{\formula{B}_n}, 
+        [][][]]]]]
+\end{tableau}\qquad
+\begin{tableau}{not line numbering}
+  [\sFmla{\False}{\lforall[x][\formula{A}(x)]}
+    [\sFmla{\True}{\formula{B}_1}
+      [\vdots
+        [\sFmla{\True}{\formula{B}_n},
+          [\sFmla{\False}{\formula{A}(c)}
+        [][][]]]]]]
+\end{tableau}
+\end{center}
+ٹیبلو اب بھی بند ہے، کیونکہ جو !!{sentence}s پہلے مفروضے کے طور پر موجود تھے، وہ سب اب بھی !![obl]{tableau} کے اوپری حصے میں موجود
+ہیں۔ جو لائن ہم نے بیچ میں ڈالی، وہ $\TRule{\False}{\lforall}$ کو صحیح طرح سے لگانے سے ملتی ہے۔ وجہ یہ کہ !!{constant}~$c$ نہ
+$!B_1$، \dots، $!B_n$ میں آتا ہے، نہ $\lforall[x][!A(x)]$ میں، یعنی نئے !![obl]{tableau} میں وہ بیچ میں ڈالی گئی لائن سے اوپر
+کہیں نہیں آتا۔
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$۔}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$۔}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{یہ $\sFmla{\False}{\lexists[x][!A(x)]}, \sFmla{\True}{!A(t)}$ کا ایک بند
+  !!{tableau} ہے:
+  \begin{oltableau}
+    [\sFmla{\False}{\lexists[x][\formula{A}(x)]}, just = \TAss
+      [\sFmla{\True}{\formula{A}(t)}, just = \TAss
+        [\sFmla{\False}{\formula{A}(t)}, just = {\TRule{\False}{\lexists}[1]}, close]]]
+    \end{oltableau}}{}
+\tagitem{prvAll}{یہ $\sFmla{\False}{\formula{A}(t)}, \sFmla{\True}{\lforall[x][!A(x)]}$ کا ایک
+  بند !!{tableau} ہے:
+  \begin{oltableau}
+    [\sFmla{\False}{\formula{A}(t)}, just = \TAss
+      [\sFmla{\True}{\lforall[x][\formula{A}(x)]}, just = \TAss
+        [\sFmla{\True}{\formula{A}(t)}, just = {\TRule{\True}{\lforall}[2]}, close]]]
+    \end{oltableau}}{}
+\end{tagenumerate}
+\end{proof}
+
+\end{document}

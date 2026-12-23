@@ -1,0 +1,130 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: first-order-languages
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{syn}{fol}
+
+\olsection{فرسٹ آرڈر زبانیں}
+
+
+فرسٹ آرڈر لاجک کے ایکسپریشن ایک بنیادی ذخیرۂ الفاظ سے بنتے ہیں، جس میں \emph{!!{variable}s}،
+\emph{!!{constant}s}، \emph{!!{predicate}s} اور کبھی کبھی \emph{!!{function}s} ہوتے ہیں۔ انہیں لاجک کے آپریٹروں،
+کوانٹیفائروں، اور بریکٹ اور کاما جیسے وقفے کے نشانوں کے ساتھ ملانے سے \emph{ٹرمیں} اور \emph{!!{formula}s} بنتے ہیں۔
+
+\begin{explain}
+موٹے طور پر، !!{predicate}s خاصیتوں اور ریلیشنوں کے نام ہیں، !!{constant}s ایک ایک چیز کے نام ہیں، اور !!{function}s
+فنکشنوں کے نام۔ ان سب کو، یعنی !!{identity} کے سمبل~$\eq$ کو چھوڑ کر باقی سب کو، \emph{لاجک سے باہر کے سمبل}
+(non-logical symbols) کہتے ہیں، اور یہ سب مل کر ایک زبان (language) بناتے ہیں۔ کوئی بھی فرسٹ آرڈر زبان~$\Lang L$ لاجک سے
+باہر کے اپنے سمبلوں سے طے ہوتی ہے۔ زیادہ سے زیادہ یہ ہو سکتا ہے کہ $\Lang L$ میں ہر طرح کے لامتناہی سمبل ہوں۔
+\end{explain}
+
+جب کوئی خاص کام سامنے نہ ہو، تو فرسٹ آرڈر لاجک میں ہم یہ سمبل لیتے ہیں:
+
+\begin{enumerate}
+\item لاجک کے سمبل
+\begin{enumerate}
+\item لاجک کے آپریٹر:
+  \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (نفی)}{}
+  \iftag{prvAnd}{\ycomma $\land$ (اور)}{}
+  \iftag{prvOr}{\ycomma $\lor$ (یا)}{}
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}
+  \iftag{prvAll}{\ycomma $\lforall$ (``ہر'' والا کوانٹیفائر، universal quantifier)}{}
+  \iftag{prvEx}{\ycomma $\lexists$ (``کوئی'' والا کوانٹیفائر، existential quantifier)}{}۔
+\tagitem{prvFalse}{!!{falsity} کا پروپوزیشنل کانسٹنٹ~$\lfalse$۔}{}
+\tagitem{prvTrue}{!!{truth} کا پروپوزیشنل کانسٹنٹ~$\ltrue$۔}{}
+\item !!{identity} (identity) کا دو جگہوں والا سمبل~$\eq$۔
+\item !![obl]{variable}s کا ایک !!{denumerable} سیٹ: $\Obj v_0$، $\Obj v_1$، $\Obj
+  v_2$، \dots
+\end{enumerate}
+\item لاجک سے باہر کے سمبل، جن سے فرسٹ آرڈر لاجک کی \emph{سٹینڈرڈ زبان} (standard language) بنتی ہے
+\begin{enumerate}
+\item ہر $n>0$ کے لیے $n$ جگہوں والے !![obl]{predicate}s کا ایک !!{denumerable} سیٹ: $\Obj
+  A^n_0$، $\Obj A^n_1$، $\Obj A^n_2$، \dots
+\item !![obl]{constant}s کا ایک !!{denumerable} سیٹ: $\Obj c_0$، $\Obj c_1$، $\Obj
+  c_2$، \dots
+\item ہر $n>0$ کے لیے $n$ جگہوں والے !![obl]{function}s کا ایک !!{denumerable} سیٹ:
+  $\Obj f^n_0$، $\Obj f^n_1$، $\Obj f^n_2$، \dots
+\end{enumerate}
+\item وقفے کے نشان: (، ) اور کاما۔
+\end{enumerate}
+
+ہماری زیادہ تر تعریفیں اور نتیجے فرسٹ آرڈر لاجک کی پوری سٹینڈرڈ زبان کے لیے بیان کیے جائیں گے۔ لیکن جیسا کام ہو،
+اس کے حساب سے ہم زبان کو گنے چنے !![obl]{predicate}s، !![obl]{constant}s اور !![obl]{function}s تک محدود بھی کر سکتے
+ہیں۔
+
+\begin{ex}
+علمِ حساب کی زبان~$\Lang L_A$ میں دو جگہوں والا ایک ہی !!{predicate}~$<$ ہے، ایک ہی !!{constant}~$\Obj 0$، ایک جگہ والا ایک
+!!{function}~$\prime$، اور دو جگہوں والے دو !!{function}s،~$+$ اور~$\times$۔
+\end{ex}
+
+\begin{ex}
+سیٹ تھیوری کی زبان~$\Lang L_Z$ میں صرف ایک سمبل ہے، دو جگہوں والا !!{predicate}~$\in$۔
+\end{ex}
+
+\begin{ex}
+آرڈروں کی زبان~$\Lang L_\le$ میں صرف دو جگہوں والا !!{predicate}~$\le$ ہے۔
+\end{ex}
+
+یہاں بات بس رواج کی ہے: قاعدے سے دیکھیں، تو یہ صرف دوسرے نام ہیں۔ مثلاً، $<$، $\in$ اور $\le$ اصل میں $\Obj A^2_0$
+کے دوسرے نام ہیں، سمبل $\Obj 0$ اصل میں $\Obj c_0$ ہے، $\prime$ اصل میں $\Obj f^1_0$ ہے، $+$ اصل میں $\Obj f^2_0$، اور
+$\times$ اصل میں $\Obj f^2_1$۔
+
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{
+اوپر بتائے گئے بنیادی آپریٹروں اور
+\iftag{notprvEx,notprvAll}{کوانٹیفائر}{کوانٹیفائروں} کے علاوہ ہم یہ سمبل بھی استعمال کرتے ہیں، جو \emph{تعریف سے}
+بنے ہیں:
+\startycommalist
+  \iftag{defNot}{\ycomma $\lnot$ (نفی)}{}
+  \iftag{defAnd}{\ycomma $\land$ (اور)}{}
+  \iftag{defOr}{\ycomma $\lor$ (یا)}{}
+  \iftag{defIf}{\ycomma $\lif$ (!!{conditional})}{}
+  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional})}{}
+  \iftag{defAll}{\ycomma $\lforall$ (``ہر'' والا کوانٹیفائر، universal quantifier)}{}
+  \iftag{defEx}{\ycomma $\lexists$ (``کوئی'' والا کوانٹیفائر، existential quantifier)}{}
+  \iftag{defFalse}{\ycomma !!{falsity}~$\lfalse$}{}
+  \iftag{defTrue}{\ycomma !!{truth}~$\ltrue$}{}۔}{}
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+\begin{explain}
+تعریف سے بنا ہوا سمبل قاعدے سے زبان کا حصہ نہیں ہوتا۔ اسے ہم بس مختصر طور پر لکھنے کے لیے لے آتے ہیں: صرف
+بنیادی سمبلوں سے لکھنے پر جو فارمولے کافی لمبے ہو جاتے، وہ اس سے مختصر طور پر لکھے جا سکتے ہیں۔ یہ فائدہ تو ظاہر
+ہے۔ لیکن اس سے بڑا فائدہ یہ ہے کہ ثبوت چھوٹے ہو جاتے ہیں۔ جو سمبل بنیادی ہو، اسے ثبوتوں میں الگ سے دیکھنا پڑتا
+ہے۔ یعنی جتنے زیادہ بنیادی سمبل، اتنے ہی لمبے ہمارے ثبوت۔
+\end{explain}
+\end{tagblock}
+
+
+\begin{intro}
+ہو سکتا ہے کہ آپ ان چیزوں کو دوسرے ناموں اور دوسرے سمبلوں سے جانتے ہوں۔ لاجک کی کتابوں میں (اور پڑھانے والوں کے ہاں) ``نفی'' کے لیے عام طور پر $\sim$، $\neg$ یا~!\ چلتا ہے، اور ``اور'' یعنی ``کنجنکشن'' کے لیے $\wedge$،
+$\cdot$ یا $\&$۔ ``کنڈیشنل'' یا ``امپلیکیشن'' کے لیے $\rightarrow$، $\Rightarrow$ اور $\supset$ عام
+ہیں۔ \iftag{prvIff,defIff}{``بائی کنڈیشنل''، ``بائی امپلیکیشن'' یا ``(مٹیریل) ایکویولینس'' کے سمبل
+  $\leftrightarrow$، $\Leftrightarrow$ اور $\equiv$ ہیں۔}{}
+\iftag{prvFalse,defFalse}{سمبل $\lfalse$ کو کوئی ``فالسٹی'' کہتا ہے، کوئی ``فالسم''، کوئی ``ابسرڈٹی''
+  اور کوئی ``باٹم''۔}{}
+\iftag{prvTrue,defTrue}{سمبل $\ltrue$ کو کوئی ``ٹروتھ'' کہتا ہے، کوئی ``ویرم'' اور کوئی ``ٹاپ''۔}{}
+
+رواج یہ ہے کہ !![obl]{constant}s کے لیے (انہیں کبھی کبھی نام بھی کہتے ہیں) رومن حروفِ تہجی کے شروع کے چھوٹے حرف لیے
+جاتے ہیں (جیسے $a$، $b$، $c$)، اور !![obl]{variable}s کے لیے آخر کے چھوٹے حرف (جیسے $x$، $y$، $z$)۔ کوانٹیفائر کسی
+!![obl]{variable}، جیسے $x$، کے ساتھ جڑ کر آتے ہیں۔ لکھنے کے انداز کئی ہیں: ``ہر'' والے کوانٹیفائر کے لیے $\forall x$،
+$(\forall x)$، $(x)$، $\Pi x$، $\bigwedge_x$ ملتے ہیں، اور ``کوئی'' والے کے لیے $\exists x$، $(\exists
+x)$، $(Ex)$، $\Sigma x$، $\bigvee_x$۔
+\end{intro}
+
+\begin{explain}
+ہم سارے پروپوزیشنل آپریٹروں کو اور دونوں کوانٹیفائروں کو زبان کے بنیادی سمبل مان سکتے ہیں۔ اس کی جگہ ہم تھوڑے سے
+بنیادی سمبل بھی چن سکتے ہیں اور باقی !![obl]{operator}s کو تعریف سے بنا ہوا مان سکتے ہیں۔ پروپوزیشنل آپریٹروں کے جن سیٹوں سے ``سچ جھوٹ کا ہر فنکشن بن جاتا ہے'' (truth functionally complete)، ان میں $\{ \lnot, \lor \}$، $\{ \lnot, \land \}$
+اور $\{ \lnot, \lif\}$ آتے ہیں۔ ان میں سے کسی کے بھی ساتھ دونوں میں سے کوئی ایک کوانٹیفائر ملا دیں، تو ایسی فرسٹ آرڈر زبان
+بن جاتی ہے جس میں وہ سب کہا جا سکتا ہے جو پوری زبان میں (expressively complete)۔
+
+ہو سکتا ہے آپ دو اور !![obl]{operator}s کو جانتے ہوں: شیفر سٹروک~$|$ (جس کا نام ہنری شیفر کے نام پر ہے)، اور پیئرس کا
+تیر~$\downarrow$، جسے کواین کا ڈیگر بھی کہتے ہیں۔ عام طور پر پہلے کو ``دونوں ایک ساتھ نہیں'' (nand) پڑھتے ہیں، اور دوسرے کو ``دونوں میں سے ایک بھی نہیں'' (nor)۔ ان معنوں کے ساتھ دونوں میں سے کوئی ایک ہی کافی ہے: اکیلے اسی سے سچ جھوٹ کا ہر فنکشن بن
+جاتا ہے۔
+\end{explain}
+
+\end{document}

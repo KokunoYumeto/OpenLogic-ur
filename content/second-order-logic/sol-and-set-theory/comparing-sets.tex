@@ -1,0 +1,64 @@
+% Part: second-order-logic
+% Chapter: sol-and-set-theory
+% Section: comparing-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sol}{set}{cmp}
+
+\olsection{سیٹوں کا موازنہ}
+
+\begin{prop}
+!!^{formula} $\lforall[x][(X(x) \lif Y(x))]$ ذیلی سیٹ ہونے کے ریلیشن کو بتاتا ہے، یعنی $\Sat{M}{\lforall[x][(X(x) \lif Y(x))]}[s]$ تبھی اور صرف تبھی جب $s(X)
+\subseteq s(Y)$۔
+\end{prop}
+
+\begin{prop}
+!!^{formula} $\lforall[x][(X(x) \liff Y(x))]$ سیٹوں کی برابری کے ریلیشن کو بتاتا ہے، یعنی $\Sat{M}{\lforall[x][(X(x) \liff Y(x))]}[s]$ تبھی اور صرف تبھی جب $s(X) = s(Y)$۔
+\end{prop}
+
+\begin{prop}
+!!^{formula} $\lexists[x][X(x)]$ خالی نہ ہونے کی خاصیت کو بتاتا ہے، یعنی $\Sat{M}{\lexists[x][X(x)]}[s]$ تبھی اور صرف تبھی جب $s(X) \neq
+\emptyset$۔
+\end{prop}
+
+سیٹ~$X$ سیٹ~$Y$ سے بڑا نہیں ہے، یعنی $\cardle{X}{Y}$، تبھی اور صرف تبھی جب ایسا کوئی !!{injective} فنکشن $f\colon X \to Y$ ہو۔ ہم یہ کہہ سکتے ہیں کہ $X$ کے انپٹ پر کسی فنکشن کی ویلیوز~$Y$ میں پڑتی ہیں، اور یہ بھی کہ وہ ون ون ہے۔ اس لیے ہم ڈومین کے ذیلی سیٹوں پر ``سے بڑا نہیں'' والے ریلیشن کو بھی فارمولے سے بتا سکتے ہیں۔
+
+\begin{prop}
+یہ فارمولا
+\begin{multline*}
+\lexists[u][(\lforall[x][(X(x) \lif Y(u(x)))] \land {}\\
+\lforall[x][\lforall[y][((X(x) \land X(y) \land \eq[u(x)][u(y)]) \lif
+      \eq[x][y])]])]
+\end{multline*}
+``سے بڑا نہیں'' والے ریلیشن کو بتاتا ہے۔
+\end{prop}
+
+دو سیٹ ``برابر بڑے'' (equinumerous) ہیں، اور اسے ہم $\cardeq{X}{Y}$ لکھتے ہیں، تبھی اور صرف تبھی جب ایسا کوئی !!{bijective} فنکشن~$f\colon X \to Y$ ہو۔
+
+\begin{prop}
+یہ فارمولا
+\begin{multline*}
+  \lexists[u][(\lforall[x][(X(x) \lif Y(u(x)))] \land {}\\
+    \lforall[x][\lforall[y][((X(x) \land X(y) \land \eq[u(x)][u(y)]) \lif \eq[x][y])]]
+  \land {} \\\lforall[y][(Y(y) \lif \lexists[x][(X(x)
+      \land \eq[y][u(x)])])])]
+\end{multline*}
+``برابر بڑے'' والے ریلیشن کو بتاتا ہے۔
+\end{prop}
+
+ان !![obl]{formula}s کو ہم مختصر طور پر، اسی ترتیب میں، $X \subseteq Y$، $X = Y$، $X \neq \emptyset$، $\cardle{X}{Y}$ اور $\cardeq{X}{Y}$ لکھیں گے۔ (اس سے تھوڑی الجھن ہو سکتی ہے، کیونکہ جب ہم عام زبان میں سیٹوں $X$ اور $Y$ کی بات کرتے ہیں، تب بھی یہی نشان لکھتے ہیں؛ لیکن یہاں یہ نشان سیکنڈ آرڈر لاجک کے ان !![obl]{formula}s کی مختصر شکل ہیں جن میں ایک جگہ والے ریلیشن ویری ایبل $X$ اور~$Y$ آتے ہیں۔)
+
+\begin{prop}
+!!^{sentence} $\lforall[X][\lforall[Y][((\cardle{X}{Y} \land
+    \cardle{Y}{X}) \lif \cardeq{X}{Y})]]$ ویلیڈ ہے۔
+\end{prop}
+
+\begin{proof}
+یہ !!{sentence} !!{structure}~$\Struct{M}$ میں سچ ہے، اگر ہر دو ذیلی سیٹوں $X \subseteq \Domain{M}$ اور $Y \subseteq \Domain{M}$ کے لیے یہ بات صحیح ہو: اگر $\cardle{X}{Y}$ اور $\cardle{Y}{X}$، تو $\cardeq{X}{Y}$۔ لیکن یہ تو \emph{ہر} دو سیٹوں $X$ اور $Y$ کے لیے صحیح ہے: یہی شروڈر--برنسٹین تھیورم ہے۔
+\end{proof}
+
+
+\end{document}

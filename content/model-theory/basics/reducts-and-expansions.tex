@@ -1,0 +1,58 @@
+% Part: model-theory
+% Chapter: basics
+% Section: reducts-and-expansions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mod}{bas}{red}
+\section{ریڈکٹ اور ایکسپینشنیں}
+
+اکثر ایسی زبانوں کا موازنہ کرنا کام آتا ہے، یا ضروری ہوتا ہے، جن میں کچھ سمبل مشترک ہوں، اور ان زبانوں کے !![obl]{structure}s کا بھی۔
+سب سے زیادہ تو یہی ہوتا ہے کہ !![obl]{language}~$\Lang{L}$ کے سارے سمبل !![obl]{language}~$\Lang{L'}$ میں بھی ہوں، یعنی $\Lang{L}
+\subseteq \Lang{L'}$ ہو۔ تب کسی بھی $\Lang{L}$-!![obl]{structure}~$\Struct{M}$ کو بڑھا کر ہمیشہ ایک $\Lang{L'}$-!!{structure}
+بنایا جا سکتا ہے: جو سمبل نئے ہیں انہیں بھی مطلب دے دیجیے، اور مشترک سمبلوں کے مطلب وہی رہنے دیجیے۔ دوسری طرف، کسی
+$\Lang{L'}$-سٹرکچر~$\Struct{M'}$ سے ہمیں $\Lang{L}$-سٹرکچر مل سکتا ہے، اور اس کے لیے بس اتنا کرنا ہے کہ جو
+سمبل~$\Lang{L}$ میں نہیں آتے، ان کے مطلب ``بھول جائیں''۔
+
+\begin{defn}
+\ollabel{defn:reduct}
+مان لیجیے $\Lang L \subseteq \Lang L'$ ہے، $\Struct M$ ایک $\Lang L$-!!{structure} ہے اور $\Struct M'$ ایک $\Lang
+L'$-!!{structure}۔ تب $\Struct M$ زبان $\Lang L$ کے لیے $\Struct M'$ کا \emph{ریڈکٹ} (reduct) ہے، اور $\Struct M'$ زبان
+$\Lang L'$ کے لیے $\Struct M$ کی ایک \emph{ایکسپینشن}، تبھی اور صرف تبھی جب یہ باتیں صحیح ہوں:
+\begin{enumerate}
+\item $\Domain{M} = \Domain{M'}$
+\item ہر !![obl]{constant}~$c \in \Lang L$ کے لیے $\Assign{c}{M} =
+  \Assign{c}{M'}$۔
+\item ہر !![obl]{function}~$f \in \Lang L$ کے لیے $\Assign{f}{M} =
+  \Assign{f}{M'}$۔
+\item ہر !![obl]{predicate}~$P \in \Lang L$ کے لیے $\Assign{P}{M} =
+  \Assign{P}{M'}$۔
+\end{enumerate}
+\end{defn}
+
+\begin{prop}
+\ollabel{prop:reduct}
+اگر $\Lang{L}$-!!{structure}~$\Struct{M}$ کسی $\Lang{L'}$-!![obl]{structure}~$\Struct{M'}$ کا ریڈکٹ ہے، تو ہر
+$\Lang{L}$-!![obl]{sentence}~$!A$ کے لیے
+\[
+\Sat{M}{!A} \text{ تبھی اور صرف تبھی جب } \Sat{M'}{!A}.
+\]
+\end{prop}
+
+\begin{proof}
+  اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+\begin{prob}
+\olref[mod][bas][red]{prop:reduct} ثابت کیجیے۔
+\end{prob}
+
+\begin{defn}
+مان لیجیے $\Struct{M}$ ایک $\Lang{L}$-سٹرکچر ہے، اور $\Lang{L}$ میں $n$ جگہوں والا بس ایک !!{predicate}~$P$ شامل کرنے سے زبان
+$\Lang{L'} = \Lang{L} \cup \{P\}$ بنی ہے۔ اگر $R \subseteq \Domain{M}^n$ ایک $n$ جگہوں والا ریلیشن ہے، تو~$\Struct{M}$ کی
+اس ایکسپینشن~$\Struct{M'}$ کو، جس میں $\Assign{P}{M'} = R$ ہے، ہم $\Expan{M}{R}$ لکھتے ہیں۔
+\end{defn}
+
+\end{document}

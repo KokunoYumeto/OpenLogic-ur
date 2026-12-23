@@ -1,0 +1,57 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: contraposition
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{cnt}{min}{cpo}
+
+\olsection{کاؤنٹر فیکچوئل اور اس کا کانٹراپازیٹیو}
+
+مٹیریل اور سٹرکٹ کنڈیشنل اپنے اپنے کانٹراپازیٹیو کے ایکویولینٹ ہوتے ہیں۔ کاؤنٹر فیکچوئل نہیں ہوتے۔ کراٹزر کی
+یہ مثال دیکھیے:
+\begin{quote}
+  اگر گوئٹے 1832 میں نہ گزرے ہوتے، تو (بھی) آج وہ زندہ نہ ہوتے۔
+
+  اگر گوئٹے آج زندہ ہوتے، تو وہ 1832 میں گزر گئے ہوتے۔
+\end{quote}
+پہلا جملہ سچ ہے: انسان سینکڑوں سال نہیں جیتے۔ دوسرا صاف طور پر جھوٹ ہے: اگر گوئٹے آج زندہ ہوتے، تو اس کا مطلب ہوتا کہ وہ اب تک جی رہے ہیں، اور تب 1832 میں تو وہ گزر ہی نہیں سکتے تھے۔
+
+\begin{ex}\ollabel{ex:contraposition-counterex}
+  گولوں والی سیمینٹکس میں کانٹراپازیٹیو تک جانے کا قدم ویلیڈ نہیں ہے، یعنی $p
+  \cif q \Entails/ \lnot q \cif \lnot p$۔ $p$ کو سمجھیے ``گوئٹے 1832 میں نہیں گزرے'' اور $q$ کو ``گوئٹے آج زندہ نہیں ہیں۔''
+  یہ بات ہم اس ماڈل سے پکڑ سکتے ہیں: $\mModel{M_1} = \tuple{W, O, V}$، جس میں $W =
+  \{w, w_1, w_2\}$، $O = \{\{w\}, \{w, w_1\}, \{w, w_1, w_2\}\}$،
+  $V(p) = \{w_1, w_2\}$ اور $V(q) = \{w, w_1\}$۔ تو $w$ ہماری اصلی دنیا ہے، جس میں گوئٹے 1832 میں گزرے اور آج زندہ نہیں ہیں؛ $w_1$ وہ (نزدیک کی) دنیا ہے جس میں گوئٹے کچھ بعد میں، جیسے 1833 میں، گزرے اور آج زندہ نہیں ہیں؛ اور $w_2$ وہ (دور کی)
+  دنیا ہے جس میں گوئٹے آج بھی زندہ ہیں۔
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.6,layerwidth=1.5]\tiny
+  \spheresystem{3}
+  \begin{scope}
+    \clip \propositionplot{0}{.8}{50}{4.5} -- (4.5,-4.5) -- (-4.5,-4.5) -- (-4.5,4.5) -- (4.5,4.5);
+    \spherelayer{3}
+  \end{scope}
+  \propositionintersect{0}{2}{110}{5.5}
+  \proposition{0}{.8}{50}{4.5}
+  \path (0,0) node[world] {$w$};
+  \spherepos{0}{2}{node[world] {$w_1$}}
+  \spherepos{-50}{3}{node[world] {$w_2$}}
+  \spherepos{28}{3}{node {$q$}}
+  \spherepos{42}{3}{node {$\lnot q$}}
+  \spherepos{-55}{4}{node {$p$}}
+  \spherepos{-67}{4}{node {$\lnot p$}}
+\end{tikzpicture}
+\caption{کانٹراپازیٹیو تک جانے والے قدم کا توڑ}
+\ollabel{fig:contraposition}
+\end{center}
+\end{figure}
+اس میں $p$ والا ایک گولا $S =
+\{w, w_1\}$ ہے، اور اس کی ہر دنیا میں $p \lif q$ سچ ہے، اس لیے $\mSat{M}{p
+  \cif q}[w]$۔ لیکن $\lnot q$ والے گولے $\{w, w_1,
+w_2\}$ میں ایک دنیا ایسی ہے، یعنی~$w_2$، جس میں $q$ جھوٹ ہے اور $p$ سچ، اس لیے $\mSat/{M}{\lnot q \lif \lnot p}[w_2]$۔
+\end{ex}
+
+\end{document}

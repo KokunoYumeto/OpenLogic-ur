@@ -1,0 +1,95 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: From N to Z
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+
+\begin{document}
+
+\olfileid[ur]{sfr}{arith}{int}
+\olsection{$\Nat$ سے $\Int$ تک}
+
+شروع میں ہی دو سیدھی سی باتیں دھیان میں آتی ہیں:
+	\begin{enumerate}
+		\item ہر صحیح عدد کو $n - m$ کی شکل میں لکھا جا سکتا ہے، جس میں $n, m \in\Nat$ ہوں۔
+		\item $n - m$ لکھنے سے جو معلومات ملتی ہیں، وہ ترتیب والے جوڑے $\tuple{n, m}$ میں بھی اتنی ہی اچھی طرح
+		رکھی جا سکتی ہیں۔
+	\end{enumerate}
+یہ تو ہمیں پہلے سے پتا ہے کہ نیچرل نمبروں کے ترتیب والے جوڑے $\Nat^2$ کے !!{element}s ہیں۔ اور ہم مان کر چل رہے ہیں کہ
+$\Nat$ ہماری سمجھی ہوئی چیز ہے۔ تو ان دو باتوں سے ایک بھولی سی تجویز بنتی ہے: \emph{چلیے، صحیح عددوں کو نیچرل نمبروں
+کے ترتیب والے جوڑے ہی مان لیتے ہیں}۔
+
+اصل میں یہ تجویز کچھ زیادہ ہی بھولی ہے۔ ظاہر ہے، ہم چاہتے ہیں کہ $0- 2 = 4 - 6$ ہو۔ لیکن سامنے نظر آ رہا ہے کہ
+$\tuple{0, 2 }\neq \tuple{4, 6}$۔ تو ہم یوں ہی نہیں کہہ سکتے کہ صحیح عددوں کا سیٹ $\Nat^2$ ہے۔
+
+یہ مشکل صرف انہی نمبروں کی نہیں ہے۔ ہم ہر جگہ یہ چاہتے ہیں:
+	$$a - b = c - d \text{ تبھی اور صرف تبھی جب }a + d = c + b$$
+(صحیح عددوں سے یہی \emph{امید} کی جاتی ہے، یہ تو صاف ہی ہوگا: بس دونوں طرف $b$ اور $d$ جمع کر دیجیے۔) اور اسے یقینی بنانے کا آسان طریقہ یہ ہے کہ ہم ترتیب والے جوڑوں کے درمیان ایک ایکویولینس ریلیشن $\Intequiv$ کی تعریف دے دیں:
+$$\tuple{ a, b } \Intequiv \tuple{c, d}\text{ تبھی اور صرف تبھی جب }a + d = c + b$$
+اب ہمیں دکھانا ہے کہ یہ سچ مچ ایکویولینس ریلیشن ہے۔
+\begin{prop} $\Intequiv$ ایک ایکویولینس ریلیشن ہے۔
+\end{prop}
+	\begin{proof}
+	ہمیں دکھانا ہے کہ $\Intequiv$ ریفلیکسیو، سمیٹرک اور ٹرانزیٹیو ہے۔
+
+	\emph{ریفلیکسیو ہونا:} صاف ہے کہ $\tuple{a, b} \Intequiv \tuple{a, b}$، کیونکہ $a + b = b + a$۔
+
+	\emph{سمیٹرک ہونا:} مان لیجیے $\tuple{a, b} \Intequiv \tuple{c, d}$، یعنی $a + d = c + b$۔ تب $c + b =
+	a + d$، اور اس لیے $\tuple{c, d} \Intequiv \tuple{a, b}$۔
+
+	\emph{ٹرانزیٹیو ہونا:} مان لیجیے $\tuple{a, b} \Intequiv \tuple{c, d}\Intequiv \tuple{m, n}$۔ تو $a +
+	d = c + b$ اور $c + n = m + d$۔ تو $a + d + c + n = c + b + m + d$، اور اس لیے $a + n = m + b$۔ اس طرح
+	$\tuple{a, b } \Intequiv \tuple{m, n}$۔
+\end{proof}
+
+اب اس ایکویولینس ریلیشن سے ہم ایکویولینس کلاسیں لے سکتے ہیں:
+
+\begin{defn}
+		صحیح عدد نیچرل نمبروں کے ترتیب والے جوڑوں کی ایکویولینس کلاسیں ہیں، $\Intequiv$ کے حساب سے؛ یعنی $\Int =
+		\equivclass{\Nat^2}{\Intequiv}$۔
+\end{defn}
+
+اب، اس طرح بس طے کر دی گئی تعریف پر ذہن میں طرح طرح کے \emph{فلسفیانہ} سوال اٹھ سکتے ہیں۔ لیکن ان پر آنے سے پہلے
+تھوڑا تکنیکی کام اور کر لینا اچھا رہے گا۔
+
+صحیح عدد کیا ہیں، یہ تو ہم نے کہہ دیا؛ اب ان پر کچھ بنیادی فنکشنوں اور ریلیشنوں کی تعریف بھی دینی ہوگی۔
+$\Intequiv$ کے حساب سے جس ایکویولینس کلاس کا ایک !!{element} $\tuple{m, n}$ ہے، اسے ہم $\equivrep{m,
+n}{\Intequiv}$ لکھیں گے۔\footnote{غور کیجیے: \olref[sfr][rel][eqv]{def:equivalenceclass} میں جو لکھنے کا طریقہ
+بتایا تھا، اس سے ہم اسی کو $\equivrep{\tuple{m,n}}{\Intequiv}$ لکھتے۔ مگر وہ پڑھنے میں بس ذرا مشکل ہے۔} یعنی:
+	$$\equivrep{m, n}{\Intequiv} = \Setabs{\tuple{a, b} \in \Nat^2}{\tuple{a, b}\Intequiv \tuple{m, n}}$$
+تو اب ہم کچھ تعریفیں دیتے ہیں:
+	\begin{align*}
+		\equivrep{a, b}{\Intequiv} + \equivrep{c, d}{\Intequiv} &= \equivrep{a + c, b + d}{\Intequiv}\\
+		\equivrep{a, b}{\Intequiv} \times \equivrep{c, d}{\Intequiv} &= \equivrep{a c + b  d, a  d + b c}{\Intequiv}\\
+		\equivrep{a, b}{\Intequiv} \leq \equivrep{c, d}{\Intequiv} &\text{ تبھی اور صرف تبھی جب }a + d \leq b + c
+	\end{align*}
+(جیسا چلن ہے، میں ``$(a \times b)$'' کی جگہ ``$ab$'' لکھ رہا ہوں، بس اس لیے کہ ایکسیوم پڑھنے میں آسان رہیں۔) اب ہمیں
+یقینی بنانا ہے کہ یہ تعریفیں ویسے ہی چلتی ہیں جیسے انہیں چلنا \emph{چاہیے}۔ اس کا مطلب کھول کر بتانا، اور پھر سب کچھ
+جانچنا، خاصی محنت کا کام ہے؛ وہ ساری تفصیل ہم نے \olref[check]{sec} کے حوالے کر دی ہے۔ لیکن کہنے کی بات اتنی سی ہے:
+سب کچھ ٹھیک چلتا ہے!
+
+ایک آخری چیز بچی ہے۔ ہم نے صحیح عدد نیچرل نمبروں سے بنائے ہیں۔ لیکن اس کا مطلب یہ ہوا کہ نیچرل نمبر \emph{خود صحیح عدد
+نہیں ہیں}۔ فلسفے کے لحاظ سے اس کا کیا مطلب ہے، اس پر ہم \olref[ref]{sec} میں لوٹیں گے۔ لیکن صرف تکنیکی لحاظ سے بھی
+ہمیں کوئی طریقہ چاہیے جس سے نیچرل نمبروں کو صحیح عدد \emph{مان کر} چلا جا سکے۔ وہ کافی آسان ہے: ہر ایک $n \in \Nat$ کے
+لیے ہم بس طے کر دیتے ہیں کہ $n_\Int = \equivrep{n, 0}{\Intequiv}$ ہے۔ ہمیں جانچنا ہوگا کہ یہ تعریف ٹھیک سے چلتی ہے،
+یعنی سبھی $m, n \in \Nat$ کے لیے یہ صحیح ہے:
+\begin{align*}
+	(m + n)_\Int &= m_\Int + n_\Int\\
+	(m \times n)_\Int &= m_\Int \times n_\Int\\
+	m \leq n &\liff m_\Int \leq n_\Int
+\end{align*}
+لیکن یہ سب کافی سیدھا ہے۔ مثلاً، ان میں سے دوسری بات دکھانی ہو، تو نیچرل نمبروں کا حساب کیسے چلتا ہے، یہ ہمیں پتا ہی ہے؛ اسی کا
+سہارا لے کر ہم یوں سوچ سکتے ہیں:
+	\begin{align*}
+		(m \times n)_\Int  &= \equivrep{m \times n, 0}{\Intequiv} \\
+		&= \equivrep{m \times n + 0 \times 0, m \times 0 + 0 \times n}{\Intequiv} \\
+		&= \equivrep{m, 0}{\Intequiv} \times \equivrep{n, 0}{\Intequiv} \\
+		&= m_\Int \times n_\Int
+	\end{align*}
+باقی دونوں شرطیں بھی پوری ہوتی ہیں، یہ جانچنا ہم آپ کے لیے چھوڑتے ہیں۔
+\begin{prob}
+	دکھائیے کہ سبھی $m, n \in \Nat$ کے لیے $(m + n)_\Int = m_\Int + n_\Int$ اور $m \leq n \liff m_\Int \leq
+	n_\Int$ ہے۔
+\end{prob}
+\end{document}

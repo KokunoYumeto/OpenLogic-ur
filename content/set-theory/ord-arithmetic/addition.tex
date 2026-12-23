@@ -1,0 +1,168 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{ord-arithmetic}{add}
+\olsection{آرڈینلوں کی جمع}
+
+مان لیجیے ہم $\alpha$ اور $\beta$ کو جمع کرنا چاہتے ہیں۔ ہم بس $\alpha$ کی ایک نقل کے ٹھیک بعد $\beta$ کی ایک {نقل} رکھ سکتے ہیں۔
+(ہمیں \emph{نقلیں} اس لیے لینی پڑتی ہیں کہ \olref[ordinals][basic]{ordinalsaresubsets} سے ہم جانتے ہیں کہ یا تو $\alpha
+\subseteq \beta$ ہے یا $\beta \subseteq \alpha$۔) موٹے طور پر اس کا اثر یہ ہے کہ ہم قدموں کے ایک $\alpha$-سیکوئنس سے گزرتے
+ہیں، \emph{اور پھر} ایک $\beta$-سیکوئنس سے۔ اس سے جو سیکوئنس بنے گا، وہ ویل آرڈرڈ ہوگا؛ اس لیے
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} سے وہ (ٹھیک ایک) آرڈینل سے آئسومورفک ہے۔ اس آرڈینل کو $\alpha$ اور
+$\beta$ کا \emph{مجموعہ} مانا جا سکتا ہے۔
+
+آرڈینلوں کی جمع کے پیچھے سیدھا سا خیال یہی ہے۔ اس کی پختہ تعریف دینے کے لیے ہم سیٹوں کی \emph{نقل} لینے سے شروع کرتے ہیں۔ ترکیب
+یہ ہے کہ اپنی مرضی کے دو ٹیگ، $0$ اور $1$، لگا دیے جائیں، تاکہ یاد رہے کہ کون سی چیز کہاں سے آئی تھی:
+
+\begin{defn}\ollabel{defdissum}
+$A$ اور $B$ کی \emph{ڈسجوائنٹ جمع} (disjoint sum) $A \disjointsum B = (A\times \{0\}) \cup (B \times \{1\})$ ہے۔
+\end{defn}
+
+اس کے بعد ہم آرڈینلوں کے ترتیب والے جوڑوں (pairs) پر ایک آرڈر کی تعریف دیتے ہیں:
+
+\begin{defn}
+آرڈینل $\alpha_1, \alpha_2, \beta_1, \beta_2$ کوئی بھی ہوں، ہم کہیں گے کہ:
+\begin{align*}
+	\tuple{\alpha_1, \alpha_2} \rlexless \tuple{\beta_1, \beta_2}\text{ تبھی اور صرف تبھی جب }&
+	\text{یا تو $\alpha_2 \in \beta_2$ ہو،}\\
+	& \text{یا $\alpha_2 = \beta_2$ اور $\alpha_1 \in \beta_1$، دونوں ہوں}
+\end{align*}
+\end{defn}
+
+یہ \emph{ڈکشنری والا آرڈر} ہے، بس الٹی طرف سے (reverse lexicographic)، کیونکہ اس میں پہلے دوسرے ممبر کو دیکھتے ہیں، اور پھر
+پہلے کو۔ اب یاد کیجیے کہ ہم $\alpha \ordplus \beta$ کو $\alpha$ کی ایک نقل اور اس کے پیچھے $\beta$ کی ایک نقل کا آرڈر ٹائپ بنانا
+چاہتے تھے۔ اس کے لیے ہم کہتے ہیں:
+
+\begin{defn}\ollabel{defordplus}
+آرڈینل $\alpha$، $\beta$ کوئی بھی ہوں، ان کا مجموعہ $\alpha \ordplus \beta = \ordtype{\alpha \disjointsum \beta,
+\rlexless}$ ہے۔
+\end{defn}
+\noindent
+غور کیجیے کہ یہاں لکھنے میں ہم نے ذرا سی ڈھیل لی ہے؛ پورا پورا ٹھیک لکھیں، تو ``$\rlexless$'' کی جگہ ``$\Setabs{\tuple{x,y}\in (\alpha\disjointsum\beta)^2}{x \rlexless y}$'' لکھنا چاہیے۔ لیکن بات چھوٹی رکھنے کے لیے ہم آگے بھی یہی ڈھیل لیتے رہیں گے۔
+
+یہ نتیجہ، \olref[ordinals][ordtype]{thmOrdinalRepresentation} کے ساتھ مل کر، یقینی بنا دیتا ہے کہ ہماری تعریف ٹھیک سے بنی ہے:
+
+\begin{lem}\ollabel{ordsumlessiswo}
+آرڈینل $\alpha$ اور $\beta$ کوئی بھی ہوں، $\tuple{\alpha \disjointsum \beta, \rlexless}$ ایک ویل آرڈرنگ ہے۔
+\end{lem}
+
+\begin{proof}
+ظاہر ہے، $\alpha \disjointsum \beta$ پر $\rlexless$ کنیکٹڈ ہے۔ وہ ویل فاؤنڈڈ بھی ہے، یعنی اس کے ہر
+ایسے ذیلی سیٹ میں، جو خالی نہ ہو، ایک سب سے چھوٹا ممبر ہے۔ اسے دکھانے کے لیے کوئی بھی ایسا $X \subseteq \alpha \disjointsum \beta$ لیجیے جو خالی نہ ہو۔ مان لیجیے $Y$ میں $X$ کے وہ جوڑے ہیں جن کا دوسرا ممبر جتنا چھوٹا
+ہو سکتا ہے، اتنا چھوٹا ہے، یعنی $Y = \Setabs{\tuple{\gamma, i} \in X}{(\forall \tuple{\delta, j} \in X)i \leq
+j}$۔ اب $Y$ کا وہ ممبر چن لیجیے جس کا پہلا ممبر سب سے چھوٹا ہے۔
+\end{proof}
+\noindent
+تو ہمارے پاس آرڈینلوں کی جمع کی ایک خوبصورت، صاف صاف تعریف ہے۔ ایک بات یہ رہی، جس پر حیرت نہیں ہونی چاہیے (یاد کیجیے کہ
+\olref[z][infinity-again]{defnomega} سے $1 = \{0\}$ ہے):
+\begin{prop}
+ہر آرڈینل $\alpha$ کے لیے $\alpha \ordplus  1 = \ordsucc{\alpha}$۔
+\end{prop}
+
+\begin{proof}
+$\ordsucc{\alpha} = \alpha \cup \{\alpha\}$ سے $\alpha\disjointsum1 = (\alpha \times \{0\}) \cup (\{0\}
+\times \{1\})$ میں یہ آئسومورفزم $f$ دیکھیے: ہر $\gamma \in \alpha$ کے لیے $f(\gamma) = \tuple{\gamma, 0}$، اور
+$f(\alpha) = \tuple{0, 1}$۔
+\end{proof}
+\noindent
+اتنا ہی نہیں، یہ دکھانا آسان ہے کہ جمع کچھ ریکرژن والی شرطیں بھی پوری کرتی ہے:
+
+\begin{lem}\ollabel{ordadditionrecursion}
+آرڈینل $\alpha, \beta$ کوئی بھی ہوں:
+\begin{align*}
+	\alpha\ordplus 0 &= \alpha\\
+	\alpha \ordplus  (\beta\ordplus 1) &= (\alpha \ordplus  \beta) \ordplus  1\\
+	\alpha  \ordplus  \beta &= \supstrict_{\delta < \beta}(\alpha \ordplus  \delta) && \text{اگر $\beta $ لمٹ آرڈینل ہو}
+\end{align*}
+\end{lem}
+
+\begin{proof}
+ہم ایک ایک کیس جانچتے ہیں؛ پہلے:
+\begin{align*}
+	\alpha \ordplus  0 
+	& = \ordtype{(\alpha \times \{0\}) \cup (0 \times \{1\}), \rlexless} \\
+	&= \ordtype{\alpha \times \{0\}, \rlexless}\\
+	&= \alpha\\
+	\alpha \ordplus (\beta \ordplus  1) 
+	&= \ordtype{(\alpha\times \{0\}) \cup (\ordsucc{\beta}\times \{1\}), \rlexless} \\
+	&= \ordtype{(\alpha\times \{0\}) \cup (\beta \times \{1\}), \rlexless} \ordplus 1\\
+	&= (\alpha \ordplus  \beta) \ordplus  1
+\end{align*}
+اب مان لیجیے $\beta \neq \emptyset$ لمٹ آرڈینل ہے۔ اگر $\delta < \beta$، تو $\delta\ordplus 1 < \beta$ بھی ہے،
+اس لیے $\alpha \ordplus  \delta$ آرڈینل $\alpha \ordplus  \beta$ کے شروع کا پراپر حصہ ہے۔ تو $\alpha
+\ordplus  \beta$ سیٹ $X = \Setabs{\alpha \ordplus  \delta}{\delta < \beta}$ کی ایک سٹرکٹ اوپری حد ہے۔ اتنا ہی
+نہیں، اگر $\alpha \leq \gamma < \alpha \ordplus  \beta$، تو صاف ہے کہ کسی $\delta < \beta$ کے لیے $\gamma =
+\alpha \ordplus \delta$ ہے۔ اس لیے $\alpha \ordplus  \beta = \supstrict_{\delta< \beta}(\alpha\ordplus
+\delta)$۔
+\end{proof}
+
+لیکن ایک چونکانے والی بات یہ ہے۔ آرڈینلوں کی جمع کی تعریف دینے کے لیے، اس سب کی \emph{جگہ}، ہم براہ راست لامتناہی کے پار ریکرژن کی تھیورم
+لگا سکتے تھے، اور ریکرژن کی وہی مساواتیں لکھ سکتے تھے جو \olref{ordadditionrecursion} میں ہیں (بس ``$\beta \ordplus 1$'' کی جگہ
+``$\ordsucc{\beta}$'' لکھ کر)۔
+
+تو آرڈینلوں پر آپریشنوں کی تعریف دینے کے دو الگ الگ طریقے ہیں۔ ہم ان کی تعریف \emph{بنا کر} (synthetically) دے سکتے ہیں، یعنی
+صاف صاف ایک ویل آرڈرڈ سیٹ کھڑا کر کے اس کا آرڈر ٹائپ دیکھ لیں۔ یا ہم ان کی تعریف \emph{ریکرژن سے} دے سکتے ہیں، یعنی بس ریکرژن کی
+مساواتیں لکھ دیں۔ لیکن کام ٹھیک سے کیا جائے، تو نتیجہ دونوں سے ایک ہی آتا ہے۔ کیونکہ
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} اس کی گارنٹی دیتی ہے کہ ریکرژن کی ان مساواتوں سے \emph{ٹھیک ایک ایک}
+آرڈینل طے ہوتا ہے۔
+
+کئی معنوں میں آرڈینلوں کا علمِ حساب ٹھیک نیچرل نمبروں کی جمع کی طرح چلتا ہے۔ مثلاً، ہم یہ ثابت کر سکتے ہیں:
+
+\begin{lem}\ollabel{ordinaladditionisnice}
+اگر $\alpha, \beta, \gamma$ آرڈینل ہیں، تو:
+\begin{enumerate}
+	\item\ollabel{ordaddition1} اگر $\beta < \gamma$، تو $\alpha \ordplus  \beta < \alpha \ordplus  \gamma$
+	\item\ollabel{ordaddition2} اگر $\alpha \ordplus  \beta = \alpha\ordplus \gamma$، تو $\beta = \gamma$
+	\item\ollabel{ordaddition3}  $\alpha \ordplus  (\beta \ordplus \gamma) = (\alpha \ordplus  \beta) \ordplus
+	\gamma$، یعنی جمع ایسوسی ایٹیو ہے
+	\item\ollabel{ordaddition4}  اگر $\alpha \leq \beta$، تو $\alpha \ordplus  \gamma \leq \beta \ordplus \gamma$
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+ہم \olref{ordaddition3} ثابت کرتے ہیں، اور باقی آپ پر چھوڑتے ہیں۔ ثبوت $\gamma$ پر لامتناہی کے پار سیدھی انڈکشن سے ہے، اور اس میں
+\olref{ordadditionrecursion} کام آتا ہے۔ جب $\gamma = 0$ ہو:
+\[
+(\alpha \ordplus  \beta) \ordplus  0 = \alpha \ordplus  \beta  = \alpha \ordplus  (\beta \ordplus  0)
+\]
+جب $\gamma = \delta\ordplus 1$ ہو، تب انڈکشن کے لیے مان لیجیے کہ $(\alpha \ordplus  \beta) \ordplus  \delta =
+\alpha \ordplus  (\beta \ordplus \delta)$؛ اب \olref{ordadditionrecursion} کو تین بار لگائیے:
+\begin{align*}
+	(\alpha \ordplus  \beta) \ordplus  (\delta \ordplus  1) & = ((\alpha \ordplus  \beta) \ordplus  \delta)\ordplus 1\\
+	& = (\alpha \ordplus  (\beta \ordplus  \delta)) \ordplus  1\\
+	& = \alpha \ordplus  ((\beta \ordplus  \delta)\ordplus 1)\\
+	& = \alpha \ordplus  (\beta \ordplus  (\delta\ordplus 1))
+\end{align*}
+جب $\gamma$ لمٹ آرڈینل ہو، تب انڈکشن کے لیے مان لیجیے کہ اگر $\delta \in \gamma$، تو $(\alpha \ordplus  \beta)
+\ordplus  \delta = \alpha \ordplus  (\beta \ordplus  \delta)$؛ اب:
+\begin{align*}
+	(\alpha \ordplus  \beta) \ordplus  \gamma & = \supstrict_{\delta < \gamma}((\alpha \ordplus  \beta) \ordplus  \delta) \\
+	&= \supstrict_{\delta < \gamma}(\alpha \ordplus  (\beta \ordplus  \delta))\\
+	&= \alpha \ordplus  \supstrict_{\delta < \gamma}(\beta \ordplus  \delta)\\
+	& = \alpha \ordplus  (\beta \ordplus  \gamma)
+\end{align*}
+\end{proof}
+
+\begin{prob}
+\olref[sth][ord-arithmetic][add]{ordinaladditionisnice} کے باقی حصے ثابت کیجیے۔
+\end{prob}
+
+ان ساری باتوں میں آرڈینلوں کی جمع آپ کو کافی جانی پہچانی لگنی چاہیے۔ لیکن ایک اہم بات ایسی ہے جس میں آرڈینلوں کی جمع نیچرل نمبروں کی جمع جیسی \emph{نہیں} ہے۔
+
+\begin{prop}\ollabel{ordsumnotcommute}
+آرڈینلوں کی جمع کمیوٹیٹیو {نہیں} ہے؛ $1 \ordplus  \omega = \omega < \omega \ordplus  1$۔
+\end{prop}
+
+\begin{proof}
+غور کیجیے کہ $1 \ordplus  \omega = \supstrict_{n < \omega} (1 \ordplus n) = \omega \in \omega \cup
+\{\omega\} = \ordsucc{\omega} = \omega \ordplus  1$۔
+\end{proof}
+\noindent
+پہلی نظر میں یہ چاہے چونکا دے، \emph{لیکن چونکانا نہیں چاہیے}۔ ایک طرف، جب آپ $1 \ordplus  \omega$ کی بات کرتے ہیں، تب آپ اس
+آرڈر ٹائپ کے بارے میں سوچ رہے ہیں جو سارے نیچرل نمبروں سے \emph{پہلے} ایک اور چیز رکھ دینے سے ملتا ہے۔ ویسے ہی سوچیں جیسے
+\olref[sfr][infinite][hilbert]{sec} میں ہلبرٹ کے ہوٹل کے بارے میں سوچا تھا، تو فطری سمجھ یہی کہتی ہے کہ شروع میں رکھی اس ایک اور چیز سے پورے آرڈر ٹائپ پر کوئی
+فرق نہیں پڑنا چاہیے۔ دوسری طرف، جب آپ $\omega \ordplus  1$ کی بات کرتے ہیں، تب آپ اس آرڈر ٹائپ کے بارے
+میں سوچ رہے ہیں جو سارے نیچرل نمبروں کے \emph{بعد} ایک اور چیز رکھ دینے سے ملتا ہے۔ اور وہ تو بالکل دوسری ہی بلا ہے!
+
+\end{document}

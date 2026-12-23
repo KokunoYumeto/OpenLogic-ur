@@ -1,0 +1,133 @@
+% Part: proof-theory
+% Chapter: proof-search
+% Section: completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pt}{ps}{cpl}
+
+\olsection{کمپلیٹنس: تلاش سے کچھ نہیں چھوٹتا}
+
+اب ہم دکھاتے ہیں کہ ڈیریویشن ڈھونڈنے کا یہ الگورتھم اچوک ہے، یعنی اگر وہ بیچ میں چھوڑ دیا جائے یا کبھی رکے ہی نہیں، تو شروع والے
+سیکوئنٹ~$\Gamma \Sequent \Delta$ کی کوئی !!{proof} نہیں ہے۔ اس کے لیے ہم ایک ایسا !!{structure}~$\Struct M$ بناتے ہیں کہ ہر $!A
+\in \Gamma$ کے لیے $\Sat{M}{!A}$ ہو، اور ہر~$!A \in \Delta$ کے لیے $\Sat/{M}{!A}$۔ دوسرے لفظوں میں،~$\Struct M$
+میں~$\Gamma$ کے سارے !!{formula}s سچ ہیں اور~$\Delta$ کے سارے !!{formula}s جھوٹ، یعنی $\Gamma \Sequent \Delta$ ویلیڈ نہیں ہے۔
+\Log{G3c} بھروسہ مند ہے، اس لیے $\Gamma \Sequent \Delta$ کی کوئی !!{proof} نہیں ہے۔
+
+$\Struct{M}$ کو ہم !![obl]{formula}s کی ایک جوڑی $\Theta, \Xi$ اور !![obl]{constant}s کے ایک سیٹ~$C$ سے بناتے ہیں۔ $\Theta,
+\Xi$ اور~$C$ ہمیں اس تلاش کی \emph{ناکام شاخ} (failure branch) سے ملتے ہیں جو ناکام رہی (یعنی چھوڑ دی گئی یا کبھی رکی نہیں)۔
+ناکام شاخ سیکوئنٹوں $\Pi_n \Sequent \Lambda_n$ اور !![obl]{constant}s کے سیٹوں~$C_n$ کا ایسا سیکوئنس ہے: $\Pi_0 \Sequent
+\Lambda_0$ آخری سیکوئنٹ $\Gamma \Sequent \Delta$ ہے، اور $\Pi_{n+1} \Sequent \Lambda_{n+1}$ سیکوئنٹ $\Pi_n
+\Sequent \Lambda_n$ کی ایسی بنیاد ہے جو مرحلے~$n+1$ پر بنی اور جس کی !!a{proof} الگورتھم کو نہیں ملتی۔ ظاہر ہے، ہر~$n$ کے لیے ایسی بنیاد ہوگی ہی، ورنہ الگورتھم کو !!a{proof} مل چکی ہوتی۔ $C_n$ ہم !![obl]{constant}s کے اس سیٹ کو کہتے ہیں
+جو~$\Pi_n \Sequent \Delta_n$ کے ساتھ جڑا ہے۔
+
+اگر الگورتھم سب سے اوپر کے کسی ایسے سیکوئنٹ پر چھوڑ دیا جاتا ہے جس میں صرف ایٹمک !!{formula}s ہیں، تو اس سیکوئنٹ پر ختم ہونے
+والی شاخ ناکام شاخ ہے۔ اگر الگورتھم کبھی نہیں رکتا، تو وہ پہلے سے بڑے، اور پھر ان سے بھی بڑے درخت بناتا چلا جاتا ہے۔ یوں سمجھیے کہ یہ سب مل کر ایک لامتناہی درخت اگا رہے ہیں (وہ درخت جو الگورتھم کے لامتناہی قدم چل چکنے پر ہوتا)۔ درخت تو یہ لامتناہی ہوگا، لیکن ہر نوڈ پر فائنائٹ ٹہنیوں والا ہوگا (ہر نوڈ کے صرف ایک یا دو بچے ہیں، یعنی اس کے ٹھیک اوپر کے سیکوئنٹ)۔ کونیگ کے لیما سے، ہر نوڈ پر فائنائٹ ٹہنیوں والا درخت اگر لامتناہی ہو، تو اس میں ایک لامتناہی شاخ ضرور ہوگی۔ جس کیس میں تلاش کا الگورتھم ہمیشہ چلتا رہتا ہے، اس میں یہی لامتناہی شاخ ناکام شاخ ہوگی۔
+
+اگر $\Pi_n \Sequent \Lambda_n$ اور $C_n$ کا سیکوئنس ناکام شاخ ہے، تو مان لیجیے $\Theta = \bigcup_n \Pi_n$ اور $\Xi =
+\bigcup_n \Lambda_n$ (انڈیکس ہٹا کر، اور کوئی !!{formula} کئی بار آتا ہو، تو اسے ایک ہی بار رکھ کر)، اور $C = \bigcup_n C_n$۔
+
+اب ہم~$\Struct{M}$ بنانے کے لیے تیار ہیں۔
+\begin{enumerate}
+\item ڈومین $\Domain{M}$ ان ٹرموں کا سیٹ ہے جو~$C$ سے اور~$\Gamma \Sequent \Delta$ کے !![obl]{function}s سے (اگر وہ ہوں) بنائے
+جا سکتے ہیں، لیکن جن میں کوئی !!{variable} نہ ہو۔
+\item اگر $c \in \Domain{M}$، تو $\Assign{c}{M} = c$۔
+\item اگر $f$ سیکوئنٹ $\Gamma \Sequent \Delta$ میں آنے والا $m$ جگہوں کا !!a{function} ہے، اور $t_1$، \dots، $t_m \in
+\Domain{M}$، تو $\Assign{f}{M}(t_1, \dots, t_m) = f(t_1, \dots, t_n)$۔
+\item اگر $R$ سیکوئنٹ $\Gamma \Sequent \Delta$ میں آنے والا $m$ جگہوں کا !!a{predicate} ہے، تو $\Assign{R}{M} =
+\Setabs{\tuple{t_1, \dots, t_m} \in \Domain{M}^n}{R(t_1, \dots, t_n) \in \Theta}$۔
+\end{enumerate}
+$\Struct{M}$ ایک \emph{ٹرم ماڈل} (term model) ہے: اس کا ڈومین ٹرموں کا سیٹ ہے، اور !![obl]{constant}s اور
+!![obl]{function}s کو مطلب اس طرح دیا گیا ہے کہ $\Value{t}{M} = t$ ہونا یقینی رہے۔ $\Assign{R}{M}$ کو~$\Theta$ کے ایٹمک
+!![obl]{formula}s سے اس طرح بنایا گیا ہے کہ $\Sat{M}{R(t_1, \dots, t_n)}$ تبھی اور صرف تبھی ہو جب $R(t_1, \dots, t_n)
+\in \Theta$۔
+
+\begin{lem}\ollabel{lem:truth}
+ہر $!A \in \Theta \cup \Xi$ کے لیے:
+\begin{enumerate}
+  \item اگر $!A \in \Theta$، تو $\Sat{M}{!A}$۔
+  \item اگر $!A \in \Xi$، تو $\Sat/{M}{!A}$۔
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+  $\depth{!A}$ پر انڈکشن سے۔
+
+پہلے مان لیجیے کہ $!A$ ایٹمک ہے، یعنی یا تو $!A \ident \lfalse$ یا $!A \ident R(t_1, \dots, t_m)$۔
+
+$\Pi_n \Sequent \Lambda_n$ ناکام شاخ ہے، اس لیے کسی بھی $\Pi_n$ میں $\lfalse$ نہیں ہو سکتا (ورنہ $\Pi_n \Sequent
+\Lambda_n$ ایکسیوم ہوتا)۔~$\Struct{M}$ کی تعریف سے، $\Sat{M}{R(t_1, \dots, t_m)}$ تبھی اور صرف تبھی جب $R(t_1,
+\dots, t_m) \in \Theta$۔ دونوں کو ملا کر: اگر $!A \in \Theta$، تو $\Sat{M}{!A}$۔
+
+اگر $!A$ ایٹمک ہے اور $!A \in \Pi_n$، تو $!A \in \Pi_{n+1}$ بھی، اور اگر $!A \in \Lambda_n$، تو $!A \in \Lambda_{n+1}$
+بھی۔ (یہ بات اسی سے نکلتی ہے کہ تلاش کا الگورتھم اگلے سیکوئنٹ کیسے بناتا ہے۔) اس لیے اگر $!A \in \Theta \cap \Xi$، تو کسی~$n$ کے
+لیے $!A \in \Pi_n \cap \Lambda_n$۔ اس کا مطلب ہے کہ $\Pi_n \Sequent \Lambda_n$ ایکسیوم ہے، اور ناکام شاخ میں کوئی ایکسیوم ہو
+نہیں سکتا۔ تو $\Theta$ اور~$\Xi$ جس طرح بنے ہیں، اسی سے ایٹمک~$!A$ کے لیے $!A \notin \Theta \cap \Xi$، اور اس لیے اگر $!A \in \Xi$، تو $!A
+\notin \Theta$۔ اور اس سے،~$\Struct{M}$ کی تعریف سے، یہ نکلتا ہے: اگر $!A \in \Xi$، تو $\Sat/{M}{!A}$۔
+
+اگلے قدم کے لیے مان لیجیے کہ~$!A$ سے کم !![obl]{depth} والے سارے !![obl]{formula}s کے لیے (1) اور (2) صحیح ہیں۔ $!A$ کے لیے (1)
+اور (2) ہم کیس بانٹ کر ثابت کرتے ہیں۔
+
+پہلے یہ غور کیجیے: $!A^i$ جب $\Pi_n \Sequent \Lambda_n$ میں آتا ہے، تب وہی $!A^i$ سیکوئنٹ $\Pi_{n+1} \Sequent
+\Lambda_{n+1}$ میں بھی آتا ہے، جب تک $i$ سیکوئنٹ $\Pi_n \Sequent \Lambda_n$ کا سب سے چھوٹا انڈیکس نہ ہو۔ ہر مرحلے پر سب سے اوپر جو سیکوئنٹ جوڑے جاتے ہیں،
+ان میں سب سے چھوٹا انڈیکس بڑھتا جاتا ہے۔ اس لیے کبھی نہ کبھی ہم ایسے $\Pi_n \Sequent \Lambda_n$ تک پہنچتے ہی ہیں جس میں $!A^i$ آتا
+ہے اور $i$ سب سے چھوٹا انڈیکس ہے۔ مرحلے $n+1$ پر الگورتھم~$!A^i$ کو توڑتا ہے۔ دوسرے لفظوں میں، اگر $!A \in \Theta$، تو کسی $n$
+کے لیے $\Pi_n = \Pi_n', !A^i$، اور $i$ سب سے چھوٹا انڈیکس ہے۔ اور اگر $!A \in \Xi$، تو کسی $n$ کے لیے $\Lambda_n =
+\Lambda_n', !A^i$، اور $i$~سب سے چھوٹا انڈیکس ہے۔
+
+\begin{enumerate}
+  \item $!A \in \Theta$ اور $!A \ident !B \land !C$۔ تب کسی $n$ کے لیے $\Pi_n = \Pi_n', (!B \land !C)^i$۔ $\Pi_{n+1}
+  \Sequent \Lambda_{n+1}$ اسی پر لگے~\LeftR{\land} کی بنیاد ہے، یعنی $\Pi_{n+1} = \Pi_n', !B^k, !C^{k+1}$۔ اس لیے $!B, !C
+  \in \Theta$۔ انڈکشن کے مفروضے سے، $\Sat{M}{!B}$ اور $\Sat{M}{!C}$۔ $\Sat{M}{}$ کی تعریف سے، $\Sat{M}{!B \land
+  !C}$۔
+
+  \item $!A \in \Xi$ اور $!A \ident !B \land !C$۔ تب کسی $n$ کے لیے $\Lambda_n = \Lambda_n', !B \land !C$۔ $\Pi_{n+1}
+  \Sequent \Lambda_{n+1}$ اس~\RightR{\land} کی دو بنیادوں میں سے ایک ہے جس کا نتیجہ $\Pi_n \Sequent \Lambda'_n, !B \land
+  !C$ ہے، یعنی $\Lambda_{n+1} = \Lambda_n', !B^k$ یا $\Lambda_{n+1} = \Lambda_n', !C^k$۔ اس لیے یا تو $!B \in \Xi$ یا
+  $!C \in \Xi$۔ انڈکشن کے مفروضے سے، یا تو $\Sat/{M}{!B}$ یا $\Sat/{M}{!C}$۔ $\Sat{M}{}$ کی تعریف سے، $\Sat/{M}{!B
+  \land !C}$۔
+  
+  \item جن کیسوں میں $!A \ident \lnot !B$، $!A \ident !B \lor !C$ یا $!A \ident !B \lif !C$ ہو، وہ بھی ایسے ہی ہیں، اور انہیں آپ خود کر کے دیکھیے۔
+
+  \item $!A \in \Theta$ اور $!A \ident \lexists[x][!B(x)]$۔ تب کسی $n$ کے لیے $\Pi_n = \Pi_n',
+  \lexists[x][!B(x)]^i$۔ $\Pi_{n+1} \Sequent \Lambda_{n+1}$ اسی پر لگے~\LeftR{\lexists} کی بنیاد ہے، یعنی کسی~$c$ کے
+  لیے $\Pi_{n+1} = \Pi_n', !B(c)^k$۔ اس لیے $!B(c) \in \Theta$ اور~$c \in C$۔ انڈکشن کے مفروضے سے، $\Sat{M}{!B(c)}$۔
+  $\Sat{M}{}$ کی تعریف سے، $\Sat{M}{\lexists[x][!B(x)]}$۔
+
+  \item $!A \in \Xi$ اور $!A \ident \lexists[x][!B(x)]$۔ تب کسی $n$ کے لیے $\Lambda_n = \Lambda_n',
+  \lexists[x][!B(x)]^i$۔ جب بھی $\lexists[x][!B(x)]$ کو توڑا جاتا ہے، تب بنیاد والے سیکوئنٹ کی دائیں طرف $\lexists[x][!B(x)]$
+  ایک نئے انڈیکس کے ساتھ پھر بھی موجود رہتا ہے۔ اس لیے ناکام شاخ میں اگر $\lexists[x][!B(x)]$ دائیں طرف آتا ہے، تو وہاں وہ لامتناہی بار
+  توڑا جاتا ہے۔ ناکام شاخ پر ہر ٹرم $t \in \Domain{M}$ کبھی نہ کبھی وہ ٹرم بنتی ہے جو ``وہ پہلی ٹرم ہے جس میں~$C_n$ کے باہر کا کوئی کانسٹنٹ سمبل نہ ہو اور جو دائیں طرف $\lexists[x][!B(x)]$ کو توڑنے میں اب تک استعمال نہ ہوئی ہو''۔ اس لیے ہر $t \in \Domain{M}$ کے
+  لیے، کسی~$n$ کے لیے $!B(t) \in \Lambda_n$، اور اس لیے $!B(t) \in \Xi$۔ انڈکشن کے مفروضے سے، ہر $t \in \Domain{M}$ کے لیے
+  $\Sat/{M}{!B(t)}$۔ $\Sat{M}{}$ کی تعریف سے، $\Sat/{M}{\lexists[x][!B(x)]}$۔
+
+  \item جن کیسوں میں $!A \ident \lforall[x][!B(x)]$ ہو، وہ بھی ایسے ہی ہیں، اور انہیں آپ خود کر کے دیکھیے۔
+\end{enumerate}
+\end{proof}
+
+\begin{cor}\ollabel{cor:complete} \Log{G3c} کے لیے ڈیریویشن ڈھونڈنے کا الگورتھم کوئی نتیجہ نہیں چھوڑتا: اگر وہ بیچ میں چھوڑ دیا
+جائے یا کبھی نہ رکے، تو شروع والا سیکوئنٹ~$\Gamma \Sequent \Delta$ ویلیڈ نہیں ہے، اور اس لیے اس کی کوئی !!{proof} نہیں ہے۔
+\end{cor}
+
+\begin{proof}
+  اگر الگورتھم بیچ میں چھوڑ دیا جائے یا کبھی نہ رکے، تو ایک ناکام شاخ ہے جس سے $\Struct{M}$ بنایا جا سکتا ہے۔ \olref{lem:truth}
+  سے، ہر $!A \in \Gamma$ کے لیے $\Sat{M}{!A}$، اور ہر $!A \in \Delta$ کے لیے $\Sat/{M}{!A}$۔ (یاد کیجیے کہ $\Pi_0 =
+  \Gamma$ اور $\Lambda_0 = \Delta$، اس لیے $\Gamma \subseteq \Theta$ اور $\Delta \subseteq \Xi$۔) تو $\Gamma \Sequent
+  \Delta$ ویلیڈ نہیں ہے۔ اور~\Log{G3c} بھروسہ مند ہے، اس لیے $\Gamma \Sequent \Delta$ کی کوئی !!{proof} نہیں ہے۔
+\end{proof}
+
+\begin{cor}
+\Log{G3c} کوئی نتیجہ نہیں چھوڑتا: اگر $\Gamma \Sequent \Delta$ ویلیڈ ہے، تو $\Log{G3c} \Proves \Gamma \Sequent
+\Delta$۔
+\end{cor}
+
+\begin{proof}
+  ہم اس کا کانٹراپازیٹیو ثابت کرتے ہیں۔ مان لیجیے $\Log{G3c} \Proves/ \Gamma \Sequent \Delta$۔ تب ڈیریویشن ڈھونڈنے کا
+  الگورتھم یا تو بیچ میں چھوڑنا پڑے گا یا وہ کبھی نہیں رکے گا، کیونکہ ڈھونڈنے کے لیے کوئی !!{proof} ہے ہی نہیں۔
+  \olref{cor:complete} سے، $\Gamma \Sequent \Delta$ ویلیڈ نہیں ہے۔
+\end{proof}
+
+
+\end{document}

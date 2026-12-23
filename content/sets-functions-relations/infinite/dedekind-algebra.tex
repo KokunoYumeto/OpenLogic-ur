@@ -1,0 +1,102 @@
+% Part: sets-functions-relations
+% Chapter: infinite
+% Section: dedekind
+%
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sfr}{infinite}{dedekind}
+\olsection{ڈیڈیکنڈ الجبرا}
+
+ہم صرف اتنا نہیں چاہتے کہ نیچرل نمبر لامتناہی ہوں؛ ہم چاہتے ہیں کہ ان میں کچھ (الجبرا والی) خاصیتیں بھی ہوں: جمع، ضرب وغیرہ میں ان کا حساب ٹھیک سے چلنا چاہیے۔
+
+ڈیڈیکنڈ کو یہ سوجھا کہ \emph{``اگلا'' فنکشن} (successor function) کو بنیاد مان لیا جائے، اور پھر کہا جائے کہ نمبر وہ ہیں
+جن میں یہ خاصیتیں ہوں:
+\begin{enumerate}
+	\item ایک نمبر $0$ ہے جو کسی بھی نمبر کا اگلا نمبر نہیں ہے
+	\\یعنی، $0 \notin \ran{s}$
+	\\یعنی، $\forall x\ s(x) \neq 0$
+	\item الگ الگ نمبروں کے اگلے نمبر بھی الگ الگ ہوتے ہیں
+	\\یعنی، $s$ ایک !!{injection} ہے
+	\\یعنی، $\forall x \forall y (s(x) = s(y) \lif x = y)$
+	\item\ollabel{repeatedapplication} ہر نمبر $0$ سے شروع کر کے، ``اگلا'' فنکشن کو بار بار لگانے سے مل جاتا ہے۔
+\end{enumerate}
+پہلی دو شرطیں فرسٹ آرڈر لاجک سے آسانی سے کہی جا سکتی ہیں (اوپر دیکھیے)۔ لیکن \olref{repeatedapplication} کو ہم صرف
+فرسٹ آرڈر لاجک سے نہیں کہہ سکتے۔ ڈیڈیکنڈ کی بڑی چھلانگ یہ تھی کہ انہوں نے شرط \olref{repeatedapplication} کو سیٹ
+تھیوری میں نئے سرے سے ایسے کہا:
+\begin{enumerate}
+	\item[3$'$.] نیچرل نمبر وہ سب سے چھوٹا سیٹ ہے جو \emph{``اگلا'' فنکشن کے تحت بند} (closed) ہو: یعنی سیٹ کے کسی بھی
+	!![obl]{element} پر $s$ لگائیں، تو سیٹ کا ہی کوئی !!{element} ملے۔
+\end{enumerate}
+لیکن اسے ہمیں آہستہ آہستہ کھول کر بتانا ہوگا۔
+
+\begin{defn}\ollabel{Closure}
+	کوئی بھی فنکشن $f$ لیں، سیٹ $X$ {تبھی اور صرف تبھی} $f$ \emph{کے تحت بند} ہے جب $(\forall x \in X)f(x) \in X$ ہو۔ اب
+	ہر $o$ کے لیے یہ تعریف ہے:
+	$$\closureofunder{f}{o} = \bigcap\Setabs{X}{o \in X\text{ اور $f$ کے تحت }X
+\text{ بند ہے }}$$
+\end{defn}
+
+تو $\closureofunder{f}{o}$ ان سارے سیٹوں کا انٹرسیکشن ہے جو $f$ کے تحت بند ہیں اور جن کا ایک !!{element} $o$ ہے۔ سیدھے لفظوں میں، جتنے سیٹ $f$ کے تحت بند ہیں اور جن کا ایک !!{element} $o$ ہے، ان میں $\closureofunder{f}{o}$ \emph{سب سے چھوٹا} ہے۔ اگلا نتیجہ اسی بات کو ٹھیک ٹھیک کہتا ہے:
+\begin{lem}\ollabel{closureproperties}
+	کوئی بھی فنکشن $f$ اور کوئی بھی $o \in A$ لیں:
+	\begin{enumerate}
+		\item\ollabel{closurehaselem} $o \in \closureofunder{f}{o}$؛ اور
+		\item\ollabel{closureclosed} $\closureofunder{f}{o}$ فنکشن $f$ کے تحت بند ہے؛ اور
+		\item\ollabel{closuresmallest} اگر $X$ فنکشن $f$ کے تحت بند ہے اور $o \in X$، تو $\closureofunder{f}{o}
+		\subseteq X$
+	\end{enumerate}
+\end{lem}
+
+\begin{proof}
+غور کیجیے کہ کم سے کم ایک سیٹ ایسا ہے جو $f$ کے تحت بند ہے اور جس کا ایک !!{element} $o$ ہے، یعنی $\ran{f}\cup \{o\}$۔
+اس لیے $\closureofunder{f}{o}$، جو ایسے \emph{سارے} سیٹوں کا انٹرسیکشن ہے، سچ مچ ہوتا ہے۔ اب ہمیں
+\olref{closurehaselem}--\olref{closuresmallest} جانچنے ہیں۔
+
+\olref{closurehaselem} کے لیے: $o \in \closureofunder{f}{o}$، کیونکہ یہ ایسے سیٹوں کا انٹرسیکشن ہے جن سب کا ایک
+!!{element} $o$ ہے۔
+
+\olref{closureclosed} کے لیے: مان لیجیے $x \in \closureofunder{f}{o}$۔ تو اگر $o \in X$ اور $X$ فنکشن $f$ کے تحت
+بند ہے، تو $x \in X$، اور تب $f(x) \in X$ بھی، کیونکہ $X$ فنکشن $f$ کے تحت بند ہے۔ اس لیے $f(x) \in
+\closureofunder{f}{o}$۔
+
+\olref{closuresmallest} کے لیے: یہ تو ہر جگہ سچ ہے کہ اگر $X \in C$، تو $\bigcap C \subseteq X$۔
+\end{proof}
+
+اس کی مدد سے ہم یہ کہہ سکتے ہیں:
+
+\begin{defn}
+\emph{ڈیڈیکنڈ الجبرا} (Dedekind algebra) ایک سیٹ $A$ ہے، جس کے ساتھ ایک فنکشن $f \colon A \to A$ اور کوئی $o \in A$ ایسے
+دیے ہوں کہ:
+	\begin{enumerate}
+		\item \ollabel{ded:proper} $o \notin \ran{f}$
+		\item \ollabel{ded:injection} $f$ ایک !!{injection} ہے
+		\item \ollabel{ded:closure} $A = \closureofunder{f}{o}$
+	\end{enumerate}
+\end{defn}
+
+$A = \closureofunder{f}{o}$ ہے، اس لیے پچھلے نتیجے سے پتا چلتا ہے کہ جتنے سیٹ $f$ کے تحت بند ہیں اور جن کا ایک !!{element}
+$o$ ہے، ان میں $A$ سب سے چھوٹا ہے۔ صاف ہے کہ ہر ڈیڈیکنڈ الجبرا ڈیڈیکنڈ لامتناہی ہوتا ہے؛ بس تعریف کی شرطیں \olref{ded:proper}
+اور \olref{ded:injection} دیکھ لیجیے۔ لیکن اس سے زیادہ مزے دار بات یہ ہے کہ ہر ڈیڈیکنڈ لامتناہی سیٹ سے ڈیڈیکنڈ الجبرا
+بنایا جا سکتا ہے۔
+
+\begin{thm}\ollabel{thm:DedekindInfiniteAlgebra}
+اگر کوئی ڈیڈیکنڈ لامتناہی سیٹ ہے، تو کوئی ڈیڈیکنڈ الجبرا بھی ہے۔
+\end{thm}
+
+\begin{proof}
+مان لیجیے $D$ ڈیڈیکنڈ لامتناہی ہے۔ تو کوئی ون ون فنکشن $g \colon D \to D$ اور کوئی ممبر $o  \in D \setminus \ran{g}$ ہے۔ اب مان لیجیے $A = \closureofunder{g}{o}$؛ \olref{closureproperties} سے، ایسا سیٹ $A$ سچ مچ ہے اور $o \in A$۔ مان
+لیجیے $f = \funrestrictionto{g}{A}$۔ ہم دکھائیں گے کہ $A, f, o$ سے ڈیڈیکنڈ الجبرا بنتا ہے۔
+
+\olref{ded:proper} کے لیے: $o \notin \ran{g}$ اور $\ran{f} \subseteq \ran{g}$، اس لیے $o\notin \ran{f}$۔
+
+\olref{ded:injection} کے لیے: $g$ سیٹ $D$ پر ون ون فنکشن ہے؛ اس لیے $f \subseteq g$ بھی ون ون فنکشن ہی ہوگا۔
+
+\olref{ded:closure} کے لیے: \olref{closureproperties} سے $A$ فنکشن $g$ کے تحت بند ہے؛ تب تو $A$ فنکشن $f$ کے تحت بند
+ہے ہی۔ اس لیے \olref{closureproperties} سے $\closureofunder{f}{o} \subseteq A$۔ دوسری طرف، $\closureofunder{f}{o}$
+فنکشن $f$ کے تحت بند ہے اور $f = \funrestrictionto{g}{A}$ ہے، اس لیے $\closureofunder{f}{o}$ فنکشن $g$ کے تحت بھی بند
+ہے۔ تو \olref{closureproperties} سے $A \subseteq \closureofunder{f}{o}$۔
+\end{proof}
+
+\end{document}

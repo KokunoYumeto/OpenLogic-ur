@@ -1,0 +1,111 @@
+% Part: second-order-logic
+% Chapter: sol-and-set-theory
+% Section: power-of-continuum
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sol}{set}{pow}
+
+\olsection{کنٹینیوم کی طاقت}
+
+\begin{explain}
+سیکنڈ آرڈر لاجک میں ہم !![obl]{domain} کے ذیلی سیٹوں پر ``ہر'' اور ``کوئی'' کہہ سکتے ہیں، لیکن !![obl]{domain} کے ذیلی سیٹوں کے سیٹوں پر نہیں۔ یہ براہ راست کرنا ہو، تو \emph{تھرڈ آرڈر} لاجک (third-order logic) چاہیے ہوگی۔ مثلاً، مان لیجیے ہم کانٹور کی تھیورم کہنا چاہتے ہیں: کسی سیٹ کے پاور سیٹ سے خود اس سیٹ میں جانے والا کوئی !!{injective} فنکشن نہیں ہوتا۔ ہم اسے یوں کہنے کی کوشش کر سکتے ہیں: ``ہر سیٹ~$X$ اور ہر سیٹ~$P$ کے لیے، اگر $P$ سیٹ~$X$ کا
+پاور سیٹ ہے، تو $\cardle{P}{X}$ نہیں ہے''۔ اور $P$ سیٹ~$X$ کا پاور سیٹ ہے، یہ کہنے کے لیے ہمیں فارمل انداز سے کہنا ہوگا کہ $P$ کے !!{element}s~$X$ کے سارے ذیلی سیٹ ہیں، اور صرف وہی؛ یعنی کچھ ایسا: $\lforall[Y][(P(Y)
+  \liff Y \subseteq X)]$۔ دقت $P(Y)$ میں ہے: وہ سیکنڈ آرڈر لاجک کا !!a{formula} ہے ہی نہیں، کیونکہ~$P$ جیسے ایک جگہ والے ریلیشن ویری ایبل کے اندر صرف ٹرمیں آ سکتی ہیں۔
+
+پھر بھی، اگر ڈومین کافی بڑا ہو، تو سیٹوں کے سیٹوں پر ``ہر'' اور ``کوئی'' کہنے کی ہم \emph{نقل} کر سکتے ہیں۔ سوچ یہ ہے کہ اس بات سے کام لیا جائے: دو جگہوں والا ریلیشن~$R$ !![obl]{domain} کے !![obl]{element}s کو !![obl]{domain} کے !![obl]{element}s سے جوڑتا ہے۔ ایسا کوئی~$R$ دیا ہو، تو کسی~$x$ کے لیے ہم وہ سارے !!{element}s اکٹھے کر سکتے ہیں جن سے وہ $R$ میں جڑا ہے: $\Setabs{y \in
+  \Domain{M}}{R(x,y)}$ وہ سیٹ ہے جس کا ``کوڈ''~$x$ ہے۔ اب دوسری سمت سے: اگر $Z \subseteq \Pow{\Domain{M}}$ ڈومین~$\Domain{M}$ کے ذیلی سیٹوں کا کوئی مجموعہ ہے، اور~$\Domain{M}$ کے !!{element}s کم سے کم اتنے ہیں جتنے~$Z$ میں سیٹ ہیں، تو ایک ایسا ریلیشن~$R \subseteq \Domain{M}^2$ بھی ہے کہ ہر $Y \in Z$ کا کوڈ،~$R$ کی مدد سے، کوئی نہ کوئی~$x$ ہے۔
+\end{explain}
+
+\begin{defn}
+اگر $R \subseteq \Domain{M}^2$، تو ہم کہتے ہیں کہ \emph{$R$ کی مدد سے $x$} سیٹ $\Setabs{y
+  \in \Domain{M}}{R(x, y)}$ \emph{کا کوڈ ہے} ($R$-codes)۔
+\end{defn}
+
+اگر $R$ کی مدد سے !!a{element}~$x \in \Domain{M}$ سیٹ $Z \subseteq
+\Domain{M}$ کا کوڈ ہے، تو سیٹ $Y \subseteq \Domain{M}$ سیٹوں کے ایک سیٹ کا کوڈ ہے: ان سیٹوں کا جن کے کوڈ~$Y$ کے !!{element}s ہیں۔ تو $R$ کی مدد سے سیٹ $Y$ پاور سیٹ $\Pow{X}$ کا کوڈ ہو سکتا ہے۔ وہ ایسا تبھی اور صرف تبھی ہے جب ہر $Z \subseteq X$ کے لیے کوئی $x
+\in Y$ ہو جو $R$ کی مدد سے~$Z$ کا کوڈ ہے، اور ہر $x \in Y$ اسی طرح $R$ کی مدد سے کسی~$Z \subseteq X$ کا کوڈ ہو۔
+
+\begin{prop}
+یہ !!{formula}
+  \[
+  \fn{Codes}(x, R, Z) \ident \lforall[y][(Z(y) \liff
+    R(x, y))]
+  \]
+کہتا ہے کہ $s(R)$ کی مدد سے $s(x)$ سیٹ $s(Z)$ کا کوڈ ہے۔ اور یہ !!{formula} 
+\begin{multline*}
+  \fn{Pow}(Y, R, X) \ident \\
+  \lforall[Z][(Z \subseteq X \lif \lexists[x][(Y(x) \land
+    \fn{Codes}(x, R, Z))])] \land {} \\ \lforall[x][(Y(x) \lif
+  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)])]
+\end{multline*}
+کہتا ہے کہ $s(R)$ کی مدد سے $s(Y)$ سیٹ~$s(X)$ کے پاور سیٹ کا کوڈ ہے، یعنی $s(R)$ کی مدد سے $s(Y)$ کے ممبر ٹھیک $s(X)$ کے ذیلی سیٹوں کے کوڈ ہیں۔
+\end{prop}
+
+\begin{explain}
+اس ترکیب سے ہم پاور سیٹ کے بارے میں دعوے اس طرح کہہ سکتے ہیں کہ ``ہر'' اور ``کوئی'' خود ذیلی سیٹوں پر نہیں، ان کے کوڈوں پر کہا جائے۔ مثلاً، کانٹور کی تھیورم اب یوں کہی جا سکتی ہے:~$X$ کے پاور سیٹ کا کوڈ جو بھی ریلیشن ہو، اس کے ڈومین سے خود~$X$ میں جانے والا کوئی !!{injective} فنکشن نہیں ہے۔
+\end{explain}
+
+\begin{prop}
+یہ جملہ
+\begin{multline*}
+  \lforall[X][\lforall[Y][\lforall[R][(\fn{Pow}(Y, R, X) \lif \\
+      \lnot \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif
+            \eq[x][y])]] \land {}\\
+        \lforall[x][(Y(x) \lif X(u(x)))])])]]]
+\end{multline*}
+ویلیڈ ہے۔
+\end{prop}
+
+\begin{explain}
+!!^{denumerable} سیٹ کا پاور سیٹ !!{nonenumerable} ہوتا ہے، اس لیے اس کا کارڈینل کسی بھی !!{denumerable} سیٹ کے کارڈینل سے (جو $\aleph_0$ ہے) بڑا ہے۔ $\Pow{\Nat}$ کے سائز کو ``کنٹینیوم کی طاقت'' (power of the continuum) کہتے ہیں، کیونکہ وہ اتنا ہی ہے جتنے ریئل نمبروں کی لائن~$\Real$ کے پوائنٹ ہیں۔ اگر !!{domain} اتنا بڑا ہے کہ اس میں کسی !!{denumerable} سیٹ کے پاور سیٹ کا کوڈ بن سکے، تو کوئی سیٹ کنٹینیوم کے سائز کا ہے، یہ ہم
+یوں کہہ سکتے ہیں: وہ اسی سائز کا ہے جس سائز کا کوئی ایسا سیٹ~$Y$ ہے جو سائز~$\aleph_0$ کے کسی سیٹ~$X$ کے پاور سیٹ کا کوڈ ہو، اور جس کے کوئی دو !!{element}s ایک ہی سیٹ کے کوڈ نہ ہوں۔ (اگر ڈومین اتنا بڑا نہیں ہے، یعنی اس میں ایسا کوئی ذیلی سیٹ نہیں ہے جو~$\Real$ کے ہی سائز کا ہو، تو ایسا کوئی ریلیشن بھی نہیں ہو سکتا جو~$\Pow{X}$ کا کوڈ ہو۔)
+\end{explain}
+
+\begin{prop}
+اگر $\cardle{\Real}{\Domain{M}}$، تو یہ !!{formula}
+\begin{multline*}
+\fn{Cont}(Y) \ident 
+\lexists[X][\lexists[R][((\fn{Aleph}_0(X) \land
+      \fn{Pow}(Y, R, X)) \land \\ 
+      \lforall[x][\lforall[y][((Y(x) \land {} 
+      Y(y) \land \lforall[z][(R(x,z) \liff R(y,z))]) \lif \eq[x][y])]])]]
+\end{multline*}
+کہتا ہے کہ $\cardeq{s(Y)}{\Real}$۔
+\end{prop}
+
+\begin{proof}
+  $\fn{Pow}(Y, R, X)$ کہتا ہے کہ $s(R)$ کی مدد سے $s(Y)$ سیٹ~$s(X)$ کے پاور سیٹ کا کوڈ ہے، اور $\fn{Aleph}_0(X)$ کہتا ہے کہ $s(X)$ کاؤنٹیبل ہے۔ تو $s(Y)$ کم سے کم اتنا بڑا ہے جتنی کنٹینیوم کی طاقت ہے، حالانکہ وہ اس سے بڑا بھی ہو سکتا ہے (اگر~$X$ کے ایک ہی ذیلی سیٹ کے کوڈ $s(Y)$ کے کئی ممبر ہوں)۔ ``اور'' سے جڑا آخری حصہ یہ گنجائش ختم کر دیتا ہے: اس میں یہ شرط ہے کہ $s(R)$ سے $s(Y)$ کے ممبروں اور $s(X)$ کے ذیلی سیٹوں کے درمیان جو تعلق بنتا ہے، وہ
+  !!{injective} ہو۔
+\end{proof}
+
+\begin{prop}
+$\cardeq{\Domain{M}}{\Real}$ تبھی اور صرف تبھی جب
+\begin{multline*}
+  \Sat{M}{\lexists[Y][(\fn{Cont}(Y) \land {} \\
+          \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land \lforall[x][Y(u(x))])])]}.
+        \end{multline*}
+  \end{prop}
+
+\begin{explain}
+کنٹینیوم کا قیاس (Continuum Hypothesis) یہ دعویٰ ہے کہ کنٹینیوم کا سائز سب سے پہلا !!{nonenumerable} کارڈینل ہے، یعنی $\Pow{\Nat}$ کا سائز~$\aleph_1$ ہے۔ 
+\end{explain}
+
+\begin{prop}
+کنٹینیوم کا قیاس تبھی اور صرف تبھی سچ ہے جب یہ جملہ ویلیڈ ہو:
+\[\fn{CH} \ident
+\lforall[X][(\fn{Aleph}_1(X) \liff \fn{Cont}(X))]\]
+\end{prop}
+
+غور کیجیے، یہ سچ نہیں ہے کہ $\lnot \fn{CH}$ تبھی اور صرف تبھی ویلیڈ ہے جب کنٹینیوم کا قیاس جھوٹ ہو۔ !!^{enumerable} ڈومین میں نہ تو سائز~$\aleph_1$ کا کوئی ذیلی سیٹ ہوتا ہے، نہ کنٹینیوم کے سائز کا، اس لیے !!{enumerable} ڈومین میں $\fn{CH}$ ہمیشہ سچ ہے۔ لیکن ہم ایک دوسرا جملہ دے سکتے ہیں جو تبھی اور صرف تبھی ویلیڈ ہے جب کنٹینیوم کا قیاس جھوٹ ہو:
+
+\begin{prop}
+کنٹینیوم کا قیاس تبھی اور صرف تبھی جھوٹ ہے جب یہ جملہ ویلیڈ ہو:
+\[\fn{NCH} \ident
+\lforall[X][(\fn{Cont}(X) \lif \lexists[Y][(Y \subseteq X \land \lnot
+    \fn{Count}(Y) \land \lnot \cardeq{X}{Y})])]\]
+\end{prop}
+
+\end{document}

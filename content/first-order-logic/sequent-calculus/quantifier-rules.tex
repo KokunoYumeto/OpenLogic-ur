@@ -1,0 +1,90 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: quantifier-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{seq}{qrl}
+
+\olsection{کوانٹیفائروں کے اصول}
+
+\subsection{$\lforall$ کے اصول}
+
+\begin{defish}
+\Axiom$ !A(t), \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$ \lforall[x][!A(x)],\Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta, !A(a) $
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$ \Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+\DisplayProof
+\end{defish}
+
+\LeftR{\lforall} میں $t$ ایک بند ٹرم ہے (یعنی ایسی ٹرم جس میں کوئی ویری ایبل نہ ہو)۔ \RightR{\lforall} میں $a$~ایک !!{constant} ہے،
+اور اسے \RightR{\lforall} اصول کے نیچے والے سیکوئنٹ میں کہیں بھی نہیں آنا چاہیے۔ $a$ کو ہم \RightR{\forall} اصول کا
+\emph{آئیگن ویری ایبل} (eigenvariable) کہتے ہیں۔\footnote{اوپر کے اصول میں $a$ اصل میں !!{constant} ہے، پھر بھی ہم اسے
+``آئیگن ویری ایبل'' کہتے ہیں۔ اس کی وجہ تاریخ میں ہے۔}
+
+\subsection{$\lexists$ کے اصول}
+
+\begin{defish}
+\Axiom$ !A(a), \Gamma \fCenter \Delta $
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][!A(x)], \Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta, !A(t) $
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$ \Gamma \fCenter \Delta, \lexists[x][!A(x)]$
+\DisplayProof
+\end{defish}
+
+یہاں بھی $t$~ایک بند ٹرم ہے، اور $a$~ایک ایسا !!{constant} ہے جو \LeftR{\lexists} اصول کے نیچے والے سیکوئنٹ میں نہیں آتا۔ $a$ کو
+ہم \LeftR{\lexists} اصول کا \emph{آئیگن ویری ایبل} کہتے ہیں۔
+
+یہ شرط کہ آئیگن ویری ایبل \RightR{\lforall} یا \LeftR{\lexists} اصول کے نیچے والے سیکوئنٹ میں نہ آئے، \emph{آئیگن ویری ایبل کی شرط}
+(eigenvariable condition) کہلاتی ہے۔
+
+\begin{explain}
+یاد کیجیے کہ ہمارے یہاں رواج یہ ہے: جب $!A$ ایسا !!{formula} ہو جس میں !!{variable}~$x$ کھلا ہے، تو یہ دکھانے کے لیے ہم
+اسے~$!A(x)$ لکھتے ہیں۔ تب اسی جگہ $!A(t)$ اصل میں~$\Subst{!A}{t}{x}$ کی مختصر شکل ہے۔ اس لیے \RightR{\lexists} اصول کو ہم یوں بھی لکھ
+سکتے تھے:
+\begin{prooftree}
+  \Axiom$\Gamma \fCenter \Delta, \Subst{!A}{t}{x}$
+  \RightLabel{\RightR{\lexists}}
+  \UnaryInf$\Gamma \fCenter \Delta, \lexists[x][!A]$
+\end{prooftree}
+غور کیجیے کہ ہو سکتا ہے $t$ پہلے سے ہی~$!A$ میں آتا ہو۔ مثلاً، ہو سکتا ہے کہ $!A$ فارمولا~$\Atom{\Obj P}{t,x}$ ہو۔ اس لیے
+$\Gamma \Sequent \Delta, \Atom{\Obj P}{t,t}$ سے $\Gamma \Sequent \Delta, \lexists[x][\Atom{\Obj P}{t,x}]$
+نکالنا~\RightR{\lexists} کو صحیح طریقے سے لگانا ہے۔ بنیاد میں $t$~جہاں جہاں آتا ہے، ان میں سے ایک یا زیادہ جگہوں پر آپ بندھا
+!!{variable}~$x$ ``رکھ'' سکتے ہیں، اور ضروری نہیں کہ سب جگہوں پر رکھیں۔ لیکن \RightR{\lforall} اور~\LeftR{\lexists} میں
+آئیگن ویری ایبل کی شرط یہ کہتی ہے کہ !!{constant}~$a$ فارمولے~$!A$ میں نہ آئے۔ اس لیے آپ $\Gamma \Sequent \Delta, \Atom{\Obj
+P}{a,a}$ سے $\Gamma \Sequent \Delta, \lforall[x][\Atom{\Obj P}{a,x}]$ کو~$\RightR{\lforall}$ سے صحیح صحیح نہیں نکال سکتے۔
+\end{explain}
+
+\begin{explain}
+\RightR{\lexists} اور \LeftR{\lforall} میں ٹرم~$t$ پر کوئی پابندی نہیں ہے۔ لیکن \LeftR{\lexists} اور \RightR{\lforall} اصولوں
+میں آئیگن ویری ایبل کی شرط یہ کہتی ہے کہ اوپر والے سیکوئنٹ میں !!{constant}~$a$ فارمولے~$!A(a)$ کے سوا کہیں اور نہ آئے۔ یہ شرط اس لیے ضروری
+ہے کہ سسٹم بھروسہ مند رہے، یعنی اس سے صرف ویلیڈ سیکوئنٹ نکلیں۔ یہ شرط نہ ہو، تو اس کی بھی اجازت مل جائے گی:
+\begin{prooftree}
+  \Axiom$!A(a) \fCenter !A(a)$
+  \RightLabel{*\LeftR{\lexists}}
+  \UnaryInf$\lexists[x][!A(x)] \fCenter !A(a)$
+  \RightLabel{\RightR{\lforall}}
+  \UnaryInf$\lexists[x][!A(x)] \fCenter \lforall[x][!A(x)]$
+  \DisplayProof\bottomAlignProof
+  \qquad
+  \Axiom$!A(a) \fCenter !A(a)$
+  \RightLabel{*\RightR{\lforall}}
+  \UnaryInf$!A(a) \fCenter \lforall[x][!A(x)]$
+  \RightLabel{\LeftR{\lexists}}
+  \UnaryInf$\lexists[x][!A(x)] \fCenter \lforall[x][!A(x)]$
+\end{prooftree}
+جبکہ $\lexists[x][!A(x)] \Sequent \lforall[x][!A(x)]$ ویلیڈ نہیں ہے۔
+\end{explain}
+
+\end{document}

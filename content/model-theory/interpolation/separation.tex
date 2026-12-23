@@ -1,0 +1,97 @@
+% Part: model-theory
+% Chapter: interpolation
+% Section: separation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mod}{int}{sep}
+
+\olsection{جملوں کو الگ کرنا}
+
+بیچ کے جملے کی تھیورم کا ثبوت شروع کرنے سے پہلے تھوڑی زمین تیار کرنی ہوگی۔ $!A$ اور $!B$ کے درمیان کا جملہ ایسا !!{sentence}~$!C$ ہے
+کہ $!A \Entails !C$ ہے اور $!C \Entails !B$ بھی۔ کانٹراپازیٹیو لیں، تو دوسری بات تبھی اور صرف تبھی سچ ہے جب $\lnot !B \Entails
+\lnot !C$ ہو۔ جس !![obl]{sentence}~$!C$ میں یہ خاصیت ہو، اس کے بارے میں کہا جاتا ہے کہ وہ $!A$ اور $\lnot !B$ کو \emph{الگ کرتا ہے}
+(separates)۔ تو $!A$ اور $!B$ کے درمیان کا جملہ ڈھونڈنا اور ایسا !!{sentence} ڈھونڈنا جو $!A$ اور $\lnot !B$ کو الگ کرے، ایک ہی کام ہے۔
+اور جیسا اکثر ہوتا ہے، بات کو تھوڑا اور وسیع بنا کر دیکھنا کام آئے گا: ایسا جملہ لیں جو !![obl]{sentence}s کے دو \emph{سیٹوں} کو الگ کرے۔
+
+\begin{defn}
+جملہ $!C$ جملوں کے سیٹ $\Gamma$ اور $\Delta$ کو تبھی اور صرف تبھی \emph{الگ کرتا ہے} جب $\Gamma \Entails !C$ اور $\Delta
+\Entails \lnot !C$ ہوں۔ اگر ایسا کوئی !!{sentence} نہیں ہے، تو ہم کہتے ہیں کہ $\Gamma$ اور $\Delta$ \emph{الگ نہیں کیے جا سکتے}
+(inseparable)۔
+\end{defn}
+
+$\Gamma$، $\Delta$ اور $!C$ کے ماڈلوں میں کون کس کے اندر آتا ہے، یہ نیچے کی تصویر میں نظر آتا ہے:
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[node distance=2cm, auto, thick]
+    \draw [rounded corners] (0,0) -- (6,0) -- (6,3) -- (0,3) --  cycle;
+    \draw (1.5,1.5) circle (0.9cm);
+    \draw (4.5,1.5) circle (0.9cm);
+    \path node at (1.5,1.5) {\Large $\Gamma$}; 
+    \path node at (4.5,1.5) {\Large $\Delta$}; 
+    \path node at (0.4,2.6) {\Large $\formula{C}$};
+    \path node at (3.4,0.4) {\Large $\lnot \formula{C}$};
+    \draw (2.5,0) .. controls (2.5,1.5) and (3.5,1.5) .. (3.5,3);
+  \end{tikzpicture}
+  \caption{$!C$ سیٹ $\Gamma$ اور $\Delta$ کو الگ کرتا ہے}
+  \ollabel{fig:sep}
+\end{figure}
+
+
+\begin{lem}\ollabel{lem:sep1}
+مان لیجیے $\Lang{L}_0$ وہ زبان ہے جس میں وہ سارے !!{constant}s، !!{function}s اور !!{predicate}s ($\doteq$ کو چھوڑ کر) ہیں جو
+$\Gamma$ اور $\Delta$ \emph{دونوں} میں آتے ہیں، اور $\Lang{L}'_0$ اس میں لامتناہی نئے !!{constant}s $\Obj c_n$ شامل کرنے سے بنی ہے،
+جہاں $n \ge 0$۔ تب اگر $\Gamma$ اور $\Delta$ زبان $\Lang{L}_0$ میں الگ نہیں کیے جا سکتے، تو وہ $\Lang{L}'_0$ میں بھی الگ نہیں
+کیے جا سکتے۔
+\end{lem}
+
+\begin{proof}
+الٹا مان کر چلتے ہیں: مان لیجیے زبان $\Lang{L}'_0$ میں $\Gamma$ اور $\Delta$ الگ ہو جاتے ہیں۔ تب کسی $!C \in
+\Lang{L}_0$ کے لیے $\Gamma \Entails \Subst{!C}{c}{x}$ اور $\Delta \Entails \lnot \Subst{!C}{c}{x}$ ہیں (یہاں $c$ ایک نیا
+!!{constant} ہے؛ $!C$ میں ایک ایسے سے زیادہ نئے !!{constant}s ہوں، تو بھی بات اسی طرح چلتی ہے)۔ کمپیکٹنس سے $\Gamma$ کا ایک
+\emph{فائنائٹ} ذیلی سیٹ $\Gamma_0$ اور $\Delta$ کا ایک فائنائٹ ذیلی سیٹ $\Delta_0$ ایسے ہیں کہ $\Gamma_0 \Entails
+\Subst{!C}{c}{x}$ اور $\Delta_0 \Entails \lnot \Subst{!C}{c}{x}$۔ مان لیجیے $!G$ سیٹ $\Gamma_0$ کے سارے !![obl]{formula}s کو
+``اور'' سے جوڑ کر بنا ہے، اور $!H$ سیٹ $\Delta_0$ کے سارے !![obl]{formula}s کو۔ تب
+\begin{align*}
+  !G & \Entails \Subst{!C}{c}{x}, & !H  \Entails \lnot \Subst{!C}{c}{x}.
+\end{align*}
+پہلی بات سے، ``ہر'' تک پہنچنے کے اصول (Generalization) سے، ہمیں $!G \Entails \lforall[x][!C]$ ملتا ہے۔ دوسری سے، کانٹراپازیٹیو لے کر،
+$\Subst{!C}{c}{x} \Entails \lnot !H$ ملتا ہے، اور اس لیے $\lforall[x][!C] \Entails \lnot \delta$ بھی۔ ایک بار پھر
+کانٹراپازیٹیو لیں، تو $!H \Entails \lnot \lforall[x][!C]$ ملتا ہے۔ مونوٹونیسیٹی سے
+\begin{align*}
+  \Gamma &\Entails \lforall[x][!C], & 
+  \Delta & \Entails \lnot \lforall[x][!C],
+\end{align*}
+اور اس طرح $\lforall[x][!C]$ زبان $\Lang{L}_0$ میں ہی $\Gamma$ اور $\Delta$ کو الگ کر دیتا ہے۔
+\end{proof}
+
+\begin{lem}\ollabel{lem:sep2}
+مان لیجیے $\Gamma \cup \{ \lexists[x][!S] \}$ اور $\Delta$ الگ نہیں کیے جا سکتے، اور $c$ ایک نیا !!{constant} ہے جو $\Gamma$،
+$\Delta$ یا $!S$ میں نہیں آتا۔ تب $\Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ اور $\Delta$ بھی الگ نہیں کیے جا
+سکتے۔
+\end{lem}
+
+\begin{proof}
+الٹا مان کر چلتے ہیں: مان لیجیے $!C$ سیٹ $\Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x}\}$ اور $\Delta$ کو الگ کرتا ہے،
+اور ساتھ ہی $\Gamma \cup \{\lexists[x][!S] \}$ اور $\Delta$ الگ نہیں کیے جا سکتے۔ دو کیس ہیں:
+\begin{enumerate}
+\item جملے $!C$ میں $c$ نہیں آتا: تب سیٹ $\Gamma \cup
+  \{\lexists[x][!S], \lnot!C \}$ پورا اتر سکتا ہے (ورنہ $!C$ سیٹ
+  $\Gamma \cup \{\lexists[x][!S] \}$ اور $\Delta$ کو الگ کر دیتا)۔ اس سیٹ میں $\Subst{!S}{c}{x}$ شامل کر دیں، تو بھی وہ پورا
+  اتر سکتا ہے۔ تو آخرکار $!C$ سیٹ $\Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ اور $\Delta$ کو الگ کرتا ہی نہیں۔
+\item جملے $!C$ میں $c$ آتا ہے، یعنی $!C$ کی شکل
+  $\Subst{!C}{c}{x}$ ہے۔ تب ہمارے پاس یہ ہے:
+  \[
+  \Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x}\} \Entails \Subst{!C}{c}{x},
+  \]
+  اس لیے ڈیڈکشن تھیورم اور ``ہر'' تک پہنچنے کے اصول سے $\Gamma, \lexists[x][!S] \Entails \lforall[x][(!S \lif !C)]$
+  ملتا ہے، اور آخر میں $\Gamma \cup \{ \lexists[x][!S] \} \Entails \lexists[x][!C]$۔ دوسری طرف
+  $\Delta \Entails \lnot \Subst{!C}{c}{x}$ ہے، اس لیے ``ہر'' تک پہنچنے کے اصول سے
+  $\Delta \Entails \lnot \lexists[x][!C]$۔ تو $\Gamma \cup \{\lexists[x][!S] \}$ اور $\Delta$ الگ کیے جا سکتے ہیں، اور
+  یہ اس بات سے ٹکراتا ہے جو ہم نے مانی تھی۔
+\end{enumerate}
+\end{proof}
+
+\end{document}

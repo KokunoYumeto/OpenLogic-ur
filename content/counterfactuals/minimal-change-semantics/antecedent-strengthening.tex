@@ -1,0 +1,64 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: antecedent-strengthening
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{cnt}{min}{agg}
+
+\olsection{پہلے حصے کو مضبوط کرنا}
+
+``پہلے حصے کو مضبوط کرنا'' (strengthening the antecedent) اس قدم کا نام ہے: $!A \lif !C \Entails (!A \land !B) \lif
+!C$۔ مٹیریل کنڈیشنل کے لیے یہ ویلیڈ ہے، لیکن کاؤنٹر فیکچوئل کے لیے نہیں۔ مان لیجیے یہ سچ ہے کہ اگر میں یہ تیلی
+رگڑتا، تو وہ جل اٹھتی۔ (مطلب، تیلی میں یا ڈبی کی رگڑنے والی پٹی میں کوئی خرابی نہیں ہے، تیلی مجھ سے ٹوٹے گی نہیں،
+وغیرہ۔) لیکن یہ سچ نہیں ہے کہ اگر میں یہی تیلی خلا میں رگڑتا، تو وہ جل اٹھتی۔ اس لیے یہ قدم ویلیڈ نہیں ہے:
+\begin{quote}
+  اگر یہ تیلی رگڑی جاتی، تو جل اٹھتی۔
+
+  اس لیے، اگر یہ تیلی خلا میں رگڑی جاتی، تو جل اٹھتی۔
+\end{quote}
+
+لوئس اور سٹالنیکر کی تشریح اس کی وجہ بتا دیتی ہے: سب سے نزدیک کی وہ دنیا جس میں میں تیلی رگڑتا ہوں اور وہ بھی خلا
+میں، ہماری اصلی دنیا سے کہیں زیادہ دور ہے، اس سب سے نزدیکی دنیا کے مقابلے میں جس میں میں بس تیلی رگڑتا ہوں۔ تو
+نزدیک والی میں یہ سچ ہے کہ تیلی جل اٹھتی ہے، مگر دور والی میں نہیں۔ اور ہونا بھی یہی چاہیے۔
+
+\begin{ex}
+  گولوں والی سیمینٹکس میں یہ قدم ویلیڈ نہیں ہے، یعنی $p
+  \cif r \Entails/ (p \land q) \cif r$۔ ماڈل $\mModel{M}
+  = \tuple{W, O, V}$ کو دیکھیے، جس میں $W = \{w, w_1, w_2\}$، $O_w = \{\{w\}, \{w,
+  w_1\}, \{w, w_1, w_2\}\}$، $V(p) = \{w_1, w_2\}$، $V(q) = \{w_2\}$
+  اور $V(r) = \{w_1\}$۔ اس میں $p$ والا ایک گولا $S = \{w,
+  w_1\}$ ہے، اور اس کی ہر دنیا میں $p \lif r$ سچ ہے، اس لیے $\mSat{M}{p
+    \cif r}[w]$۔ $(p \land q)$ والا بھی ایک گولا $S' =
+  \{w, w_1, w_2\}$ ہے، لیکن $\mSat/{M}{(p \land q) \lif r}[w_2]$، اس لیے
+  $\mSat/{M}{(p \land q) \cif r}[w]$ (\olref{fig:antecedent-strengthening} دیکھیے)۔
+
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[layerwidth=1.5,scale=.6]\tiny
+  \spheresystem{3}
+  \propositionintersect{-10}{3}{30}{5}
+  \begin{scope}
+    \clip plot[smooth,tension=1] coordinates
+          {(0,4.5) (30:.95) (4.5,-3.5)} -- (4.5,4.5) ;
+    \spherefill{2}
+  \end{scope}
+  \draw[proposition] plot[dashed,smooth,tension=1] coordinates
+          {(0,4.5) (30:.95) (4.5,-3.5)} ;
+  \proposition{30}{2}{30}{5}
+  \path (0,0) node[world] {$w$};
+  \spherepos{30}{2}{node[world] {$w_1$}}
+  \spherepos{-10}{3}{node[world] {$w_2$}}
+  \spherepos{-10}{4}{node {$q$}}
+  \spherepos{30}{4}{node {$r$}}
+  \draw (1,4.5) node[below] {$p$};
+\end{tikzpicture}
+\caption{پہلے حصے کو مضبوط کرنے والے قدم کا توڑ}
+\ollabel{fig:antecedent-strengthening}
+\end{center}
+\end{figure}
+\end{ex}
+
+\end{document}

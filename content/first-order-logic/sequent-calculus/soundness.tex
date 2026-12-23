@@ -1,0 +1,281 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: soundness.tex
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{seq}{sou}}
+      {\olfileid[ur]{pl}{seq}{sou}}
+
+\olsection{ساؤنڈنس: سسٹم بھروسہ مند ہے}
+
+\begin{explain}
+کوئی !!{derivation} سسٹم، جیسے سیکوئنٹ کیلکولس، \emph{بھروسہ مند} ہے اگر اس سے ایسی کوئی چیز نہ نکل سکے جو اصل میں صحیح نہ ہو۔ تو ساؤنڈنس ایک طرح سے اس بات کی گارنٹی ہے کہ !!{derivation} سسٹم
+ہمیں دھوکہ نہیں دے گا۔ ڈیریویشنوں سے طے ہونے والی کس بات کو ہم دیکھ رہے ہیں، اس کے حساب سے ہم اس طرح کی باتیں
+یقینی طور پر جاننا چاہیں گے:
+\begin{enumerate}
+\item جو بھی~$!A$ نکالا جا سکتا ہے، وہ \iftag{FOL}{ویلیڈ}{ٹاٹولوجی} ہے؛
+\item اگر کوئی !!{sentence} کچھ دوسرے !![obl]{sentence}s سے نکالا جا سکتا ہے، تو وہ
+  ان کا لاجیکل نتیجہ بھی ہے؛
+\item اگر !![obl]{sentence}s کا کوئی سیٹ تضاد والا ہے، تو وہ کہیں پورا نہیں اتر سکتا۔
+\end{enumerate}
+یہ !!{derivation} سسٹم کی اہم خاصیتیں ہیں۔ ان میں سے ایک بھی صحیح نہ ہو، تو !!{derivation} سسٹم میں کھوٹ ہے: اس سے ضرورت سے زیادہ
+نکل آئے گا۔ اس لیے یہ ثابت کرنا بے حد ضروری ہے کہ !!{derivation} سسٹم بھروسہ مند ہے۔
+
+ڈیریویشنوں سے طے ہونے والی ان ساری باتوں کی تعریف اس سے دی گئی ہے کہ سیکوئنٹ کیلکولس میں کچھ خاص سیکوئنٹ نکالے جا سکتے ہیں یا
+نہیں۔ اس لیے اوپر کی (1)--(3) ثابت کرنے کے لیے ہمیں یہ ثابت کرنا ہوگا کہ جو سیکوئنٹ نکالے جا سکتے ہیں، ان میں مطلب کے حساب سے
+کون سی خاصیت ہوتی ہے۔ پہلے ہم طے کریں گے کہ سیکوئنٹ کا \emph{ویلیڈ} ہونا کیا ہے، اور پھر دکھائیں گے کہ جو بھی سیکوئنٹ نکالا جا سکتا
+ہے، وہ ویلیڈ ہے۔ تب (1)--(3) اس نتیجے سے سیدھے سیدھے نکل آئیں گی۔
+\end{explain}
+
+\begin{defn}
+سیکوئنٹ $\Gamma \Sequent \Delta$ \iftag{FOL}{!![obl]{structure}~$\Struct M$ میں}{!![obl]{valuation}~$\pAssign{v}$ پر} تبھی اور صرف تبھی \emph{پورا اترتا ہے} جب یا تو کم سے کم ایک $!A \in \Gamma$ کے لیے
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ ہو، یا کم سے کم ایک $!A \in \Delta$ کے لیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ ہو۔
+
+سیکوئنٹ تبھی اور صرف تبھی \emph{ویلیڈ} ہے جب وہ ہر \iftag{FOL}{!![obl]{structure}~$\Struct M$ میں}{!![obl]{valuation}~$\pAssign{v}$ پر} پورا اترے۔
+\end{defn}
+
+\begin{thm}[ساؤنڈنس]
+\ollabel{thm:sequent-soundness} اگر $\Log{LK}$ میں $\Theta \Sequent \Xi$ نکالا جا سکتا ہے، تو $\Theta \Sequent \Xi$ ویلیڈ
+ہے۔
+\end{thm}
+
+\begin{proof}
+مان لیجیے $\pi$ سیکوئنٹ $\Theta \Sequent \Xi$ کی ایک !!{derivation} ہے۔ ہم اس پر انڈکشن کرتے ہیں کہ~$\pi$ میں اصول کل کتنی
+بار لگے ہیں؛ یہ تعداد~$n$ ہے۔
+
+اگر یہ تعداد~$0$ ہے، تو $\pi$ میں صرف ایک ابتدائی سیکوئنٹ ہے۔ ظاہر ہے کہ ہر ابتدائی سیکوئنٹ $!A \Sequent !A$ ویلیڈ ہے،
+کیونکہ ہر \iftag{FOL}{$\Struct M$}{$\pAssign{v}$} کے لیے یا تو $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ ہوتا ہے یا $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
+
+اگر یہ تعداد~0 سے زیادہ ہے، تو ہم اس حساب سے کیس بانٹتے ہیں کہ سب سے نیچے کون سا اصول لگا ہے۔ انڈکشن کے مفروضے سے ہم مان سکتے
+ہیں کہ اس اصول کی بنیادیں ویلیڈ ہیں، کیونکہ کسی بھی بنیاد کی !![obl]{derivation} میں اصول~$n$ سے کم بار لگے ہیں۔
+
+پہلے ان اصولوں کو دیکھتے ہیں جن کی ایک ہی بنیاد ہوتی ہے۔
+\begin{enumerate}
+\item آخری اصول ویکننگ ہے۔ تب $\Theta \Sequent \Xi$ یا تو $!A, \Gamma
+  \Sequent \Delta$ ہے (اگر آخری اصول \LeftR{\Weakening} ہے) یا $\Gamma \Sequent
+  \Delta, !A$ (اگر وہ \RightR{\Weakening} ہے)، اور !!{derivation} ان دو میں سے کسی ایک طرح ختم ہوتی ہے:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\Weakening}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof\qquad\bottomAlignProof
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\RightR{\Weakening}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A$
+  \end{prooftree}
+  انڈکشن کے مفروضے سے $\Gamma \Sequent \Delta$ ویلیڈ ہے، یعنی ہر \iftag{FOL}{!![obl]{structure}~$\Struct{M}$}{!![obl]{valuation}~$\pAssign{v}$} کے لیے یا تو ایسا کوئی
+  $!C \in \Gamma$ ہے کہ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$، یا ایسا کوئی $!C \in \Delta$ ہے کہ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$۔
+  
+  اگر کم سے کم ایک $!C \in \Gamma$ کے لیے $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ ہے، تو $\Theta = !A, \Gamma$ ہونے سے
+  $!C \in \Theta$ بھی ہے، اور اس لیے کم سے کم ایک $!C \in \Theta$ کے لیے $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ ہے۔ اسی طرح، اگر
+  کم سے کم ایک $!C \in \Delta$ کے لیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ ہے، تو $!C \in \Xi$ ہونے سے کم سے کم ایک $!C \in
+  \Xi$ کے لیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ ہے۔ اس لیے $\Theta \Sequent \Xi$ ویلیڈ ہے۔
+\item آخری اصول \LeftR{\lnot} ہے۔ تب آخری اصول کی بنیاد $\Gamma \Sequent
+  \Delta, !A$ ہے اور نتیجہ $\lnot !A, \Gamma \Sequent \Delta$، یعنی !!{derivation} یوں ختم ہوتی ہے:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \RightLabel{\LeftR{\lnot}}
+    \UnaryInf$\lnot !A, \Gamma \fCenter \Delta$
+  \end{prooftree}
+  اور $\Theta = \lnot !A, \Gamma$ ہے، جبکہ $\Xi = \Delta$۔
+
+  انڈکشن کا مفروضہ ہمیں بتاتا ہے کہ $\Gamma \Sequent \Delta, !A$ ویلیڈ ہے۔ یعنی ہر \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} کے لیے
+  ان میں سے کوئی ایک بات صحیح ہے: (a) کم سے کم ایک $!C \in \Gamma$ کے لیے $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$، یا (b) کم سے کم
+  ایک $!C \in \Delta$ کے لیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$، یا (c) $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔ ہمیں دکھانا ہے کہ $\Theta \Sequent
+  \Xi$ بھی ویلیڈ ہے۔ مان لیجیے \iftag{FOL}{$\Struct{M}$ ایک !!{structure}}{$\pAssign{v}$ ایک
+  !!{valuation}} ہے۔ اگر (a) صحیح ہے، تو ایسا کوئی $!C \in \Gamma$ ہے کہ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$، اور یہ $!C
+  \in \Theta$ بھی ہے۔ اگر (b) صحیح ہے، تو ایسا کوئی $!C \in \Delta$ ہے کہ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$، اور یہ $!C \in
+  \Xi$ بھی ہے۔ آخر میں، اگر $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ ہے، تو $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$۔ اور $\lnot !A \in \Theta$ ہے،
+  اس لیے ایسا کوئی $!C \in \Theta$ ہے کہ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$۔ اس لیے $\Theta \Sequent \Xi$ ویلیڈ ہے۔
+\item آخری اصول \RightR{\lnot} ہے: یہ سوال آپ کے لیے ہے۔
+\item آخری اصول \LeftR{\land} ہے۔ اس کی دو صورتیں ہیں: بائیں طرف $!A \land !B$ یا تو بنیاد کی بائیں
+  طرف کے $!A$ سے نکالا گیا ہو سکتا ہے، یا وہاں کے $!B$ سے۔ پہلے کیس میں $\pi$ یوں ختم ہوتی ہے:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+  \end{prooftree}
+  اور $\Theta = !A \land !B, \Gamma$ ہے، جبکہ $\Xi = \Delta$۔ کوئی بھی \iftag{FOL}{!!{structure}~$\Struct M$}{!!{valuation}~$\pAssign{v}$} لیجیے۔ انڈکشن کے مفروضے
+  سے $!A, \Gamma \Sequent \Delta$ ویلیڈ ہے، اس لیے ان میں سے کوئی ایک بات صحیح ہے: (a) $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$، یا (b)
+  کم سے کم ایک $!C \in \Gamma$ کے لیے $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$، یا (c)~کم سے کم ایک $!C \in \Delta$ کے لیے
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$۔ کیس (a) میں $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \land !B}$ ہے، اس لیے ایسا کوئی $!C \in \Theta$ ہے (وہی $!A \land
+  !B$) کہ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$۔ کیس (b) میں ایسا کوئی $!C \in \Gamma$ ہے کہ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$، اور یہ $!C \in \Theta$ بھی
+  ہے۔ کیس (c) میں ایسا کوئی $!C \in \Delta$ ہے کہ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$، اور $\Xi = \Delta$ ہونے سے یہ $!C \in
+  \Xi$ بھی ہے۔ تو ہر کیس میں $!A \land !B, \Gamma \Sequent \Delta$، یعنی $\Theta \Sequent \Xi$،
+  \iftag{FOL}{$\Struct M$ میں}{$\pAssign{v}$ پر} پورا اترتا ہے۔ \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} کوئی بھی ہو سکتا تھا، اس لیے $\Theta \Sequent \Xi$ ویلیڈ ہے۔ جس کیس میں $!A
+  \land !B$ کو $!B$ سے نکالا گیا ہے، وہ بھی ایسے ہی چلتا ہے؛ بس $!A$ کی جگہ~$!B$ رکھ دیجیے۔
+\item آخری اصول \RightR{\lor} ہے۔ اس کی دو صورتیں ہیں: دائیں طرف $!A \lor !B$ یا تو بنیاد کی دائیں
+  طرف کے $!A$ سے نکالا گیا ہو سکتا ہے، یا وہاں کے $!B$ سے۔ پہلے کیس میں $\pi$ یوں ختم ہوتی ہے:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B$
+  \end{prooftree}
+  اب $\Theta = \Gamma$ ہے اور $\Xi = \Delta, !A \lor !B$۔ کوئی بھی \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} لیجیے۔ $\Gamma \Sequent
+  \Delta, !A$ ویلیڈ ہے، اس لیے ان میں سے کوئی ایک بات صحیح ہے: (a) $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$، یا (b) کم سے کم ایک $!C \in
+  \Gamma$ کے لیے $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$، یا (c)~کم سے کم ایک $!C \in \Delta$ کے لیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$۔ کیس (a) میں $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A
+  \lor !B}$ ہے۔ کیس (b) میں ایسا کوئی $!C \in \Gamma$ ہے کہ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$۔ کیس (c) میں ایسا کوئی $!C \in
+  \Delta$ ہے کہ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$۔ تو ہر کیس میں $\Gamma \Sequent \Delta, !A \lor !B$، یعنی $\Theta
+  \Sequent \Xi$، \iftag{FOL}{$\Struct{M}$ میں}{$\pAssign{v}$ پر} پورا اترتا ہے۔ \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} کوئی بھی ہو سکتا تھا، اس لیے $\Theta \Sequent \Xi$ ویلیڈ ہے۔
+  جس کیس میں $!A \lor !B$ کو $!B$ سے نکالا گیا ہے، وہ بھی ایسے ہی چلتا ہے؛ بس $!A$ کی جگہ~$!B$ رکھ
+  دیجیے۔
+\item آخری اصول \RightR{\lif} ہے۔ تب $\pi$ یوں ختم ہوتی ہے:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A, \Gamma \fCenter \Delta, !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A \lif !B$
+  \end{prooftree}
+  یہاں بھی انڈکشن کا مفروضہ کہتا ہے کہ بنیاد ویلیڈ ہے؛ ہمیں دکھانا ہے کہ نتیجہ بھی ویلیڈ ہے۔ کوئی بھی \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}
+  لیجیے۔ $!A, \Gamma \Sequent \Delta, !B$ ویلیڈ ہے، اس لیے ان کیسوں میں سے کم سے کم ایک صحیح ہے:
+  (a)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$، (b)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$، (c)~کم سے کم ایک~$~!C \in \Gamma$ کے لیے $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$، یا (d)~کم سے
+  کم ایک $!C \in \Delta$ کے لیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$۔ کیس (a) اور~(b) میں $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$ ہے، اور اس لیے ایسا کوئی
+  $!C \in \Delta, !A \lif !B$ ہے کہ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$۔ کیس~(c) میں کم سے کم ایک $!C \in \Gamma$ کے لیے
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ ہے۔ کیس~(d) میں کم سے کم ایک $!C \in \Delta$ کے لیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ ہے۔ ہر کیس میں $\Gamma
+  \Sequent \Delta, !A \lif !B$، یعنی $\Theta \Sequent \Xi$، \iftag{FOL}{$\Struct{M}$ میں}{$\pAssign{v}$ پر} پورا اترتا ہے۔ \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} کوئی بھی ہو سکتا
+  تھا، اس لیے $\Theta \Sequent \Xi$ ویلیڈ ہے۔  \iftag{FOL}{
+\item آخری اصول \LeftR{\lforall} ہے۔ تب ایسا !!{formula}~$!A(x)$ اور ایسی بند ٹرم~$t$ ہے کہ $\pi$
+  یوں ختم ہوتی ہے:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A(t), \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x)], \Gamma \fCenter \Delta$
+  \end{prooftree}
+  ہمیں دکھانا ہے کہ نتیجہ $\lforall[x][!A(x)], \Gamma \Sequent \Delta$ ویلیڈ ہے۔ کوئی بھی
+  !!{structure}~$\Struct M$ لیجیے۔ بنیاد $!A(t), \Gamma \Sequent \Delta$ ویلیڈ ہے، اس لیے ان میں سے
+  کوئی ایک بات صحیح ہے: (a)~$\Sat/{M}{!A(t)}$، یا (b)~کم سے کم ایک $!C \in \Gamma$ کے لیے
+  $\Sat/{M}{!C}$، یا (c)~کم سے کم ایک $!C \in \Delta$ کے لیے $\Sat{M}{!C}$۔ کیس~(a) دیکھیے۔
+  \olref[syn][sem]{prop:quant-terms} کہتی ہے کہ اگر $\Sat{M}{\lforall[x][!A(x)]}$، تو
+  $\Sat{M}{!A(t)}$۔ لیکن $\Sat/{M}{!A(t)}$ ہے، اس لیے $\Sat/{M}{\lforall[x][!A(x)]}$ ہے۔ کیس
+  (b) اور~(c) میں بھی $\lforall[x][!A(x)], \Gamma \Sequent \Delta$ سٹرکچر $\Struct{M}$ میں پورا
+  اترتا ہے۔ $\Struct M$ کوئی بھی ہو سکتا تھا، اس لیے $\lforall[x][!A(x)], \Gamma \Sequent \Delta$،
+  یعنی $\Theta \Sequent \Xi$، ویلیڈ ہے۔
+\item آخری اصول \RightR{\lexists} ہے: یہ سوال آپ کے لیے ہے۔
+\item آخری اصول \RightR{\lforall} ہے۔ تب ایسا !!{formula}~$!A(x)$ اور ایسا !!{constant}~$a$ ہے کہ
+  $\pi$ یوں ختم ہوتی ہے:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A(a)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+  \end{prooftree}
+  اور آئیگن ویری ایبل کی شرط پوری ہوتی ہے، یعنی $a$ نہ $!A(x)$ میں آتا ہے، نہ $\Gamma$ میں، نہ $\Delta$ میں۔
+  انڈکشن کے مفروضے سے آخری اصول کی بنیاد ویلیڈ ہے۔ ہمیں دکھانا ہے کہ نتیجہ بھی ویلیڈ ہے، یعنی کسی بھی
+  !!{structure}~$\Struct M$ کے لیے ان میں سے کوئی ایک بات صحیح ہے: (a)~$\Sat{M}{\lforall[x][!A(x)]}$،
+  یا (b)~کم سے کم ایک $!C \in \Gamma$ کے لیے $\Sat/{M}{!C}$، یا (c)~کم سے کم ایک $!C \in \Delta$
+  کے لیے $\Sat{M}{!C}$۔
+
+  مان لیجیے $\Struct{M}$ کوئی بھی !!{structure} ہے۔ اگر (b) یا~(c) صحیح ہے، تو کام ہو گیا۔ تو مان لیجیے
+  دونوں میں سے کوئی صحیح نہیں ہے: ہر $!C \in \Gamma$ کے لیے $\Sat{M}{!C}$ ہے، اور ہر $!C \in \Delta$
+  کے لیے $\Sat/{M}{!C}$۔ ہمیں دکھانا ہے کہ (a)~صحیح ہے، یعنی $\Sat{M}{\lforall[x][!A(x)]}$۔
+  \olref[syn][ass]{prop:sat-quant} سے اتنا دکھانا کافی ہے کہ ہر ویری ایبل اسائنمنٹ~$s$ کے لیے
+  $\Sat{M}{!A(x)}[s]$ ہے۔ تو کوئی بھی ویری ایبل اسائنمنٹ $s$ لیجیے۔ اب وہ سٹرکچر~$\Struct{M'}$ دیکھیے
+  جو ہوبہو~$\Struct{M}$ جیسا ہے، بس اس میں $\Assign{a}{M'} = s(x)$ ہے۔ $a$ سیٹ~$\Gamma$ میں کہیں
+  نہیں آتا، اس لیے \olref[syn][ext]{cor:extensionality-sent} سے ہر $!C \in \Gamma$ کے لیے
+  $\Sat{M'}{!C}$ ہے، اور ہر $!C \in \Delta$ کے لیے $\Sat/{M'}{!C}$۔ لیکن بنیاد ویلیڈ ہے، اس لیے
+  $\Sat{M'}{!A(a)}$۔ $!A(a)$ جملہ ہے، اس لیے \olref[syn][ass]{prop:sentence-sat-true} سے
+  $\Sat{M'}{!A(a)}[s]$۔ اب $\varAssign{s}{s}{x}$ ہے، اور $s(x) = \Value{a}{M'}[s]$ بھی، کیونکہ
+  $\Struct{M'}$ کو ہم نے ٹھیک اسی طرح طے کیا ہے۔ اس لیے \olref[syn][ext]{prop:ext-formulas} یہاں لاگو
+  ہوتا ہے، اور ہمیں $\Sat{M'}{!A(x)}[s]$ ملتا ہے۔ $a$ فارمولے~$!A(x)$ میں نہیں آتا، اس لیے
+  \olref[syn][ext]{prop:extensionality} سے $\Sat{M}{!A(x)}[s]$۔ $s$ کوئی بھی ہو سکتا تھا، اس لیے یہ
+  ثابت ہو گیا کہ ہر ویری ایبل اسائنمنٹ کے لیے $\Sat{M}{!A(x)}[s]$ ہے۔
+\item آخری اصول \LeftR{\lexists} ہے: یہ سوال آپ کے لیے ہے۔
+}{}
+\end{enumerate}
+اب ان اصولوں کو دیکھتے ہیں جن کی دو بنیادیں ہوتی ہیں۔
+\begin{enumerate}
+\item آخری اصول کٹ ہے۔ تب $\pi$ یوں ختم ہوتی ہے:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$!A, \Pi \fCenter \Lambda$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+  \end{prooftree}
+  مان لیجیے \iftag{FOL}{$\Struct{M}$ ایک !!{structure}}{$\pAssign{v}$ ایک !!{valuation}} ہے۔ انڈکشن کے
+  مفروضے سے دونوں بنیادیں ویلیڈ ہیں، اس لیے دونوں \iftag{FOL}{$\Struct{M}$ میں}{$\pAssign{v}$ پر} پوری اترتی ہیں۔ اب دو کیس ہیں: (a)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ اور
+  (b)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔ کیس~(a) میں بائیں بنیاد \iftag{FOL}{$\Struct{M}$ میں}{$\pAssign{v}$ پر} تبھی پوری اتر سکتی ہے جب $\Gamma \Sequent \Delta$ وہاں پورا
+  اترے۔ لیکن تب نتیجہ بھی وہاں پورا اترتا ہے۔ کیس~(b) میں دائیں بنیاد \iftag{FOL}{$\Struct{M}$ میں}{$\pAssign{v}$ پر} تبھی پوری اتر سکتی ہے جب $\Pi
+  \Sequent \Lambda$ وہاں پورا اترے۔ تو اس بار بھی نتیجہ \iftag{FOL}{$\Struct{M}$ میں}{$\pAssign{v}$ پر} پورا اترتا ہے۔
+\item آخری اصول \RightR{\land} ہے۔ تب $\pi$ یوں ختم ہوتی ہے:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !B$
+    \RightLabel{\RightR{\land}}
+    \BinaryInf$\Gamma \fCenter \Delta, !A \land !B$
+  \end{prooftree}
+  کوئی بھی \iftag{FOL}{!!{structure}~$\Struct M$}{!!{valuation}~$\pAssign{v}$} لیجیے۔ اگر $\Gamma \Sequent \Delta$ \iftag{FOL}{سٹرکچر~$\Struct{M}$ میں}{ویلیوایشن~$\pAssign{v}$ پر} پورا اترتا ہے، تو کام ہو گیا۔ تو مان لیجیے
+  ایسا نہیں ہے۔ انڈکشن کے مفروضے سے $\Gamma \Sequent \Delta, !A$ ویلیڈ ہے، اس لیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔ اسی طرح،
+  $\Gamma \Sequent \Delta, !B$ ویلیڈ ہے، اس لیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$۔ لیکن تب $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$۔
+\item آخری اصول \LeftR{\lor} ہے: یہ سوال آپ کے لیے ہے۔
+\item آخری اصول \LeftR{\lif} ہے۔ تب $\pi$ یوں ختم ہوتی ہے:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$!B, \Pi \fCenter \Lambda$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, \Gamma, \Pi \fCenter \Delta, \Lambda$
+  \end{prooftree}
+  یہاں بھی کوئی \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} لیجیے، اور مان لیجیے کہ $\Gamma, \Pi \Sequent \Delta, \Lambda$ \iftag{FOL}{سٹرکچر~$\Struct{M}$ میں}{ویلیوایشن~$\pAssign{v}$ پر} پورا نہیں اترتا۔
+  ہمیں دکھانا ہے کہ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$۔ جب $\Gamma, \Pi \Sequent \Delta, \Lambda$ \iftag{FOL}{سٹرکچر~$\Struct{M}$ میں}{ویلیوایشن~$\pAssign{v}$ پر} پورا نہیں
+  اترتا، تب وہاں نہ $\Gamma \Sequent \Delta$ پورا اترتا ہے، نہ $\Pi \Sequent \Lambda$۔ $\Gamma
+  \Sequent \Delta, !A$ ویلیڈ ہے، اس لیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔ $!B, \Pi \Sequent \Lambda$ ویلیڈ ہے، اس لیے
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$۔ لیکن تب $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$، اور یہی ہمیں دکھانا تھا۔
+\end{enumerate}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][seq][sou]{thm:sequent-soundness} کا ثبوت پورا کیجیے۔
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][seq][sou]{thm:sequent-soundness} کا ثبوت پورا کیجیے۔
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+اگر $\Proves !A$، تو $!A$ \iftag{FOL}{ویلیڈ}{ٹاٹولوجی} ہے۔
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:entailment-soundness}
+اگر $\Gamma \Proves !A$، تو $\Gamma \Entails !A$۔
+\end{cor}
+
+\begin{proof}
+اگر $\Gamma \Proves !A$ ہے، تو کسی فائنائٹ ذیلی سیٹ $\Gamma_0 \subseteq \Gamma$ کے لیے $\Gamma_0 \Sequent !A$ کی ایک
+!!{derivation} ہے۔ \olref{thm:sequent-soundness} سے ہر \iftag{FOL}{!![obl]{structure}~$\Struct{M}$ میں}{!![obl]{valuation}~$\pAssign{v}$ پر} یا تو کم سے کم ایک $!B \in \Gamma_0$ جھوٹ ہے، یا $!A$ سچ ہے۔
+اس لیے اگر $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، تو $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ بھی۔
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+اگر $\Gamma$ پورا اتر سکتا ہے، تو وہ تضاد سے پاک ہے۔
+\end{cor}
+
+\begin{proof}
+ہم اس کا کانٹراپازیٹیو (contrapositive) ثابت کرتے ہیں: جو تضاد سے پاک نہیں، وہ پورا بھی نہیں اتر سکتا۔ مان لیجیے $\Gamma$
+تضاد سے پاک نہیں ہے۔ تب ایسا کوئی فائنائٹ $\Gamma_0 \subseteq \Gamma$ ہے کہ $\Gamma_0 \Sequent \quad$ کی ایک !!{derivation} ہے۔ \olref{thm:sequent-soundness} سے $\Gamma_0 \Sequent \quad$ ویلیڈ ہے۔ دوسرے لفظوں میں، ہر \iftag{FOL}{!![obl]{structure}~$\Struct{M}$}{!![obl]{valuation}~$\pAssign{v}$} کے لیے ایسا کوئی $!C \in
+\Gamma_0$ ہے کہ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$، اور $\Gamma_0 \subseteq \Gamma$ ہونے سے یہ $!C$ سیٹ~$\Gamma$ میں بھی ہے۔ اس طرح $\Gamma$ کسی بھی
+\iftag{FOL}{$\Struct{M}$ میں}{$\pAssign{v}$ پر} پورا نہیں اترتا، یعنی $\Gamma$ کہیں پورا نہیں اتر سکتا۔
+\end{proof}
+
+\end{document}

@@ -1,0 +1,29 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: basic-pr-lambda
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{lam}{int}{bas}
+\olsection{بنیادی پریمیٹیو ریکرسیو فنکشن \usetoken{S}{lambda definable} ہیں}
+
+\begin{lem}
+فنکشن $\Zero$، $\Succ$ اور $\Proj{n}{i}$ !!{lambda definable} ہیں۔
+\end{lem}
+
+\begin{proof}
+$\Zero$ تو بس $\lambd[x][\lambd[y][y]]$ ہے۔
+
+اگلا نمبر دینے والے فنکشن~$\Succ$ کی تعریف یہ ہے: $\fn{Succ}(u) = \lambd[x][\lambd[y][x(uxy)]]$۔ یہ کام
+کیوں کرتا ہے، اس پر ذرا سوچیے۔ ہر نیومرل $\num{n}$ کو دہرانے والا مان کر دیکھیے، اور کوئی بھی فنکشن~$f$ لیجیے۔
+تب $\fn{Succ}(\num{n},f)$ وہ فنکشن ہے جو انپٹ~$y$ ملنے پر~$y$ سے شروع کر کے $f$ کو $n$ بار لگاتا ہے، اور پھر
+ایک بار اور لگا دیتا ہے۔
+
+چننے والے فنکشنوں (projection) کے بارے میں کہنے کو کچھ ہے ہی نہیں: $\fn{Proj}^n_i(x_0, \dots, x_{n-1}) =
+x_i$۔ یعنی، لکھنے کے بارے میں ہم نے جو باتیں طے کی ہیں، ان کے حساب سے $\fn{Proj}^n_i$ لیمبڈا ٹرم
+$\lambd[x_0][\dots \lambd[x_{n-1}][x_i]]$ ہے۔
+\end{proof}
+
+\end{document}

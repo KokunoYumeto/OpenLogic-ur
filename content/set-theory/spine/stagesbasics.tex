@@ -1,0 +1,83 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{spine}{Valphabasic}
+\olsection{مرحلوں کی بنیادی خاصیتیں}
+
+ان سارے $V_\alpha$ کی تعریف بنیاد کے پتھر جیسی ہے۔ یہ سامنے لانے کے لیے ہم ان کے بارے میں کچھ بنیادی نتیجے رکھیں گے۔ شروعات ایک
+تعریف سے کرتے ہیں:\footnote{``زوردار'' کے لیے سب کا مانا ہوا کوئی لفظ نہیں ہے؛ انگریزی کا ``potent'' وہ نام ہے جو
+\citet{ButtonLT1} میں ملتا ہے۔}
+\begin{defn}
+	سیٹ $A$ تبھی اور صرف تبھی \emph{زوردار} (potent) ہے جب $\forall x((\exists y \in A)x \subseteq y \lif x \in A)$۔
+\end{defn}
+\begin{lem}\ollabel{Valphabasicprops}
+ہر آرڈینل $\alpha$ کے لیے:
+\begin{enumerate}
+	\item\ollabel{Valphatrans} ہر $V_\alpha$ ٹرانزیٹیو ہے۔
+	\item\ollabel{Valphapotent} ہر $V_\alpha$ زوردار ہے۔
+	\item\ollabel{Valphacum} اگر $\gamma \in \alpha$، تو $V_\gamma \in V_\alpha$ (اور اس لیے \olref{Valphatrans} سے
+	$V_\gamma \subseteq V_\alpha$ بھی)۔
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+یہ ہم لامتناہی کے پار انڈکشن سے ثابت کرتے ہیں (تینوں باتیں ایک ساتھ)۔ انڈکشن کے لیے مان لیجیے کہ
+\olref{Valphatrans}--\olref{Valphacum} ہر آرڈینل $\beta < \alpha$ کے لیے صحیح ہیں۔
+
+$\alpha = \emptyset$ والے کیس میں بات صاف ہی ہے۔
+
+مان لیجیے $\alpha = \ordsucc{\beta}$۔ \olref{Valphacum} کے لیے: اگر $\gamma \in \alpha$، تو انڈکشن کے مفروضے سے
+$V_\gamma \subseteq V_\beta$، اس لیے $V_\gamma \in \Pow{V_\beta} = V_\alpha$۔ \olref{Valphapotent} کے لیے: مان
+لیجیے $A \subseteq B \in V_\alpha$، یعنی $A \subseteq B \subseteq V_\beta$؛ تب $A \subseteq V_\beta$، اس لیے $A
+\in V_\alpha$۔ \olref{Valphatrans} کے لیے غور کیجیے: اگر $x \in A \in V_\alpha$، تو $A \subseteq V_\beta$،
+اس لیے $x \in V_\beta$۔ انڈکشن کے مفروضے سے $V_\beta$ ٹرانزیٹیو ہے، اس لیے $x \subseteq V_\beta$، اور اس طرح $x \in
+V_\alpha$۔
+
+مان لیجیے $\alpha$ لمٹ آرڈینل ہے۔ \olref{Valphacum} کے لیے: اگر $\gamma \in \alpha$، تو $\gamma \in
+\ordsucc{\gamma} \in \alpha$، اور اس لیے، جیسا ہم نے مانا ہے، $V_\gamma \in V_{\ordsucc{\gamma}}$؛ تو $V_\gamma
+\in \bigcup_{\beta \in \alpha} V_\beta = V_\alpha$۔ \olref{Valphatrans} اور \olref{Valphapotent} کے لیے بس اتنا
+دیکھ لیجیے کہ ٹرانزیٹیو سیٹوں کا یونین ٹرانزیٹیو ہوتا ہے، اور زوردار سیٹوں کا یونین زوردار۔
+\end{proof}
+
+\begin{lem}\ollabel{Valphanotref}
+ہر آرڈینل $\alpha$ کے لیے $V_\alpha \notin V_\alpha$۔
+\end{lem}
+
+\begin{proof}
+لامتناہی کے پار انڈکشن سے۔ ظاہر ہے کہ $V_\emptyset \notin V_\emptyset$۔
+
+اگر $V_{\ordsucc{\alpha}} \in V_{\ordsucc{\alpha}} = \Pow{V_\alpha}$، تو $V_{\ordsucc{\alpha}} \subseteq
+V_\alpha$؛ اور \olref{Valphabasicprops} سے $V_\alpha \in V_{\ordsucc{\alpha}}$ ہے، اس لیے $V_\alpha \in
+V_\alpha$۔ الٹی طرف سے دیکھیں: اگر $V_\alpha \notin V_\alpha$، تو $V_{\ordsucc{\alpha}} \notin
+V_{\ordsucc{\alpha}}$۔
+
+اگر $\alpha$ لمٹ آرڈینل ہے اور $V_\alpha \in V_\alpha = \bigcup_{\beta \in \alpha}V_\beta$، تو کسی $\beta
+\in \alpha$ کے لیے $V_\alpha \in V_\beta$؛ لیکن تب $V_\beta \in V_\alpha$ بھی ہے، اور اس لیے
+\olref{Valphabasicprops} سے (دو بار لگا کر) $V_\beta \in V_\beta$۔ الٹی طرف سے دیکھیں: اگر ہر $\beta \in \alpha$ کے لیے
+$V_\beta \notin V_\beta$، تو $V_\alpha \notin V_\alpha$۔
+\end{proof}
+
+\begin{cor}
+آرڈینل $\alpha, \beta$ کوئی بھی ہوں: $\alpha \in \beta$ تبھی اور صرف تبھی جب $V_\alpha \in V_\beta$۔
+\end{cor}
+
+\begin{proof}
+\Olref{Valphabasicprops} سے ایک طرف مل جاتی ہے۔ اب الٹی سمت: مان لیجیے $V_\alpha \in V_\beta$۔ تب \olref{Valphanotref} سے
+$\alpha \neq \beta$؛ اور $\beta \notin \alpha$، کیونکہ ورنہ $V_\beta \in V_\alpha$ ہوتا، اور اس لیے
+\olref{Valphabasicprops} سے (دو بار لگا کر) $V_\beta \in V_\beta$ ہوتا، جو \olref{Valphanotref} سے ٹکراتا ہے۔ اس لیے
+ٹرائیکوٹومی سے $\alpha \in \beta$۔
+\end{proof}
+\noindent
+اس سب کے بعد ہم ہر $V_\alpha$ کو سیڑھی کا $\alpha$واں مرحلہ سمجھ سکتے ہیں۔ وجہ یہ ہے۔
+
+اتنا تو یقینی ہے کہ ہم ان $V_\alpha$ کو ایک \emph{مرحلہ وار} (iterative) سلسلے میں بنتا ہوا سوچ سکتے ہیں، کیونکہ آرڈینلوں سے
+ہم ٹھیک یہی بتاتے ہیں کہ کوئی کام ایک کے بعد ایک دہرایا جا رہا ہے۔ اتنا ہی نہیں، اگر ایک مرحلہ دوسرے سے پہلے بنتا ہے، یعنی $V_\beta \in
+V_\alpha$، یعنی $\beta \in \alpha$، تو ہمارے سلسلے میں سب کچھ \emph{جمع ہوتا جاتا} ہے (cumulative)، کیونکہ $V_\beta
+\subseteq V_\alpha$۔ اور آخر میں، پہلے کے کسی بھی مرحلے پر جو سیٹ ہاتھ میں تھے، ان سے ہم واقعی \emph{ہر} ممکن مجموعہ بنا رہے ہیں،
+کیونکہ کوئی بھی سکسیسر مرحلہ $V_{\ordsucc{\alpha}}$ اپنے ٹھیک پچھلے مرحلے $V_\alpha$ کا پاور سیٹ ہے۔
+
+مختصر یہ کہ سیٹ مرحلہ وار جمع ہوتے ہوئے ایک سیڑھی بناتے ہیں، اس نظریے کو پورا پورا بیان کر دینے کا کام $\ZFminus$ کے ساتھ \emph{لگ بھگ}
+پورا ہو گیا۔ (ویسے، ظاہر ہے، بدلنے کے سانچے کو صحیح ٹھہرانا ابھی باقی ہے۔)
+
+\end{document}

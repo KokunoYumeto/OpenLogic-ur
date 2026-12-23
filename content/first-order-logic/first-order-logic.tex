@@ -1,0 +1,52 @@
+% Part: first-order logic
+
+\documentclass[../../include/open-logic-part]{subfiles}
+
+\begin{document}
+
+\olpart{fol}{فرسٹ آرڈر لاجک: “ہر” اور “کوئی”}
+
+\begin{editorial}
+  اس حصے میں کمپلیٹنس تک فرسٹ آرڈر لاجک کی میٹا تھیوری ہے۔ فی الحال یہ حصہ پروپوزیشنل لاجک کے کسی الگ بیان پر منحصر نہیں ہے: سب کچھ یہیں ثابت کیا گیا ہے۔ اگر ``FOL'' ٹیگ false ہو، تو سورس فائلیں کوانٹیفائروں والا
+  مواد چھوڑ دیتی ہیں (اور ``!!{structure}'' کی جگہ ``!!{valuation}''، $\Struct{M}$ کی جگہ $\pAssign{v}$ وغیرہ رکھ
+  دیتی ہیں)۔ اصل میں پروپوزیشنل لاجک والے حصے کا زیادہ تر مواد یہی فرسٹ آرڈر والا مواد ہے، بس ``FOL''
+  ٹیگ بند کر کے۔
+
+  اگر پروپوزیشنل لاجک والا حصہ بھی ساتھ ہو، تو اس سے بہت کچھ دہرایا جاتا ہے۔ لیکن ارادہ یہ ہے کہ آگے چل کر یہ حصہ
+  پروپوزیشنل لاجک کے مواد کا دھیان رکھ سکے (جو باتیں وہاں آ چکی ہیں انہیں چھوڑ دے، اور پروپوزیشنل والے حصے کی
+  صحیح جگہوں کا حوالہ دے کر ثبوت چھوٹے کر دے)۔
+\end{editorial}
+
+\olimport[introduction]{introduction}
+
+\olimport[syntax-and-semantics]{syntax}
+
+\olimport[syntax-and-semantics]{semantics}
+
+\olimport[models-theories]{models-theories}
+
+\olimport[proof-systems]{proof-systems}
+
+\iftag{prfSC}{
+  \olimport[sequent-calculus]{sequent-calculus}
+}{}
+
+\iftag{prfND}{
+  \olimport[natural-deduction]{natural-deduction}
+}{}
+
+\iftag{prfTab}{
+  \olimport[tableaux]{tableaux}
+}{}
+
+\iftag{prfAX}{
+  \olimport[axiomatic-deduction]{axiomatic-deduction}
+}{}
+
+\olimport[completeness]{completeness}
+
+\olimport[beyond]{beyond}
+
+\OLEndPartHook
+
+\end{document}

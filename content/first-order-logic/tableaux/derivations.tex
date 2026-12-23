@@ -1,0 +1,83 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: derivations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{tab}{der}}
+      {\olfileid[ur]{pl}{tab}{der}}
+
+\olsection{ٹیبلو کیسے بنتے ہیں}
+
+\begin{explain}
+مفروضہ کیا ہے، یہ ہم بتا چکے ہیں، اور نتیجہ نکالنے کے اصول بھی دے چکے ہیں۔ !!{tableau}s انہی سے انڈکشن کے ذریعے بنتے ہیں: ہر
+!!{tableau} یا تو ایک اکیلی شاخ ہے جس میں ایک یا زیادہ مفروضے ہیں، یا وہ کسی !![obl]{tableau} کی کسی شاخ پر نتیجہ نکالنے
+کا ایک اصول لگانے سے ملا ہے۔
+\end{explain}
+
+\begin{defn}[!!^{tableau}]
+مفروضوں $\sFmla{S_1}{!A_1}$، \dots، $\sFmla{S_n}{!A_n}$ کا !!{tableau} (جہاں ہر $S_i$ یا تو $\True$ ہے یا~$\False$)
+!![obl]{signed formula}s کا ایسا فائنائٹ درخت ہے جو یہ شرطیں پوری کرے:
+\begin{enumerate}
+\item درخت کے سب سے اوپر کے $n$ !!{signed formula}s یہ ہیں: $\sFmla{S_i}{!A_i}$، ایک کے
+  نیچے ایک۔
+\item درخت کا ہر وہ !!{signed formula}، جو مفروضوں میں سے نہیں ہے، شاخ میں اپنے سے اوپر کے کسی
+  !![obl]{signed formula} پر نتیجہ نکالنے کا کوئی اصول صحیح طرح سے لگانے سے ملا ہے۔
+\end{enumerate}
+!![obl]{tableau} کی شاخ تبھی اور صرف تبھی \emph{بند} ہے جب اس میں $\sFmla{\True}{!A}$ اور~$\sFmla{\False}{!A}$ دونوں ہوں۔
+ورنہ وہ \emph{کھلی} ہے۔ جس !![obl]{tableau} کی ہر شاخ بند ہو، وہ (اپنے مفروضوں کے سیٹ کا) \emph{بند !!{tableau}} ہے۔ اگر
+!!{tableau} بند نہیں ہے، یعنی اگر اس میں کم سے کم ایک کھلی شاخ ہے، تو وہ \emph{کھلا} ہے۔
+\end{defn}
+
+\begin{ex}
+  مفروضوں کا ہر سیٹ اپنے آپ میں ایک !!{tableau} ہے، لیکن عام طور پر وہ بند نہیں ہوگا۔ (ظاہر ہے، وہ
+  صرف تبھی بند ہے جب مفروضوں میں پہلے سے ہی !![obl]{signed formula}s کا ایک جوڑا
+  $\sFmla{\True}{!A}$ اور~$\sFmla{\False}{!A}$ موجود ہو۔)
+
+  کوئی بھی !!{tableau} لیجیے (کھلا یا بند)۔ اس کے کسی !![obl]{signed formula}~$\sFmla{S}{!A}$ پر
+  نتیجہ نکالنے کا کوئی اصول لگا کر ہم اس سے ایک نیا، اور بڑا، ٹیبلو بنا سکتے ہیں۔ $!A$ کی جس جگہ
+  پر ہم اصول لگا رہے ہیں، وہ جن جن شاخوں میں آتی ہے، ان سب کے سرے پر اصول نشان والے ایک یا زیادہ
+  !!{formula}s جوڑ دے گا۔
+
+  مثلاً، مفروضے $\sFmla{\True}{!A \land \lnot !A}$ کو دیکھیے۔ یہ رہا وہ (کھلا) !!{tableau} جس میں
+  بس یہی مفروضہ ہے:
+  \begin{center}
+    \begin{tableau}{}
+      [\sFmla{\True}{\formula{A} \land \lnot \formula{A}}, just=\TAss]
+    \end{tableau}{}
+  \end{center}
+  مفروضے پر $\TRule{\True}{\land}$ اصول لگائیں، تو ہمیں اس سے ایک نیا !!{tableau} ملتا ہے۔ وہ اصول
+  ہمیں !![obl]{tableau} میں دو نئی لائنیں جوڑنے دیتا ہے، $\sFmla{\True}{!A}$ اور
+  $\sFmla{\True}{\lnot !A}$:
+  \begin{center}
+    \begin{tableau}{}
+      [\sFmla{\True}{\formula{A} \land \lnot \formula{A}}, just=\TAss
+        [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\land}[1]},
+          [\sFmla{\True}{\lnot \formula{A}}, just={\TRule{\True}{\land}[1]}
+          ]
+        ]
+      ]
+    \end{tableau}{}
+  \end{center}
+  !!{tableau}s لکھتے وقت ہم دائیں طرف لکھتے جاتے ہیں کہ کون سا اصول لگایا۔ مثلاً، $\TRule{\True}{\land}
+  1$ کا مطلب ہے کہ اس لائن کا !!{signed formula} لائن~$1$ کے !![obl]{signed formula} پر
+  $\TRule{\True}{\land}$ اصول لگانے سے ملا ہے۔ اس نئے !![obl]{tableau} میں اب اور بھی
+  !!{signed formula}s ہیں، لیکن ان میں سے ایک ہی ($\sFmla{\True}{\lnot !A}$) ایسا ہے جس پر ہم اصول
+  لگا سکتے ہیں (یہاں $\TRule{\True}{\lnot}$ اصول)۔ اس سے ہمیں یہ بند !!{tableau} ملتا ہے:
+  \begin{center}
+    \begin{tableau}{}
+      [\sFmla{\True}{\formula{A} \land \lnot \formula{A}}, just=\TAss
+        [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\land}[1]}
+          [\sFmla{\True}{\lnot \formula{A}}, just={\TRule{\True}{\land}[1]}
+            [\sFmla{\False}{\formula{A}}, just={\TRule{\True}{\lnot}[3]}, close]
+          ]
+        ]
+      ]
+    \end{tableau}{}
+  \end{center}
+\end{ex}
+
+\end{document}

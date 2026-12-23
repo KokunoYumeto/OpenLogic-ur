@@ -1,0 +1,161 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: translation-G2i
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pt}{nat}{tgi}
+
+\olsection{\Log{G2i} سے \Log{N2i} میں ترجمہ}
+
+\Log{G2i} کے سیکوئنٹوں کے بائیں حصے !![obl]{formula}s کے ملٹی سیٹ~$\Gamma$ ہوتے ہیں، جبکہ \Log{N2i} کے سیکوئنٹوں کے بائیں حصے لیبل والے فارمولوں کے سیٹ~$\Gamma'$ ہوتے ہیں، جن میں ہر لیبل صرف ایک بار آتا ہے۔ ہم کہیں گے کہ لیبل والے
+!![obl]{formula}s کا سیٹ~$\Gamma'$ ملٹی سیٹ~$\Gamma$ سے \emph{میل کھاتا ہے} (corresponds to)، اگر ہر !![obl]{formula}~$!A$ کے لیے یہ صحیح ہو:~$\Gamma'$ میں $x : !A$ کی شکل کے جتنے !!{element}s ہیں، وہ~$\Gamma$ میں~$!A$ کی تعداد (یعنی~$!A$ کی
+کاپیوں کی تعداد) سے زیادہ نہیں ہیں۔
+
+\begin{prop}\ollabel{prop:G2i-to-N2i}
+اگر $\Log{G2i} + \Cut \Proves \Gamma \Sequent \Delta$، تو $\Log{N2i}
+\Proves \Gamma' \Sequent !C$۔ یہاں $\Delta$ خالی ہو، تو $!C \ident \lfalse$ ہے، ورنہ $\Delta = \{!A\}$ ہے؛ اور سیٹ~$\Gamma'$ ملٹی سیٹ~$\Gamma$ سے میل کھاتا ہے۔
+\end{prop}
+
+\begin{proof}
+  ہم دکھاتے ہیں کہ اگر !!{proof}~$\pi$ سسٹم \Log{G2ci} میں ہے اور $\Gamma \Sequent \Delta$ کی ہے، تو~$\Gamma$ سے میل کھانے والا ایک~$\Gamma'$ ہے اور~\Log{N2i} میں~$\Gamma' \Sequent !C$ کی !!a{proof}~$\delta$ ہے۔ یہ ہم $n = \pheight{\pi}$
+  پر انڈکشن سے کرتے ہیں۔
+
+  اگر $n = 0$ ہے، تو $\pi$ ایک ایکسیوم ہے۔ اگر وہ ایکسیوم $\lfalse \Sequent
+  \quad$ ہے، تو $\delta$ ایکسیوم $x:\lfalse \Sequent \lfalse$ ہے، یعنی
+  $\Gamma' = \{x:\lfalse\}$ اور $!C \ident \lfalse$۔ اگر $\pi$ اس شکل کا ایکسیوم ہے: $!A \Sequent !A$، تو $\delta$ یہ ہے: $x: !A \Sequent !A$۔
+
+  اگر $n>0$ ہے، تو $\pi$ کسی اصول~$R$ پر ختم ہوتی ہے۔ انڈکشن کا مفروضہ یقینی بناتا ہے کہ~\Log{N2c} میں ایسے سیکوئنٹوں کی !!{proof}s ہیں جو اس اصول کی بنیادوں سے میل کھاتے ہیں۔ ہم مان سکتے ہیں کہ ان !![obl]{proof}s میں نمٹانے کے سارے لیبل الگ الگ ہیں،
+  اور اگر لیبل $x$ کہیں نمٹتا ہے، تو وہ صرف اسی قدم کے اوپر آتا ہے جو اسے نمٹاتا ہے (ضرورت پڑے، تو لیبل بدل کر ایسا کر سکتے ہیں)۔ پھر ہم دکھاتے ہیں کہ ان !![obl]{proof}s کو کیسے جوڑیں کہ کسی صحیح $\Gamma' \Sequent !C$ کی !!{proof} مل جائے۔
+  ہم~$R$ کے حساب سے کیس بانٹتے ہیں۔
+
+  \begin{enumerate}
+    \item اگر $R$ اصول \RightR{\Weakening} ہے، تو $\pi$ اس طرح ختم ہوتی ہے:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma \fCenter$
+    \RightLabel{\RightR{\Weakening}}
+    \UnaryInf$\Gamma \fCenter !A$
+    \DisplayProof
+    \]
+    $\pi_1$ پر انڈکشن کا مفروضہ لگانے سے~$\Gamma' \Sequent \lfalse$ کی !!a{proof} ملتی ہے۔ اس پر $\FalseInt$ لگائیے، اور $\Gamma' \Sequent !A$ کی !!a{proof} مل جاتی ہے۔
+    \item اگر $R$ اصول \LeftR{\Weakening} ہے، تو $\pi$ اس طرح ختم ہوتی ہے:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\RightR{\Weakening}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    $\pi_1$ پر انڈکشن کا مفروضہ لگانے سے~$\Gamma' \Sequent !C$ کی !!a{proof} ملتی ہے۔ اسی کو ہم $\delta$ مان لیتے ہیں۔ غور کیجیے: اگر سیٹ~$\Gamma'$ ملٹی سیٹ $\Gamma$ سے میل کھاتا ہے، تو وہ $!A, \Gamma$ سے بھی میل کھاتا ہے۔ وجہ یہ ہے کہ
+    $\Gamma'$ میں جتنے $x : !A$ ہیں، وہ $\Gamma$ میں~$!A$ کی کاپیوں سے زیادہ نہیں ہیں، اور اس لیے $\Gamma \cup \{!A\}$ میں $!A$ کی کاپیوں سے بھی زیادہ نہیں۔
+    \item اگر $R$ اصول \LeftR{\Contraction} ہے، تو $\pi$ اس طرح ختم ہوتی ہے:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, !A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\Contraction}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    $\pi_1$ پر انڈکشن کا مفروضہ لگانے سے~$\Pi, \Gamma' \Sequent !C$ کی !!a{proof} ملتی ہے، اور یہاں $\Pi \subseteq \{x : !A,
+    y:!A\}$ ہے۔ اگر $\Pi = \{x : !A, y:!A\}$ ہے، تو~$\pi_1$ میں لیبل والے ہر !![obl]{formula} $y:!A$ کی جگہ $x:!A$ رکھ دیجیے۔ لیبل $x$ تو~$\pi_1$ کے آخری سیکوئنٹ کے کانٹیکسٹ میں آتا ہے۔ اس لیے ہم مان سکتے ہیں کہ~$\pi_1$ کا کوئی بھی قدم~$x:!B$ کی شکل کا کوئی
+    !!{formula} نہیں نمٹاتا، یعنی~$\pi_1$ کے کسی سیکوئنٹ کی بائیں طرف کوئی بھی $x:!B$ ایکٹیو نہیں ہے۔ اس لیے جو بنتا ہے، وہ تب بھی~\Log{N2i} کی !!a{proof} ہے۔
+    \item اگر $R$ اصول $\RightR{\lif}$ ہے، تو $\pi$ اس طرح ختم ہوتی ہے:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, \Gamma \fCenter !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\Gamma \fCenter !A \lif !B$
+    \DisplayProof
+    \]
+    انڈکشن کے مفروضے سے $x: !A, \Gamma' \Sequent !B$ کی یا $\Gamma' \Sequent !B$ کی !!a{proof}~$\delta_1$ ہے، اور یہاں سیٹ~$\Gamma'$ ملٹی سیٹ~$\Gamma$ سے میل کھاتا ہے۔ $\delta_1$ کو ہم $\delta$ مان سکتے ہیں، بس اس کے آگے ایک بار \Intro{\lif} اور لگا کر۔
+    \item اگر $R$ اصول \LeftR{\lif} ہے، تو $\pi$ اس طرح ختم ہوتی ہے:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$!B, \Gamma_2 \fCenter \Delta$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, \Gamma_1, \Gamma_2 \fCenter \Delta$
+    \DisplayProof
+    \]
+    انڈکشن کے مفروضے سے $\Gamma_1'
+    \Sequent !A$ کی !!{proof} $\delta_1$ ملتی ہے، اور $\delta_2$ ملتی ہے، جو یا تو $x: !B, \Gamma_2' \Sequent !C$ کی !!{proof} ہے یا $\Gamma_2' \Sequent !C$ کی۔ اگر $\delta_2$ دوسری شکل کی ہے، تو $\delta_2$ ہی~$\delta$ کا کام کر سکتا
+    ہے۔ ورنہ ہم~$\pi_1$ کے سارے فارمولوں کے لیبل اور نمٹانے کے لیبل بدل سکتے ہیں، تاکہ کوئی بھی لیبل $\delta_1$ اور~$\delta_2$، دونوں میں نہ آئے۔ تب سیٹ $\Gamma_1' \cup
+    \Gamma_2'$ ملٹی سیٹ $\Gamma_1 \cup \Gamma_2$ سے میل کھاتا ہے۔ $x:!B$ تو~$\delta_2$ کے آخری سیکوئنٹ میں آتا ہے، اس لیے~$\delta_2$ میں نمٹانے کے لیبل~$x$ والے کسی بھی قدم میں $x:!B$ ایکٹیو نہیں ہو سکتا۔~$\delta_2$ میں ہر
+    ایکسیوم $x:!B \Sequent !B$ کی جگہ یہ !!{proof}~$\delta_3$ رکھیے،
+    \[
+    \Axiom$x: !A \lif !B \fCenter !A \lif !B$
+    \AxiomC{}
+    \RightLabel{$\delta_1$}
+    \Deduce$\Gamma_1' \fCenter !A$
+    \RightLabel{\Elim{\lif}}
+    \BinaryInf$x: !A \lif !B \fCenter !B$
+    \DisplayProof
+    \]
+    اور~$\delta_2$ میں $x:!B$ جہاں جہاں آتا ہے، وہاں $x:!A \lif !B$ رکھیے۔ اس سے جو $\Subst{\delta_2}{\delta_3}{x:!B}$ بنتی ہے، وہ
+    $x:!A \lif !B, \Gamma_1', \Gamma_2' \Sequent !C$ کی !!a{proof} ہے۔
+    \item اگر $R$ اصول \RightR{\land} ہے، تو $\pi$ اس طرح ختم ہوتی ہے:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\Gamma_2 \fCenter !B$
+    \RightLabel{\RightR{\land}}
+    \BinaryInf$\Gamma_1, \Gamma_2 \fCenter !A \land !B$
+    \DisplayProof
+    \]
+    انڈکشن کے مفروضے سے $\Gamma_1'
+    \Sequent !A$ کی !!{proof} $\delta_1$ ملتی ہے اور $\Gamma_2' \Sequent !A$ کی !!{proof} $\delta_2$۔~$\pi_2$ کے سارے فارمولوں کے لیبل اور نمٹانے کے لیبل بدل کر ہم یقینی بنا سکتے ہیں کہ کوئی بھی لیبل $\delta_1$ اور $\delta_2$، دونوں میں نہ آئے۔
+    تب سیٹ $\Gamma_1' \cup \Gamma_2'$ ملٹی سیٹ $\Gamma_1 \cup
+    \Gamma_2$ سے میل کھاتا ہے۔ $\delta_1$ اور~$\delta_2$ کے آخری سیکوئنٹوں پر $\Intro{\land}$ لگا کر ہمیں !!a{proof}~$\delta$ مل جاتی ہے۔
+    \item اگر $R$ اصول $\LeftR{\land}$ ہے، تو $\pi$، مثلاً، اس طرح ختم ہوتی ہے:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    انڈکشن کے مفروضے سے $x: !A, \Gamma' \Sequent !C$ کی یا $\Gamma' \Sequent !C$ کی !!a{proof}~$\delta_1$ ہے، اور یہاں سیٹ~$\Gamma'$ ملٹی سیٹ~$\Gamma$ سے میل کھاتا ہے۔ اگر وہ دوسری شکل کی ہے، تو $\delta_1$ کو ہی ہم $\delta$ مان سکتے ہیں۔ اگر پہلی شکل کی ہے، تو غور کیجیے:
+    $x:!A$ آخری سیکوئنٹ میں آتا ہے، اس لیے~$\delta_1$ میں نمٹانے کے لیبل~$x$ والے کسی بھی قدم میں $x:!A$ ایکٹیو نہیں ہے۔ ہر ایکسیوم $x:!A
+    \Sequent !A$ کی جگہ یہ !!{proof}~$\delta_2$ رکھیے،
+    \[
+    \Axiom$x: !A \land !B \fCenter !A \land !B$
+    \RightLabel{\Elim{\land}}
+    \UnaryInf$x: !A \land !B \fCenter !A$
+    \DisplayProof
+    \]
+    اور $x:!A$ جہاں جہاں آتا ہے، وہاں $x:!A \land !B$ رکھیے، یعنی
+    $\Subst{\delta_1}{\delta_2}{x:!A}$ لیجیے۔ یہ $x:!A
+    \land !B, \Gamma' \Sequent !C$ کی !!a{proof} ہے۔
+    \item اگر $R$ اصول \Cut{} ہے، تو $\pi$ اس طرح ختم ہوتی ہے:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$!A, \Gamma_2 \fCenter \Delta$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma_1, \Gamma_2 \fCenter \Delta$
+    \DisplayProof
+    \]
+    انڈکشن کے مفروضے سے $\Gamma_1'
+    \Sequent !A$ کی !!{proof} $\delta_1$ ملتی ہے، اور $\delta_2$ ملتی ہے، جو یا تو $x:!A, \Gamma_2' \Sequent !C$ کی !!{proof} ہے یا $\Gamma_2' \Sequent !C$ کی۔ اگر وہ دوسری شکل کی ہے، تو~$\delta_2$ کو ہی $\delta$ مان لیجیے۔ ورنہ $\delta_2$ میں ہر ایکسیوم $x:!A \Sequent !A$ کی جگہ $\delta_1$ رکھ دیجیے۔ اس سے~$\delta$ ملتی ہے، یعنی $\Gamma_1',
+    \Gamma_2' \Sequent !C$ کی !!{proof}~$\Subst{\delta_2}{\delta_1}{x:!A}$۔
+  \end{enumerate}
+\end{proof}
+
+\end{document}

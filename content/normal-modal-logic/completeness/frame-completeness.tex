@@ -1,0 +1,186 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: frame-completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{com}{fra}
+
+\olsection{فریموں کے حساب سے کمپلیٹنس}
+
+\Log{K} کی کمپلیٹنس تھیورم کو دوسرے موڈل سسٹموں تک بھی لے جایا جا سکتا ہے، بس ایک بار یہ دکھا دیں کہ اس لاجک کے
+کینونیکل ماڈل میں اس سے میل کھاتی فریم کی خاصیت ہے۔
+
+\begin{thm}\ollabel{thm:completeframeprops}
+  اگر کسی نارمل موڈل لاجک $\Sigma$ میں \olref{tab:correspondencetable} کی بائیں طرف کا کوئی !!{formula} ہے،
+  تو~$\Sigma$ کے کینونیکل ماڈل میں دائیں طرف اس کے سامنے لکھی خاصیت ہے۔
+\end{thm}
+
+\begin{table}[htp]
+  \centering
+    \begin{tabular}{| l || l |}
+      \hline
+      \emph{اگر $\Sigma$ میں \dots\ ہے،} & \emph{تو $\Sigma$ کا کینونیکل ماڈل \dots\ ہے:} \\
+      \hline \hline
+      \Ax{D}:\;\; $\Box!A \lif \Diamond !A$ & \quad سیریل؛ \\
+      \hline
+      \Ax{T}:\;\; $\Box!A \lif !A$ &\quad  ریفلیکسیو؛\\
+      \hline
+      \Ax{B}: \;\;$!A \lif \Box\Diamond!A$ &\quad  سمیٹرک؛ \\
+      \hline
+      \Ax{4}: \;\; $\Box!A \lif \Box\Box!A$ & \quad ٹرانزیٹیو؛ \\
+      \hline 
+      \Ax{5}: \;\; $\Diamond !A \lif \Box\Diamond!A$& \quad اقلیدسی۔\\
+      \hline
+    \end{tabular}
+    \caption{فارمولے اور خاصیت کے میل کی بنیادی باتیں۔}
+    \ollabel{tab:correspondencetable}
+\end{table}
+
+\begin{proof}
+  ہم انہیں ایک ایک کر کے لیتے ہیں۔
+
+  مان لیجیے $\Sigma$ میں \Ax{D} ہے، اور $\Delta \in W^\Sigma$۔ ہمیں دکھانا ہے کہ ایسا کوئی $\Delta'$ ہے جس کے لیے
+  $R^\Sigma \Delta\Delta'$ ہو۔ اس کے لیے اتنا دکھانا کافی ہے کہ $\Box^{-1}\Delta$ ایک $\Sigma$-تضاد سے پاک سیٹ ہے۔ وجہ یہ ہے
+  کہ تب لنڈنباؤم کے لیما سے ایک کمپلیٹ $\Sigma$-تضاد سے پاک سیٹ $\Delta' \supseteq \Box^{-1}\Delta$ مل جاتا ہے، اور
+  $R^\Sigma$ کی تعریف \iftag{prvBox}{}{اور \olref[mod]{lem:box-iff-diamond} }سے $R^\Sigma \Delta\Delta'$۔ تو ہم
+  الٹا مان کر چلتے ہیں: مان لیجیے $\Box^{-1}\Delta$ ایک $\Sigma$-تضاد سے پاک سیٹ \emph{نہیں} ہے، یعنی
+  $\Box^{-1}\Delta \Proves[\Sigma] \lfalse$۔ \olref[mod]{lem:box2} سے $\Delta \Proves[\Sigma] \Box\lfalse$، اور
+  $\Sigma$ میں \Ax{D} ہے، اس لیے $\Delta \Proves[\Sigma] \Diamond\lfalse$ بھی۔ لیکن $\Sigma$ نارمل ہے، اس لیے
+  $\Sigma \Proves \lnot\Diamond \lfalse$ (\olref[prf][nor]{prop:notDiamondBot})، اور تب
+  $\Delta \Proves[\Sigma] \lnot\Diamond \lfalse$ بھی۔ یہ~$\Delta$ کے تضاد سے پاک ہونے کے خلاف ہے۔
+
+  اب مان لیجیے $\Sigma$ میں \Ax{T} ہے، اور $\Delta \in W^\Sigma$۔ ہم دکھانا چاہتے ہیں کہ $R^\Sigma \Delta\Delta$،
+  یعنی\iftag{prvBox}{}{ \olref[mod]{lem:box-iff-diamond} سے} $\Box^{-1}\Delta \subseteq \Delta$۔ لیکن اگر
+  $\Box!A \in \Delta$، تو \Ax{T} سے $!A \in \Delta$ بھی، اور یہی ہمیں چاہیے تھا۔
+
+  اب مان لیجیے $\Sigma$ میں \Ax{B} ہے، اور $\Delta$، $\Delta' \in W^\Sigma$ کے لیے $R^\Sigma \Delta\Delta'$۔ ہمیں
+  دکھانا ہے کہ $R^\Sigma \Delta'\Delta$، یعنی\iftag{prvBox}{ $\Box^{-1}\Delta' \subseteq \Delta$۔
+    \olref[mod]{lem:box-iff-diamond} سے یہ اسی کے برابر ہے کہ}{} $\Diamond\Delta \subseteq \Delta'$۔ تو مان لیجیے
+  $!A \in \Delta$۔ \Ax{B} سے $\Box\Diamond!A \in \Delta$ بھی۔ ہم نے مانا ہے کہ
+  $R^\Sigma \Delta\Delta'$\iftag{prvBox}{۔ اس سے}{؛ اس سے اور \olref[mod]{lem:box-iff-diamond} سے} ہمیں
+  $\Box^{-1}\Delta \subseteq \Delta'$ ملتا ہے، اور اس لیے $\Diamond!A \in \Delta'$، اور یہی دکھانا تھا۔
+
+  اب مان لیجیے $\Sigma$ میں \Ax{4} ہے، اور $R^\Sigma \Delta_1\Delta_2$ اور $R^\Sigma \Delta_2\Delta_3$، دونوں صحیح
+  ہیں۔ ہمیں دکھانا ہے کہ $R^\Sigma \Delta_1\Delta_3$۔ ان دونوں مفروضوں سے\iftag{prvBox}{}{ اور
+    \olref[mod]{lem:box-iff-diamond} سے} ہمیں $\Box^{-1}\Delta_1 \subseteq \Delta_2$ بھی ملتا ہے اور
+  $\Box^{-1}\Delta_2 \subseteq \Delta_3$ بھی۔ $R^\Sigma \Delta_1\Delta_3$ دکھانے کے لیے
+  $\Box^{-1}\Delta_1 \subseteq \Delta_3$ دکھانا کافی ہے۔ تو مان لیجیے $!B \in \Box^{-1}\Delta_1$، یعنی
+  $\Box!B \in \Delta_1$۔ \Ax{4} سے $\Box\Box!B \in \Delta_1$ بھی۔ اب انہی مفروضوں سے پہلے تو
+  $\Box!B \in \Delta_2$ ملتا ہے، اور پھر $!B \in \Delta_3$، اور یہی ہمیں چاہیے تھا۔
+
+  اب مان لیجیے $\Sigma$ میں \Ax{5} ہے، اور $R^\Sigma \Delta_1\Delta_2$ اور $R^\Sigma \Delta_1\Delta_3$، دونوں صحیح
+  ہیں۔ ہمیں دکھانا ہے کہ $R^\Sigma \Delta_2\Delta_3$۔ پہلے مفروضے سے\iftag{prvBox}{}{، اور
+    \olref[mod]{lem:box-iff-diamond} سے،} ہمیں $\Box^{-1}\Delta_1 \subseteq \Delta_2$ ملتا ہے۔ اور دوسرا
+  مفروضہ\iftag{prvBox}{ \olref[mod]{lem:box-iff-diamond} سے}{} اسی کے برابر ہے کہ
+  $\Diamond\Delta_3 \subseteq \Delta_1$۔ $R^\Sigma \Delta_2\Delta_3$ دکھانے کے لیے\iftag{prvBox}{
+    (\olref[mod]{lem:box-iff-diamond} کی وجہ سے) اتنا دکھانا کافی ہے:}{ ہمیں یہ دکھانا ہے:}
+  $\Diamond\Delta_3 \subseteq \Delta_2$۔ تو مان لیجیے $\Diamond!A \in \Diamond\Delta_3$، یعنی $!A \in \Delta_3$۔
+  دوسرے مفروضے سے $\Diamond!A \in \Delta_1$، اور \Ax{5} سے $\Box\Diamond!A \in \Delta_1$ بھی۔ لیکن اب پہلے مفروضے سے
+  $\Diamond!A \in \Delta_2$ ملتا ہے، اور یہی ہمیں چاہیے تھا۔
+  \end{proof}
+
+اس سے ہمیں کئی سسٹموں کی کمپلیٹنس سیدھے سیدھے مل جاتی ہے۔ مثلاً، اب ہمیں پتا ہے کہ
+$\Log{S5} = \Log{KT5} = \Log{KTB4}$ سارے ریفلیکسیو اور اقلیدسی ماڈلوں کی کلاس کے حساب سے کوئی نتیجہ نہیں چھوڑتا۔
+اور یہ وہی کلاس ہے جس میں سارے ریفلیکسیو، سمیٹرک اور ٹرانزیٹیو ماڈل ہیں۔
+
+\begin{thm}\ollabel{thm:generaldet}
+  مان لیجیے $\mClass{C}_\Ax{D}$، $\mClass{C}_\Ax{T}$، $\mClass{C}_\Ax{B}$، $\mClass{C}_\Ax{4}$ اور
+  $\mClass{C}_\Ax{5}$ اسی ترتیب میں سارے سیریل، ریفلیکسیو، سمیٹرک، ٹرانزیٹیو اور اقلیدسی ماڈلوں کی کلاسیں ہیں۔
+  تب \Ax{D}، \Ax{T}، \Ax{B}، \Ax{4} اور \Ax{5} میں سے ہم کوئی بھی سانچے $!A_1$، \dots، $!A_n$ لیں، سسٹم
+  $\Log{K}!A_1 \dots !A_n$ ماڈلوں کی کلاس
+  $\mClass{C} = \mClass{C}_{!A_1} \cap \dots \cap \mClass{C}_{!A_n}$ سے طے ہوتا ہے۔
+\end{thm}
+
+\begin{prop}
+  مان لیجیے $\Sigma$ ایک نارمل موڈل لاجک ہے۔ تب:
+  \begin{enumerate}
+  \item\ollabel{prop:anotherfive-a}
+    اگر $\Sigma$ میں سانچہ $\Diamond!A \lif \Box
+    !A$ ہے، تو $\Sigma$ کا کینونیکل ماڈل پارشل فنکشن والا ہے۔
+  \item اگر $\Sigma$ میں سانچہ $\Diamond!A \liff \Box
+    !A$ ہے، تو $\Sigma$ کا کینونیکل ماڈل فنکشن والا ہے۔
+  \item اگر $\Sigma$ میں سانچہ $\Box\Box!A \lif \Box
+    !A$ ہے، تو $\Sigma$ کا کینونیکل ماڈل کمزور معنی میں گھنا ہے۔
+  \end{enumerate}
+(فریموں کی ان خاصیتوں کی تعریفیں \olref[frd][acc]{tab:anotherfive} میں ہیں۔)
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item مان لیجیے $\Sigma$ میں سانچہ $\Diamond !A \lif
+    \Box !A$ ہے۔ $R^\Sigma$ پارشل فنکشن والا ہے، یہ دکھانے کے لیے ہمیں یہ ثابت کرنا ہے: $\Delta_1$، $\Delta_2$،
+    $\Delta_3 \in W^\Sigma$ کوئی بھی ہوں، اگر $R^\Sigma \Delta_1\Delta_2$ اور $R^\Sigma \Delta_1\Delta_3$، تو
+    $\Delta_2=\Delta_3$۔ $R^\Sigma \Delta_1\Delta_2$ ہے، اس لیے $\Box^{-1}\Delta_1 \subseteq \Delta_2$؛ اور
+    $R^\Sigma \Delta_1\Delta_3$ ہے، اس لیے $\Box^{-1}\Delta_1 \subseteq \Delta_3$ بھی\iftag{prvBox}{}{ (دونوں
+      \olref[mod]{lem:box-iff-diamond} سے)}۔ اگر ہم $\Delta_2 \subseteq \Delta_3$ اور
+    $\Delta_3 \subseteq \Delta_2$، دونوں ثابت کر دیں، تو $\Delta_2=\Delta_3$ مل جائے گا۔ پہلے کے لیے مان لیجیے
+    $!A \in \Delta_2$؛ تب $\Diamond!A \in \Delta_1$۔ سانچے سے، اور $\Delta_1$ کے ڈیڈکشن کے تحت بند ہونے سے،
+    $\Box!A \in \Delta_1$ بھی۔ اور ہم نے مانا ہے کہ $R^\Sigma \Delta_1\Delta_3$، اس لیے $!A \in \Delta_3$۔ دوسرے کے
+    لیے بھی یہی دلیل ہے۔
+
+  \item یہ حصے~\olref{prop:anotherfive-a} سے، اور \olref{thm:completeframeprops} میں سیریل ہونے کے ثبوت سے، فوراً
+    مل جاتا ہے۔
+
+  \item مان لیجیے $\Sigma$ میں سانچہ $\Box\Box!A \lif \Box!A$ ہے۔ $R^\Sigma$ کمزور معنی میں گھنا ہے، یہ دکھانے کے لیے مان
+    لیجیے $R^\Sigma \Delta_1\Delta_2$۔ ہمیں دکھانا ہے کہ ایک ایسا کمپلیٹ $\Sigma$-تضاد سے پاک سیٹ $\Delta_3$ ہے جس کے
+    لیے $R^\Sigma \Delta_1\Delta_3$ بھی ہو اور $R^\Sigma \Delta_3\Delta_2$ بھی۔ مان لیجیے:
+    \[
+    \Gamma = \Box^{-1}\Delta_1 \cup \Diamond\Delta_2.
+    \]
+    اتنا دکھانا کافی ہے کہ $\Gamma$ ایک $\Sigma$-تضاد سے پاک سیٹ ہے۔ تب لنڈنباؤم کے لیما سے اسے بڑھا کر ایسا کمپلیٹ
+    $\Sigma$-تضاد سے پاک سیٹ~$\Delta_3$ مل جاتا ہے کہ $\Box^{-1}\Delta_1 \subseteq \Delta_3$ اور
+    $\Diamond\Delta_2 \subseteq \Delta_3$، یعنی $R^\Sigma \Delta_1\Delta_3$\iftag{prvBox}{}{
+      (\olref[mod]{lem:box-iff-diamond} سے)} اور $R^\Sigma \Delta_3\Delta_2$\iftag{prvBox}{
+      (\olref[mod]{lem:box-iff-diamond} سے)}{}۔
+
+    ہم الٹا مان کر چلتے ہیں: مان لیجیے $\Gamma$ تضاد سے پاک نہیں ہے۔ تب ایسے !!{formula}s $\Box!A_1$، \dots،
+    $\Box!A_n \in \Delta_1$ اور $!B_1$، \dots،~$!B_m \in \Delta_2$ ہیں کہ
+    \[!A_1, \dots,
+    !A_n, \Diamond!B_1, \dots, \Diamond!B_m \Proves[\Sigma]
+    \lfalse.\]
+    $\Diamond (!B_1 \land \dots \land !B_m) \to
+    (\Diamond!B_1 \land \dots \land \Diamond!B_m)$ ہر نارمل موڈل لاجک میں !!{derivable} ہے۔ اس لیے ہم نیچے کی دلیل
+    دے سکتے ہیں، اور وہ~$\Delta_2$ کے تضاد سے پاک ہونے کے خلاف جاتی ہے:
+    \begin{align*}
+      !A_1, \dots, !A_n, & \Diamond!B_1, \dots,
+      \Diamond!B_m \Proves[\Sigma] \lfalse \\
+      !A_1, \dots,!A_n & \Proves[\Sigma] (\Diamond!B_1 \land
+      \dots \land \Diamond!B_m) \lif \lfalse\\
+      & \qquad\text{ڈیڈکشن تھیورم سے}\\
+      & \qquad\text{(\olref[prf][prp]{prop:derivabilityfacts}\olref[prf][prp]{prop:derivabilityfacts-deduction})، اور \Taut{} سے} \\
+      !A_1, \dots,!A_n & \Proves[\Sigma]
+      \Diamond(!B_1 \land
+      \dots \land !B_m) \lif \lfalse\\
+      & \qquad \text{کیونکہ $\Sigma$ نارمل ہے} \\
+      !A_1, \dots,!A_n & \Proves[\Sigma]
+      \lnot\Diamond (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{\PL{} سے} \\
+      !A_1, \dots,!A_n & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{$\lnot\Diamond$ کی جگہ $\Box\lnot$} \\
+      \Box!A_1, \dots,\Box!A_n
+      & \Proves[\Sigma] \Box\Box \lnot (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{\olref[mod]{lem:box1} سے} \\
+      \Box!A_1, \dots,\Box!A_n
+      & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      &\qquad\text{سانچے $\Box\Box!A \lif \Box!A$ سے} \\
+      \Delta_1 & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      &\qquad\text{مونوٹونیسیٹی سے، \olref[prf][prp]{prop:derivabilityfacts}\olref[prf][prp]{prop:derivabilityfacts-monotonicity}} \\
+      & \Box\lnot (!B_1 \land \dots \land !B_m) \in \Delta_1\\
+      &\qquad\text{ڈیڈکشن کے تحت بند ہونے سے؛} \\
+      & \lnot (!B_1 \land \dots \land !B_m) \in \Delta_2\\
+      &\qquad \text{کیونکہ $R^\Sigma \Delta_1\Delta_2$۔} 
+    \end{align*}
+  \end{enumerate}
+\end{proof}
+
+ان مثالوں کے بل پر کوئی سوچ سکتا ہے کہ موڈل لاجک کا ہر سسٹم~$\Sigma$ ایسا ہے جو \emph{کوئی نتیجہ نہیں چھوڑتا}، اس معنی میں:
+جن فریموں میں $\Sigma$ کی ہر تھیورم ویلیڈ ہے، ان سب میں جو بھی فارمولا ویلیڈ ہو، وہ اس سسٹم سے نکالا جا سکتا ہے۔
+افسوس، ایسے سسٹم بہت ہیں جو اس معنی میں کچھ نتیجے چھوڑ دیتے ہیں۔
+
+\end{document}

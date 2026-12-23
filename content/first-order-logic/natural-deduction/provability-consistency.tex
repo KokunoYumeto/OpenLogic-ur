@@ -1,0 +1,120 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{ntd}{prv}}
+      {\olfileid[ur]{pl}{ntd}{prv}}
+      
+\olsection{نکالا جا سکنا اور تضاد سے پاک ہونا}
+
+``کس سے کیا نکالا جا سکتا ہے'' والے ریلیشن کی کچھ خاصیتیں اب ہم ثابت کریں گے۔ وہ اپنے آپ میں بھی دلچسپ ہیں، لیکن کمپلیٹنس تھیورم کے
+ثبوت میں ان میں سے ہر ایک کا اپنا کام ہوگا۔
+
+\begin{prop}\ollabel{prop:provability-contr}
+  اگر $\Gamma \Proves !A$ اور $\Gamma \cup \{!A\}$ تضاد والا ہے، تو
+  $\Gamma$ تضاد والا ہے۔
+\end{prop}
+
+\begin{proof}
+مان لیجیے~$\Gamma$ سے~$!A$ کی !!{derivation}~$\delta_1$ ہے اور $\Gamma \cup \{!A\}$ سے~$\lfalse$ کی !!{derivation}~$\delta_2$۔
+تب ہم یہ نکال سکتے ہیں:
+\begin{prooftree}
+\AxiomC{$\Gamma, \Discharge{!A}{1}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot !A$}
+\AxiomC{$\Gamma$}
+\RightLabel{$\delta_1$}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\end{prooftree}
+نئی !![obl]{derivation} میں مفروضہ~$!A$ نمٹ چکا ہے، اس لیے یہ~$\Gamma$ سے نکلی ہوئی !!{derivation} ہے۔
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ تبھی اور صرف تبھی جب $\Gamma \cup \{\lnot !A\}$ تضاد والا ہو۔
+\end{prop}
+
+\begin{proof}
+پہلے مان لیجیے $\Gamma \Proves !A$، یعنی !!{undischarged} مفروضوں~$\Gamma$ سے~$!A$ کی ایک !!{derivation}~$\delta_0$ ہے۔ تب
+$\Gamma \cup \{\lnot !A\}$ سے $\lfalse$ کی !!{derivation} ہمیں اس طرح ملتی ہے:
+\begin{prooftree}
+  \AxiomC{$\lnot !A$}
+  \AxiomC{$\Gamma$}
+  \RightLabel{$\delta_0$}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+
+اب مان لیجیے $\Gamma \cup \{\lnot !A\}$ تضاد والا ہے، اور یہ دکھانے والی~$\lfalse$ کی !!{derivation}~$\delta_1$ ہے، جس کے
+!!{undischarged} مفروضے~$\Gamma \cup \{\lnot !A\}$ میں ہیں۔ تب~$\FalseCl$ لگا کر ہمیں اکیلے~$\Gamma$ سے~$!A$ کی
+!!{derivation} مل جاتی ہے:
+\begin{prooftree}
+  \AxiomC{$\Gamma, \Discharge{\lnot !A}{1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$\lfalse$}
+  \RightLabel{\FalseCl}
+  \DischargeRule{\FalseCl}{1}
+  \UnaryInfC{$!A$}
+\end{prooftree}
+\end{proof}
+
+\begin{prob}
+ثابت کیجیے کہ $\Gamma \Proves \lnot !A$ تبھی اور صرف تبھی جب $\Gamma \cup \{!A\}$ تضاد والا ہو۔
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  اگر $\Gamma \Proves !A$ اور $\lnot !A \in \Gamma$، تو $\Gamma$ تضاد والا ہے۔
+\end{prop}
+
+\begin{proof}
+  مان لیجیے $\Gamma \Proves !A$ اور $\lnot !A \in \Gamma$۔ تب~$\Gamma$ سے~$!A$ کی ایک
+    !!{derivation}~$\delta$ ہے۔ دیکھیے، یہاں $\Elim{\lnot}$ اصول سیدھے سیدھے لگ جاتا ہے:
+  \begin{prooftree}
+    \AxiomC{$\lnot !A$}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta$}
+    \DeduceC{$!A$}
+    \RightLabel{\Elim{\lnot}}
+    \BinaryInfC{$\lfalse$}
+  \end{prooftree}
+  $\lnot !A \in \Gamma$ ہے، اس لیے سارے !!{undischarged} مفروضے~$\Gamma$ میں ہیں،
+  اور یہ دکھاتا ہے کہ $\Gamma \Proves \lfalse$۔
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  اگر $\Gamma \cup \{!A\}$ اور $\Gamma \cup \{\lnot !A\}$ دونوں
+  تضاد والے ہیں، تو $\Gamma$ تضاد والا ہے۔
+\end{prop}
+
+\begin{proof}
+تب $\Gamma \cup \{ !A \}$ سے~$\lfalse$ کی ایک !!{derivation} $\delta_1$ ہے، اور $\Gamma \cup \{ \lnot !A \}$ سے $\lfalse$ کی ایک
+!!{derivation} $\delta_2$۔ اب ہم یہ نکال سکتے ہیں:
+\begin{prooftree}
+\AxiomC{$\Gamma, \Discharge{\lnot !A}{2}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{2}
+\UnaryInfC{$\lnot \lnot !A$}
+\AxiomC{$\Gamma, \Discharge{!A}{1}$}
+\RightLabel{$\delta_1$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot !A$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\end{prooftree}
+مفروضے $!A$ اور $\lnot !A$ نمٹ چکے ہیں، اس لیے یہ اکیلے~$\Gamma$ سے~$\lfalse$ کی !!{derivation} ہے۔ اس لیے $\Gamma$ تضاد والا
+ہے۔
+\end{proof}
+
+\end{document}

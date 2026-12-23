@@ -1,0 +1,141 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: Semantic Notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{syn}{sem}
+\olsection{ویلیڈ ہونا، لاجیکل نتیجہ، اور پورا اتر سکنا}
+
+\begin{explain}
+فرسٹ آرڈر زبانوں کے !![obl]{structure}s کی تعریف مل گئی، تو اب ہم بتا سکتے ہیں کہ مطلب کے حساب سے جملوں میں
+کون سی بنیادی خاصیتیں ہوتی ہیں، اور ان کے درمیان کون سے رشتے۔ ان میں سب سے سیدھی بات ہے جملے کا \emph{ویلیڈ} ہونا۔ جملہ ویلیڈ
+ہے، اگر وہ ہر !![obl]{structure} میں پورا اترے۔ ویلیڈ جملے وہ ہیں جو پورے اترتے ہی ہیں، چاہے ان میں آنے والے لاجک سے باہر کے
+سمبلوں کو کوئی بھی مطلب دیا جائے۔ اسی لیے ویلیڈ جملوں کو \emph{لاجک کے سچ} (logical truth) بھی کہتے ہیں: وہ کسی بھی
+!![obl]{structure} میں سچ ہیں، یعنی پورے اترتے ہیں۔ اس لیے ان کا سچ ہونا صرف ان میں آنے والے لاجک کے سمبلوں پر اور ان کی
+بناوٹ پر منحصر ہے، لاجک سے باہر کے سمبلوں یا ان کے مطلب پر نہیں۔
+\end{explain}
+
+\begin{defn}[ویلیڈ ہونا]
+جملہ $!A$ \emph{ویلیڈ} ہے، $\Entails !A$، تبھی اور صرف تبھی جب ہر !![obl]{structure}~$\Struct M$ کے لیے
+$\Sat{M}{!A}$ ہو۔
+\end{defn}
+
+\begin{defn}[لاجیکل نتیجہ]
+جملہ~$!A$ جملوں کے سیٹ~$\Gamma$ کا \emph{لاجیکل نتیجہ} ہے، $\Gamma
+\Entails !A$، تبھی اور صرف تبھی جب ہر اس !![obl]{structure}~$\Struct M$ کے لیے، جس میں $\Sat{M}{\Gamma}$ ہو،
+$\Sat{M}{!A}$ بھی ہو۔
+\end{defn}
+
+
+\begin{defn}[پورا اتر سکنا]
+جملوں کا سیٹ~$\Gamma$ \emph{پورا اتر سکتا ہے}، اگر کم سے کم ایک !![obl]{structure}~$\Struct M$ کے لیے
+$\Sat{M}{\Gamma}$ ہو۔ اگر ایسا ایک بھی سٹرکچر نہ ہو، تو ہم کہتے ہیں کہ~$\Gamma$ \emph{کہیں پورا نہیں
+اتر سکتا}۔
+\end{defn}
+
+\begin{prop}
+جملہ $!A$ تبھی اور صرف تبھی ویلیڈ ہے جب جملوں کے ہر سیٹ~$\Gamma$ کے لیے $\Gamma \Entails !A$ ہو۔
+\end{prop}
+
+\begin{proof}
+پہلے دائیں سے بائیں۔ مان لیجیے $!A$ ویلیڈ ہے، اور $\Gamma$ جملوں کا کوئی سیٹ ہے۔ مان لیجیے $\Struct M$ ایسا
+!!{structure} ہے کہ $\Sat{M}{\Gamma}$۔ $!A$ ویلیڈ ہے، اس لیے $\Sat{M}{!A}$، اور اس طرح $\Gamma \Entails !A$۔
+
+بائیں سے دائیں والی بات ہم اس کی کانٹراپازیٹیو (contrapositive) صورت میں دکھاتے ہیں۔ مان لیجیے $!A$ ویلیڈ نہیں ہے۔ تب ایسا کوئی
+!!{structure}~$\Struct M$ ہے جس کے لیے $\Sat/{M}{!A}$۔ اب $\Gamma = \{ \ltrue \}$ لیں، تو $\ltrue$ کے ویلیڈ ہونے سے
+$\Sat{M}{\Gamma}$۔ اس لیے ایسا !!{structure}~$\Struct M$ ہے جس میں $\Sat{M}{\Gamma}$ ہے، لیکن $\Sat/{M}{!A}$۔ اس لیے
+$!A$ اس سیٹ~$\Gamma$ کا لاجیکل نتیجہ نہیں ہے۔
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:entails-unsat}
+$\Gamma \Entails !A$ تبھی اور صرف تبھی جب $\Gamma \cup \{\lnot !A\}$ کہیں پورا نہیں اتر سکتا۔
+\end{prop}
+
+\begin{proof}
+پہلے دائیں سے بائیں۔ مان لیجیے $\Gamma \Entails !A$۔ اور الٹا مان کر چلتے ہیں کہ ایسا کوئی !!{structure}~$\Struct M$ ہے
+کہ $\Sat{M}{\Gamma \cup \{ \lnot !A \}}$۔ $\Sat{M}{\Gamma}$ اور $\Gamma \Entails !A$ سے $\Sat{M}{!A}$ ملتا ہے۔ ساتھ
+ہی، $\Sat{M}{\Gamma\cup \{ \lnot !A \}}$ سے $\Sat{M}{\lnot !A}$ ملتا ہے۔ تو $\Sat{M}{!A}$ بھی ہے اور $\Sat/{M}{!A}$
+بھی، اور یہ تضاد ہے۔ اس لیے ایسا کوئی !!{structure}~$\Struct M$ نہیں ہو سکتا، یعنی $\Gamma \cup \{ \lnot !A \}$ کہیں
+پورا نہیں اتر سکتا۔
+
+اب بائیں سے دائیں۔ مان لیجیے $\Gamma \cup \{ \lnot !A \}$ کہیں پورا نہیں اتر سکتا۔ تو ہر !![obl]{structure}~$\Struct M$
+کے لیے یا تو $\Sat/{M}{\Gamma}$ ہے یا $\Sat{M}{!A}$۔ اس لیے ہر اس !![obl]{structure} $\Struct M$ کے لیے، جس میں
+$\Sat{M}{\Gamma}$ ہو، $\Sat{M}{!A}$ بھی ہے۔ یعنی $\Gamma \Entails !A$۔
+\end{proof}
+
+\begin{prob}
+\begin{enumerate}
+\item دکھائیے کہ $\Gamma \Entails \bot$ تبھی اور صرف تبھی جب $\Gamma$ کہیں پورا نہیں اتر سکتا۔
+\item دکھائیے کہ $\Gamma \cup \{!A\} \Entails \bot$ تبھی اور صرف تبھی جب $\Gamma \Entails \lnot !A$۔
+\item مان لیجیے $c$ نہ $!A$ میں آتا ہے، نہ $\Gamma$ میں۔ دکھائیے کہ
+  $\Gamma \Entails \lforall[x][!A]$ تبھی اور صرف تبھی جب $\Gamma \Entails
+  \Subst{!A}{c}{x}$۔
+\end{enumerate}
+\end{prob}
+
+\begin{prop}
+اگر $\Gamma \subseteq \Gamma'$ اور $\Gamma \Entails !A$، تو $\Gamma'
+\Entails !A$۔
+\end{prop}
+
+\begin{proof}
+مان لیجیے کہ $\Gamma \subseteq \Gamma'$ اور $\Gamma \Entails !A$۔ مان لیجیے $\Struct M$ ایسا سٹرکچر ہے کہ
+$\Sat{M}{\Gamma'}$۔ تب $\Sat{M}{\Gamma}$، اور $\Gamma \Entails !A$ ہونے سے ہمیں $\Sat{M}{!A}$ ملتا ہے۔ اس لیے جب بھی
+$\Sat{M}{\Gamma'}$ ہو، تب $\Sat{M}{!A}$ بھی ہے، یعنی $\Gamma' \Entails !A$۔
+\end{proof}
+
+
+\begin{thm}[سیمینٹک ڈیڈکشن تھیورم]
+\ollabel{thm:sem-deduction}
+$\Gamma \cup \{!A\} \Entails !B$ تبھی اور صرف تبھی جب $\Gamma \Entails !A \lif !B$۔
+\end{thm}
+
+\begin{proof}
+پہلے دائیں سے بائیں۔ مان لیجیے $\Gamma \cup \{ !A \} \Entails !B$، اور مان لیجیے $\Struct M$ ایسا !!{structure} ہے کہ
+$\Sat{M}{\Gamma}$۔ اگر $\Sat{M}{!A}$، تو $\Sat{M}{\Gamma \cup \{ !A \} }$۔ اور $!B$ سیٹ $\Gamma \cup \{ !A \}$ کا
+لاجیکل نتیجہ ہے، اس لیے ہمیں $\Sat{M}{!B}$ ملتا ہے۔ اس لیے $\Sat{M}{!A \lif !B}$، اور اس طرح $\Gamma \Entails !A
+\lif !B$۔
+
+اب بائیں سے دائیں۔ مان لیجیے $\Gamma \Entails !A \lif !B$، اور $\Struct M$ ایسا !!{structure} ہے کہ
+$\Sat{M}{\Gamma \cup \{ !A \}}$۔ تب $\Sat{M}{\Gamma}$، اس لیے $\Sat{M}{!A \lif !B}$، اور $\Sat{M}{!A}$ بھی ہے، تو
+$\Sat{M}{!B}$۔ اس لیے جب بھی $\Sat{M}{\Gamma \cup \{ !A \} }$ ہو، تب $\Sat{M}{!B}$ بھی ہے، یعنی $\Gamma \cup \{ !A \}
+\Entails !B$۔
+\end{proof}
+
+\begin{prop}\ollabel{prop:quant-terms}
+  مان لیجیے $\Struct{M}$ ایک !!{structure} ہے، $!A(x)$ ایسا !!{formula} ہے جس میں ایک ہی کھلا ویری ایبل~$x$ ہے، اور
+  $t$~ایک بند ٹرم ہے۔ تب:
+  \begin{tagenumerate}{prvEx,prvAll}
+    \tagitem{prvEx}{$!A(t) \Entails \lexists[x][!A(x)]$}{}
+    \tagitem{prvAll}{$\lforall[x][!A(x)] \Entails !A(t)$}{}
+  \end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{tagenumerate}{prvEx,prvAll}
+    \tagitem{prvEx}{
+      \iftag{probEx}{یہ سوال آپ کے لیے ہے۔}{مان لیجیے $\Sat{M}{!A(t)}$۔ مان لیجیے $s$ ایسی ویری ایبل اسائنمنٹ ہے کہ $s(x) = \Value{t}{M}$۔ تب
+        $\Sat{M}{!A(t)}[s]$، کیونکہ $!A(t)$ !!{sentence} ہے۔
+        \olref[ext]{prop:ext-formulas} سے $\Sat{M}{!A(x)}[s]$۔ اور
+        \olref[ass]{prop:sat-quant} سے
+        $\Sat{M}{\lexists[x][!A(x)]}$۔}}{}
+    \tagitem{prvAll}{
+      \iftag{probAll}{یہ سوال آپ کے لیے ہے۔}{مان لیجیے
+        $\Sat{M}{\lforall[x][!A(x)]}$۔ مان لیجیے $s$ ایسی ویری ایبل
+        اسائنمنٹ ہے کہ $s(x) = \Value{t}{M}$۔
+        \olref[ass]{prop:sat-quant} سے $\Sat{M}{!A(x)}[s]$۔
+        \olref[ext]{prop:ext-formulas} سے $\Sat{M}{!A(t)}[s]$۔ اور
+        $!A(t)$ !!{sentence} ہے، اس لیے \olref[ass]{prop:sentence-sat-true} سے
+        $\Sat{M}{!A(t)}$۔}}{}
+  \end{tagenumerate}
+\end{proof}
+
+\begin{probtag}{probEx,probAll}
+  \olref[fol][syn][sem]{prop:quant-terms} کا ثبوت پورا کیجیے۔
+\end{probtag}  
+
+\end{document}

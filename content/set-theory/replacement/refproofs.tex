@@ -1,0 +1,146 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{replacement}{refproofs}
+\olsection{الگ سے: بدلنے کے سانچے کے آس پاس کے نتیجے}
+
+اس حصے میں ہم جھلک کے سانچے کو $\ZF$ کے اندر ثابت کریں گے۔ ہم یہ بھی ثابت کریں گے کہ ایک معنی میں جھلک کا سانچہ بدلنے کے سانچے کے
+برابر ہے۔ اور ان سب کا ایک دلچسپ نتیجہ بھی ثابت کریں گے، جو اس بارے میں ہے کہ جھلک کا سانچہ (یا بدلنے کا سانچہ) کتنا طاقتور ہے۔
+\emph{تنبیہ: اس کتاب میں اس سے اونچے درجے کی ریاضی کہیں نہیں ہے، اور کوئی حصہ اس کے آس پاس بھی نہیں پہنچتا۔}
+
+ہم ایک لیما سے شروع کریں گے۔ بات چھوٹی رکھنے کے لیے اس میں ویری ایبلوں یا چیزوں کے سیکوئنس کو اوپر \emph{لکیر} کھینچ کر لکھا گیا ہے۔ یعنی
+``$a_{k_1}$، \dots، $a_{k_n}$'' کو چھوٹا کر کے ``$\overline{a}_k$'' لکھتے ہیں، اور $n$ کیا ہے، یہ آس پاس کی بات سے پتا چلتا ہے۔
+
+\begin{lem}\ollabel{lemreflection}
+ہر ایک $1 \leq i \leq k$ کے لیے مان لیجیے $\phi_i(\overline{v}_i, x)$ ایک فارمولا ہے۔ تب ہر ایک $\alpha$ کے لیے کوئی ایسا
+$\beta > \alpha$ ہے کہ سبھی $\overline{a}_1, \ldots, \overline{a}_k \in V_\beta$ اور ہر ایک $1 \leq i \leq k$ کے لیے:
+\[
+	\exists x\phi_i(\overline{a}_i, x) \rightarrow (\exists x \in V_\beta) \phi_i(\overline{a}_i, x)
+\]
+\end{lem}
+
+\begin{proof}
+ہم ایک ٹرم $\mu$ کی تعریف ایسے دیتے ہیں: $\mu(\overline{a}_1, \ldots, \overline{a}_k)$ وہ سب سے چھوٹا مرحلہ $V$ ہے جس میں $1
+\leq i \leq k$ والے یہ سارے کنڈیشنل سچ ہوں:
+\[
+\exists x\phi_i(\overline{a}_i, x) \rightarrow (\exists x \in V) \phi_i(\overline{a}_i, x)
+\]
+آسانی سے جانچا جا سکتا ہے کہ سبھی $\overline{a}_1, \ldots, \overline{a}_k$ کے لیے $\mu(\overline{a}_1, \ldots, \overline{a}_k)$
+ہوتا ہے۔ اب، بدلنے کے سانچے اور اپنی ریکرژن والی تھیورم سے، یہ تعریف دیجیے:
+\begin{align*}
+	S_0 & = V_{\alpha+1}\\
+	S_{n+1} & = S_n \cup \bigcup
+	\Setabs{\mu(\overline{a}_1, \ldots, \overline{a}_k)}
+	{\overline{a}_1, \ldots, \overline{a}_k \in S_n} \\
+	S &= \bigcup_{m < \omega} S_n.
+\end{align*}
+ہر $S_n$، اور اس لیے خود $S$ بھی، $V_\alpha$ کے بعد کا ایک مرحلہ ہے۔ اب کوئی بھی $\overline{a}_1$، \dots،~$\overline{a}_k \in S$
+لیجیے؛ تو کوئی ایسا $n < \omega$ ہے کہ $\overline{a}_1$، \dots، $\overline{a}_k \in S_n$۔ کوئی بھی $1 \leq i \leq k$
+لیجیے، اور مان لیجیے $\exists x \phi_i(\overline{a}_i,x)$۔ تو ہم نے $\mu$ کو بنایا ہی ایسے ہے کہ $(\exists x \in
+\mu(\overline{a}_1, \ldots, \overline{a}_k))\phi_i(\overline{a}_i, x)$، تو $(\exists x \in
+S_{n+1})\phi_i(\overline{a}_i, x)$، اور اس لیے $(\exists x \in S)\phi_i(\overline{a}_i, x)$۔ تو $S$ ہی ہمارا
+$V_\beta$ ہے۔
+\end{proof}
+\noindent
+اب ہم \olref[sth][replacement][ref]{reflectionschema} کو کافی سیدھے انداز سے ثابت کر سکتے ہیں:
+
+\begin{proof}[ثبوت]
+کوئی بھی $\alpha$ لیجیے۔ ہم مان سکتے ہیں کہ $\phi$ میں آپریٹر صرف $\exists$، $\lnot$ اور $\land$ ہیں، اور اس سے کچھ چھوٹتا نہیں
+(کیونکہ باقی سب کچھ انہی سے کہا جا سکتا ہے)۔ مان لیجیے $\psi_1, \ldots, \psi_k$ میں $\phi$ کے سارے ذیلی فارمولے پیچیدگی کے
+حساب سے لکھے ہیں، اس لیے $\psi_k = \phi$ ہے۔ \olref{lemreflection} سے کوئی ایسا $\beta > \alpha$ ہے کہ ہر $\overline{a}_i
+\in V_\beta$ اور ہر ایک $1 \leq i \leq k$ کے لیے:
+\begin{align}\label{reflectionnicelybehaved}
+	\exists x\psi_i(\overline{a}_i, x) \rightarrow 
+	(\exists x \in V_\beta) \psi_i(\overline{a}_i, x)\tag{*}
+\end{align}
+$\psi_i$ کی پیچیدگی پر انڈکشن سے ہم دکھائیں گے کہ ہر $\overline{a}_i \in V_\beta$ کے لیے $\psi_i(\overline{a}_i)
+\leftrightarrow \psi_i^{V_\beta}(\overline{a}_i)$ ہے۔ 	اگر $\psi_i$ ایٹمک ہے، تو یہ صاف ہی ہے۔ اسی بائی کنڈیشنل سے یہ
+بھی ثابت ہوتا ہے کہ جب $\psi_i$ ایسے ذیلی فارمولوں کی نفی یا ``اور'' والا فارمولا ہو جن میں یہ خاصیت ہے، تب خود $\psi_i$ میں بھی یہ خاصیت
+ہوتی ہے۔ تو دلچسپ کیس ایک ہی ہے، کوانٹیفائر والا۔ کوئی بھی $\overline{a}_i \in V_\beta$ لیجیے؛ تب:
+\begin{align*}
+	(\exists x \psi_i(\overline{a}_i, x))^{V_\beta}
+	&\text{ تبھی اور صرف تبھی جب }
+	(\exists x \in V_\beta)\psi_i^{V_\beta}(\overline{a}_i, x)
+	&&\text{تعریف سے}\\
+	&\text{ تبھی اور صرف تبھی جب }
+	(\exists x \in V_\beta)\psi_i(\overline{a}_i,  x)
+	&&\text{انڈکشن کے مفروضے سے}\\
+	&\text{ تبھی اور صرف تبھی جب }
+	\exists x \psi_i(\overline{a}_i, x)
+	&&\text{\eqref{reflectionnicelybehaved} سے}
+\end{align*}
+اس سے انڈکشن پوری ہوئی؛ اور $\psi_k = \phi$ ہے، اس لیے نتیجہ مل گیا۔
+\end{proof}
+
+ہم نے جھلک کے سانچے کو $\ZF$ میں ثابت کر دیا۔ ہمارا ثبوت اصل میں \citet{Montague1961} والا ہی ہے۔ اب ہم $\Z$ میں یہ ثابت کرنا
+چاہتے ہیں کہ جھلک کے سانچے سے بدلنے کا سانچہ نکل آتا ہے۔ یہ ثبوت \citet{Levy1960} کا ہے، بس کچھ اور سیدھا کر کے۔
+
+ہم $\Z$ میں کام کر رہے ہیں، اس لیے جھلک کے سانچے کو ٹھیک ویسے نہیں رکھ سکتے جیسے اوپر رکھا تھا۔ آخر ہم نے اسے ``$V_\alpha$'' کی مدد سے
+لکھا تھا، اور $\Z$ میں اس کی تعریف دی ہی نہیں جا سکتی (\olref[sth][spine][zf]{sec} دیکھیے)۔ تو اس کی جگہ ہم بدلنے کے سانچے کی ایک
+ایسی صورت رکھیں گے جو دیکھنے میں کمزور لگتی ہے:
+
+\begin{defish}
+\emph{جھلک کا کمزور سانچہ} (weak-reflection)۔ ہر فارمولے $\phi$ کے لیے ایک ایسا ٹرانزیٹیو سیٹ $S$ ہے کہ $0$، $1$ اور $\phi$
+کے سارے پیرامیٹر $S$ کے !!{element}s ہیں، اور $(\forall \overline{x} \in S)(\phi \liff \phi^S)$۔
+\end{defish}
+
+اس سے بدلنے کا سانچہ ثابت کرنے کے لیے پہلے ہم \citet[first part of Theorem 2]{Levy1960} کا راستہ لیں گے، اور دکھائیں گے کہ ایک ساتھ دو
+فارمولوں کی ``جھلک'' لی جا سکتی ہے:
+
+\begin{lem}[$\Z + \text{جھلک کے کمزور سانچے}$ میں۔]\ollabel{lem:reflect}
+فارمولے $\psi, \chi$ کوئی بھی ہوں، ایک ایسا ٹرانزیٹیو سیٹ $S$ ہے کہ $0$ اور $1$ (اور فارمولوں کے سارے پیرامیٹر) $S$ کے
+!!{element}s ہیں، اور $(\forall \overline{x} \in S)((\psi \liff \psi^S) \land (\chi \liff \chi^S))$۔
+\end{lem}
+
+\begin{proof}
+مان لیجیے $\phi$ یہ فارمولا ہے: $(z = 0 \land \psi) \lor (z = 1 \land \chi)$۔
+
+یہاں ہم نے چھوٹا کر کے لکھا ہے؛ پورا لکھیں، تو ``$z = 0$'' کی جگہ ``$\forall t\, t \notin z$'' آئے گا، اور ``$z =1$'' کی جگہ
+``$\forall s(s \in z \liff \forall t\, t \notin s)$''۔ لیکن $0, 1 \in S$ ہے اور $S$ ٹرانزیٹیو ہے، اس لیے یہ فارمولے $S$
+کے لیے \emph{اٹل} (absolute) ہیں؛ یعنی ہم ان کے کوانٹیفائروں کو $S$ تک محدود کریں یا نہ کریں، وہ اسی چیز پر لاگو
+ہوں گے۔\footnote{زیادہ فارمل انداز سے: $\xi$ ان میں سے کوئی بھی فارمولا ہو، $\xi(z) \liff \xi^S(z)$۔}
+
+جھلک کے کمزور سانچے سے ہمیں کوئی ایسا ٹھیک ٹھاک $S$ ملتا ہے کہ:
+\begin{align*}
+	(\forall z, \overline{x} \in S)(&\phi \liff \phi^S)\\
+	\text{ یعنی }(\forall z, \overline{x} \in S)(&((z = 0 \land \psi) \lor (z = 1 \land \chi)) \liff {}\\
+	&\phantom{(}((z = 0 \land \psi) \lor (z = 1 \land \chi))^S)\\
+	\text{ یعنی }(\forall z, \overline{x} \in S)(&((z = 0 \land \psi) \lor (z = 1 \land \chi))\liff {}\\
+	&\phantom{(}((z = 0 \land \psi^S) \lor (z = 1 \land \chi^S)))\\
+	\text{ یعنی }(\forall \overline{x} \in S)(&(\psi \liff \psi^S) \land (\chi \liff \chi^S))
+\end{align*}
+دوسرے دعوے سے تیسرا اس لیے نکلتا ہے کہ ``$z = 0$'' اور ``$z=1$'' $S$ کے لیے اٹل ہیں؛ اور چوتھا دعویٰ اس لیے کہ $0 \neq 1$۔
+\end{proof}\noindent اب ہم بدلنے کا سانچہ پا سکتے ہیں، بس \citet[Theorem 6]{Levy1960} کا ثبوت لے کر اور اسے کچھ اور سیدھا کر کے:
+
+\begin{thm}[$\Z$ + جھلک کے کمزور سانچے میں]\label{thm:replacement}
+فارمولا $\phi(v,w)$ اور سیٹ $A$ کوئی بھی ہوں، اگر $(\forall x \in A)\lexists![y][\phi(x,y)]$، تو سیٹ
+$\Setabs{y}{(\exists x \in A)\phi(x,y)}$ ہوتا ہے۔
+\end{thm}
+
+\begin{proof}
+کوئی بھی ایسا $A$ لیجیے جس کے لیے $(\forall x \in A)\lexists![y][\phi(x,y)]$ ہو، اور ان فارمولوں کی تعریف ایسے دیجیے:
+\begin{align*}
+	\psi &\text{ یہ ہے: } (\phi(x, z) \land A = A)\\
+	\chi &\text{ یہ ہے: } \lexists[y][\phi(x, y)]
+\end{align*}
+$A$ فارمولے $\psi$ کا ایک پیرامیٹر ہے، اس لیے \olref{lem:reflect} سے ایک ایسا ٹرانزیٹیو~$S$ ہے کہ $0, 1, A \in S$  (اور باقی
+سارے پیرامیٹر بھی)، اور:
+\[
+	(\forall x,z \in S)((\psi \liff \psi^S) \land (\chi \liff \chi^S))
+\]
+تو خاص طور پر:
+\begin{align*}
+	(\forall  x, z \in S)(&\phi(x, z) \liff \phi^S(x, z))\\
+	(\forall x \in S)(&\exists y\phi(x, y) \liff (\exists y \in S)\phi^S(x, y)) 
+\end{align*}
+انہیں ملائیں، اور یہ دیکھ لیں کہ $A \subseteq S$ ہے، کیونکہ $A \in S$ ہے اور $S$ ٹرانزیٹیو ہے:
+\begin{align*}
+	(\forall x \in A)(&\exists y\phi(x, y) \liff (\exists y \in S)\phi(x, y))
+\end{align*}
+اب $(\forall x \in A)(\lexists![y \in S])\phi(x, y)$، کیونکہ $(\forall x \in A)\lexists![y][\phi(x, y)]$۔ تو
+چھانٹنے کے سانچے سے $\Setabs{y \in S}{(\exists x \in A) \phi(x, y)} = \Setabs{y}{(\exists x \in A) \phi(x,
+y)}$ مل جاتا ہے۔
+\end{proof}
+
+\end{document}

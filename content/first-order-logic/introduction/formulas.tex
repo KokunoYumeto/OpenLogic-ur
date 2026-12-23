@@ -1,0 +1,66 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{int}{fml}
+
+\section{فارمولے}
+
+فرسٹ آرڈر لاجک کے !![obl]{sentence}s کو پختہ انداز سے طے کرنے کا، اور !![obl]{variable}s کی وجہ سے اٹھنے والی الجھنوں
+سے نمٹنے کا، ہمارا طریقہ یہ ہے۔ پہلے ہم ایک \emph{دوسری} طرح کے ایکسپریشن طے کرتے ہیں: !!{formula}s۔ یہ ہو جائے، تو
+ہم دیکھ سکتے ہیں کہ ان میں !!{variable}s (متغیر، variable) کیا کام کرتے ہیں۔ پھر کچھ اور باتوں کی مدد سے، یعنی ``کھلے'' اور
+``بندھے'' !![obl]{variable}s کی مدد سے، ہم بتا سکتے ہیں کہ !!{sentence} کیا ہوتا ہے (ایسا !!{formula} جس میں کوئی کھلا
+!!{variable} نہ ہو)۔ یہ راستہ ہم صرف اس لیے نہیں لیتے کہ اس سے ``!!{sentence}'' کی تعریف سنبھالنا آسان ہو جاتا ہے۔
+اس کی بڑی وجہ یہ بھی ہے کہ فارمولے کا پورا اترنا ہم جس طرح طے کریں گے، اس میں اس کے بغیر کام ہی نہیں چلے گا۔
+
+چلیے، ایک سیدھی سادی فرسٹ آرڈر زبان کے لیے طے کرتے ہیں کہ ``!!{formula}'' کیا ہے۔ اس زبان میں صرف ایک
+!!{predicate}~$\Obj P$ ہے، صرف ایک !!{constant}~$\Obj a$، اور لاجک کے سمبلوں میں صرف $\lnot$، $\land$ اور~$\lexists$۔
+ہماری پوری تعریفیں اس سے کہیں زیادہ کچھ سمیٹیں گی: ان میں ہم لامتناہی !![obl]{predicate}s اور لامتناہی !![obl]{constant}s کی اجازت دیں گے۔
+اتنا ہی نہیں، ہم !!{function}s (function symbol) بھی لیں گے، جنہیں !![obl]{constant}s اور !![obl]{variable}s سے ملا کر ``ٹرمیں'' بنائی جا سکتی ہیں۔ فی الحال $\Obj a$ اور ویری ایبل ہی ہماری ساری ٹرمیں ہیں۔ ہاں، !!{variable}s ہمیں لامتناہی چاہییں۔ قاعدے سے ہم
+ویری ایبلوں کے لیے سمبل $\Obj v_0$، $\Obj v_1$، \dots\ لیں گے۔
+
+\begin{defn}
+\emph{!![obl]{formula}s} کا سیٹ~$\Frm$ اس طرح طے ہوتا ہے:
+\begin{enumerate}
+\item\ollabel{fmls-atom} $\Atom{\Obj P}{\Obj a}$ اور $\Atom{\Obj
+  P}{\Obj v_i}$ !!{formula}s ہیں ($i \in \Nat$)۔
+
+\tagitem{prvNot}{\ollabel{fmls-not}اگر $!A$ !!{formula} ہے، تو $\lnot !A$ بھی
+  !!{formula} ہے۔}{}
+
+\tagitem{prvAnd}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \land
+  !B)$ بھی !!{formula} ہے۔}{}
+
+\tagitem{prvEx}{\ollabel{fmls-ex}اگر $!A$ !!{formula} ہے اور $x$ کوئی !!{variable}،
+  تو $\lexists[x][!A]$ بھی !!{formula} ہے۔}{}
+
+\tagitem{limitClause}{\ollabel{fmls-limit}ان کے سوا کچھ بھی !!{formula} نہیں ہے۔}{}
+\end{enumerate}
+\end{defn}
+
+\olref{fmls-atom} سے پتا چلتا ہے کہ ہر $i \in \Nat$ کے لیے $\Atom{\Obj P}{\Obj a}$ اور $\Atom{\Obj P}{\Obj v_i}$
+!!{formula}s ہیں۔ انہیں \emph{ایٹمک} !!{formula}s کہتے ہیں۔ ان سے ہمیں شروعات کرنے کو کچھ مل جاتا ہے۔ باقی کیس بتاتے
+ہیں کہ جو !!{formula}s بن چکے ہیں، ان سے نئے کیسے بنائیں۔ مثلاً، \olref{fmls-not} سے پتا چلتا ہے کہ $\lnot \Atom{\Obj
+P}{\Obj v_2}$ ایک !!{formula} ہے، کیونکہ \olref{fmls-atom} سے $\Atom{\Obj P}{\Obj v_2}$ پہلے ہی !!{formula} ہے۔ پھر
+\olref{fmls-ex} سے $\lexists[\Obj v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$ ایک اور !!{formula} ہے، اور اسی طرح آگے۔
+\olref{fmls-limit} کہتا ہے کہ !![obl]{formula}s میں \emph{صرف} وہی سٹرنگیں گنی جائیں گی جو اس طرح بن سکتی ہیں۔ خاص
+طور پر، $\lexists[\Obj v_0][\Atom{\Obj P}{\Obj a}]$ اور $\lexists[\Obj v_0][\lexists[\Obj v_0][\Atom{\Obj P}{\Obj
+a}]]$ \emph{ضرور} !!{formula}s ہیں، اور $(\lnot \Atom{\Obj P}{\Obj a})$ نہیں ہے، کیونکہ اس میں باہر کے بریکٹ
+فالتو ہیں۔
+
+اس طرح !!{formula}s طے کرنے کو \emph{انڈکشن والی تعریف} کہتے ہیں۔ اس کی بدولت ہم !![obl]{formula}s کے بارے میں باتیں
+انڈکشن کی ایک خاص صورت سے ثابت کر سکتے ہیں، جس کا نام ہے \emph{بناوٹ پر انڈکشن} (structural induction)۔ ان دونوں کی
+بحث، کسی ایک زبان سے بندھے بغیر، \olref[mth][ind][idf]{sec} اور \olref[mth][ind][sti]{sec} میں ہے۔ آگے کے ثبوتوں میں
+اترنے سے پہلے انہیں دیکھ لیجیے۔ موٹی بات یہ ہے: اگر آپ کو ثابت کرنا ہے کہ کوئی بات سارے !![obl]{formula}s کے لیے سچ ہے،
+تو پہلے دکھائیے کہ وہ ایٹمک !![obl]{formula}s کے لیے سچ ہے، اور پھر یہ کہ \emph{اگر} وہ کسی بھی !![obl]{formula}~$!A$
+(اور~$!B$) کے لیے سچ ہو، تو وہ $\lnot !A$، $(!A \land !B)$ اور $\lexists[x][!A]$ کے لیے \emph{بھی} سچ ہے۔ مثلاً، اس سے
+ثابت ہو جاتا ہے کہ وہ بات $\lexists[\Obj v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$ کے لیے سچ ہے: پہلے حصے سے آپ کو پتا ہے
+کہ وہ ایٹمک !![obl]{formula}~$\Atom{\Obj P}{\Obj v_2}$ کے لیے سچ ہے۔ پھر دوسرے حصے سے وہ $\lnot \Atom{\Obj P}{\Obj
+v_2}$ کے لیے سچ ہے، اور پھر اسی سے خود $\lexists[\Obj v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$ کے لیے بھی۔ سارے
+!!{formula}s ایٹمک !![obl]{formula}s سے انڈکشن سے ہی بنتے ہیں، اس لیے یہ طریقہ ان میں سے ہر ایک پر چلتا ہے۔
+
+\end{document}

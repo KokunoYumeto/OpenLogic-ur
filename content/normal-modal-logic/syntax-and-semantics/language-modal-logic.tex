@@ -1,0 +1,96 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: language-modal-logic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{syn}{lan}
+
+\olsection{بنیادی موڈل لاجک کی زبان}
+
+\begin{defn}
+موڈل لاجک کی بنیادی زبان میں یہ چیزیں ہیں:
+\begin{enumerate}
+  \tagitem{prvFalse}{!!{falsity} کا پروپوزیشنل کانسٹنٹ~$\lfalse$۔}{}
+  \tagitem{prvTrue}{!!{truth} کا پروپوزیشنل کانسٹنٹ~$\ltrue$۔}{}
+  \item !![obl]{propositional variable}s کا ایک !!{denumerable} سیٹ: $\Obj
+    p_0$، $\Obj p_1$، $\Obj p_2$، \dots
+  \item پروپوزیشنل لاجک کے آپریٹر: \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (نفی)}{}
+  \iftag{prvAnd}{\ycomma $\land$ (اور)}{}
+  \iftag{prvOr}{\ycomma $\lor$ (یا)}{}
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}۔
+  \tagitem{prvBox}{موڈل آپریٹر $\Box$۔}{}
+  \tagitem{prvDiamond}{موڈل آپریٹر $\Diamond$۔}{}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+بنیادی موڈل زبان کے \emph{!!{formula}s} انڈکشن سے اس طرح طے ہوتے ہیں:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ ایک ایٹمک !!{formula} ہے۔}{}
+
+\tagitem{prvTrue}{$\ltrue$ ایک ایٹمک !!{formula} ہے۔}{}
+
+\item ہر !!{propositional variable} $\Obj p_i$ ایک (ایٹمک) !!{formula} ہے۔
+
+\tagitem{prvNot}{اگر $!A$ !!{formula} ہے، تو $\lnot !A$ بھی !!{formula} ہے۔}{}
+
+\tagitem{prvAnd}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \land !B)$ بھی
+  !!{formula} ہے۔}{}
+
+\tagitem{prvOr}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \lor !B)$ بھی
+  !!{formula} ہے۔}{}
+
+\tagitem{prvIf}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \lif !B)$ بھی
+  !!{formula} ہے۔}{}
+
+\tagitem{prvIff}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \liff !B)$ بھی
+  !!{formula} ہے۔}{}
+
+\tagitem{prvBox}{اگر $!A$ !!{formula} ہے، تو $\Box !A$ بھی !!{formula} ہے۔}{}
+
+\tagitem{prvDiamond}{اگر $!A$ !!{formula} ہے، تو $\Diamond !A$ بھی !!{formula} ہے۔}{}
+
+\tagitem{limitClause}{ان کے سوا کچھ بھی !!{formula} نہیں ہے۔}{}
+\end{enumerate}
+\end{defn}
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defBox,defDiamond}
+\begin{defn}
+تعریف سے بنے آپریٹروں والے فارمولوں کو اس طرح سمجھیے:
+
+\begin{tagenumerate}{defTrue,defFalse,defNot,defOr,defAnd,defIf,defIff,defBox,defDiamond}
+
+\tagitem{defTrue}{\iftag{prvFalse}{$\lnot\lfalse$}{کسی ایک طے شدہ ایٹمک !![obl]{formula}~$!A$ کے
+    لیے $(!A \lor \lnot !A)$} کو مختصر طور پر $\ltrue$ لکھتے ہیں۔}{}
+
+\tagitem{defFalse}{\iftag{prvTrue}{$\lnot\ltrue$}{کسی ایک طے شدہ ایٹمک !![obl]{formula}~$!A$ کے
+    لیے $(!A \land \lnot !A)$} کو مختصر طور پر $\lfalse$ لکھتے ہیں۔}{}
+
+\tagitem{defNot}{$!A \lif \lfalse$ کو مختصر طور پر $\lnot !A$ لکھتے ہیں۔}{}
+
+\tagitem{defOr}{\iftag{prvAnd}{$\lnot(\lnot !A \land \lnot !B)$}{$\lnot !A \lif
+    !B$} کو مختصر طور پر $!A \lor !B$ لکھتے ہیں۔}{}
+
+\tagitem{defAnd}{\iftag{prvOr}{$\lnot(\lnot !A \lor \lnot !B)$}{$\lnot (!A \lif
+    \lnot !B)$} کو مختصر طور پر $!A \land !B$ لکھتے ہیں۔}{}
+
+\tagitem{defIf}{\iftag{prvOr}{$(\lnot !A \lor !B)$}{$\lnot (!A \land \lnot !B)$} کو مختصر طور پر $!A \lif !B$ لکھتے ہیں۔}{}
+
+\tagitem{defIff}{$(!A \lif !B) \land (!B \lif !A)$ کو مختصر طور پر $!A \liff !B$ لکھتے ہیں۔}{}
+
+\tagitem{defBox}{$\lnot\Diamond\lnot !A$ کو مختصر طور پر $\Box !A$ لکھتے ہیں۔}{}
+
+\tagitem{defDiamond}{$\lnot\Box\lnot !A$ کو مختصر طور پر $\Diamond !A$ لکھتے ہیں۔}{}
+\end{tagenumerate}
+\end{defn}
+\end{tagblock}
+
+اگر کسی !![obl]{formula}~$!A$ میں نہ $\Box$ آتا ہو، نہ $\Diamond$، تو ہم کہتے ہیں کہ وہ \emph{بغیر موڈل آپریٹر
+کا} (modal-free) ہے۔
+
+\end{document}

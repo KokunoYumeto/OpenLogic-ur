@@ -1,0 +1,61 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: rationals
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sfr}{arith}{rat}
+\olsection{$\Int$ سے $\Rat$ تک}
+
+ابھی ہم نے دیکھا کہ تھوڑی سی سیدھی سادی سیٹ تھیوری سے نیچرل نمبروں میں سے صحیح عدد کیسے بنائے جاتے ہیں۔ اب ہم دیکھیں گے کہ
+صحیح عددوں سے ریشنل نمبر بھی بالکل ملتے جلتے انداز سے بن جاتے ہیں۔ شروع میں ہی یہ دو باتیں دھیان میں آتی ہیں:
+\begin{enumerate}
+	\item ہر ریشنل نمبر کو $\nicefrac{i}{j}$ کی شکل میں لکھا جا سکتا ہے، جس میں $i$ اور $j$ دونوں صحیح عدد ہوں، اور
+	$j$ صفر نہ ہو۔
+	\item $\nicefrac{i}{j}$ لکھنے سے جو معلومات ملتی ہیں، وہ ترتیب والے جوڑے $\tuple{ i, j}$ میں بھی اتنی ہی اچھی
+	طرح رکھی جا سکتی ہیں۔
+\end{enumerate}
+سیدھا راستہ تو یہ ہوگا کہ ریشنل نمبروں کو $\Int \times (\Int \setminus \{0_\Int\})$ سے لیے گئے ترتیب والے جوڑے
+\emph{ہی} مان لیں۔ لیکن پہلے کی طرح، یہ بھی کچھ زیادہ ہی بھولا پن ہوگا، کیونکہ ہم چاہتے ہیں کہ $\nicefrac{3}{2}
+= \nicefrac{6}{4}$ ہو، جبکہ $\tuple{ 3, 2}\neq \tuple{ 6, 4}$ ہے۔ اصل میں ہم ہر جگہ یہ چاہیں گے:
+\[
+	\nicefrac{a}{b} = \nicefrac{c}{d} \text{ تبھی اور صرف تبھی جب } a \times d = b \times c
+\]
+اسے حاصل کرنے کے لیے ہم $\Int \times (\Int \setminus \{0_\Int\})$ پر ایک {ایکویولینس ریلیشن} کی تعریف ایسے دیتے ہیں:
+\[
+	\tuple{ a, b }\Ratequiv \tuple{ c, d} \text{ تبھی اور صرف تبھی جب }a \times d = b \times c
+\]
+ہمیں جانچنا ہوگا کہ یہ سچ مچ ایکویولینس ریلیشن ہے۔ یہ کافی کچھ $\Intequiv$ جیسا ہی ہے، اور اس کی جانچ ہم آپ پر چھوڑتے ہیں۔
+\begin{prob}
+دکھائیے کہ $\Ratequiv$ ایک ایکویولینس ریلیشن ہے۔
+\end{prob}
+مگر اس سے ہم یہ کہہ سکتے ہیں:
+\begin{defn}
+ریشنل نمبر صحیح عددوں کے ان جوڑوں کی ایکویولینس کلاسیں ہیں جن کا دوسرا ممبر صفر نہیں ہے، $\Ratequiv$ کے حساب سے۔ یعنی $\Rat = \equivclass{(\Int \times (\Int\setminus \{0_\Int\}))}{\Ratequiv}$۔
+\end{defn}
+
+صحیح عددوں کی طرح یہاں بھی ہم کچھ بنیادی آپریشنوں کی تعریف دینا چاہتے ہیں۔ $\Ratequiv$ کے حساب سے جس ایکویولینس
+کلاس کا ایک !!{element} $\tuple{i, j}$ ہے، اسے $\equivrep{i,j}{\Ratequiv}$ لکھیں، تو تعریفیں یہ ہیں:
+\begin{align*}
+	\equivrep{a, b}{\Ratequiv} + \equivrep{c, d}{\Ratequiv} &= \equivrep{ad + bc,  bd}{\Ratequiv}\\
+	\equivrep{a, b}{\Ratequiv} \times \equivrep{c, d}{\Ratequiv} &= \equivrep{a  c, b d}{\Ratequiv}.
+\intertext{ان ریشنل نمبروں پر $r \leq s$ کی تعریف دینے کے لیے ہم اس بات کا سہارا لیتے ہیں: $r \le s$ تبھی اور صرف تبھی جب $s - r$ نیگیٹیو نہ ہو، یعنی جب $s - r$ کو $\nicefrac{i}{j}$ کی شکل میں لکھا جا سکے، جس میں $i$ نیگیٹیو نہ ہو اور $j$~پازیٹیو ہو۔ تو تعریف یہ ہے:}
+	\equivrep{a, b}{\Ratequiv} \leq \equivrep{c, d}{\Ratequiv} &\text{ تبھی اور صرف تبھی جب }
+	\equivrep{c, d}{\Ratequiv} - \equivrep{a, b}{\Ratequiv} = 
+	\equivrep{i_\Int, j_\Int}{\Ratequiv}
+\end{align*}
+یعنی ایسے کوئی $i \in \Nat$ اور $0 \neq j \in \Nat$ ہوں جن کے لیے یہ برابری صحیح ہو۔
+
+اس کے بعد ہمیں جانچنا ہے کہ یہ تعریفیں ویسے ہی چلتی ہیں جیسے انہیں چلنا \emph{چاہیے}؛ اور یہ کام بھی ہم نے
+\olref[check]{sec} کے حوالے کر دیا ہے۔ مگر وہ واقعی ویسے ہی چلتی ہیں!{} آخر میں، ہمیں صحیح عددوں کو ریشنل نمبر
+\emph{مان کر} چلنے کا کوئی طریقہ چاہیے؛ تو ہر ایک $i \in \Int$ کے لیے ہم طے کر دیتے ہیں کہ $i_\Rat = \equivrep{i,
+1_\Int}{\Ratequiv}$ ہے۔ یہ سب بھی صحیح چلتا ہے، اس کی جانچ پھر \olref[check]{sec} میں ہے۔
+
+\begin{prob}
+دکھائیے کہ سبھی $i, j \in \Int$ کے لیے $(i + j)_\Rat = i_\Rat+ j_\Rat$ اور $(i \times j)_\Rat = i_\Rat \times
+j_\Rat$ اور $i \leq j \liff i_\Rat \leq j_\Rat$ ہے۔
+\end{prob}
+
+\end{document}

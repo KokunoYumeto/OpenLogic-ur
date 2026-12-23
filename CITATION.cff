@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "حوالہ دیں تو مصنف کی جگہ Open Logic Project لکھیں، اور وہ ورژن جو آپ نے لیا۔"
+title: "بول چال کی اردو میں Open Logic Text"
+type: software
+authors:
+  - name: "Open Logic Project"
+repository-code: "https://github.com/KokunoYumeto/OpenLogic-ur"
+license: CC-BY-4.0
+abstract: >-
+  بول چال کی اردو میں Open Logic Text کا ترجمہ۔ ترجمہ AI نے کیا ہے؛ کسی انسان نے اسے جانچا نہیں ہے۔
+preferred-citation:
+  type: book
+  title: "بول چال کی اردو میں Open Logic Text"
+  authors:
+    - name: "Open Logic Project"
+  translators:
+    - name: "Claude Opus 5.6 (Anthropic)"
+  year: 2026
+  url: "https://github.com/KokunoYumeto/OpenLogic-ur"
+references:
+  - type: book
+    title: "Open Logic Text"
+    authors:
+      - name: "Open Logic Project"
+    url: "https://openlogicproject.org/"

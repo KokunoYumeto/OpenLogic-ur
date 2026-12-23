@@ -1,0 +1,90 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: size-of-domain
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sol}{syn}{siz}
+
+\olsection{لامتناہی اور \usetoken{S}{enumerable} ڈومین کی پہچان}
+
+سیٹ~$M$ (ڈیڈیکنڈ کے مطلب میں) لامتناہی ہے، تبھی اور صرف تبھی جب ایسا کوئی !!{injective} فنکشن~$f\colon M
+\to M$ ہو جو !!{surjective} نہ ہو، یعنی جس میں $\ran{f} \neq M$ ہو۔ فرسٹ آرڈر لاجک میں ہم ایک جگہ والا !!{function}~$f$ لے کر کہہ سکتے ہیں کہ !!{structure}~$\Struct{M}$ میں اسے ملنے والا فنکشن~$\Assign{f}{M}$ !!{injective} ہے اور $\ran{f} \neq
+\Domain{M}$ ہے:
+\[
+\lforall[x][\lforall[y][(\eq[f(x)][f(y)] \to \eq[x][y])]] \land
+\lexists[y][\lforall[x][\eq/[y][f(x)]]].
+\]
+اگر یہ !!{sentence} $\Struct{M}$ میں سچ ہے، تو $\Assign{f}{M}:
+\Domain{M} \to \Domain{M}$ !!{injective} ہے، اور اس لیے $\Domain{M}$ لامتناہی ہی ہوگا۔ اور اگر $\Domain{M}$ لامتناہی ہے، اور اس لیے ایسا فنکشن ہے، تو $\Assign{f}{M}$ کو ہم وہی فنکشن بنا سکتے ہیں، اور تب یہ !!{sentence} $\Struct{M}$ میں سچ ہوگا۔ لیکن اس کے لیے ضروری ہے کہ ہماری زبان میں لاجک سے باہر کا سمبل~$f$ ہو، جسے ہم اس کام میں لگا سکیں۔ سیکنڈ آرڈر لاجک میں ہم بس اتنا کہہ سکتے ہیں کہ ایسا فنکشن \emph{ہے}۔
+اب~$f$ کی ضرورت نہیں رہتی، اور ہمیں خالص سیکنڈ آرڈر لاجک کا یہ !!{sentence} مل جاتا ہے:
+\[
+\fn{Inf} \ident \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)]
+      \lif \eq[x][y])]] \land \lexists[y][\lforall[x][\eq/[y][u(x)]]])].
+\]
+$\Sat{M}{\fn{Inf}}$ تبھی اور صرف تبھی جب $\Domain{M}$ لامتناہی ہے۔ پھر ہم $\fn{Fin} \ident \lnot \fn{Inf}$ کی تعریف دے سکتے ہیں؛ $\Sat{M}{\fn{Fin}}$ تبھی اور صرف تبھی جب $\Domain{M}$ فائنائٹ ہے۔ خالص فرسٹ آرڈر لاجک کا کوئی اکیلا !!{sentence} یہ نہیں کہہ سکتا کہ !!{domain} لامتناہی ہے، حالانکہ ایسے جملوں کا ایک لامتناہی سیٹ یہ کہہ سکتا ہے۔ اور خالص فرسٹ آرڈر لاجک کے !![obl]{sentence}s کا ایسا کوئی سیٹ نہیں ہے جو کسی
+!![obl]{structure} میں تبھی اور صرف تبھی سچ ہو جب اس کا ڈومین فائنائٹ ہو۔
+
+\begin{prop}
+$\Sat{M}{\fn{Inf}}$ تبھی اور صرف تبھی جب $\Domain{M}$ لامتناہی ہے۔
+\end{prop}
+
+\begin{proof}
+$\Sat{M}{\fn{Inf}}$ تبھی اور صرف تبھی جب کسی~$s$ کے لیے $\Sat{M}{\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]]
+    \land \lexists[y][\lforall[x][\eq/[y][u(x)]]]}[s]$۔ اگر یہ صحیح ہے، تو $s(u)$ !!a{injective} فنکشن ہے، اور کوئی $y
+  \in \Domain{M}$ فنکشن~$s(u)$ کی رینج میں نہیں ہے۔ اب دوسری سمت: اگر ایسا کوئی !!{injective} $f\colon \Domain{M} \to \Domain{M}$ ہے جس میں $\ran{f}
+  \neq \Domain{M}$، تو جس ویری ایبل اسائنمنٹ میں $s(u) = f$ ہو، وہ ٹھیک ویسی ہے جیسی ہمیں چاہیے۔
+\end{proof}
+
+سیٹ $M$ !!{enumerable} ہے، اگر اس کے !![obl]{element}s کی ایک لسٹ
+\[
+m_0, m_1, m_2, \dots
+\]
+ہو (جس میں کوئی دہراؤ نہ ہو، اور جو فائنائٹ بھی ہو سکتی ہے)۔ $M$ خالی نہ ہو، تو ایسی لسٹ تبھی اور صرف تبھی ہوتی ہے جب ایسا !!a{element} $z \in M$ اور ایک ایسا فنکشن $f\colon M \to M$ ہو کہ $z$، $f(z)$، $f(f(z))$، \dots{} ہی~$M$ کے سارے !!{element}s ہوں۔ دیکھیے: اگر لسٹ ہے، تو $z = m_0$ اور $f(m_k) = m_{k+1}$ (یا $f(m_k) = m_k$، اگر $m_k$ لسٹ کا آخری !!{element} ہے) وہی !!{element} اور فنکشن ہیں جو ہمیں چاہییں۔ دوسری طرف، اگر ایسے
+$z$ اور $f$ ہیں، تو $z$، $f(z)$، $f(f(z))$، \dots{} میں سے دہراؤ ہٹانے پر $M$ کی ایک لسٹ مل جاتی ہے، اور $M$ !!{enumerable} ہے۔ ایسے $z$ اور~$f$ ہیں، یہ بات ہم سیکنڈ آرڈر لاجک میں کہہ سکتے ہیں، اور اس سے ایک ایسا !!{sentence} بنتا ہے جو کسی !![obl]{structure} میں تبھی اور صرف تبھی سچ ہے جب وہ !!{structure} !!{enumerable} ہو:
+\[
+\fn{Count} \ident
+\lexists[z][\lexists[u][\lforall[X][((X(z) \land
+      \lforall[x][(X(x) \lif X(u(x)))]) \lif \lforall[x][X(x)])]]]
+\]
+
+\begin{prop}
+$\Sat{M}{\fn{Count}}$ تبھی اور صرف تبھی جب $\Domain{M}$ !!{enumerable} ہے۔
+\end{prop}
+
+\begin{proof}
+مان لیجیے $\Domain{M}$ !!{enumerable} ہے، اور $m_0$، $m_1$، \dots{} اس کی ایک لسٹ ہے۔ دہراؤ ہٹا کر ہم یقینی بنا سکتے ہیں کہ کوئی $m_k$ دو بار نہ آئے۔ $f$ کی تعریف یوں دیجیے: $f(m_k) = m_{k+1}$ (یا $f(m_k) = m_k$، اگر $m_k$ لسٹ کا آخری !!{element} ہے)؛ اور $s(z) = m_0$ اور $s(u) = f$ رکھیے۔ ہم دکھاتے ہیں کہ
+\[
+\Sat{M}{\lforall[X][((X(z) \land \lforall[x][(X(x) \lif X(u(x)))])
+    \lif \lforall[x][X(x)])]}[s]
+\]
+مان لیجیے $M \subseteq \Domain{M}$ کچھ بھی ہے۔ یہ بھی مان لیجیے کہ $\Sat{M}{(X(z) \land \lforall[x][(X(x) \lif
+X(u(x)))])}[\Subst{s}{M}{X}]$۔ تب $\Subst{s}{M}{X}(z) \in M$ ہے، اور جب بھی $x \in M$ ہو، تب $(\Subst{s}{M}{X}(u))(x) \in M$ بھی ہے۔ دوسرے لفظوں میں، کیونکہ $\varAssign{\Subst{s}{M}{X}}{s}{X}$ ہے، اس لیے $m_0 \in M$، اور اگر $x \in M$ تو $f(x) \in M$؛ تو $m_0 \in M$، $m_1 = f(m_0) \in M$، $m_2 = f(f(m_0)) \in M$، وغیرہ۔ اس طرح $M = \Domain{M}$، اور اس لیے
+$\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{M}{X}]$۔ $M \subseteq
+\Domain{M}$ کچھ بھی ہو سکتا تھا، اس لیے بات پوری ہوئی: $\Sat{M}{\fn{Count}}$۔
+
+اب مان لیجیے کہ $\Sat{M}{\fn{Count}}$، یعنی کسی~$s$ کے لیے 
+\[
+\Sat{M}{\lforall[X][((X(z) \land \lforall[x][(X(x) \lif X(u(x)))])
+    \lif \lforall[x][X(x)])]}[s]
+\]
+مان لیجیے $m = s(z)$ اور $f = s(u)$، اور $M = \{m,
+f(m), f(f(m)), \dots\}$ کو دیکھیے۔ ظاہر ہے، اس طرح بنا ہوا $M$ !!{enumerable} ہے۔ تب، جیسا ہم نے مانا ہے،
+\[
+\Sat{M}{(X(z) \land \lforall[x][(X(x) \lif X(u(x)))])
+    \lif \lforall[x][X(x)]}[\Subst{s}{M}{X}]
+\]
+ساتھ ہی، $\Sat{M}{X(z)}[\Subst{s}{M}{X}]$، کیونکہ $M \ni m =
+\Subst{s}{M}{X}(z)$ ہے، اور $\Sat{M}{\lforall[x][(X(x) \lif
+X(u(x)))]}[\Subst{s}{M}{X}]$ بھی، کیونکہ جب بھی $x \in M$ ہو، تب $f(x) \in
+M$ بھی ہوتا ہے۔ تو کنڈیشنل کا پہلا حصہ اور خود کنڈیشنل، دونوں پورے اترتے ہیں، اس لیے دوسرے حصے کو بھی پورا اترنا ہوگا: $\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{M}{X}]$۔ لیکن اس کا مطلب ہے کہ $M = \Domain{M}$، اور $M$ تعریف سے ہی !!{enumerable} ہے، اس لیے $\Domain{M}$ بھی !!{enumerable} ہے۔
+\end{proof}
+
+\begin{prob}
+!!^{sentence} $\fn{Inf} \land \fn{Count}$ سارے !!{denumerable} ڈومینوں میں سچ ہے، اور صرف انہی میں۔ $\fn{Count}$ کی تعریف میں ایسا ردوبدل کیجیے کہ وہ ایک دوسرا !!{sentence} بن جائے، جو سیدھے سیدھے کہے کہ ڈومین !!{denumerable} ہے؛ اور ثابت کیجیے کہ وہ یہی کہتا ہے۔
+\end{prob}
+
+\end{document}
+

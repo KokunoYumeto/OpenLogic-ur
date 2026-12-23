@@ -1,0 +1,36 @@
+% Part: model-theory
+% Chapter: basics
+% Section: overspill
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mod}{bas}{ove}
+\olsection{اوورسپل: فائنائٹ ماڈلوں سے لامتناہی ماڈل تک}
+
+\begin{thm}
+\ollabel{overspill} اگر جملوں کے کسی سیٹ $\Gamma$ کے جتنے بڑے چاہیں اتنے بڑے فائنائٹ ماڈل ہیں، تو اس کا ایک لامتناہی ماڈل بھی ہے۔
+\end{thm}
+
+\begin{proof}
+$\Gamma$ کی زبان میں نئے کانسٹنٹ $c_0$، $c_1$، \dots\ شامل کر کے اسے بڑھا لیجیے، اور ان کانسٹنٹوں کا سیٹ کاؤنٹیبل لامتناہی ہو۔ اب سیٹ
+$\Gamma \cup \{c_i \neq c_j : i \neq j\}$ دیکھیے۔ $\Gamma$ کے جتنے بڑے چاہیں اتنے بڑے فائنائٹ ماڈل ہیں، اس کا مطلب یہ ہے کہ
+ہر $m >0$ کے لیے ایسا $n\ge m$ ہے کہ $\Gamma$ کا سائز~$n$ والا ایک ماڈل ہے۔ اس سے یہ ملتا ہے کہ $\Gamma \cup \{c_i \neq c_j :
+i \neq j\}$ فائنائٹ حصوں میں پورا اتر سکتا ہے۔ کمپیکٹنس سے $\Gamma \cup \{c_i \neq c_j : i \neq j\}$ کا ایک ماڈل
+$\Struct M$ ہے۔ اور اس کا ڈومین لامتناہی ہی ہو سکتا ہے، کیونکہ اس میں ``برابر نہیں'' والی یہ ساری باتیں، $c_i \neq c_j$، پوری اترتی
+ہیں۔
+\end{proof}
+
+\begin{prop}
+\ollabel{inf-not-fo} 
+کسی بھی فرسٹ آرڈر زبان میں ایسا کوئی جملہ $!A$ نہیں ہے جو !![obl]{structure}~$\Struct M$ میں تبھی اور صرف تبھی سچ ہو جب
+!![obl]{structure} کا ڈومین $\Domain{M}$ لامتناہی ہو۔
+\end{prop}
+
+\begin{proof}
+اگر ایسا کوئی $!A$ ہوتا، تو اس کی نفی $\lnot !A$ سارے فائنائٹ !![obl]{structure}s میں سچ ہوتی، اور صرف انہی میں۔ تب اس کے
+جتنے بڑے چاہیں اتنے بڑے فائنائٹ ماڈل ہوتے، لیکن لامتناہی ماڈل ایک بھی نہ ہوتا۔ اور یہ \olref{overspill} سے ٹکراتا ہے۔
+\end{proof}
+
+\end{document}

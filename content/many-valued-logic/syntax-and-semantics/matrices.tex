@@ -1,0 +1,72 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: matrices
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mvl}{syn}{mat}
+
+\olsection{میٹرکس}
+
+کئی ویلیوز والی لاجک چار چیزوں سے طے ہوتی ہے: اس کی زبان، اس کی ویلیوز کا سیٹ~$V$، اس سیٹ کا وہ ذیلی سیٹ جس میں سچ گنی جانے والی ویلیوز ہیں، اور ہر آپریٹر کے لیے سچ جھوٹ کا ایک فنکشن۔ ان سب کو ملا کر \emph{میٹرکس} کہتے ہیں۔
+
+\begin{defn}[میٹرکس]
+\ollabel{defn:matrix}
+لاجک~$\Log L$ کے \emph{میٹرکس} (matrix) میں یہ چیزیں ہوتی ہیں:
+\begin{enumerate}
+\item آپریٹروں کا ایک سیٹ، جس سے زبان~$\Lang L$ بنتی ہے؛
+\item سچ جھوٹ کی ویلیوز کا ایک سیٹ $V \neq \emptyset$؛
+\item سچ گنی جانے والی ویلیوز کا ایک سیٹ $V^+ \subseteq V$؛
+\item $\Lang L$ میں $n$ جگہوں والے ہر آپریٹر $\star$ کے لیے سچ جھوٹ کا ایک فنکشن~$\tf{\star} : V^n \to V$۔ اگر $n =
+0$، تو $\tf{\star}$ بس~$V$ کا ایک ممبر ہے۔
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+کلاسیکل لاجک~\LogCL{} کے میٹرکس میں یہ چیزیں ہیں:
+\begin{enumerate}
+  \item پروپوزیشنل لاجک کی عام زبان $\Lang L_0$، جس میں
+  $\lfalse$، $\lnot$، $\land$، $\lor$، $\lif$ ہیں۔
+  \item سچ جھوٹ کی ویلیوز کا سیٹ $V = \{\True, \False\}$۔
+  \item سچ گنی جانے والی ویلیو صرف $\True$ ہے، یعنی $V^+ = \{\True\}$۔
+  \item $\lfalse$ کے لیے $\tf{\lfalse} = \False$۔ باقی فنکشن سچ جھوٹ کی جانی پہچانی ٹیبلوں سے ملتے ہیں
+  (\olref{fig:tf-CL} دیکھیے)۔
+\end{enumerate}
+\begin{figure}
+  \begin{center}
+      \begin{tabular}{c|c} 
+        $\tf{\lnot}$ & \\ 
+        \hline  
+        $\True$ & $\False$ \\ 
+        $\False$ & $\True$ 
+      \end{tabular}
+      \quad
+      \begin{tabular}{c|cc} 
+        $\tf{\land}$ & $\True$ & $\False$ \\ 
+        \hline 
+        $\True$ & $\True$ & $\False$ \\ 
+        $\False$ & $\False$ & $\False$ 
+      \end{tabular}
+      \quad
+      \begin{tabular}{c|cc} 
+        $\tf{\lor}$ & $\True$ & $\False$ \\ 
+        \hline 
+        $\True$ & $\True$ & $\True$ \\ 
+        $\False$ & $\True$ & $\False$ 
+      \end{tabular}
+      \quad
+      \begin{tabular}{c|cc} 
+        $\tf{\lif}$ & $\True$ & $\False$ \\ 
+        \hline 
+        $\True$ & $\True$ & $\False$ \\ 
+        $\False$ & $\True$ & $\True$ 
+      \end{tabular}
+    \end{center}
+    \caption{کلاسیکل لاجک~$\LogCL$ کے لیے سچ جھوٹ کے فنکشن۔}
+    \ollabel{fig:tf-CL}
+  \end{figure}
+  \end{ex}
+
+\end{document}

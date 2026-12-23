@@ -1,0 +1,131 @@
+% Part: intuitionistic-logic
+% Chapter: tableaux
+% Section: rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{int}{tab}{rul}
+
+\olsection{انٹیوشنسٹک لاجک کے اصول}
+
+آپریٹروں $\land$ اور $\lor$ کے اصول وہی ہیں جو عام پروپوزیشنل لاجک کے نشان والے !![obl]{tableau}s میں تھے، بس اب ساتھ میں پریفکس
+بھی لگے ہیں۔ ہر بار، $\sFmla{S}{!A}[\sigma]$ جیسے نشان والے !![obl]{formula} پر اصول لگانے سے جو نئے !!{formula}s بنتے ہیں،
+ان کا پریفکس بھی~$\sigma$ ہی ہوتا ہے۔ یہ بات سیدھی سمجھ میں آنی چاہیے: مثلاً، اگر $!A \land !B$ اس دنیا میں سچ ہے جس کا
+نام~$\sigma$ ہے، تو $!A$ اور $!B$ بھی~$\sigma$ میں ہی سچ ہیں (کسی اور دنیا میں نہیں)۔ $\land$ اور $\lor$ کے اصول
+\olref{tab:prop-rules} میں اکٹھے دیے گئے ہیں۔
+
+\begin{table}
+  \[\def\arraystretch{3}\begin{array}{|c|c|}
+    \hline
+    \AxiomC{\sFmla{\True}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\land}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\True}{!B}[\sigma]}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\land}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\False}{!B}[\sigma]$}
+    \DisplayProof
+    \\[2ex]
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lor}}
+    \UnaryInfC{$\sFmla{\True}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\True}{!B}[\sigma]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lor}}
+    \UnaryInfC{\sFmla{\False}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma]}
+    \DisplayProof
+    \\[2ex]
+    \hline
+  \end{array}\]
+  \caption{$\land$ اور $\lor$ کے لیے پریفکس والے !![obl]{tableau} کے اصول}
+  \ollabel{tab:prop-rules}
+\end{table}
+
+شاخ کب بند ہوتی ہے، اس کی شرط ویسی ہی ہے جیسی عام !![obl]{tableau}s کی تھی، بس اب صرف !![obl]{formula}s کا نہیں، پریفکسوں کا بھی میل کھانا ضروری ہے۔ اصل میں یہاں ہم تھوڑی ڈھیل بھی دے سکتے ہیں۔ انٹیوشنسٹک ماڈلوں میں !!{formula}s ایک بار سچ ہو جائیں، تو سچ ہی رہتے
+ہیں۔ اس لیے ایسا نہیں ہو سکتا کہ $!A$ پریفکس~$\sigma$ میں تو سچ ہو، لیکن پہنچ والے کسی پریفکس~$\sigma.{*}$ میں جھوٹ۔ تو شاخ تب بند
+ہے جب اس میں یہ دونوں ہوں:
+\[
+\sFmla{\True}{!A}[\sigma] \quad\text{اور}\quad \sFmla{\False}{!A}[\sigma.{*}]
+\]
+جہاں $\sigma$ کوئی بھی ایک پریفکس ہو اور $!A$ کوئی بھی ایک !!{formula}۔ غور کیجیے کہ اگر نشان الٹ دیے جائیں، یعنی اگر شاخ میں یہ
+دونوں ہوں:
+\[
+\sFmla{\False}{!A}[\sigma] \quad\text{اور}\quad \sFmla{\True}{!A}[\sigma.{*}]
+\]
+تو شاخ صرف تبھی بند ہے جب $*$ خالی سیکوئنس ہو۔
+
+اس کے علاوہ، شاخ تب بھی بند ہے جب اس میں~$\sFmla{\True}{\bot}[\sigma]$ ہو۔
+
+مفروضہ لکھنے کے اصول بھی عام !![obl]{tableau}s جیسے ہی ہیں، بس مفروضوں پر ہم ہمیشہ پریفکس~$1$ لگاتے ہیں۔ (کون سا پریفکس
+لیں، اس سے فرق نہیں پڑتا، بس سارے مفروضوں کا ایک ہی ہو۔) تو، مثلاً، ہم کہتے ہیں کہ
+\[
+!B_1, \dots, !B_n \Proves !A
+\]
+تبھی اور صرف تبھی جب ان مفروضوں کا ایک بند ٹیبلو ہو:
+\[
+\sFmla{\True}{!B_1}[1], \dots, \sFmla{\True}{!B_n}[1],
+\sFmla{\False}{!A}[1].
+\]
+
+کنڈیشنل~$\lif$ کے اصول کلاسیکل اور موڈل، دونوں معاملوں سے الگ ہیں۔ $\TRule{\lif}{\True}$ اصول اس شاخ کو، جس میں
+$\sFmla{\True}{!A \lif !B}[\sigma]$ ہو، دو الگ الگ شاخوں میں آگے بڑھاتا ہے: ایک پر $\sFmla{\True}{!A}[\sigma.{*}]$ اور دوسری پر
+$\sFmla{\False}{!B}[\sigma.{*}]$۔ اسے صرف ایسے پریفکس~$\sigma.{*}$ کے ساتھ لگایا جا سکتا ہے جو اس شاخ میں \emph{پہلے سے} ہو
+جس پر اصول لگایا جا رہا ہے۔ ایسے پریفکس کو ہم (اس شاخ پر) ``استعمال ہو چکا'' کہیں گے۔ ($\sigma.{*}$ میں خود $\sigma$ بھی
+آتا ہے، اس لیے یہ اصول ہمیشہ لگایا جا سکتا ہے: پریفکس اور نشان والے فارمولوں $\sFmla{\True}{!A}[\sigma]$ اور
+$\sFmla{\False}{!B}[\sigma]$ کو الگ الگ شاخوں پر جوڑ دیجیے۔)
+
+$\TRule{\lif}{\False}$ اصول اس شاخ میں، جس میں $\sFmla{\False}{!A \lif !B}[\sigma]$ ہو، $\sFmla{\True}{!A}[\sigma.n]$ اور
+$\sFmla{\False}{!B}[\sigma.n]$ دونوں جوڑتا ہے، اور دونوں ایک ہی شاخ پر۔ یہاں $\sigma.n$ ایسا پریفکس ہے جو اس شاخ کے لیے نیا
+ہو۔
+
+$\lnot$ کے اصول بھی اسی انداز سے دیے جاتے ہیں ($\lnot !A$ کی اس تعریف کی مدد سے کہ وہ $!A \lif \lfalse$ ہے)۔
+
+یہ اصول \olref{tab:rules-lif-lnot} میں دیے گئے ہیں۔
+
+\begin{table}
+  \[\def\arraystretch{3}\begin{array}{|c|c|}
+    \hline
+    \AxiomC{\sFmla{\True}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\True}{\lnot}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma.{*}]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\False}{\lnot}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+    \DisplayProof
+    \\[1ex]
+    \text{$\sigma.{*}$ استعمال ہو چکا ہے} & \text{$\sigma.n$ نیا ہے}\\
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lif}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma.{*}] \quad \mid \quad
+      \sFmla{\True}{!B}[\sigma.{*}]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lif}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma.n]}
+    \DisplayProof
+    \\[1ex]
+    \text{$\sigma.{*}$ استعمال ہو چکا ہے} & \text{$\sigma.n$ نیا ہے}\\
+    \hline
+  \end{array}\]
+  \caption{$\lnot$ اور $\lif$ کے لیے پریفکس والے !![obl]{tableau} کے اصول}
+  \ollabel{tab:rules-lif-lnot}
+\end{table}
+
+\end{document}

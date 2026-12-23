@@ -1,0 +1,40 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: completeness-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{int}{sc}{cpl}
+
+\olsection{کمپلیٹنس تھیورم}
+
+\begin{thm}\ollabel{thm:completeness}
+  اگر $\Gamma \Entails !A$، تو $\Gamma \Proves !A$۔
+\end{thm}
+
+\begin{proof}
+  ہم کانٹراپازیٹیو ثابت کرتے ہیں: مان لیجیے $\Gamma \Proves/ !A$۔ تب \olref[lin]{lem:lindenbaum} سے ایسا کوئی پرائم
+  سیٹ~$\Gamma^* \supseteq \Gamma$ ہے کہ $\Gamma^* \Proves/ !A$۔ اب $\Gamma^*$ کا کینونیکل ماڈل~$\mModel{M(\Gamma^*)}$ لیجیے،
+  جیسا وہ \olref[mod]{defn:canonical-model} میں طے ہوا ہے۔ ہر $!B \in \Gamma$ کے لیے $\Gamma^* \Proves !B$ ہے۔ غور کیجیے کہ
+  $\Gamma^*(\emptyseq) = \Gamma^*$ ہے۔ سچ کے لیما (\olref[tru]{lem:truth}) سے ہر $!B \in \Gamma$ کے لیے
+  $\mSat{M(\Gamma^*)}{!B}[\emptyseq]$ ہے، اور $\mSat/{M(\Gamma^*)}{!A}[\emptyseq]$۔ اس سے نظر آتا ہے کہ $\Gamma \Entails/ !A$۔
+\end{proof}
+
+\begin{prob}
+  دکھائیے کہ اگر $!A$ میں صرف !!{propositional variable}s، $\lor$ اور~$\land$ آتے ہیں، تو $\Entails/ !A$۔ اس کی مدد سے اس نتیجے پر
+  پہنچیے کہ انٹیوشنسٹک لاجک میں $\lif$ کی تعریف $\lor$ اور~$\land$ سے نہیں دی جا سکتی۔
+\end{prob}
+
+\begin{prob}
+  کمپلیٹنس تھیورم کی مدد سے ثابت کیجیے کہ اگر $\Proves !A \lor !B$، تو $\Proves !A$ یا $\Proves !B$۔ (اشارہ: مان لیجیے
+  $\mSat/{M_1}{!A}$ اور $\mSat/{M_2}{!B}$، اور ایک ایسا نیا ماڈل $\mModel{M}$ بنائیے کہ $\mSat/{M}{!A \lor !B}$۔)
+\end{prob}
+
+\begin{prob}
+  دکھائیے کہ اگر $\mModel{M}$ ایسا ریلیشنل ماڈل ہے جس کا آرڈر لینیئر ہے، تو
+  $\mSat{M}{(!A \lif !B)\lor(!B \lif !A)}$۔
+\end{prob}
+
+\end{document}

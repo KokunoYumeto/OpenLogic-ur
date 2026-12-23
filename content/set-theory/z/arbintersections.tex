@@ -1,0 +1,43 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{z}{arbintersections}
+\olsection{الگ سے: کلوژر، شرط سے سیٹ، اور انٹرسیکشن}
+
+\olref[sth][z][milestone]{sec} میں ہم نے صلاح دی تھی کہ آپ \olref[sfr][][]{part} کے سیدھے سادے کام پر پیچھے مڑ کر نظر ڈالیں، اور
+جانچیں کہ وہ~$\Zminus$ میں ہو سکتا ہے۔ اگر آپ نے یہ صلاح مانی، تو شاید \emph{ایک} جگہ آپ کو ٹھوکر لگی ہو: جہاں ڈیڈیکنڈ
+\emph{کلوژر} کی بات کرتے ہوئے \emph{انٹرسیکشن} سے کام لیتے ہیں۔
+
+\olref[sfr][infinite][dedekind]{Closure} سے یاد کیجیے کہ
+\begin{align*}
+  \closureofunder{f}{o} & = \bigcap\Setabs{X}{\text{$o \in X$ اور $f$ کے تحت $X$ بند ہے}}.
+\intertext{یعنی اس تعریف کی شکل یہ ہے:}
+  C & = \bigcap\Setabs{X}{\phi(X)}.
+\end{align*}
+لیکن یہاں تو خطرے کی گھنٹی بج جانی چاہیے: شرط سے سیٹ کا سیدھا سادا سانچہ چلتا نہیں، اس لیے اس کی کوئی گارنٹی نہیں کہ
+$\Setabs{X}{\phi(X)}$ ہوتا بھی ہے۔ تو ایسی تعریفیں خطرناک حد تک \emph{بے ایمانی} جیسی لگتی ہیں۔
+
+خوش قسمتی سے، وہ بے ایمانی نہیں ہیں؛ یا یوں کہیں کہ جیسی وہ لکھی ہیں، ویسی اگر بے ایمانی \emph{ہیں} بھی، تو ہم ایمانداری کی تھوڑی محنت کر کے انہیں حلال بنا سکتے ہیں۔ اس ایمانداری والی محنت کی جھلک \olref[sth][z][sep]{prop:intersectionsexist} میں مل چکی ہے، جہاں
+ہم نے سمجھایا تھا کہ ہر $A \neq \emptyset$ کے لیے $\bigcap A$ کیوں ہوتا ہے۔ لیکن ہم اسے صاف صاف کھول کر لکھ دیتے ہیں۔
+
+ممبروں سے پہچان کو مانیں، تو جب ہم $C$ کو $\bigcap\Setabs{X}{\phi(X)}$ کہہ کر اس کی تعریف دینے کی کوشش کرتے ہیں، تب اصل میں ہم بس
+ایک ایسی چیز $C$ مانگ رہے ہیں جو یہ شرط پوری کرے:
+\begin{equation}\ollabel{bicondelimarbintersection}
+	\forall x(x \in C \liff \forall X(\phi(X) \lif x \in X))\tag{*}
+\end{equation}
+اب مان لیجیے کہ \emph{کوئی} ایسا سیٹ $S$ ہے جس کے لیے $\phi(S)$ سچ ہے۔ تب \olref{bicondelimarbintersection} حاصل کرنے کے لیے ہم $C$
+کی تعریف براہ راست \emph{چھانٹنے کے سانچے} سے دے سکتے ہیں:
+\[
+	C = \Setabs{x \in S}{\forall X(\phi(X) \lif x \in X)}.
+\]
+اس تعریف سے \olref{bicondelimarbintersection} سچ مچ نکلتا ہے، جیسا ہم چاہتے تھے؛ یہ جانچنا ہم آپ پر چھوڑتے ہیں۔ اور اسی ترکیب سے
+ہم ہر اس جگہ بچ سکیں گے جہاں لگتا ہو کہ انٹرسیکشن کی تعریف میں شرط سے سیٹ کے سیدھے سادے سانچے سے کام لیا گیا ہے۔ جس
+معاملے سے یہ ساری سوچ شروع ہوئی تھی، یعنی $\closureofunder{f}{o}$ والا معاملہ، اس میں یہ ایسے چلے گا۔
+\olref[sfr][infinite][dedekind]{closureproperties} کے ثبوت کی شروعات میں ہم نے توجہ دلائی تھی کہ $o \in \ran{f}\cup\{o\}$، اور
+یہ کہ $\ran{f} \cup \{o\}$ فنکشن $f$ کے تحت بند ہے۔ تو جو ہمیں چاہیے، اس کی تعریف یوں دے سکتے ہیں:
+\[
+	\closureofunder{f}{o} = \Setabs{x \in \ran{f} \cup \{o\}}{(\forall X \ni o)(\text{$X$ فنکشن $f$ کے تحت بند ہے} \lif x \in X)}.
+\]
+
+\end{document}

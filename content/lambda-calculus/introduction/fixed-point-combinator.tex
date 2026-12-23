@@ -1,0 +1,39 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: fixed-point-combinator
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{lam}{int}{fix}
+\olsection{فکسڈ پوائنٹ کمبینیٹر}
+
+مان لیجیے آپ کے پاس ایک لیمبڈا ٹرم $g$ ہے، اور آپ کو ایسی ٹرم $k$ چاہیے کہ $k$ اور $gk$ آپس میں $\beta$-ایکویولینٹ ہوں۔
+لکھنے کے ہمارے طے شدہ طریقے سے، یہ ٹرمیں لیجیے:
+\[
+\fn{diag}(x) = xx
+\]
+اور
+\[
+l(x) = g(\fn{diag}(x))
+\]
+یعنی $l$ ٹرم $\lambd[x][g(xx)]$ ہے۔ اب مان لیجیے کہ $k$ ٹرم $ll$ ہے۔ تب ہمیں ملتا ہے
+\begin{align*}
+k & = (\lambd[x][g(xx)])(\lambd[x][g(xx)]) \\
+& \red  g((\lambd[x][g(xx)])(\lambd[x][g(xx)])) \\
+& = gk.
+\end{align*}
+اگر ہم
+\[
+Y = \lambd[g][((\lambd[x][g(xx)])(\lambd[x][g(xx)]))]
+\]
+لیں، تو $Yg$ اور $g(Yg)$ ریڈیوس ہو کر ایک ہی ٹرم تک پہنچتے ہیں؛ اس لیے $Yg \equiv_\beta g(Yg)$۔ اسے ``کری کا
+کمبینیٹر'' (Curry's combinator) کہتے ہیں۔ اور اگر اس کی جگہ
+\[
+Y = (\lambd[xg][g(xxg)])(\lambd[xg][g(xxg)])
+\]
+لیں، تو $Yg$ خود ہی ریڈیوس ہو کر $g(Yg)$ بن جاتا ہے، اور یہ پہلے سے زیادہ مضبوط بات ہے۔ $Y$ کی اس دوسری صورت
+کو ``ٹیورنگ کا کمبینیٹر'' کہتے ہیں۔
+
+\end{document}

@@ -1,0 +1,98 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: pairing-alt
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sfr}{siz}{pai-alt}
+
+\olsection{ایک اور پیئرنگ فنکشن}
+
+\begin{explain}
+$\Nat^2$ کی اور لسٹیں بھی ہیں، جن کا الٹا فنکشن ڈھونڈنا زیادہ آسان ہے۔ ان میں سے ایک یہ رہی۔ لسٹ کو جالی میں
+دیکھنے کے بجائے، پازیٹیو صحیح عددوں کی لسٹ سے شروع کیجیے اور سوچیے کہ ہر نمبر کے نیچے ایک جگہ ہے، جو (شروع میں) خالی
+ہے۔ اب ان جگہوں میں ایک ایک کر کے جوڑے $\tuple{n,m}$ بھرتے جائیے۔ شروعات ان جوڑوں سے کیجیے جن میں پہلی جگہ پر~$0$
+ہے (یعنی $\tuple{0,m}$ والے جوڑوں سے)۔ پہلے جوڑے کو (یعنی $\tuple{0,0}$ کو) پہلی خالی جگہ میں رکھیے، پھر ایک
+خالی جگہ چھوڑیے، دوسرے جوڑے کو (یعنی $\tuple{0,1}$ کو) اگلی خالی جگہ میں رکھیے، پھر ایک چھوڑیے، اور اسی طرح آگے۔ اب
+ہماری (ادھوری) لسٹ کی شروعات ایسی نظر آتی ہے:
+\[\small
+\begin{array}{@{}c c c c c c c c c c c@{}}
+\mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 & \mathbf 5 & \mathbf 6 & \mathbf 7 & \mathbf 8 & \mathbf 9 & \mathbf{10} & \dots \\ \\
+\tuple{0,0} &  & \tuple{0,1} &  & \tuple{0,2} &  & \tuple{0,3} & & \tuple{0,4} &  & \dots \\
+\end{array}
+\]
+جو جگہیں اب بھی خالی ہیں، ان کے لیے یہی کام $\tuple{1,m}$ والے جوڑوں سے دہرائیے، اور پھر سے ہر دوسری خالی جگہ چھوڑتے
+چلیے:
+\[\small
+\begin{array}{@{}c c c c c c c c c c c@{}}
+\mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 & \mathbf 5 & \mathbf 6 & \mathbf 7 & \mathbf 8 & \mathbf 9 & \mathbf{10} & \dots \\ \\
+\tuple{0,0} & \tuple{1,0} & \tuple{0,1} &  & \tuple{0,2} & \tuple{1,1} & 
+\tuple{0,3} & & \tuple{0,4} &  \tuple{1,2} & \dots \\
+\end{array}
+\]
+$\tuple{2,m}$، $\tuple{3,m}$، وغیرہ والے جوڑے بھی اسی طرح بھر دیجیے۔ تو ہماری پوری بھری ہوئی لسٹ ایسے شروع ہوتی ہے:
+\[\small
+\begin{array}{@{}cc c c c c c c c c c@{}}
+\mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 & \mathbf 5 & \mathbf 6 & \mathbf 7 & \mathbf 8 & \mathbf 9 & \mathbf{10} & \dots \\ \\
+\tuple{0,0} & \tuple{1,0} & \tuple{0,1} & \tuple{2,0}  & \tuple{0,2} & 
+\tuple{1,1} & \tuple{0,3} & \tuple{3,0}  & \tuple{0,4} &  \tuple{1,2} & \dots \\
+\end{array}
+\]
+پہلے والی جالی کے خانوں پر اس لسٹ کے حساب سے نمبر لکھیں، تو کوئی صاف ستھری زگ زیگ لائن نہیں ملتی، بلکہ یہ ترتیب ملتی ہے:
+\[
+\begin{array}{ c | c | c | c | c | c | c | c }
+& \mathbf 0 & \mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 & \mathbf 5 & \dots \\
+\hline
+\mathbf 0 & 1 & 3 & 5 & 7 & 9 & 11 & \dots \\
+\hline
+\mathbf 1 & 2 & 6 & 10 & 14 & 18 & \dots & \dots \\
+\hline
+\mathbf 2 & 4 & 12 & 20 & 28 & \dots & \dots & \dots \\
+\hline
+\mathbf 3 & 8 & 24 & 40 & \dots & \dots & \dots & \dots \\
+\hline
+\mathbf 4 & 16 & 48 & \dots & \dots & \dots & \dots & \dots \\
+\hline
+\mathbf 5 & 32 & \dots & \dots & \dots & \dots & \dots & \dots \\
+\hline
+\vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \ddots\\
+\end{array}
+\]
+دیکھ سکتے ہیں کہ لائن~$0$ کے جوڑے ہماری لسٹ کی طاق جگہوں پر ہیں، یعنی جوڑا $\tuple{0,m}$ جگہ $2m+1$ پر ہے۔
+دوسری لائن کے جوڑے، یعنی $\tuple{1,m}$، ان جگہوں پر ہیں جن کا نمبر کسی طاق نمبر کا دوگنا ہے، ٹھیک ٹھیک کہیں تو
+$2 \cdot (2m+1)$۔ تیسری لائن کے جوڑے، یعنی $\tuple{2,m}$، ان جگہوں پر ہیں جن کا نمبر کسی طاق نمبر کا چار گنا
+ہے، یعنی $4 \cdot (2m+1)$؛ اور اسی طرح آگے۔ ہر لائن میں $(2m+1)$ کو جن نمبروں سے ضرب دیتے ہیں، یعنی $1$، $2$،
+$4$، $8$، \dots، وہ ٹھیک~$2$ کی پاوریں ہیں: $1= 2^0$، $2 = 2^1$، $4 = 2^2$، $8 = 2^3$، \dots\@ اصل میں پاور ہر بار وہی نمبر ہے جو اس جوڑے کا پہلا ممبر ہے۔ تو جوڑے $\tuple{n,m}$ کے لیے ضرب $2^n$ سے ہوتی ہے۔ اس سے ہمیں
+ہر جوڑے کے لیے ایک فارمولا مل جاتا ہے: $2^n \cdot (2m+1)$۔ لیکن یہ جوڑوں کو \emph{پازیٹیو} صحیح عددوں پر لے
+جاتا ہے، یعنی $\tuple{0,0}$ کی جگہ~$1$ ہے۔ اگر ہمیں جگہ~$0$ سے شروع کرنا ہو، تو نتیجے میں سے~$1$ گھٹانا ہوگا۔ اس سے
+ہمیں یہ ملتا ہے:
+\end{explain}
+
+\begin{ex}
+فنکشن $h\colon \Nat^2 \to \Nat$، جس میں
+\[
+h(n,m) = 2^n (2m+1) - 1
+\]
+ہے، نیچرل نمبروں کے جوڑوں کے سیٹ~$\Nat^2$ کا پیئرنگ فنکشن ہے۔
+\end{ex}
+
+\begin{explain}
+اس حساب سے، $\Nat^2$ کی ہماری دوسری لسٹ میں جوڑے $\tuple{0,0}$ کا کوڈ $h(0,0) = 2^0(2\cdot 0+1) - 1 = 0$
+ہے؛ $\tuple{1,2}$ کا کوڈ $2^{1} \cdot (2 \cdot 2 + 1) - 1 = 2 \cdot 5 - 1 = 9$ ہے؛ اور $\tuple{2,6}$ کا کوڈ
+$2^{2} \cdot (2 \cdot 6 + 1) - 1 = 51$ ہے۔
+\end{explain}
+
+کبھی کبھی اتنا ہی کافی ہوتا ہے کہ نیچرل نمبروں کے جوڑے، یعنی~$\Nat^2$، کوڈ میں بدل جائیں، اور یہ ضروری نہیں ہوتا کہ
+یہ بدلنا آن ٹو بھی ہو۔ ایسے کوڈوں کے الٹے فنکشن صرف پارشل فنکشن ہوتے ہیں۔
+
+\begin{ex}
+فنکشن $j\colon \Nat^2 \to \Nat^+$، جس میں
+\[
+j(n,m) = 2^n3^m
+\]
+ہے، $\Nat^2 \to \Nat$ کا ایک !!{injective} فنکشن ہے۔
+\end{ex}
+
+\end{document}

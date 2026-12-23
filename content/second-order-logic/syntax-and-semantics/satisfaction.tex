@@ -1,0 +1,139 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: satisfaction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sol}{syn}{sat}
+
+\olsection{سیکنڈ آرڈر فارمولے کا پورا اترنا}
+
+\begin{explain}
+سیکنڈ آرڈر !![obl]{formula}s کے لیے یہ طے کرنا ہے کہ $\Sat{M}{!A}[s]$ کب صحیح ہے، یعنی فارمولا کب پورا اترتا ہے۔ اس کے لیے تعریفوں کو سیکنڈ آرڈر !![obl]{variable}s تک پھیلانا ہوگا۔ !!^{structure} کسے کہتے ہیں، یہ سیکنڈ آرڈر لاجک میں وہی ہے جو فرسٹ آرڈر لاجک میں۔ فرق صرف ویری ایبل اسائنمنٹ~$s$ میں ہے: اب اسے صرف فرسٹ آرڈر !![obl]{variable}s کی نہیں، سیکنڈ آرڈر !![obl]{variable}s کی بھی
+ویلیو بتانی ہے۔
+\end{explain}
+
+\begin{defn}[ویری ایبل اسائنمنٹ]
+!![obl]{structure}~$\Struct{M}$ کے لیے \emph{ویری ایبل اسائنمنٹ}~$s$ ایک فنکشن ہے جو
+\begin{enumerate}
+\item چیزوں والے ہر !![obl]{variable}~$\Obj{v_i}$ کو~$\Domain M$ کا ایک ممبر دیتا ہے، یعنی $s(\Obj{v_i}) \in \Domain{M}$؛
+\item $n$ جگہوں والے ہر ریلیشن ویری ایبل~$\Obj{V_i^n}$ کو~$\Domain{M}$ پر $n$ جگہوں والا ایک ریلیشن دیتا ہے، یعنی $s(\Obj{V_i^n}) \subseteq \Domain{M}^n$؛
+\item $n$ جگہوں والے ہر فنکشن ویری ایبل~$\Obj{u_i^n}$ کو $\Domain{M}$ سے $\Domain{M}$ میں جانے والا $n$ جگہوں والا ایک فنکشن دیتا ہے، یعنی $s(\Obj{u_i^n})\colon \Domain{M}^n \to \Domain{M}$۔
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+!!^a{structure} ہر !![obl]{constant} اور ہر !![obl]{function} کو !!a{value} دیتا ہے، اور سیکنڈ آرڈر ویری ایبل اسائنمنٹ چیزوں والے ہر ویری ایبل کو ایک چیز دیتی ہے اور ہر فنکشن ویری ایبل کو ایک فنکشن۔ دونوں مل کر ہمیں ہر ٹرم کی ویلیو دے دیتے ہیں۔
+\end{explain}
+
+\begin{defn}[ٹرم کی \usetoken{S}{value}]
+اگر $t$ زبان~$\Lang L$ کی ایک ٹرم ہے، $\Struct M$ زبان~$\Lang L$ کا !!a{structure} ہے، اور $s$ سٹرکچر~$\Struct M$ کے لیے ایک !!{variable} اسائنمنٹ ہے، تو \emph{!!{value}}~$\Value{t}{M}[s]$ کی تعریف وہی ہے جو فرسٹ آرڈر ٹرموں کے لیے ہے، اور ساتھ میں یہ شرط:
+\begin{quote}
+\indcase{t}{\Atom{u}{t_1, \ldots, t_n}}{
+\[
+\Value{\indfrm}{M}[s] = s(u)(\Value{t_1}{M}[s], \ldots,
+\Value{t_n}{M}[s]).
+\]}
+\end{quote}
+\end{defn}
+
+\begin{defn}[$x$ پر بدلی ہوئی اسائنمنٹ]
+مان لیجیے $s$ !!{structure}~$\Struct M$ کے لیے ایک !!{variable} اسائنمنٹ ہے۔ $\Struct M$ کے لیے جو بھی !!{variable} اسائنمنٹ $s'$ ہر بات میں $s$ جیسی ہی ہو، سوائے شاید اس کے کہ وہ $x$ کو کیا دیتی ہے، اسے~$s$ کی \emph{$x$ پر بدلی ہوئی اسائنمنٹ} ($x$-variant) کہتے ہیں۔ اگر $s'$ اسائنمنٹ $s$ کی $x$ پر بدلی ہوئی اسائنمنٹ ہے، تو ہم $\varAssign{s'}{s}{x}$ لکھتے ہیں۔ (سیکنڈ آرڈر ویری ایبلوں $X$ یا $u$ کے لیے بھی اسی طرح۔)
+\end{defn}
+
+\begin{defn}
+  اگر $s$ !!{structure}~$\Struct M$ کے لیے ایک !!{variable} اسائنمنٹ ہے اور $m \in \Domain{M}$ ہے، تو~$\Subst{s}{m}{x}$ وہ !!{variable} اسائنمنٹ ہے جس کی تعریف یہ ہے:
+  \[\Subst{s}{m}{x}(y) = \begin{cases}
+    m & \text{اگر $y \ident x$}\\
+    s(y) & \text{ورنہ،}
+  \end{cases}\]
+  اگر $X$ ایک $n$ جگہوں والا ریلیشن !!{variable} ہے اور $M \subseteq
+  \Domain{M}^n$ ہے، تو $\Subst{s}{M}{X}$ وہ !!{variable} اسائنمنٹ ہے جس کی تعریف یہ ہے:
+  \[\Subst{s}{M}{X}(Y) = \begin{cases}
+    M & \text{اگر $Y \ident X$}\\
+    s(Y) & \text{ورنہ۔} 
+  \end{cases}\]
+  اگر $u$ ایک $n$ جگہوں والا فنکشن !!{variable} ہے اور $f\colon \Domain{M}^n
+  \to \Domain{M}$ ہے، تو $\Subst{s}{f}{u}$ وہ !!{variable} اسائنمنٹ ہے جس کی تعریف یہ ہے:
+  \[\Subst{s}{f}{u}(v) = \begin{cases}
+    f & \text{اگر $v \ident u$}\\
+    s(v) & \text{ورنہ۔}
+  \end{cases}\]
+  تینوں بار $y$ کوئی بھی !!{variable} ہو سکتا ہے، فرسٹ آرڈر یا سیکنڈ آرڈر۔
+\end{defn}
+
+\begin{defn}[پورا اترنا]
+سیکنڈ آرڈر !![obl]{formula}s~$!A$ کے لیے پورا اترنے کی تعریف ویسی ہی ہے جیسی \olref[fol][syn][sat]{defn:satisfaction}، بس اس میں یہ اور جڑ جاتا ہے:
+\begin{enumerate}
+\item \indcase{!A}{\Atom{X^n}{t_1, \dots, t_n}}{$\Sat{M}{\indfrm}[s]$ تبھی اور صرف تبھی جب $\langle \Value{t_1}{M}[s], \dots, \Value{t_n}{M}[s] \rangle \in
+  s(X^n)$۔}
+\tagitem{prvAll}{
+  \indcase{!A}{\lforall[X][!B]}{$\Sat{M}{\indfrm}[s]$ تبھی اور صرف تبھی جب ہر $M
+  \subseteq \Domain{M}^n$ کے لیے $\Sat{M}{!B}[\Subst{s}{M}{X}]$۔}}{}
+
+\tagitem{prvEx}{
+  \indcase{!A}{\lexists[X][!B]}{$\Sat{M}{\indfrm}[s]$ تبھی اور صرف تبھی جب کم سے کم ایک $M \subseteq \Domain{M}^n$ کے لیے $\Sat{M}{!B}[\Subst{s}{M}{X}]$۔}}{}
+
+\tagitem{prvAll}{
+  \indcase{!A}{\lforall[u][!B]}{$\Sat{M}{\indfrm}[s]$ تبھی اور صرف تبھی جب ہر $f\colon \Domain{M}^n \to \Domain{M}$ کے لیے $\Sat{M}{!B}[\Subst{s}{f}{u}]$۔}}{}
+
+\tagitem{prvEx}{
+  \indcase{!A}{\lexists[u][!B]}{$\Sat{M}{\indfrm}[s]$ تبھی اور صرف تبھی جب کم سے کم ایک $f\colon \Domain{M}^n \to \Domain{M}$ کے لیے $\Sat{M}{!B}[\Subst{s}{f}{u}]$۔}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+  !![obl]{formula} $\lforall[z][(\Atom{X}{z} \liff \lnot
+    \Atom{Y}{z})]$ کو دیکھیے۔ اس میں سیکنڈ آرڈر کوانٹیفائر ایک بھی نہیں ہے، لیکن سیکنڈ آرڈر !!{variable}s $X$ اور~$Y$ ہیں (یہاں دونوں ایک جگہ والے مانے گئے ہیں)۔ اس سے ملتا جلتا فرسٹ آرڈر !!{sentence} $\lforall[z][(\Atom{P}{z} \liff \lnot \Atom{R}{z})]$ کہتا ہے کہ جس چیز پر~$P$ لاگو ہے، اس پر~$R$ لاگو نہیں ہے، اور جس پر~$P$ لاگو نہیں ہے، اس پر~$R$ لاگو ہے۔ !![obl]{structure} میں
+  کسی !![obl]{predicate}~$P$ کا مطلب~$\Assign{P}{M}$ سے ملتا ہے۔ لیکن $X$ اور~$Y$ جیسے سیکنڈ آرڈر !![obl]{variable}s کا مطلب خود !![obl]{structure} سے نہیں، !!{variable} اسائنمنٹ سے ملتا ہے۔ یہ سیکنڈ آرڈر !!{formula} !!a{sentence} نہیں ہے (اس میں کھلے !!{variable}s $X$ اور~$Y$ ہیں)، اس لیے اس کا پورا اترنا !![obl]{structure}~$\Struct{M}$ اور !!{variable} اسائنمنٹ~$s$، دونوں کو ساتھ لے کر ہی طے ہوتا ہے۔
+
+  $\Sat{M}{\lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})]}[s]$ تبھی اور صرف تبھی صحیح ہے جب ہر چیز~$s(X)$ اور~$s(Y)$ میں سے ٹھیک ایک میں ہو، یعنی تبھی اور صرف تبھی جب $s(Y) = \Domain{M} \setminus s(X)$۔ مثال کے طور پر $\Domain{M} = \{1, 2, 3\}$ لیجیے۔ یہاں نہ کوئی !!{predicate} ہے، نہ !!{function}، نہ !!{constant}، اس لیے~$\Struct{M}$ کے ڈومین کے علاوہ اور کسی چیز سے مطلب نہیں۔ اب
+  $s_1(X) = \{1, 2\}$ اور $s_1(Y) = \{3\}$ ہو، تو $\Sat{M}{\lforall[z][(\Atom{X}{z}
+      \liff \lnot \Atom{Y}{z})]}[s_1]$۔
+
+  دوسری طرف، اگر $s_2(X) = \{1, 2\}$ اور $s_2(Y) = \{2, 3\}$ ہو، تو $\Sat/{M}{\lforall[z][(\Atom{X}{z} \liff \lnot
+      \Atom{Y}{z})]}[s_2]$۔ وجہ یہ ہے کہ $\Sat{M}{\Atom{X}{z}}[\Subst{s_2}{2}{z}]$ (کیونکہ $2 \in \Subst{s_2}{2}{z}(X)$)، لیکن $\Sat/{M}{\lnot \Atom{Y}{z}}[\Subst{s_2}{2}{z}]$ (کیونکہ $2 \in
+  \Subst{s_2}{2}{z}(Y)$ بھی ہے)۔
+\end{ex}
+
+\begin{ex}
+  $\Sat{M}{\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
+  \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]}[s]$، اگر ایسا کوئی $N \subseteq \Domain{M}$ ہو کہ $\Sat{M}{(\lexists[y][\Atom{Y}{y}] \land \lforall[z][(\Atom{X}{z}
+  \liff \lnot \Atom{Y}{z})])}[\Subst{s}{N}{Y}]$۔ اور یہ ہر $N \neq \emptyset$ کے لیے ہوتا ہے (تاکہ $\Sat{M}{\lexists[y][\Atom{Y}{y}]}[\Subst{s}{N}{Y}]$ ہو) جس میں، پچھلی مثال کی طرح، $N = \Domain{M} \setminus s(X)$ بھی ہو۔ دوسرے لفظوں میں، $\Sat{M}{\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
+  \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]}[s]$ تبھی اور صرف تبھی جب $\Domain{M} \setminus s(X)$ خالی نہ ہو، یعنی $s(X) \neq
+  \Domain{M}$۔ تو یہ !!{formula}، مثلاً، تب پورا اترتا ہے جب $\Domain{M}
+  = \{1, 2, 3\}$ اور $s(X) = \{1, 2\}$ ہو، لیکن تب نہیں جب $s(X) = \{1, 2, 3\}
+  = \Domain{M}$ ہو۔
+
+  جب $s(X) = \Domain{M}$ ہو، تب یہ !!{formula} پورا نہیں اترتا۔ اس لیے یہ !!{sentence}
+  \[
+  \lforall[X][\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
+      \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]]
+  \]
+  کبھی سچ نہیں ہوتا: !!{structure}~$\Struct{M}$ کوئی بھی ہو، اسائنمنٹ~$s(X) = \Domain{M}$ اس !![obl]{sentence} کو جھوٹ بنا دے گی۔ دوسری طرف، یہ جملہ
+  \[
+  \lexists[X][\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
+      \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]]
+  \]
+  ہر اسائنمنٹ~$s$ کے ساتھ صحیح ہے، کیونکہ ہمیں ہمیشہ ایسا $M \subseteq \Domain{M}$ مل سکتا ہے کہ $M \neq \Domain{M}$ ہو (جیسے $M = \emptyset$)۔
+\end{ex}
+
+\begin{ex}
+  سیکنڈ آرڈر !!{sentence}~$\lforall[X][\lforall[y][X(y)]]$ کہتا ہے کہ $1$ جگہ والا ہر ریلیشن، یعنی ہر خاصیت، ہر چیز کے لیے صحیح ہے۔ ظاہر ہے، یہ کبھی سچ نہیں ہوتا: ہر~$\Struct{M}$ میں، اگر ویری ایبل اسائنمنٹ~$s$ ایسی ہو کہ $s(X) = \emptyset$ اور $s(y) = a \in
+  \Domain{M}$، تو $\Sat/{M}{X(y)}[s]$۔ اس کا مطلب ہے کہ سیکنڈ آرڈر لاجک میں $!A \lif
+  \lforall[X][\lforall[y][X(y)]]$ اور $\lnot !A$ ایک ہی بات ہیں، یعنی: $\Sat{M}{!A \lif
+  \lforall[X][\lforall[y][X(y)]]}$ تبھی اور صرف تبھی جب $\Sat{M}{\lnot !A}$۔ دوسرے لفظوں میں، سیکنڈ آرڈر لاجک میں $\lnot$ کی تعریف $\lforall$ اور~$\lif$ سے دی جا سکتی ہے۔
+\end{ex}
+
+\begin{prob}
+  دکھائیے کہ سیکنڈ آرڈر لاجک میں $\lforall$ اور~$\lif$ سے باقی آپریٹروں کی تعریف دی جا سکتی ہے:
+  \begin{enumerate}
+    \item ثابت کیجیے کہ سیکنڈ آرڈر لاجک میں $!A \land !B$ اور $\lforall[X][((!A \lif (!B \lif \lforall[x][X(x)])) \lif
+    \lforall[x][X(x)])]$ ایک ہی بات ہیں۔ یہاں~$X$ ایک جگہ والا ریلیشن ویری ایبل ہے جو نہ~$!A$ میں کھلا آتا ہے، نہ~$!B$ میں۔
+    \item صرف $\lforall$ اور $\lif$ سے بنا ہوا ایک ایسا سیکنڈ آرڈر فارمولا ڈھونڈیے جو وہی بات کہے جو $!A \lor !B$ کہتا ہے۔
+  \end{enumerate}
+\end{prob}
+
+\end{document}

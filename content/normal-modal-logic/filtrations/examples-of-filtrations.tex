@@ -1,0 +1,207 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: examples-of-filtrations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{fil}{exf}
+
+\olsection{فلٹریشنوں کی مثالیں: سب سے مہین اور سب سے موٹی}
+
+اب تک ہم نے یہ نہیں دکھایا ہے کہ فلٹریشنیں ہوتی بھی ہیں۔ لیکن اصل میں تو کسی بھی ماڈل $\mModel{M}$ کے لیے $\Gamma$ کے ذریعے
+$\mModel{M}$ کی بہت سی فلٹریشنیں ہوتی ہیں۔ ان میں سے دو کو ہم خاص طور پر دیکھیں گے: سب سے مہین اور سب سے موٹی فلٹریشن۔ ایک ہی
+ماڈل کی فلٹریشنوں میں فرق ان کے پہنچ کے ریلیشن کا ہوتا ہے (کیونکہ $W^*$ اور~$V^*$ کیا ہوں، یہ تو \olref[fil]{defn:filtration}
+سیدھے سیدھے طے کر دیتی ہے)۔ سب سے مہین فلٹریشن میں آپس میں جڑی دنیائیں جتنی کم ہو سکیں اتنی کم ہوں گی، اور سب سے موٹی میں جتنی زیادہ ہو سکیں اتنی زیادہ۔
+
+\begin{defn}
+  مان لیجیے $\Gamma$ ذیلی فارمولوں کے تحت بند ہے۔ ماڈل $\mModel{M}$ کی \emph{سب سے مہین} (finest) فلٹریشن $\mModel{M^*}$ وہ
+  ہے جس میں $R^*$ اس طرح طے ہو:
+  \[
+  R^*[u][v] \quad \text{تبھی اور صرف تبھی جب} \quad \exists u'\in [u] \;
+  \exists v' \in [v] : Ru'v'.
+  \]
+\end{defn}
+
+\begin{prop}\ollabel{prop:finest}
+  سب سے مہین فلٹریشن $\mModel{M^*}$ سچ مچ فلٹریشن ہے۔
+\end{prop}
+
+\begin{proof}
+  ہمیں جانچنا ہے کہ اس طرح طے کیا گیا $R^*$
+  \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R} کو پورا کرتا ہے۔ تینوں شرطیں ہم باری باری دیکھتے ہیں۔
+
+  اگر $Ruv$، تو $R^*[u][v]$ بھی ہے، کیونکہ $u \in [u]$ اور $v \in [v]$۔ اس لیے \olref[fil]{defn:filtration-R1} پوری ہوتی ہے۔
+
+  \iftag{prvBox}{\iftag{probBox}{\olref[fil]{defn:filtration-R2} کی جانچ ہم آپ پر چھوڑتے ہیں۔}{\olref[fil]{defn:filtration-R2} کے
+        لیے مان لیجیے کہ $\Box!A \in \Gamma$،
+        $R^*[u][v]$، اور $\mSat{M}{\Box!A}[u]$۔ $R^*$ کی تعریف
+        سے، ایسے $u' \equiv u$ اور $v' \equiv v$ ہیں کہ
+        $Ru'v'$۔ $u$ اور $u'$ سیٹ $\Gamma$ پر متفق ہیں، اس لیے
+        $\mSat{M}{\Box!A}[u']$ بھی ہے، اور اس سے $\mSat{M}{!A}[v']$ ملتا ہے۔ $\Gamma$
+        ذیلی !![obl]{formula}s کے تحت بند ہے، اس لیے $v$ اور $v'$ فارمولے
+        $!A$ پر متفق ہیں۔ تو $\mSat{M}{!A}[v]$، اور یہی ہمیں چاہیے تھا۔}}{}
+
+  \iftag{prvDiamond}{\iftag{probDiamond}{\olref[fil]{defn:filtration-R3} کی جانچ بھی
+      آپ خود کیجیے۔}{\olref[fil]{defn:filtration-R3} کو
+        جانچنے کے لیے مان لیجیے کہ $\Diamond!A \in
+        \Gamma$، $R^*[u][v]$، اور $\mSat{M}{!A}[v]$۔ $R^*$ کی تعریف
+        سے، ایسے $u' \equiv u$ اور $v' \equiv v$ ہیں کہ
+        $Ru'v'$۔ $v$ اور $v'$ سیٹ~$\Gamma$ پر متفق ہیں، اور $\Gamma$
+        ذیلی !![obl]{formula}s کے تحت بند ہے، اس لیے $\mSat{M}{!A}[v']$ بھی ہے، اور
+        اس سے $\mSat{M}{\Diamond !A}[u']$ ملتا ہے۔ $u$ اور $u'$ بھی
+        سیٹ $\Gamma$ پر متفق ہیں، اس لیے $\mSat{M}{\Diamond !A}[u]$۔}}{}
+\end{proof}
+
+\begin{probtag}{probBox,probDiamond}
+  \olref[nml][fil][exf]{prop:finest} کا ثبوت پورا کیجیے۔
+\end{probtag}
+
+\begin{defn}
+  مان لیجیے $\Gamma$ ذیلی فارمولوں کے تحت بند ہے۔ ماڈل~$\mModel{M}$ کی \emph{سب سے موٹی} (coarsest)
+  فلٹریشن~$\mModel{M^*}$ وہ ہے جس میں $R^*[u][v]$ تبھی اور صرف تبھی ہو جب
+  \iftag{notprvBox,notprvDiamond}{یہ شرط پوری ہو:}{یہ \emph{دونوں} شرطیں پوری ہوں:}
+  \begin{tagenumerate}{prvBox,prvDiamond}
+  \tagitem{prvBox}{\ollabel{defn:coarsest-Box}اگر $\Box!A \in \Gamma$
+    اور $\mSat{M}{\Box!A}[u]$، تو
+    $\mSat{M}{!A}[v]$\iftag{prvDiamond}{؛}{۔}}{}
+  \tagitem{prvDiamond}{\ollabel{defn:coarsest-Diamond}اگر $\Diamond!A
+    \in \Gamma$ اور $\mSat{M}{!A}[v]$، تو
+    $\mSat{M}{\Diamond!A}[u]$۔}{}
+  \end{tagenumerate}
+\end{defn}
+
+\begin{prop}
+  سب سے موٹی فلٹریشن $\mModel{M^*}$ سچ مچ فلٹریشن ہے۔
+\end{prop}
+
+\begin{proof}
+  $R^*$ کی تعریف کو دیکھتے ہوئے بس ایک شرط جانچنی باقی ہے: اگر $Ruv$، تو $R^*[u][v]$۔ تو مان لیجیے
+  $Ruv$ ہے۔ \iftag{prvBox}{مان لیجیے $\Box!A \in \Gamma$ اور
+    $\mSat{M}{\Box!A}[u]$۔ ظاہر ہے، تب $\mSat{M}{!A}[v]$ ہے\iftag{prvDiamond}{، اور
+      \olref{defn:coarsest-Box} پوری
+      ہوتی ہے۔ }{۔}}{}\iftag{prvDiamond}{مان لیجیے $\Diamond!A \in
+    \Gamma$ اور $\mSat{M}{!A}[v]$۔ تب $\mSat{M}{\Diamond!A}[u]$ ہے،
+    کیونکہ~$Ruv$\iftag{prvBox}{، اور \olref{defn:coarsest-Diamond}
+      پوری ہوتی ہے}{}۔}{}
+\end{proof}
+
+\begin{ex}
+  مان لیجیے $W = \PosInt$، $Rnm$ تبھی اور صرف تبھی جب $m = n + 1$، اور $V(p) = \Setabs{2n}{n \in
+    \Nat}$۔ ماڈل $\mModel{M} = \tuple{W, R, V}$ کی تصویر
+  \olref{fig:ex-filtration} میں ہے۔ دنیائیں $1$، $2$ وغیرہ ہیں؛ ہر دنیا سے ٹھیک ایک ہی دوسری دنیا تک پہنچ ہے، یعنی
+  ٹھیک اگلے نمبر تک، اور $p$ سارے جفت نمبروں پر سچ ہے اور صرف انہی پر۔
+
+  \begin{figure}
+    \centering
+    \begin{tikzpicture}[modal]
+      \node[world] (1) [label=below:\mFalse{p}] {$1$};
+      \node[world] (2) [label=below:\mTrue{p}, right=of 1] {$2$};
+      \node[world] (3) [label=below:\mFalse{p}, right=of 2] {$3$};
+      \node[world] (4) [label=below:\mTrue{p}, right=of 3] {$4$};
+      \node[phantom] (5) [right=of 4] {};
+      \draw[->] (1) to (2);
+      \draw[->] (2) to (3);
+      \draw[->] (3) to (4);
+      \draw[dotted] (4) to (5);
+    \end{tikzpicture}
+
+    \begin{tikzpicture}[modal]
+      \node[world] (1) [label=below:\mFalse{p}] {$[1]$};
+      \node[world] (2) [label=below:\mTrue{p}, right=of 1] {$[2]$};
+      \draw[->,bend left] (1) to (2);
+      \draw[->,bend left] (2) to (1);
+      
+      \node[world] (3) [label=below:\mFalse{p},right=of 2] {$[1]$};
+      \node[world] (4) [label=below:\mTrue{p}, right=of 3] {$[2]$};
+      \draw[->,bend left] (3) to (4);
+      \draw[->,bend left] (4) to (3);
+      \draw[->,reflexive above] (4) to (4);
+    \end{tikzpicture}
+    \caption{ایک لامتناہی ماڈل اور اس کی فلٹریشنیں۔}
+    \ollabel{fig:ex-filtration}
+  \end{figure}
+
+  اب مان لیجیے $\Gamma$ فارمولے~$\Box p \lif p$ کے ذیلی !![obl]{formula}s کا سیٹ ہے،
+  یعنی $\{p, \Box p, \Box p \lif p\}$۔ $p$ سارے جفت نمبروں پر سچ ہے اور صرف انہی پر، اور $\Box p$ سارے طاق نمبروں پر
+  اور صرف انہی پر۔ اس لیے $\Box p \lif p$ سارے جفت نمبروں پر سچ ہے اور صرف انہی پر۔ دوسرے لفظوں میں، ہر طاق نمبر پر
+  $\Box p$ سچ ہے، لیکن $p$ اور~$\Box
+  p \lif p$ جھوٹ؛ اور ہر جفت نمبر پر $p$ اور $\Box p \lif p$
+  سچ ہیں، لیکن $\Box p$ جھوٹ۔ تو $W^* = \{ [1], [2] \}$، جہاں $[1] =
+  \{1, 3, 5, \dots\}$ اور $[2] = \{2, 4, 6, \dots\}$۔ $2 \in
+  V(p)$ ہے، اس لیے $[2] \in V^*(p)$؛ $1 \notin V(p)$ ہے، اس لیے $[1] \notin
+  V^*(p)$۔ تو $V^*(p) = \{[2]\}$۔
+
+  $W^*$ پر بنی ہر فلٹریشن کے پہنچ کے ریلیشن میں $\tuple{[1], [2]}, \tuple{[2],[1]}$ تو لازماً ہوں گے: $R12$ ہے، اس لیے
+  \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R1} سے $R^*[1][2]$ ہونا ہی ہے، اور
+  $R23$ ہے، اس لیے $R^*[2][3]$ ہونا ہی ہے، اور $[3]=[1]$۔ جوڑا $\tuple{[1],[1]}$ اس میں نہیں ہو سکتا: اگر ہوتا، تو
+  $R^*[1][1]$ ہوتا اور $\mSat{M}{\Box p}[1]$ بھی، لیکن $\mSat/{M}{p}[1]$، اور یہ
+  \olref[fil]{defn:filtration-R2} سے ٹکراتا ہے۔ $R^*[2][2]$ ہو، اس کی کوئی مجبوری نہیں ہے، اور نہ ہو، اس کی بھی نہیں۔ تو
+  $\mModel{M}$ کی دو فلٹریشنیں ہو سکتی ہیں، پہنچ کے ان دو ریلیشنوں کے حساب سے:
+  \[
+  \{\tuple{[1],[2]}, \tuple{[2],[1]}\} \text{ اور }
+  \{\tuple{[1],[2]}, \tuple{[2],[1]}, \tuple{[2],[2]}\}.
+  \]
+  دونوں ہی حالتوں میں، دنیا~$[1]$ میں $p$ اور $\Box p \lif p$ جھوٹ ہیں اور $\Box p$ سچ؛ اور دنیا~$[2]$ میں $p$ اور
+  $\Box p \lif p$ سچ ہیں اور $\Box p$ جھوٹ۔
+\end{ex}
+
+
+\begin{prob}
+  یہ ماڈل $\mModel{M} = \tuple{W, R, V}$ لیجیے: $W
+  = \Setabs{0\sigma}{\sigma \in \Bin^*}$، یعنی $0$ اور~$1$ کے ان سیکوئنسوں کا سیٹ جو~$0$ سے شروع ہوتے ہیں؛ $R\sigma\sigma'$
+  تبھی اور صرف تبھی جب $\sigma' =
+  \sigma 0$ یا $\sigma' = \sigma 1$؛ اور $V(p) = \Setabs{\sigma
+    0}{\sigma \in \Bin^*}$ اور $V(q) = \Setabs{\sigma 1}{\sigma \in
+    \Bin^* \setminus \{1\}}$۔ تصویر میں وہ ایسا نظر آتا ہے:
+  \begin{center}
+    \begin{tikzpicture}[modal,
+        node distance=2cm
+      ]
+
+      \node[world] (0) [label={below:\mTrue{p}\\\mFalse{q}},font=\tiny] {$0$};
+      \node[world] (00) [label={below:\mTrue{p}\\\mFalse{q}},
+        above right=of 0,font=\tiny] {$00$};
+      \node[world] (000) [label={below:\mTrue{p}\\\mFalse{q}},
+        right=of 00, yshift=.8cm, font=\tiny] {$000$};
+      \node[phantom] (0000) [right=of 000, yshift=.5cm] {};
+      \node[phantom] (0001) [right=of 000, yshift=-.5cm] {};
+      \node[world] (001) [label={below:\mFalse{p}\\\mTrue{q}},
+        right=of 00, yshift=-.8cm, font=\tiny] {$001$};
+      \node[phantom](0010) [right=of 001, yshift=.5cm] {};
+      \node[phantom](0011) [right=of 001, yshift=-.5cm] {};
+      \node[world] (01) [label={below:\mFalse{p}\\\mTrue{q}},
+        below right=of 0,font=\tiny] {$01$};
+      \node[world] (010) [label={below:\mTrue{p}\\\mFalse{q}},
+        right=of 01, yshift=.8cm,font=\tiny] {$010$};
+      \node[phantom] (0100) [right=of 010, yshift=.5cm] {};
+      \node[phantom] (0101) [right=of 010, yshift=-.5cm] {};
+      \node[world] (011) [label={below:\mFalse{p}\\\mTrue{q}},
+        right=of 01, yshift=-.8cm,font=\tiny] {$011$};
+      \node[phantom] (0110) [right=of 011, yshift=.5cm] {};
+      \node[phantom] (0111) [right=of 011, yshift=-.5cm] {};
+
+      \draw[->] (0) to (00);
+      \draw[->] (0) to (01);
+      \draw[->] (00) to (000);
+      \draw[dotted] (000) to (0000);
+      \draw[dotted] (000) to (0001);
+      \draw[->] (00) to (001);
+      \draw[dotted] (001) to (0010);
+      \draw[dotted] (001) to (0011);
+      \draw[->] (01) to (010);
+      \draw[dotted] (010) to (0100);
+      \draw[dotted] (010) to (0101);
+      \draw[->] (01) to (011);
+      \draw[dotted] (011) to (0110);
+      \draw[dotted] (011) to (0111);
+    \end{tikzpicture}
+  \end{center}
+  ہر~$w$ کے لیے $\mSat/{M}{\Box(p \lor q) \lif (\Box p \lor \Box q)}[w]$ ہے۔
+
+  مان لیجیے $\Gamma$ فارمولے~$\Box(p \lor q) \lif
+  (\Box p \lor \Box q)$ کے ذیلی !![obl]{formula}s کا سیٹ ہے۔ $W^*$ اور~$V^*$ کیا ہیں؟ $\mModel{M}$ کی سب سے مہین فلٹریشن کا پہنچ کا ریلیشن کیا ہے؟ اور سب سے موٹی کا؟
+\end{prob}
+
+\end{document}

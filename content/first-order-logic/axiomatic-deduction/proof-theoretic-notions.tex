@@ -1,0 +1,120 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{axd}{ptn}}
+      {\olfileid[ur]{pl}{axd}{ptn}}
+
+\olsection{تھیورم، نکالا جا سکنا، اور تضاد سے پاک ہونا}
+
+\begin{explain}
+سیمینٹکس کی کئی اہم باتوں کی تعریف ہم دے چکے ہیں (\iftag{FOL}{ویلیڈ ہونا}{ٹاٹولوجی ہونا}، لاجیکل نتیجہ، پورا اتر سکنا)۔ اب
+ہم انہی سے میل کھاتی ایسی باتیں طے کرتے ہیں جو \emph{ڈیریویشنوں سے طے ہوتی ہیں} (proof-theoretic notions)۔ ان کی تعریف میں یہ
+نہیں دیکھا جاتا کہ !!{sentence}s !![obl]{structure}s میں پورے اترتے ہیں یا نہیں۔ دیکھا یہ جاتا ہے کہ کچھ خاص فارمولے نکالے جا
+سکتے ہیں یا نہیں۔ یہ ایک اہم دریافت تھی کہ دونوں طرف کی یہ باتیں ایک ہی جگہ پہنچتی ہیں۔ \emph{ساؤنڈنس تھیورم}
+اور \emph{کمپلیٹنس تھیورم} یہی کہتی ہیں۔
+\end{explain}
+
+\begin{defn}[نکالا جا سکنا]
+!!{formula}~$!A$ سیٹ $\Gamma$ سے \emph{!!{derivable}} ہے، اگر~$\Gamma$ سے بنی ایسی !!{derivation} ہو جو~$!A$ پر ختم ہوتی ہو۔ اسے
+ہم $\Gamma \Proves !A$ لکھتے ہیں۔
+\end{defn}
+
+\begin{defn}[تھیورم]
+!!{formula}~$!A$ \emph{تھیورم} ہے، اگر خالی سیٹ سے $!A$ کی کوئی !!{derivation} ہو۔ اگر $!A$ تھیورم ہے، تو ہم $\Proves !A$ لکھتے
+ہیں، اور اگر نہیں ہے، تو $\Proves/ !A$۔
+\end{defn}
+
+\begin{defn}[تضاد سے پاک ہونا]
+!![obl]{formula}s کا سیٹ $\Gamma$ تبھی اور صرف تبھی \emph{تضاد سے پاک} (consistent) ہے جب $\Gamma\Proves/ \lfalse$ ہو؛ ورنہ
+وہ \emph{تضاد والا} ہے۔
+\end{defn}
+
+\begin{prop}[ریفلیکسیو ہونا]
+\ollabel{prop:reflexivity}
+اگر $!A \in \Gamma$، تو $\Gamma \Proves !A$۔
+\end{prop}
+
+\begin{proof}
+  !!{formula}~$!A$ اکیلا ہی~$\Gamma$ سے~$!A$ کی ایک !!{derivation} ہے۔
+\end{proof}
+
+\begin{prop}[مونوٹونیسیٹی]
+\ollabel{prop:monotonicity}
+اگر $\Gamma \subseteq \Delta$ اور $\Gamma \Proves !A$، تو $\Delta \Proves !A$۔
+\end{prop}
+
+\begin{proof}
+$\Gamma$ سے $!A$ کی ہر !!{derivation} سیٹ~$\Delta$ سے بھی $!A$ کی !!{derivation} ہے۔
+\end{proof}
+
+\begin{prop}[ٹرانزیٹیو ہونا]
+\ollabel{prop:transitivity}
+اگر $\Gamma \Proves !A$ اور $\{!A\} \cup \Delta \Proves !B$، تو $\Gamma \cup \Delta \Proves !B$۔
+\end{prop}
+
+\begin{proof}
+  مان لیجیے $\{!A\} \cup \Delta \Proves !B$۔ تب~$\{!A\} \cup \Delta$ سے ایک !!{derivation}
+  $!B_1$، \dots، $!B_l = !B$ ہے۔ اس !![obl]{derivation} کی کچھ لائنیں ایسے اصول سے جائز ہوں گی
+  جو پہلے آئی لائن~$!B_i = !A$ کا حوالہ دیتا ہے۔ اور جیسا ہم نے مانا ہے، $\Gamma$
+  سے~$!A$ کی ایک !!{derivation} ہے، یعنی ایسی !!{derivation}~$!A_1$، \dots، $!A_k = !A$
+  جس میں ہر $!A_i$ یا تو ایکسیوم ہے، یا~$\Gamma$ کا !!{element}، یا نتیجہ نکالنے کے
+  کسی اصول سے جائز ہے۔ اب یہ سیکوئنس دیکھیے:
+  \[
+  !A_1, \dots, !A_k = !A, !B_1, \dots, !B_l = !B.
+  \]
+  یہ $\Gamma \cup \Delta$ سے~$!B$ کی صحیح !!{derivation} ہے، کیونکہ اب ہر $B_i = !A$ اسی اصول
+  سے جائز ہے جس سے~$!A_k = !A$ جائز ہے۔
+\end{proof}
+
+غور کیجیے کہ اس کا ایک خاص مطلب یہ ہے: اگر $\Gamma \Proves !A$ اور $!A \Proves !B$، تو $\Gamma \Proves !B$۔ اس سے یہ بھی ملتا ہے
+کہ اگر $!A_1, \dots, !A_n \Proves !B$ ہے، اور ہر~$i$ کے لیے $\Gamma \Proves !A_i$ ہے، تو $\Gamma \Proves !B$ ہے۔
+
+\begin{prop}
+\ollabel{prop:incons}
+$\Gamma$ تبھی اور صرف تبھی تضاد والا ہے جب ہر~$!A$ کے لیے $\Gamma \Proves !A$ ہو۔
+\end{prop}
+
+\begin{proof}
+اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][axd][ptn]{prop:incons} ثابت کیجیے۔
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][axd][ptn]{prop:incons} ثابت کیجیے۔
+\end{prob}
+\tagendprob
+
+\begin{prop}[کمپیکٹنس]
+\ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item اگر $\Gamma \Proves !A$، تو ایسا کوئی فائنائٹ ذیلی سیٹ $\Gamma_0
+    \subseteq \Gamma$ ہے کہ $\Gamma_0 \Proves !A$۔
+  \item اگر~$\Gamma$ کا ہر فائنائٹ ذیلی سیٹ تضاد سے پاک ہے، تو $\Gamma$ تضاد سے پاک ہے۔
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item اگر $\Gamma \Proves !A$ ہے، تو !![obl]{formula}s کا ایسا فائنائٹ سیکوئنس $!A_1$،
+      \dots،~$!A_n$ ہے کہ $!A \ident !A_n$ ہے، اور ہر $!A_i$ یا تو لاجک کا ایکسیوم ہے،
+      یا~$\Gamma$ کا !!{element}، یا موڈس پونینس لگا کر پہلے کے !![obl]{formula}s سے نکلتا ہے۔
+      ان میں سے جو $!A_i$ سیٹ~$\Gamma$ میں ہیں، انہی کا سیٹ $\Gamma_0$ لے لیجیے۔ تب یہی
+      !!{derivation} سیٹ~$\Gamma_0$ سے بھی !!{derivation} ہے، اور اس لیے $\Gamma_0 \Proves
+      !A$۔
+    \item یہ~(1) کا کانٹراپازیٹیو ہے، اس خاص کیس میں جب $!A \ident \lfalse$ ہو۔
+\end{enumerate}
+\end{proof}
+
+\end{document}

@@ -1,0 +1,95 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{tab}{ide}
+
+\olsection{برابری والے ٹیبلو}
+
+!!{identity} والے !![obl]{tableau}s کے لیے نتیجہ نکالنے کے کچھ اور اصول چاہییں۔ $\eq$ کے اصول یہ ہیں ($t$، $t_1$ اور $t_2$ بند
+ٹرمیں ہیں):
+
+\begin{defish}
+\AxiomC{}
+\RightLabel{$\eq$}
+\UnaryInfC{\sFmla{\True}{\eq[t][t]}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\True}{\eq[t_1][t_2]}}
+\noLine
+\UnaryInfC{\sFmla{\True}{!A(t_1)}}
+\RightLabel{$\TRule{\True}{\eq}$}
+\UnaryInfC{\sFmla{\True}{!A(t_2)}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\True}{\eq[t_1][t_2]}}
+\noLine
+\UnaryInfC{\sFmla{\False}{!A(t_1)}}
+\RightLabel{$\TRule{\False}{\eq}$}
+\UnaryInfC{\sFmla{\False}{!A(t_2)}}
+\DisplayProof
+\end{defish}
+غور کیجیے کہ باقی سارے اصولوں کے برعکس، $\TRule{\True}{\eq}$ اور $\TRule{\False}{\eq}$ میں یہ شرط ہے کہ شاخ پر پہلے سے نشان
+والے \emph{دو} !!{formula}s موجود ہوں: $\sFmla{\True}{\eq[t_1][t_2]}$ بھی اور $\sFmla{S}{!A(t_1)}$ بھی۔
+
+\begin{ex}
+اگر $s$ اور $t$ بند ٹرمیں ہیں، تو $\eq[s][t], !A(s) \Proves !A(t)$:
+\begin{oltableau}
+  [\sFmla{\False}{\formula{A}(t)}, just = \TAss
+    [\sFmla{\True}{\eq[s][t]}, just = \TAss
+      [\sFmla{\True}{\formula{A}(s)}, just = \TAss
+        [\sFmla{\True}{\formula{A}(t)}, just={\TRule{\True}{\eq}[2, 3]}, close]
+      ]
+    ]
+  ]
+\end{oltableau}
+ہو سکتا ہے آپ اسے اس نام سے جانتے ہوں: برابر چیزوں کو ایک دوسرے کی جگہ رکھ سکنے کا اصول، یا لائبنز کا اصول (Leibniz'
+Law)۔
+
+!!{tableau}s سے یہ نکلتا ہے کہ $\eq$ سمیٹرک ہے، یعنی یہ کہ $\eq[s_1][s_2] \Proves \eq[s_2][s_1]$:
+\begin{oltableau}
+  [\sFmla{\False}{\eq[s_2][s_1]}, just = \TAss
+    [\sFmla{\True}{\eq[s_1][s_2]}, just = \TAss
+      [\sFmla{\True}{\eq[s_1][s_1]}, just = {$\eq$}
+        [\sFmla{\True}{\eq[s_2][s_1]}, just = {\TRule{\True}{\eq}[2, 3]}, close]
+      ]
+    ]
+  ]
+\end{oltableau}
+یہاں لائن $2$ وہ پہلا !!{formula}~$\sFmla{\True}{\eq[s_1][s_2]}$ ہے جو $\TRule{\True}{\eq}$ کو چاہیے۔ لائن~$3$ وہ دوسرا
+ہے، جو $\sFmla{\True}{!A(s_2)}$ کی شکل کا ہے۔ $!A(x)$ کو $\eq[x][s_1]$ سمجھیے؛ تب $!A(s_1)$ کا مطلب $\eq[s_1][s_1]$ ہے،
+اور $!A(s_2)$ کا مطلب $\eq[s_2][s_1]$۔
+
+!!{tableau}s سے یہ بھی نکلتا ہے کہ $\eq$ ٹرانزیٹیو ہے، یعنی یہ کہ $\eq[s_1][s_2], \eq[s_2][s_3] \Proves \eq[s_1][s_3]$:
+\begin{oltableau}
+  [\sFmla{\False}{\eq[s_1][s_3]}, just = \TAss
+    [\sFmla{\True}{\eq[s_1][s_2]}, just = \TAss
+      [\sFmla{\True}{\eq[s_2][s_3]}, just = \TAss
+        [\sFmla{\True}{\eq[s_1][s_3]}, just = {\TRule{\True}{\eq}[3, 2]}, close]
+      ]
+    ]
+  ]
+\end{oltableau}
+اس !![obl]{tableau} میں $\TRule{\True}{\eq}$ کو جو پہلا !!{formula} چاہیے، وہ لائن~$3$ ہے، یعنی
+$\sFmla{\True}{\eq[s_2][s_3]}$ (یہاں~$t_1$ کا کام $s_2$ کرتا ہے، اور~$t_2$ کا کام $s_3$)۔ دوسرا، جو~$\sFmla{\True}{!A(s_2)}$
+کی شکل کا ہونا چاہیے، لائن~$2$ ہے۔ یہاں $!A(x)$ کو $\eq[s_1][x]$ سمجھیے۔ تب $!A(s_2)$ بن جاتا ہے $\eq[t_1][t_2]$ (یعنی
+لائن~$2$)، اور $!A(s_3)$ بن جاتا ہے نتیجے کا !!{formula}~$\eq[s_1][s_3]$۔
+\end{ex}
+
+\begin{prob}
+ان کے بند !!{tableau}s دیجیے:
+\begin{enumerate}
+\item $\sFmla{\False}{\lforall[x][\lforall[y][((x = y \land !A(x))
+      \lif !A(y))]]}$
+\item $\sFmla{\False}{\lexists[x][(!A(x) \land
+    \lforall[y][(!A(y) \lif y = x)])]}$،\\
+  $\sFmla{\True}{\lexists[x][!A(x)] \land
+    \lforall[y][\lforall[z][((!A(y) \land !A(z)) \lif y = z)]]}$
+\end{enumerate}
+\end{prob}
+
+\end{document}

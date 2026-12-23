@@ -1,0 +1,63 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: rules-and-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{seq}{rul}}
+      {\olfileid[ur]{pl}{seq}{rul}}
+
+\olsection{سیکوئنٹ، اور ڈیریویشن میں کیا ہوتا ہے}
+
+آگے $\Gamma, \Delta, \Pi, \Lambda$ ہمیشہ !![obl]{sentence}s کے فائنائٹ سیکوئنس ہوں گے۔
+
+\begin{defn}[سیکوئنٹ]
+\emph{سیکوئنٹ} اس شکل کا ایکسپریشن ہے:
+\[
+\Gamma \Sequent \Delta
+\]
+یہاں $\Gamma$ اور $\Delta$ زبان $\Lang L$ کے !![obl]{sentence}s کے فائنائٹ سیکوئنس ہیں (جو خالی بھی ہو سکتے ہیں)۔ $\Gamma$ کو
+سیکوئنٹ کا \emph{بایاں حصہ} (antecedent) کہتے ہیں۔ اور $\Delta$ اس کا \emph{دایاں حصہ} (succedent) ہے۔
+\end{defn}
+
+\begin{explain}
+سیکوئنٹ کے پیچھے کی سوچ یہ ہے: اگر بائیں حصے کے سارے !!{sentence}s سچ ہیں، تو دائیں حصے کا کم سے کم ایک !!{sentence} سچ ہے۔
+یعنی اگر $\Gamma = \tuple{!A_1, \dots, !A_m}$ اور $\Delta = \tuple{!B_1, \dots, !B_n}$ ہیں، تو $\Gamma \Sequent \Delta$ تبھی
+اور صرف تبھی صحیح ہے جب یہ صحیح ہو:
+\[
+(!A_1 \land \cdots \land !A_m) \lif (!B_1 \lor \cdots \lor
+!B_n)
+\]
+دو خاص کیس ہیں: ایک، جب $\Gamma$ خالی ہو، اور دوسرا، جب $\Delta$~خالی ہو۔ جب $\Gamma$ خالی ہو، یعنی $m = 0$، تب $\quad \Sequent
+\Delta$ تبھی اور صرف تبھی صحیح ہے جب $!B_1 \lor \dots \lor !B_n$ صحیح ہو۔ جب $\Delta$ خالی ہو، یعنی $n = 0$، تب $\Gamma \Sequent
+\quad$ تبھی اور صرف تبھی صحیح ہے جب $\lnot(!A_1 \land \dots \land !A_m)$ صحیح ہو۔ ہم کہتے ہیں کہ سیکوئنٹ تبھی اور صرف تبھی ویلیڈ ہے جب اس سے میل کھانے والا یہ
+!!{sentence} ویلیڈ ہو۔
+\end{explain}
+
+اگر $\Gamma$ !![obl]{sentence}s کا ایک سیکوئنس ہے، تو~$\Gamma$ کے دائیں سرے پر $!A$ لگانے سے جو بنتا ہے، اسے ہم $\Gamma, !A$
+لکھتے ہیں (اور~$\Gamma$ کے بائیں سرے پر $!A$ لگانے سے جو بنتا ہے، اسے $!A, \Gamma$)۔ اگر $\Delta$ بھی !![obl]{sentence}s کا
+سیکوئنس ہے، تو $\Gamma, \Delta$ وہ ہے جو دونوں سیکوئنسوں کو سرے سے سرا جوڑنے سے بنتا ہے۔
+
+\begin{defn}[ابتدائی سیکوئنٹ]
+\emph{ابتدائی سیکوئنٹ} (initial sequent) وہ سیکوئنٹ ہے جو زبان کے کسی بھی !![obl]{sentence} $!A$ کو لے کر
+\iftag{prvFalse,prvTrue}{ان میں سے کسی ایک شکل کا ہو:
+  \begin{enumerate}
+    \item $!A \Sequent !A$
+    \tagitem{prvTrue}{$\quad \Sequent \ltrue$}{}
+    \tagitem{prvFalse}{$\lfalse \Sequent \quad$}{}
+  \end{enumerate}}
+{$!A \Sequent !A$ کی شکل کا ہو۔}
+\end{defn}
+
+سیکوئنٹ کیلکولس کی !!{derivation}s سیکوئنٹوں کے خاص طرح کے درخت ہیں۔ ان میں سب سے اوپر کے سیکوئنٹ ابتدائی سیکوئنٹ ہوتے ہیں، اور
+اگر کوئی سیکوئنٹ ایک یا دو دوسرے سیکوئنٹوں کے نیچے ہو، تو ضروری ہے کہ وہ
+نتیجہ نکالنے کے کسی اصول کے مطابق ان سے صحیح صحیح نکلتا ہو۔ $\Log{LK}$
+کے اصول دو بڑی قسموں میں بٹے ہیں: \emph{لاجک والے} اصول (logical rules) اور \emph{سٹرکچرل} اصول۔ لاجک والے اصول کا نام
+نیچے والے سیکوئنٹ کے اس !![obl]{sentence} کے !![obl]{main operator} پر رکھا جاتا ہے جس میں $!A$ یا $!B$ یا دونوں آتے ہیں۔ ہر اصول کی
+دو صورتیں ہیں: ایک سے ایسا سیکوئنٹ نکلتا ہے جس میں اس !![obl]{operator} والا !!{sentence} بائیں طرف ہے، اور دوسری سے ایسا جس میں وہ
+!!{sentence} دائیں طرف ہے۔
+
+\end{document}

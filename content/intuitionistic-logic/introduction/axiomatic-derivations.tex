@@ -1,0 +1,63 @@
+% part: intuitionistic-logic
+% chapter: introduction
+% section: axiomatic-derivations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{int}{int}{axd}
+
+\olsection{ایکسیوموں والی \usetoken{P}{derivation}}
+
+انٹیوشنسٹک پروپوزیشنل لاجک کے ایکسیوموں والی !!{derivation}s سوچ کے حساب سے سب سے سیدھے !!{derivation} سسٹم ہیں، اور
+تاریخ میں سب سے پہلے بھی وہی آئے۔ وہ ٹھیک ویسے ہی چلتے ہیں جیسے کلاسیکل پروپوزیشنل لاجک میں۔
+
+\begin{defn}[!!^{derivability}]
+اگر $\Gamma$ زبان $\Lang L$ کے !![obl]{formula}s کا سیٹ ہے، تو $\Gamma$ سے
+\emph{!!{derivation}} کا مطلب ہے !![obl]{formula}s کا ایسا فائنائٹ سیکوئنس $!A_1$،
+\dots،~$!A_n$ جس میں ہر $i \le n$ کے لیے ان میں سے کوئی ایک بات صحیح ہو:
+\begin{enumerate}
+\item $!A_i \in \Gamma$؛ یا
+\item $!A_i$ ایک ایکسیوم ہے؛ یا
+\item $!A_i$ کچھ $!A_j$ اور $!A_k$ سے، جہاں $j < i$ اور $k <
+  i$، موڈس پونینس سے ملتا ہے، یعنی $!A_k \ident !A_j \lif !A_i$۔
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[ایکسیوم]
+انٹیوشنسٹک پروپوزیشنل لاجک کے \emph{ایکسیوموں} کا سیٹ $\PAx$ ان شکلوں کے سارے !![obl]{formula}s سے بنا ہے:
+\begin{align}
+  & (!A \land !B) \lif !A \ollabel{ax:land1}\\
+  & (!A \land !B) \lif !B \ollabel{ax:land2}\\
+  & !A \lif (!B \lif (!A \land !B)) \ollabel{ax:land3}\\
+  & !A \lif (!A \lor !B) \ollabel{ax:lor1}\\
+  & !A \lif (!B \lor !A) \ollabel{ax:lor2}\\
+  & (!A \lif !C) \lif ((!B \lif !C) \lif ((!A \lor !B) \lif !C)) \ollabel{ax:lor3}\\
+  & !A \lif (!B \lif !A) \ollabel{ax:lif1}\\
+  & (!A \lif (!B \lif !C)) \lif ((!A \lif !B) \lif (!A \lif !C)) \ollabel{ax:lif2}\\
+  & \lfalse \lif !A \ollabel{ax:lfalse1}
+\end{align}
+\end{defn}
+
+\begin{defn}[!!^{derivability}]
+!!^{formula}~$!A$ سیٹ $\Gamma$ سے \emph{!!{derivable} ہے}، اور اسے
+$\Gamma \Proves !A$ لکھتے ہیں، اگر $\Gamma$ سے ایسی کوئی !!{derivation} ہو جو $!A$ پر ختم ہوتی ہو۔
+\end{defn}
+
+\begin{defn}[تھیورم]
+!!^{formula}~$!A$ \emph{تھیورم} ہے، اگر خالی سیٹ سے~$!A$ کی کوئی !!{derivation} ہو۔ اگر $!A$ تھیورم ہے، تو ہم $\Proves !A$ لکھتے
+ہیں، اور اگر نہیں ہے، تو $\Proves/ !A$۔
+\end{defn}
+
+\begin{prop}
+  اگر انٹیوشنسٹک لاجک کے ایکسیوموں والے !!{derivation} سسٹم میں $\Gamma \Proves !A$ ہے، تو کلاسیکل لاجک میں بھی
+  $\Gamma \Proves !A$ ہے۔ خاص طور پر، اگر $!A$ انٹیوشنسٹک تھیورم ہے، تو وہ کلاسیکل تھیورم بھی ہے۔
+\end{prop}
+
+\begin{proof}
+  ہر انٹیوشنسٹک ایکسیوم کلاسیکل ایکسیوم بھی ہے، اس لیے انٹیوشنسٹک لاجک کی ہر !!{derivation} کلاسیکل لاجک کی بھی
+  !!{derivation} ہے۔
+\end{proof}
+
+\end{document}

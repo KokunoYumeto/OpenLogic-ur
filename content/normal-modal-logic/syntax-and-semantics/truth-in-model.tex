@@ -1,0 +1,74 @@
+% Section: truth-in-model
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{syn}{tru}
+
+\olsection{پورے ماڈل میں سچ ہونا}
+
+کبھی کبھی ہمیں یہ جاننا ہوتا ہے کہ کسی دیے ہوئے ماڈل کی ہر دنیا میں کون سے !!{formula}s سچ ہیں۔ چلیے، اسے لکھنے کا
+ایک طریقہ طے کر لیتے ہیں۔
+
+\begin{defn}
+  !!{formula}~$!A$ \emph{ماڈل} $M = \tuple{W, R, V}$ \emph{میں سچ ہے}، جسے ہم $\mSat{M}{!A}$ لکھتے ہیں، تبھی اور صرف
+  تبھی جب ہر $w \in W$ کے لیے $\mSat{M}{!A}[w]$ ہو۔
+\end{defn}
+
+\begin{prop}\ollabel{prop:truthfacts}
+  \begin{enumerate}
+  \item اگر $\mSat{M}{!A}$، تو $\mSat/{M}{\lnot !A}$، لیکن اس کا الٹا صحیح \emph{نہیں} ہے۔
+  \item اگر $\mSat{M}{!A \lif !B}$، تو $\mSat{M}{!A}$ صرف تبھی جب $\mSat{M}{!B}$، لیکن اس کا الٹا صحیح
+    \emph{نہیں} ہے۔
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item اگر $\mSat{M}{!A}$، تو $!A$ سیٹ $W$ کی ساری دنیاؤں میں سچ ہے۔ اور $W \neq \emptyset$ ہے، اس لیے
+    $\mSat{M}{\lnot!A}$ ہو ہی نہیں سکتا، ورنہ کسی نہ کسی دنیا میں $!A$ کو سچ بھی ہونا پڑتا اور جھوٹ بھی۔
+
+    دوسری طرف، اگر $\mSat/{M}{\lnot !A}$، تو $!A$ کسی دنیا $w \in W$ میں سچ ہے۔ لیکن اس سے یہ نہیں ملتا کہ
+    \emph{ہر}~$w \in W$ کے لیے $\mSat{M}{!A}[w]$ ہے۔ مثلاً، \olref[rel]{fig:simple} والے ماڈل میں
+    $\mSat/{M}{\lnot p}$ ہے، اور ساتھ ہی $\mSat/{M}{p}$ بھی۔
+  \item مان لیجیے $\mSat{M}{!A \lif !B}$ اور $\mSat{M}{!A}$، دونوں صحیح ہیں۔ $\mSat{M}{!B}$ دکھانے کے لیے کوئی بھی دنیا
+    $w \in W$ لیجیے۔ تب $\mSat{M}{!A \lif !B}[w]$ اور $\mSat{M}{!A}[w]$، اس لیے $\mSat{M}{!B}[w]$۔ اور $w$ کوئی بھی
+    دنیا ہو سکتی تھی، اس لیے $\mSat{M}{!B}$۔
+
+    اس کا الٹا صحیح نہیں ہے، یہ دکھانے کے لیے ہمیں ایسا ماڈل $\mModel{M}$ ڈھونڈنا ہے جس کے لیے $\mSat{M}{!A}$ صرف تبھی
+    جب $\mSat{M}{!B}$، اور پھر بھی $\mSat/{M}{!A \lif !B}$۔ \olref[rel]{fig:simple} والا ماڈل پھر سے دیکھیے:
+    $\mSat/{M}{p}$ ہے، اور اس لیے (کھوکھلے سچ کے طور پر) $\mSat{M}{p}$ صرف تبھی جب $\mSat{M}{q}$۔ لیکن
+    $\mSat/{M}{p \lif q}$، کیونکہ دنیا~$w_1$ میں $p$ سچ ہے اور $q$ جھوٹ۔
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  ایک ایسی زبان لیجیے جس میں $p_1$، $p_2$، $p_3$ کے سوا کوئی !!{propositional variable} نہیں ہے، اور اس کا یہ ماڈل
+  $\mModel{M}$ دیکھیے:
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={[align=right]left:\mTrue{p_1}\\\mFalse{p_2}\\\mFalse{p_3}}]
+            {$w_1$} ; 
+      \node[world] (w2) [label={[align=right]right:\mTrue{p_1}\\\mTrue{p_2}\\\mFalse{p_3}},
+        below right=of w1]  {$w_2$}; 
+      \node[world] (w3) [label={[align=right]right:\mTrue{p_1}\\\mTrue{p_2}\\\mTrue{p_3}},
+        above right=of w2] {$w_3$};
+      \draw[reflexive above] (w3) to (w3); 
+      \draw[->] (w1) to (w2);
+      \draw[->] (w2) to (w3);
+      \draw[->] (w1) to (w3); 
+    \end{tikzpicture}
+  \end{center}
+  کیا یہ !!{formula}s اور سانچے ماڈل $\mModel{M}$ میں سچ ہیں، یعنی $\mModel{M}$ کی ہر دنیا میں سچ؟ سمجھائیے۔
+  \begin{enumerate}
+  \item $p\lif \Diamond p$ ($p$ ایٹمک ہے)؛
+  \item $!A\lif \Diamond !A$ ($!A$ کوئی بھی ہو)؛
+  \item $\Box p \lif p$ ($p$ ایٹمک ہے)؛
+  \item $\lnot p \lif \Diamond \Box p$ ($p$ ایٹمک ہے)؛
+  \item $\Diamond \Box !A$ ($!A$ کوئی بھی ہو)؛
+  \item $\Box \Diamond p$ ($p$ ایٹمک ہے)۔
+  \end{enumerate}
+\end{prob}
+
+\end{document}

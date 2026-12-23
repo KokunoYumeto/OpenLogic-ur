@@ -1,0 +1,28 @@
+% Part: propositional-logic
+% Chapter: propositional-logic 
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pl}{prp}{snd}
+
+\olsection{ساؤنڈنس: پروپوزیشنل لاجک بھروسہ مند ہے}
+
+\begin{thm}[ساؤنڈنس] 
+\ollabel{thm:soundness} 
+اگر $\Gamma\Proves!A$، تو $\Gamma \Entails !A$۔
+\end{thm}
+
+\begin{proof} 
+تھیورموں پر انڈکشن سے۔ اگر $!A$ ایکسیوم ہے، تو $\Entails !A$، اور تب $\Gamma \Entails!A$ تو ہے ہی۔ اسی طرح اگر $!A \in
+\Gamma$، تو $\Gamma \Entails!A$۔ اگلے قدم کے لیے مان لیجیے کہ $!A$ \emph{موڈس پونینس} سے $!C$ اور $!C\lif!A$ سے ملا ہے؛
+اور انڈکشن کا مفروضہ یہ ہے کہ $!C\lif !A$ اور $!C$ کے لیے تھیورم صحیح ہے۔ اب جو چاہیے، وہ \olref[sem]{prop:semanticalfacts} کی تیسری بات سے نکل آتا ہے۔
+\end{proof}
+
+\begin{cor} 
+اگر $\Gamma$ پورا اتر سکتا ہے، تو $\Gamma$ تضاد سے پاک ہے۔ اس لیے پروپوزیشنل لاجک تضاد سے پاک ہے۔
+\end{cor}
+
+\end{document}

@@ -1,0 +1,119 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: zig-zag
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sfr}{siz}{zigzag}
+
+\olsection{کانٹور کا زگ زیگ طریقہ}
+
+\begin{explain}
+اب تک ہم نے کچھ ``آسان'' لسٹیں دیکھیں۔ اب کچھ تھوڑا مشکل لیتے ہیں۔ نیچرل نمبروں کے جوڑوں کا سیٹ
+دیکھیے\oliflabeldef{sfr:set:pai:sec}{، جس کی تعریف ہم نے \olref[set][pai]{sec} میں یہ دی تھی:}{۔ اس کی تعریف یہ
+ہے:}
+\[
+\Nat \times \Nat = \Setabs{\tuple{n,m}}{n,m \in \Nat}
+\]
+ترتیب والے ان جوڑوں کو ہم ایک \emph{جالی} میں سجا سکتے ہیں، ایسے:
+\[
+\begin{array}{ c | c | c | c | c | c}
+& \mathbf 0 & \mathbf 1 & \mathbf 2 & \mathbf 3 & \dots \\
+\hline
+\mathbf 0 & \tuple{0,0} & \tuple{0,1} & \tuple{0,2} & \tuple{0,3} & \dots \\
+\hline
+\mathbf 1 & \tuple{1,0} & \tuple{1,1} & \tuple{1,2} & \tuple{1,3} & \dots \\
+\hline
+\mathbf 2 & \tuple{2,0} & \tuple{2,1} & \tuple{2,2} & \tuple{2,3} & \dots \\
+\hline
+\mathbf 3 & \tuple{3,0} & \tuple{3,1} & \tuple{3,2} & \tuple{3,3} & \dots \\
+\hline
+\vdots & \vdots & \vdots & \vdots & \vdots & \ddots\\
+\end{array}
+\]
+صاف ہے کہ $\Nat \times \Nat$ کا ہر ترتیب والا جوڑا اس جالی میں ٹھیک ایک بار آئے گا۔ خاص طور پر، $\tuple{n,m}$ جالی
+کی $n$ویں لائن اور $m$ویں کالم میں آئے گا۔ لیکن ایسی جالی کے ممبروں کو ``ایک ہی سمت'' میں چلنے والی لسٹ میں کیسے
+لگائیں؟ اس کا ایک طریقہ نیچے کی جالی میں نظر آتا ہے (ویسے طریقے تو اور بھی بہت ہیں):
+\[
+\begin{array}{ c | c | c | c | c | c | c}
+& \mathbf 0 & \mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 &\dots \\
+\hline
+\mathbf 0 & 0  & 1& 3 & 6& 10 &\ldots \\
+\hline
+\mathbf 1 &2 & 4& 7 & 11 & \dots &\ldots \\
+\hline
+\mathbf 2 & 5 & 8 & 12 & \ldots & \dots&\ldots \\
+\hline
+\mathbf 3 & 9 & 13 & \ldots & \ldots & \dots & \ldots \\
+\hline
+\mathbf 4 & 14 & \ldots & \ldots & \ldots & \dots & \ldots \\
+\hline
+\vdots & \vdots & \vdots & \vdots & \vdots&\ldots & \ddots\\
+\end{array}
+\]\noindent
+اس سلسلے کو \emph{کانٹور کا زگ زیگ طریقہ} (Cantor's zig-zag method) کہتے ہیں۔ اس سے $\Nat \times \Nat$ کی یہ
+لسٹ بنتی ہے:
+\[
+\tuple{0,0}, \tuple{0,1}, \tuple{1,0}, \tuple{0,2}, \tuple{1,1},
+\tuple{2,0}, \tuple{0,3}, \tuple{1,2}, \tuple{2,1}, \tuple{3,0}, \dots
+\]
+اور اس سے یہ ثابت ہو جاتا ہے:
+\end{explain}
+
+\begin{prop}\ollabel{natsquaredenumerable}
+$\Nat \times \Nat$ !!{enumerable} ہے۔
+\end{prop}
+
+\begin{proof}
+مان لیجیے $f \colon \Nat \to \Nat\times\Nat$ ہر ایک $k \in \Nat$ کو اس ٹپل $\tuple{n,m} \in \Nat \times \Nat$
+پر لے جاتا ہے جس کے لیے کانٹور کی زگ زیگ جالی کی $n$ویں لائن اور $m$ویں کالم میں $k$ لکھا ہو۔
+\end{proof}
+
+\begin{explain}
+یہ ترکیب بڑی صفائی سے آگے بھی چلتی ہے۔ مثلاً، اس سے ہم نیچرل نمبروں کی تِکڑیوں کے سیٹ کی لسٹ بنا سکتے ہیں، یعنی
+اس کی:
+\[
+\Nat \times \Nat \times \Nat = \Setabs{\tuple{n,m,k}}{n,m,k \in \Nat}
+\]
+ہم $\Nat \times \Nat \times \Nat$ کو $\Nat \times \Nat$ اور $\Nat$ کا کارٹیشین پروڈکٹ مان لیتے ہیں، یعنی
+\[
+\Nat^3 = (\Nat \times \Nat) \times \Nat =
+\Setabs{\tuple{\tuple{n,m},k}}{n, m, k
+  \in \Nat }
+\]
+اور اس طرح $\Nat^3$ کی لسٹ بھی ایک جالی سے بن جاتی ہے: اس کے ایک کنارے پر $\Nat$ کی لسٹ لکھ دیجیے، اور دوسرے کنارے
+پر $\Nat^2$ کی لسٹ:
+\[
+\begin{array}{ c | c | c | c | c | c}
+& \mathbf 0 & \mathbf 1 & \mathbf 2 & \mathbf 3 & \dots \\
+\hline
+\mathbf{\tuple{0,0}} & \tuple{0,0,0} & \tuple{0,0,1} & \tuple{0,0,2} & \tuple{0,0,3} & \dots \\
+\hline
+\mathbf{\tuple{0,1}} & \tuple{0,1,0} & \tuple{0,1,1} & \tuple{0,1,2} & \tuple{0,1,3} & \dots \\
+\hline
+\mathbf{\tuple{1,0}} & \tuple{1,0,0} & \tuple{1,0,1} & \tuple{1,0,2} & \tuple{1,0,3} & \dots \\
+\hline
+\mathbf{\tuple{0,2}} & \tuple{0,2,0} & \tuple{0,2,1} & \tuple{0,2,2} & \tuple{0,2,3} & \dots\\
+\hline
+\vdots & \vdots & \vdots & \vdots & \vdots & \ddots \\
+\end{array}
+\]
+تو کانٹور کے زگ زیگ جیسا ہی طریقہ لگا کر ہمیں اسی طرح~$\Nat^3$ کی بھی لسٹ مل جاتی ہے۔ اور ہم یہیں رکتے نہیں: کوئی
+بھی نیچرل نمبر $n$ لیں، $\Nat^n$ کی لسٹ ملتی جاتی ہے۔ اس لیے:
+\end{explain}
+
+\begin{prop}
+ہر $n \in \Nat$ کے لیے $\Nat^n$ !!{enumerable} ہے۔
+\end{prop}
+
+\begin{prob}\label{sfr:siz:zigzag:prob:posint-n}
+دکھائیے کہ ہر $n \in \Nat$ کے لیے $(\PosInt)^n$ !!{enumerable} ہے۔
+\end{prob}
+
+\begin{prob}\label{sfr:siz:zigzag:prob:posint-star}
+  دکھائیے کہ $(\PosInt)^*$ !!{enumerable} ہے۔ آپ \zcref{sfr:siz:zigzag:prob:posint-n} کو صحیح مان کر چل سکتے ہیں۔
+\end{prob}
+
+\end{document}

@@ -1,0 +1,50 @@
+% Part: first-order-logic
+% Chapter: proof-systems
+% Section: sequent-calculus
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{prf}{seq}}
+      {\olfileid[ur]{pl}{prf}{seq}}
+
+\olsection{سیکوئنٹ کیلکولس}
+
+بہت سے !!{derivation} سسٹم !![obl]{sentence}s کو ترتیب سے رکھ کر چلتے ہیں، لیکن سیکوئنٹ کیلکولس (sequent calculus)
+\emph{سیکوئنٹوں} سے چلتا ہے۔ سیکوئنٹ (sequent) اس شکل کا ایکسپریشن ہے:
+\[
+!A_1, \dots, !A_m \Sequent !B_1, \dots, !B_m,
+\]
+یعنی !![obl]{sentence}s کے دو سیکوئنسوں کا جوڑا، جن کے بیچ میں سیکوئنٹ کا سمبل~$\Sequent$ ہے۔ دونوں میں سے کوئی بھی سیکوئنس
+خالی ہو سکتا ہے۔ سیکوئنٹ کیلکولس کی !!{derivation} سیکوئنٹوں کا ایک درخت ہے۔ اس میں سب سے اوپر کے سیکوئنٹ ایک خاص شکل کے
+ہوتے ہیں (انہیں ``ابتدائی سیکوئنٹ'' یا ``ایکسیوم'' کہتے ہیں)، اور باقی ہر سیکوئنٹ اپنے ٹھیک اوپر کے سیکوئنٹوں پر نتیجہ نکالنے کا
+کوئی ایک اصول لگانے سے بنتا ہے۔ نتیجہ نکالنے کے اصول دو میں سے ایک کام کرتے ہیں۔ یا تو وہ سیکوئنٹ کے !![obl]{sentence}s
+کو ادھر ادھر کرتے ہیں (بائیں یا دائیں طرف کچھ جوڑتے ہیں، ہٹاتے ہیں، یا جگہ بدلتے ہیں)، یا وہ اصول کے نتیجے میں ایک پیچیدہ
+!!{formula} لے آتے ہیں۔ مثلاً، اصول $\LeftR{\land}$ ہمیں $!A, \Gamma \Sequent \Delta$ سے $!A \land !B, \Gamma \Sequent
+\Delta$ نکالنے دیتا ہے، اور اصول $\RightR{\lif}$ ہمیں $!A, \Gamma \Sequent \Delta, !B$ سے $\Gamma \Sequent \Delta, !A
+\lif !B$ نکالنے دیتا ہے، چاہے $\Gamma$، $\Delta$، $!A$ اور~$!B$ کچھ بھی ہوں۔ (خاص طور پر، $\Gamma$ اور~$\Delta$ خالی بھی ہو
+سکتے ہیں۔)
+
+سیکوئنٹ کیلکولس سے ریلیشن $\Proves$ اس طرح طے ہوتا ہے: $\Gamma \Proves !A$ تبھی اور صرف تبھی جب ایسا کوئی سیکوئنس $\Gamma_0$
+ہو کہ $\Gamma_0$ کا ہر !!{sentence} سیٹ~$\Gamma$ میں ہو، اور $!A$ کے لیے ایسی کوئی !!{derivation} ہو جس کی جڑ میں سیکوئنٹ~$\Gamma_0 \Sequent !A$ ہو۔ $!A$ سیکوئنٹ کیلکولس کی تھیورم ہے، اگر سیکوئنٹ~$\Sequent !A$ کی کوئی !!{derivation} ہو۔ مثال کے طور پر، یہ
+!!{derivation} دکھاتی ہے کہ $\Proves (!A \land !B) \lif !A$:
+\begin{prooftree}
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!A \land !B \fCenter !A$
+  \RightLabel{\RightR{\lif}}
+  \UnaryInf$\fCenter (!A \land !B) \lif !A$
+\end{prooftree}
+
+سیٹ $\Gamma$ سیکوئنٹ کیلکولس میں تضاد والا ہے، اگر سیکوئنٹ $\Gamma_0 \Sequent$ کی کوئی !!{derivation} ہو (جہاں ہر $!A \in
+\Gamma_0$ سیٹ~$\Gamma$ میں ہے اور سیکوئنٹ کی دائیں طرف خالی ہے)۔ اصول \RightR{\Weakening} کی مدد سے تضاد والے سیٹ سے کوئی بھی
+!!{sentence} نکالا جا سکتا ہے۔
+
+سیکوئنٹ کیلکولس 1930 کی دہائی میں گیرہارڈ گینٹسن نے بنایا تھا۔ اس کی بناوٹ ترتیب والی ہے اور دونوں طرف ایک سی، اس لیے
+!![obl]{derivation}s کی تھیوری کھڑی کرنے کے لیے وہ بہت کام کی چیز ہے۔ سیکوئنٹ کیلکولس میں !!{derivation}s ڈھونڈنا کچھ حد تک
+آسان ہے۔ لیکن یہ !!{derivation}s اکثر پڑھنے میں مشکل ہوتی ہیں، اور ثبوتوں سے ان کا تعلق کبھی کبھی آسانی سے نظر نہیں آتا۔ پھر
+بھی !!{derivation} سسٹم بنانے کا یہ طریقہ بڑا خوبصورت ثابت ہوا ہے، اور بہت سی لاجکوں کے اپنے سیکوئنٹ کیلکولس ہیں۔
+
+\end{document}

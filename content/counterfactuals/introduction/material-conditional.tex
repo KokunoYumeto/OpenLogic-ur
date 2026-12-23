@@ -1,0 +1,56 @@
+% Part: counterfactuals
+% Chapter: introduction
+% Section: material-conditional
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{cnt}{int}{mat}
+
+\olsection{مٹیریل کنڈیشنل}
+
+اپنی سب سے سیدھی شکل میں اردو کا کنڈیشنل ایسا جملہ ہوتا ہے: ``اگر \dots، تو \dots،'' اور \dots{} کی جگہ بھی پورے جملے آتے
+ہیں۔ مثلاً، ``اگر یہ کام بٹلر کا ہے، تو مالی بے قصور ہے۔'' لاجک کے ابتدائی کورس میں ہم کنڈیشنل کو آپریٹر $\lif$ سے
+لکھنا سیکھتے ہیں: \dots{} والے حصوں کو سمبلوں میں لکھیے، جیسے !![obl]{formula}s $!A$ اور~$!B$ سے، تو پورا کنڈیشنل $!A
+\lif !B$ ہو جاتا ہے۔
+
+آپریٹر $\lif$ \emph{سچ جھوٹ پر منحصر} (truth-functional) ہے۔ یعنی $!A \lif !B$ کی سچ جھوٹ کی ویلیو، $\True$ یا $\False$،
+صرف $!A$ اور~$!B$ کی ویلیوز سے طے ہو جاتی ہے: $!A \lif !B$ تبھی اور صرف تبھی سچ ہے جب $!A$~جھوٹ ہو یا $!B$~سچ ہو؛
+ورنہ وہ جھوٹ ہے۔ ویلیوایشن~$\pAssign v$ کے حساب سے کہیں، تو $\pSat{v}{!A \lif !B}$ تبھی اور صرف تبھی جب
+$\pSat/{v}{!A}$ یا $\pSat{v}{!B}$۔ اس سیمینٹکس والے آپریٹر $\lif$ کو \emph{مٹیریل کنڈیشنل} (material conditional)
+کہتے ہیں۔
+
+اس تعریف سے لاجک کی کئی بنیادی باتیں نکل آتی ہیں۔ سب سے پہلے، مٹیریل کنڈیشنل کے لیے ڈیڈکشن تھیورم صحیح ہے:
+\begin{align}
+  \text{اگر $\Gamma, !A \Entails !B$ ہو، تو $\Gamma \Entails !A \lif !B$}
+\end{align}
+وہ سچ جھوٹ پر منحصر ہے: $!A \lif !B$ اور $\lnot !A \lor !B$ ایکویولینٹ ہیں:
+\begin{align}
+  !A \lif !B & \Entails \lnot !A \lor !B\\
+  \lnot !A \lor !B & \Entails !A \lif !B
+  \intertext{مٹیریل کنڈیشنل اپنے دوسرے حصے کا بھی لاجیکل نتیجہ ہے، اور اپنے پہلے حصے کی نفی کا بھی:}
+  !B & \Entails !A \lif !B\\
+  \lnot !A & \Entails !A \lif !B
+  \intertext{جھوٹا مٹیریل کنڈیشنل اس ``اور'' والے فارمولے کا ایکویولینٹ ہے: پہلا حصہ ``اور'' دوسرے حصے کی نفی۔ یعنی $!A \lif !B$ تبھی اور صرف تبھی جھوٹ ہے جب $!A \land \lnot !B$ سچ ہو:}
+  \lnot(!A \lif !B) & \Entails !A \land \lnot !B\\
+  !A \land \lnot !B & \Entails \lnot(!A \lif !B)
+  \intertext{مٹیریل کنڈیشنل پر موڈس پونینس چلتا ہے:}
+  !A, !A \lif !B & \Entails !B
+  \intertext{مٹیریل کنڈیشنل میں دوسرے حصوں کو آپس میں جوڑا جا سکتا ہے:}
+  !A \lif !B,  !A \lif !C & \Entails !A \lif (!B \land !C)
+  \intertext{پہلے حصے کو ہم ہمیشہ اور مضبوط کر سکتے ہیں، یعنی یہ کنڈیشنل \emph{مونوٹونک} (monotonic) ہے:}
+  !A \lif !B & \Entails (!A \land !C) \lif !B
+  \intertext{مٹیریل کنڈیشنل ٹرانزیٹیو ہے، یعنی کڑی سے کڑی جوڑنے کا اصول ویلیڈ ہے:}
+  !A \lif !B, !B \lif !C & \Entails !A \lif !C
+  \intertext{مٹیریل کنڈیشنل اور اس کا کانٹراپازیٹیو ایکویولینٹ ہیں:}
+  !A \lif !B & \Entails \lnot !B \lif \lnot !A\\
+  \lnot !B \lif \lnot !A & \Entails !A \lif !B
+\end{align}
+
+ریاضی کی سوچ میں یہ سارے قدم کام کے ہیں، اور ان میں کوئی دقت نہیں ہے۔ لیکن فلسفے اور لسانیات کی کتابیں ایسی مثالوں
+سے بھری پڑی ہیں جن کے بارے میں دعویٰ ہے کہ ریاضی سے باہر ٹھیک ایسے ہی قدم غلط نکلتے ہیں۔ ان سے لگتا ہے کہ عام بول چال کی ``اگر \dots\
+تو \dots'' والی باتوں کو سمبلوں میں لکھنے کے لیے مٹیریل کنڈیشنل~$\lif$ ٹھیک آپریٹر نہیں ہے، یا کم سے کم ہمیشہ ٹھیک
+نہیں ہے۔
+
+\end{document}

@@ -1,0 +1,57 @@
+% Part: applied-modal-logic
+% Chapter: temporal-logic
+% Section: properties-accessibility
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{aml}{tl}{acc}
+
+\olsection{وقت کے فریموں کی خاصیتیں}
+
+ہمارے ٹیمپورل ماڈل ریلیشن~$\prec$ پر کوئی شرط نہیں لگاتے۔ اس لیے ہمارے جانے پہچانے ایکسیوموں میں سے سارے ماڈلوں میں صرف
+ایک صحیح رہتا ہے، $K$، یا یوں کہیے کہ یہاں اس کی جگہ لینے والے $K_{\Gtemp}$ اور~$K_{\Htemp}$:
+\begin{align*}
+\tag{$K_{\Gtemp}$}  \Gtemp (p \to q) & \to (\Gtemp p \to \Gtemp q)\\
+\tag{$K_{\Htemp}$}  \Htemp (p \to q) & \to (\Htemp p \to \Htemp q)
+\end{align*}
+
+لیکن اگر ہم چاہیں کہ ہمارے ماڈل وقت کو اور کڑی شرطوں پر دکھائیں، جیسے یہ یقینی بنا کے کہ $\prec$ ایک لینیئر آرڈر ہو، تو
+ہمارے ماڈلوں میں کچھ اور فارمولے بھی ویلیڈ ہو جائیں گے۔
+
+\begin{table}[t]
+  \begin{tabular}{| p{.48\textwidth} || p{.48\textwidth} |}
+    \hline
+    {\emph{اگر $\prec$ \dots\ ہے،}} & {\emph{تو~$\mModel{M}$ میں یہ سچ ہے: \dots}} \\
+    \hline \hline
+    \emph{ٹرانزیٹیو}: \newline
+    $\forall u \forall v \forall w ((u \prec v \land v \prec w) \lif u \prec w)$ & 
+    $\Ftemp \Ftemp p \lif \Ftemp p$  \\
+    \hline 
+    \emph{لینیئر}: \newline
+    $\forall w \forall v (w \prec v \lor w = v \lor v \prec w)$ &  
+    $(\Ftemp \Ptemp  p \lor \Ptemp \Ftemp p) \lif (\Ptemp p \lor p \lor \Ftemp p)$\\
+    \hline
+    \emph{گھنا}: \newline
+    $\forall w \forall v (w \prec v \to \exists u(w \prec u \land u \prec v))$ &  
+    $\Ftemp p \lif \Ftemp \Ftemp p$ \\
+    \hline
+    \emph{پیچھے کی طرف بغیر سرے کا}: \newline
+    $\forall w \exists v( v \prec w)$ &  
+    $\Htemp p \to \Ptemp p$ \\
+    \hline
+    \emph{آگے کی طرف بغیر سرے کا}: \newline
+    $\forall w \exists v( w \prec v)$ &  
+    $\Gtemp p \to \Ftemp p$ \\
+    \hline
+  \end{tabular}
+  \caption{وقت کے فریموں کی کچھ خاصیتیں، اور ان سے میل کھاتے فارمولے۔}
+  \ollabel{tab:correspondence}
+\end{table}
+
+\olref{tab:correspondence} کی کئی خاصیتیں ایسی لگتی ہیں جو وقت دکھانے والے ماڈل میں ہونی ہی چاہییں۔ لیکن ایک بات دھیان دینے کی
+ہے: ریلیشن $\prec$ پر ہم جو شرط چاہیں، لگا سکتے ہیں، مگر ایسا نہیں ہے کہ ہر شرط سے میل کھاتا !!{formula} ٹیمپورل لاجک کی زبان میں بیان کیا جا سکے۔ جیسے اِریفلیکسیو ہونا، یعنی یہ کہ $\forall w \lnot (w \prec w)$: ٹیمپورل لاجک میں اس سے میل کھاتا
+کوئی فارمولا نہیں ہے۔ 
+
+\end{document}

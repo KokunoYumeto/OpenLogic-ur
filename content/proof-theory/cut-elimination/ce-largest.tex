@@ -1,0 +1,219 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: ce-largest
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pt}{cut}{inv}
+
+\olsection{سب سے بڑے کٹ ہٹانا}
+
+\olref[seq][inv]{lem:G3c-invert} کے ثبوت نے دکھایا تھا کہ اگر \Log{G3c} سے کسی لاجک والے اصول (\RightR{\lexists} اور \LeftR{\lforall} کو چھوڑ کر) کا نتیجہ نکلتا ہے، تو اس سے
+اس اصول کی ہر بنیاد بھی نکلتی ہے، اور !![obl]{proof} کی !!{height} نہیں بڑھتی۔ ہم اس سے بھی آگے جا سکتے ہیں اور دکھا سکتے ہیں کہ یہی بات $\Log{G3c} + \CutCS$ کے لیے بھی صحیح ہے۔
+
+پہلے کی طرح، کسی \CutCS{} قدم کی \emph{کٹ رینک} ہم اس کے کٹ-!![obl]{formula} کی گہرائی کو کہتے ہیں۔
+
+\begin{lem}\ollabel{lem:inv-G3c-cut}
+مان لیجیے $\Log{G3c} + \CutCS$ سے !!{proof}~$\pi$ کے ذریعے کسی لاجک والے اصول~$R$ کا نتیجہ نکلتا ہے، اور~$R$ نہ \RightR{\lexists} ہے، نہ \LeftR{\lforall}۔ تب اس سے ہر بنیاد بھی نکلتی ہے:
+اصول کی ایک بنیاد ہو، تو !!{proof}~$\pi'$ سے، اور دو ہوں، تو !![obl]{proof}s~$\pi'$، $\pi''$ سے۔ اس کے علاوہ، (a)~$\pheight{\pi'}\le\pheight{\pi}$ (اور $\pheight{\pi''}\le\pheight{\pi}$) ہے، اور
+(b)~$\pi'$ (اور $\pi''$) میں \CutCS{} کے قدم اتنے ہی ہیں جتنے~$\pi$ میں، اور ان کی رینکیں بھی وہی ہیں۔
+\end{lem}
+
+\begin{proof}
+\zcref{pt:seq:inv:lem:G3c-invert,pt:seq:inv:lem:invert-quant} کے ثبوتوں کو دھیان سے دیکھنے پر یہ نظر آ جاتا ہے۔ وہ ثبوت~$\pheight{\pi}$ پر انڈکشن سے تھا۔ پہلے قدم میں ہم نے ایک ایکسیوم کی جگہ دوسرا
+ایکسیوم رکھا تھا، اس لیے شرطیں (a) اور~(b) اپنے آپ پوری ہو جاتی ہیں۔ اگر~$\pi$ کا آخری اصول~$R$ تھا، تو اس کے ٹھیک اوپر کی ذیلی !!{proof}s ہی وہ !!{proof}s~$\pi_i$ ہیں جو ہمیں چاہییں، اور (a) اور~(b)،
+دونوں پوری ہوتی ہیں۔ باقی سارے کیسوں میں ہم نے انڈکشن کا مفروضہ~$\pi$ کے ٹھیک اوپر کی ذیلی !![obl]{proof}s پر لگایا تھا، یعنی ان پر جو آخری قدم~$R$ کی بنیاد (یا بنیادوں) تک پہنچتی ہیں، اور پھر جو ملا اس پر وہی
+اصول $R$ لگایا تھا۔ شرطیں (a) اور~(b) نئی !![obl]{proof} کے ٹھیک اوپر کی ذیلی !![obl]{proof}s کے لیے صحیح ہیں، اس لیے (a) اور~(b) پوری !![obl]{proof} کے لیے بھی صحیح ہیں۔ اب وہ کیس جانچنا باقی ہے جس میں آخری
+قدم~\CutCS{} ہے۔ اس بار بھی ہم صرف ایک مثال دیکھتے ہیں: مان لیجیے !!{proof}~$\pi$ اصول \LeftR{\land} کے نتیجے $!B \land !C, \Gamma \Sequent \Delta$ کی ہے، اور~\CutCS{} پر ختم ہوتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B \land !C, \Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, !B \land !C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B \land !C, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+انڈکشن کا مفروضہ $\pi_1$ اور~$\pi_2$ پر لاگو ہوتا ہے (یہ بھی $\LeftR{\land}$ کے نتیجے کے نمونوں کی ہی !!{proof}s ہیں)۔ اس سے $!B, !C, \Gamma \fCenter \Delta, !A$ کی !!{proof} $\pi_1'$ ملتی ہے اور $!A, !B,
+!C, \Gamma \fCenter \Delta$ کی !!{proof}~$\pi_2'$۔ انہیں ہم \CutCS{} سے جوڑتے ہیں، اور~$\pi'$ مل جاتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, !C, \Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!A, !B, !C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, !C, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+ظاہر ہے کہ (a) اور~(b) پوری ہوتی ہیں۔
+\end{proof}
+
+غور کیجیے کہ \CutCS{} کی جگہ \Cut{} لیتے، تو اس سے کام نہ چلتا۔ تب آخری !![obl]{proof} کے نتیجے کے بائیں حصے میں $!B, !C, \Gamma$ کی دو کاپیاں ہوتیں اور دائیں حصے میں $\Delta$ کی دو کاپیاں۔ ہمیں اس بات کا
+سہارا لینا پڑتا کہ کانٹریکشن جائز ہے، لیکن \olref[seq][inv]{prop:G3c-cont-adm} کا ثبوت پلٹنے والے لیما سے ہی چلتا ہے۔ یعنی ہماری دلیل گھوم پھر کر وہیں آ جاتی جہاں سے چلی تھی۔
+
+\zcref{pt:cut:inv:lem:inv-G3c-cut} کی مدد سے ہم کٹ ہٹانے کا ایک دوسرا ثبوت دے سکتے ہیں۔ اس ثبوت میں ہم \CutCS{} کے سب سے اوپر والے قدم ایک ایک کر کے نہیں ہٹاتے، بلکہ \CutCS{} کے وہ قدم ہٹاتے ہیں جن کی رینک سب سے بڑی ہے۔ یعنی ہم
+$\Log{G3c} + \CutCS$ کی !!a{proof}~$\pi$ سے شروع کرتے ہیں اور اس میں کہیں کا بھی ایک کٹ ہٹا دیتے ہیں (ہو سکتا ہے کہ اس کی جگہ چھوٹی رینک والے کٹ آ جائیں)، اور پھر یہی کرتے جاتے ہیں، جب تک ایک بھی کٹ نہ بچے۔ شرط
+صرف اتنی ہے کہ جس کٹ کو ہم چنیں، اس کے اوپر اتنی ہی یا اس سے بڑی رینک کا کوئی کٹ نہ ہو۔
+
+\begin{lem}\ollabel{lem:max-cut-red-G3c} مان لیجیے $\Log{G3c}+\CutCS$ میں $\pi$ ایسی !!a{proof} ہے جو~$n$ رینک والے~\CutCS{} قدم پر ختم ہوتی ہے، اور باقی جگہ صرف~$\Log{G3c}$ کے اصول اور $<n$ رینک والے \CutCS{}
+قدم لگے ہیں۔ تب~$\Log{G3c} + \CutCS$ میں اسی آخری سیکوئنٹ کی ایسی !!{proof}~$\pi'$ ہے جس میں \CutCS{} کے ہر قدم کی رینک~$<n$ ہے۔
+\end{lem}
+
+\begin{proof}
+!!{proof}~$\pi$ اس طرح ختم ہوتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+$!A$ کی شکل کے حساب سے ہم کیس بانٹتے ہیں۔
+
+پہلے مان لیجیے کہ $!A$ ایٹمک ہے۔ ہم نے مانا ہے کہ~$\pi_1$ اور $\pi_2$ میں \CutCS{} کے ہر قدم کی رینک $< \depth{!A} = 0$ ہے۔ غور کیجیے، اس کا مطلب ہے کہ~$\pi_1$ یا~$\pi_2$ میں \CutCS{} کا کوئی قدم ہو ہی نہیں
+سکتا۔ ہم $\pheight{\pi_2}$ پر انڈکشن سے دکھاتے ہیں کہ $\Gamma \Sequent \Delta$ کی بغیر کٹ والی !!{proof} ہے۔ اگر $\pheight{\pi_2} = 0$ ہے، تو $!A, \Gamma \Sequent \Delta$ ایکسیوم ہے۔ اگر اس میں $!A$
+مرکزی نہیں ہے، تو کوئی ایٹمک $!C$ ایسا ہے جو $\Gamma$ کا بھی !!{element} ہے اور $\Delta$ کا بھی، اور $\Gamma \Sequent \Delta$ خود ایکسیوم ہے۔ اگر $!A$ مرکزی ہے، تو $\Delta = \Delta, !A$ ہے۔ اس کیس میں $\pi_1$ کا آخری سیکوئنٹ
+$\Gamma \Sequent \Delta', !A, !A$ ہے۔ اس پر \olref[seq][inv]{prop:G3c-cont-adm} (یعنی کانٹریکشن کا جائز ہونا) لگا کر ہمیں $\Gamma \Sequent \Delta', !A$ کی بغیر کٹ والی !!{proof} مل جاتی ہے۔ اگر $\pheight{\pi_2} >
+0$ ہے، تو $\pi_2$ کسی اصول~$R$ پر ختم ہوتی ہے۔ اس اصول کی کوئی ایک بنیاد لیجیے: اس کی شکل $!A, \Gamma', \Pi \Sequent \Delta', \Lambda$ ہے، اور یہاں $\Pi$ اور $\Lambda$ میں اصول~$R$ کے ایکٹیو !!{formula}s
+ہیں۔~$\pi_1$ اور $\pi_2$ پر \olref[seq][adm]{prop:weak-G3c-adm} لگانے سے $\Gamma, \Gamma', \Pi \Sequent \Delta, \Delta', \Lambda, !A$ اور $!A, \Gamma, \Gamma', \Pi \Sequent \Delta, \Delta', \Lambda$ کی !!{proof}s ملتی ہیں،
+اور ان پر انڈکشن کا مفروضہ لاگو ہوتا ہے۔ اس سے~$R$ کی ہر بنیاد کے لیے ہمیں $\Gamma, \Gamma', \Pi \Sequent \Delta, \Delta', \Lambda$ کی !!a{proof} ملتی ہے۔ اب $R$ لگانے سے $\Gamma, \Gamma \Sequent \Delta, \Delta$ ملتا ہے،
+اور \olref[seq][inv]{prop:G3c-cont-adm} سے $\Gamma \Sequent \Delta$ کی بغیر کٹ والی !!{proof} مل جاتی ہے۔
+
+اگر $!A$ ایٹمک نہیں ہے، تو ہم~$!A$ کے !![obl]{main operator} کے حساب سے کیس بانٹتے ہیں۔ ہر کیس میں ہم \olref{lem:inv-G3c-cut} لگاتے ہیں، اور اس سے بائیں اور دائیں طرف کے ان اصولوں کی بنیادوں کی !!{proof}s پاتے ہیں جن کا مرکزی !!{formula} $!A$
+ہے۔ پھر ہم ویسے ہی چلتے ہیں جیسے \olref[top]{lem:cut-adm-G3c} کے ثبوت کے کیس~E میں۔
+\begin{enumerate}
+  \item $!A \ident \lnot !B$۔ !!{proof} $\pi_1$ کا آخری سیکوئنٹ $\Gamma \Sequent \Delta, \lnot !B$ ہے اور $\pi_2$ کا $\lnot !B, \Gamma \Sequent \Delta$۔ \olref{lem:inv-G3c-cut} سے $!B, \Gamma \Sequent \Delta$ کی
+  !!{proof} $\pi_1'$ ہے اور $\Gamma \Sequent \Delta, !B$ کی !!{proof} $\pi_2'$۔ !!{proof}~$\pi'$ یہ ہے:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$\Gamma \fCenter \Delta, !B$
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$!B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  \item $!A \ident (!B \lor !C)$۔ !!{proof} $\pi_1$ کا آخری سیکوئنٹ $\Gamma \Sequent \Delta, !B \lor !C$ ہے اور $\pi_2$ کا $!B \lor !C, \Gamma \Sequent \Delta$۔ \olref{lem:inv-G3c-cut} سے (\RightR{\lor} کو پلٹ کر، اور وہ
+  بھی~$\pi_1$ پر) $\Gamma \Sequent \Delta, !B, !C$ کی !!a{proof} $\pi_1'$ ہے۔ \olref{lem:inv-G3c-cut} سے ہی (\LeftR{\lor} کو پلٹ کر، اور وہ بھی~$\pi_2$ پر) $!B, \Gamma \Sequent \Delta$ کی !!a{proof} $\pi_2'$ ہے اور $!C,
+  \Gamma \Sequent \Delta$ کی !!a{proof} $\pi_2''$۔ $\pi_2''$ پر \olref[seq][adm]{prop:weak-G3c-adm} لگا کر ہمیں $!C, \Gamma \Sequent \Delta, !B$ کی بھی !!a{proof}~$\pi_2'''$ مل جاتی ہے۔ !!{proof}~$\pi'$ یہ ہے:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$\Gamma \fCenter \Delta, !B, !C$
+  \AxiomC{}
+  \RightLabel{$\pi_2'''$}
+  \Deduce$!C, \Gamma \fCenter \Delta, !B$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta, !B$
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$!B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  \item $!A \ident (!B \land !C)$۔ یہ کیس آپ کے لیے ہے۔
+  \item $!A \ident (!B \lif !C)$۔ !!{proof} $\pi_1$ کا آخری سیکوئنٹ $\Gamma \Sequent \Delta, !B \lif !C$ ہے اور $\pi_2$ کا $!B \lif !C, \Gamma \Sequent \Delta$۔ \olref{lem:inv-G3c-cut} سے (\RightR{\lif} کو پلٹ کر، اور وہ
+  بھی~$\pi_1$ پر) $!B, \Gamma \Sequent \Delta, !C$ کی !!a{proof} $\pi_1'$ ہے۔ \olref{lem:inv-G3c-cut} سے ہی (\LeftR{\lif} کو پلٹ کر، اور وہ بھی~$\pi_2$ پر) $\Gamma \Sequent \Delta, !B$ کی !!a{proof} $\pi_2'$ ہے اور $!C,
+  \Gamma \Sequent \Delta$ کی !!a{proof} $\pi_2''$۔ $\pi_2''$ پر \olref[seq][adm]{prop:weak-G3c-adm} لگا کر ہمیں $!C, !B, \Gamma \Sequent \Delta$ کی بھی !!a{proof}~$\pi_2'''$ مل جاتی ہے۔ !!{proof}~$\pi'$ یہ ہے:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$\Gamma \fCenter \Delta, !B$
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$!B, \Gamma \fCenter \Delta, !C$
+  \AxiomC{}
+  \RightLabel{$\pi_2'''$}
+  \Deduce$!C, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$!B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  \item $!A \ident \lforall[x][!B(x)]$۔ !!{proof} $\pi_1$ کا آخری سیکوئنٹ $\Gamma \Sequent \Delta, \lforall[x][!B(x)]$ ہے اور $\pi_2$ کا $\lforall[x][!B(x)], \Gamma \Sequent \Delta$۔ \olref{lem:inv-G3c-cut} سے $\Gamma \Sequent
+  \Delta, !B(c)$ کی !!a{proof}~$\pi_1'$ ہے۔
+
+  اب !!{proof}~$\pi_2$ کو دیکھیے۔ وہ $\lforall[x][!B(x)], \Gamma \Sequent \Delta$ پر ختم ہوتی ہے۔~$\pi_2$ کے آخری سیکوئنٹ سے اوپر کی طرف چلیے، اور سیکوئنٹوں کی بائیں طرف $\lforall[x][!B(x)]$ پر ہر اس جگہ نشان لگاتے جائیے جو~$\pi_2$
+  کے آخری سیکوئنٹ والے $\lforall[x][!B(x)]$ تک ``پہنچاتی'' ہے۔ یعنی: (a)~$\pi_2$ کے آخری سیکوئنٹ میں $\lforall[x][!B(x)]$ پر نشان لگائیے۔ (b)~اگر $\lforall[x][!B(x)]$ کسی اصول کے نتیجے کے کانٹیکسٹ میں آتا ہے اور اس پر نشان
+  ہے، تو اصول کی بنیاد (یا بنیادوں) میں بھی اس سے میل کھانے والی ایک جگہ پر نشان لگائیے۔ (c)~اگر $\lforall[x][!B(x)]$ کسی \LeftR{\lforall} اصول کے نتیجے میں مرکزی ہے اور اس پر نشان ہے، تو بنیاد میں اس سے میل کھانے والے ایکٹیو !![obl]{formula}s
+  $\lforall[x][!B(x)]$ اور $!B(t)$ پر نشان لگائیے۔
+
+  اب $\lforall[x][!B(x)]$ کی ان ساری نشان والی جگہوں کو دیکھیے۔ \LeftR{\lforall} کو چھوڑ کر کسی اور اصول میں ان میں سے کوئی بھی ایکٹیو نہیں ہے (ایکٹیو !![obl]{formula}s میں نشان صرف \LeftR{\lforall} والوں پر لگتے ہیں)۔ $\pi_2$ میں
+  $\lforall[x][!B(x)]$ کو نشان والی ہر جگہ سے مٹا دیجیے۔ اگر اب بھی یہ صحیح !!{proof} ہے، تو نشان والا $\lforall[x][!B(x)]$ کہیں بھی ایکٹیو نہیں تھا؛ ہر جگہ وہ براہ راست ایکسیوموں سے آیا تھا۔ یہ !!{proof}~$\Gamma \Sequent \Delta$ پر ختم ہوتی ہے، اور ہم $\pi$ کی جگہ اسے رکھ سکتے ہیں۔ سب سے بڑی رینک والا ایک کٹ ہم نے ہٹا دیا۔
+
+  ورنہ ہمارے ہاتھ میں جو ہے، وہ صحیح !!{proof} نہیں ہے، کیونکہ ہم نے $\lforall[x][!B(x)]$ کو ایسی جگہوں سے بھی مٹایا ہے جہاں وہ کسی \LeftR{\lforall} قدم میں ایکٹیو تھا۔ ایسے قدم اب اس شکل کے ``قدم'' بن گئے ہیں:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_t$}
+  \Deduce$!B(t), \Pi \fCenter \Lambda$
+  \RightLabel{\LeftR{\lforall}}
+  \UnaryInf$\Pi \fCenter \Lambda$
+  \DisplayProof
+  \]
+  ایسے ہر سب سے اوپر والے ``قدم'' کی جگہ یہ رکھیے:
+  \[
+  \AxiomC{}
+  \RightLabel{$\Subst{\pi_1'}{t}{c}[\Pi \Sequent \Lambda]$}
+  \Deduce$\Gamma, \Pi \fCenter \Delta, \Lambda, !B(t)$
+  \AxiomC{}
+  \RightLabel{$\pi_t[\Gamma \Sequent \Delta]$}
+  \Deduce$!B(t), \Gamma, \Pi \fCenter \Delta, \Lambda$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+  \DisplayProof
+  \]
+  اور اس کے نیچے کے ہر سیکوئنٹ میں بائیں طرف $\Gamma$ اور دائیں طرف $\Delta$ شامل کر دیجیے۔ یہی دہراتے جائیے، جب تک بنیاد میں نشان والے $!B(t)$ کے ساتھ آئے سارے \LeftR{\lforall} ``قدموں'' کی جگہ کسی نہ کسی~$!B(t)$ پر لگا \CutCS{} قدم نہ آ جائے۔ اس سے
+  جو !!{proof} بنتی ہے (اور اب وہ صحیح !!{proof} ہے)، اس کا آخری سیکوئنٹ $\Gamma, \dots, \Gamma \Sequent \Delta, \dots, \Delta$ کی شکل کا ہے۔ کانٹریکشن جائز ہے، اس لیے اسے لگا کر ہم اسے~$\Gamma \Sequent \Delta$ کی !![obl]{proof} میں بدل لیتے ہیں اور
+  $\pi$ کی جگہ رکھ دیتے ہیں۔ ہم نے $\lforall[x][!B(x)]$ پر لگے ایک کٹ کی جگہ $!B(t)$ پر لگے (شاید بہت سے) کٹ رکھ دیے، لیکن ان سب کی رینک چھوٹی ہے۔ جو کٹ $\pi_1$ یا $\pi_2$ میں پہلے سے تھے، وہ باقی رہتے ہیں، لیکن ان سب کی
+  رینک بھی چھوٹی ہے۔
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+\olref{lem:max-cut-red-G3c} کے ثبوت کا وہ کیس جانچیے جس میں $!A \ident (!B \land !C)$ ہے۔ یعنی دکھائیے: اگر ایسی !!a{proof}~$\pi$ ہے جو اس طرح ختم ہوتی ہے،
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !B \land !C$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!B \land !C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+اور $\pi_1$ اور $\pi_2$ میں صرف $<\depth{!B \land !C}$ رینک والے کٹ ہیں، تو $\Gamma \Sequent \Delta$ کی ایک ایسی !!a{proof}~$\pi'$ ہے جس میں صرف $<\depth{!B \land !C}$ رینک والے کٹ ہیں۔
+\end{prob}
+
+
+
+\olref{lem:max-cut-red-G3c} سے پتا چلتا ہے کہ !![obl]{proof} میں سب سے اونچی رینک والے ایک \CutCS{} قدم کی جگہ اس سے چھوٹی رینک والے \CutCS{} قدم رکھے جا سکتے ہیں۔ یہاں بھی ہم اس لیما سے دکھا سکتے ہیں کہ !![obl]{proof} سے \CutCS{} کے چاہے جتنے قدم ہٹائے جا سکتے ہیں: بس اسے ایک کے بعد ایک ان سب سے اوپر والی ذیلی !![obl]{proof}s پر لگاتے جائیے جو سب سے بڑے~\CutCS{} پر ختم ہوتی ہیں۔
+
+\begin{thm}\ollabel{thm:cut-elim-G3c-largest}
+$\Log{G3c} + \CutCS$ کی ہر !!{proof} $\pi$ کو~\Log{G3c} کی !![obl]{proof} میں بدلا جا سکتا ہے۔
+\end{thm}
+
+\begin{proof}
+  پہلے ہم ثابت کرتے ہیں کہ~$\pi$ کے سب سے بڑی رینک والے سارے کٹ ہٹائے جا سکتے ہیں۔ مان لیجیے~$\pi$ کے کٹوں کی سب سے بڑی رینک $d$ ہے، اور $d$~رینک والے کٹوں کی تعداد $n$۔ ثبوت~$n$ پر انڈکشن سے ہے۔ اگر $n=0$ ہے، تو ثابت کرنے کو کچھ ہے ہی نہیں۔
+  اگر $n>0$ ہے، تو~$d$ رینک والا کوئی ایسا کٹ چنیے جو سب سے اوپر ہو، اور اس پر ختم ہونے والی ذیلی !![obl]{proof} کو $\pi_1$ کہیے۔ \olref{lem:max-cut-red-G3c} سے اسی آخری سیکوئنٹ کی ایک ایسی !!a{proof}~$\pi_1'$ ہے جس کے سارے کٹوں کی رینک $<d$
+  ہے۔~$\pi$ میں $\pi_1$ کی جگہ $\pi_1'$ رکھ دیجیے۔ اس سے ایسی !!a{proof} ملتی ہے جس میں~$d$ رینک والے $n-1$ کٹ ہیں، اور اس پر انڈکشن کا مفروضہ لاگو ہوتا ہے۔
+
+  اب ہماری تھیورم~$d$ پر انڈکشن سے نکل آتی ہے۔ اگر $d=0$ ہے، تو سارے کٹ ایٹمک ہیں، اور ابھی جو ثابت کیا، اس سے وہ سب ہٹائے جا سکتے ہیں۔ اگر $d>0$ ہے، تو اسی بات سے ہمیں ایسی !!{proof} ملتی ہے جس میں $d$ رینک والے سارے کٹوں کی جگہ~$<d$
+  رینک والے کٹ آ گئے ہیں۔ $d$ تو~$\pi$ کے کٹوں کی سب سے بڑی رینک تھی، اس لیے اب ہمارے ہاتھ میں ایسی !!{proof} ہے جس کے کٹوں کی سب سے بڑی رینک $<d$ ہے، اور انڈکشن کا مفروضہ لاگو ہوتا ہے۔
+\end{proof}
+
+\end{document}

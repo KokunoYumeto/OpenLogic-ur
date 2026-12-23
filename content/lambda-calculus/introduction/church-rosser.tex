@@ -1,0 +1,36 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: church-rosser
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{lam}{int}{cr}
+\olsection{چرچ--روسر خاصیت}
+
+\begin{thm}
+\ollabel{thm:church-rosser}
+مان لیجیے $M$، $N_1$ اور $N_2$ ایسی ٹرمیں ہیں کہ $M \red N_1$ اور $M \red N_2$۔ تب ایک ایسی ٹرم $P$ ہے کہ $N_1
+\red P$ اور $N_2 \red P$۔
+\end{thm}
+
+\begin{cor}
+مان لیجیے $M$ کو ریڈیوس کر کے نارمل فارم تک پہنچا جا سکتا ہے۔ تب یہ نارمل فارم ایک ہی ہوتا ہے۔
+\end{cor}
+
+\begin{proof}
+اگر $M \red N_1$ اور $M \red N_2$، تو پچھلی تھیورم سے ایسی ٹرم~$P$ ہے کہ $N_1$ اور $N_2$ دونوں ریڈیوس ہو کر~$P$
+بنتے ہیں۔ اب اگر $N_1$ اور~$N_2$ دونوں نارمل فارم میں ہیں، تو یہ صرف تبھی ہو سکتا ہے جب $N_1 \ident P \ident
+N_2$۔
+\end{proof}
+
+آخر میں، دو ٹرموں $M$ اور~$N$ کو ہم \emph{$\beta$-ایکویولینٹ}، یا صرف \emph{ایکویولینٹ}، کہیں گے اگر دونوں
+ریڈیوس ہو کر کسی ایک ہی ٹرم تک پہنچتے ہوں؛ یعنی اگر کوئی ایسا $P$ ہو کہ $M \red P$ اور $N \red P$۔ اسے $M
+\equal[\beta] N$ لکھتے ہیں۔ \olref{thm:church-rosser} کی مدد سے آپ جانچ سکتے ہیں کہ $\equal[\beta]$ ایک
+ایکویولینس ریلیشن ہے، اور اس میں ایک خاصیت اور بھی ہے: ہر $M$ اور~$N$ کے لیے، اگر $M \red N$ یا $N \red M$، تو $M
+\equal[\beta] N$۔ (اصل میں یہ بھی دکھایا جا سکتا ہے کہ اس خاصیت والے ایکویولینس ریلیشنوں میں $\equal[\beta]$
+\emph{سب سے چھوٹا} ہے۔)
+
+\end{document}
+

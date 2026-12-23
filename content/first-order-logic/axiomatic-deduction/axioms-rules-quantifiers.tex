@@ -1,0 +1,33 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: axioms-rules-quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{axd}{qua}
+
+\olsection{کوانٹیفائروں کے ایکسیوم اور اصول}
+
+\begin{defn}[کوانٹیفائروں کے ایکسیوم]
+کوانٹیفائر جن \emph{ایکسیوموں} پر چلتے ہیں، وہ ان دو سانچوں کے سارے نمونے ہیں:
+\begin{align}
+\ollabel{ax:q1} & \lforall[x][!B] \lif !B(t), \\
+\ollabel{ax:q2} & !B(t) \lif \lexists[x][!B].
+\end{align}
+یہاں~$t$ کوئی بھی بند ٹرم ہے۔
+\end{defn}
+
+\begin{defn}[کوانٹیفائروں کے اصول]
+\begin{enumerate}
+\item اگر !![obl]{derivation} میں $!B \lif !A(a)$ پہلے سے آ چکا ہے، اور $a$ نہ~$\Gamma$ میں
+  آتا ہے، نہ~$!B$ میں، تو $!B \lif \lforall[x][!A(x)]$ جائز لائن ہے۔
+\item اگر !![obl]{derivation} میں $!A(a) \lif !B$ پہلے سے آ چکا ہے، اور $a$ نہ~$\Gamma$ میں
+  آتا ہے، نہ~$!B$ میں، تو $\lexists[x][!A(x)] \lif !B$ جائز لائن ہے۔
+\end{enumerate}
+\end{defn}
+
+ان دونوں میں سے چاہے جو اصول ہو، اسے ہم مختصر طور پر ``\QR'' لکھیں گے۔
+
+\end{document}

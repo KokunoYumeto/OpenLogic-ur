@@ -1,0 +1,200 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: admissible-derivable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pt}{seq}{adm}
+
+\olsection{جائز اصول، اور نکالے جا سکنے والے اصول}
+
+پروف تھیوری کے بہت سے نتیجے اس بارے میں ہیں، یا اس بات کی مدد سے چلتے ہیں، کہ کسی خاص اصول سے جو کچھ نکالا جا سکتا ہے، وہ سب اس
+اصول کے بغیر بھی نکالا جا سکتا ہے یا نہیں۔ کٹ ہٹانے کی تھیورم اس کی سب سے مشہور مثال ہے۔ وہ دکھاتی ہے کہ کسی سیکوئنٹ سسٹم کے اصولوں
+اور~\Cut{} سے جو بھی سیکوئنٹ نکالا جا سکتا ہے، وہ~\Cut{} کے بغیر بھی نکالا جا سکتا ہے۔ اس طرح کی خاصیت اتنے کام کی ہے کہ اس کا اپنا ایک نام
+ہے۔
+
+\begin{defn}
+اصول~$R$ کسی سیکوئنٹ سسٹم میں \emph{جائز} (admissible) ہے اگر ہر وہ سیکوئنٹ، جو اس سسٹم میں اصول~$R$ شامل کر کے نکالا جا سکتا ہے،
+$R$ کے بغیر بھی نکالا جا سکے۔
+\end{defn}
+
+\begin{ex}\ollabel{ex:land-deriv}
+اصول $\LeftR{\land}$ کی شکل \Log{G1c} اور \Log{G3c} میں الگ الگ ہے۔ \Log{G1c} میں اس اصول کی دو صورتیں ہیں۔ ایک کی بنیاد میں مرکزی
+!![obl]{formula}~$!A \land !B$ کا بایاں حصہ $!A$ ہے، اور دوسری کی بنیاد میں دایاں حصہ~$!B$:
+\[
+\Axiom$ !A, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_1$}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\qquad
+\Axiom$!B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_2$}
+\UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+اس کے برعکس \Log{G3c} میں ایک ہی اصول ہے:
+\[
+\Axiom$ !A, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_3$}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+اب ہم پوچھ سکتے ہیں: ``\Log{G3c} کا اصول $\LeftR{\land}_3$ کیا \Log{G1c} میں جائز ہے؟'' ہاں، ہے: $\LeftR{\land}_3$ سے لگے ہر قدم کی
+ہم صرف~\Log{G1c} کے اصولوں سے براہ راست نقل کر سکتے ہیں۔ $\LeftR{\land}_1$ اور $\LeftR{\land}_2$ کے علاوہ ہمیں سٹرکچرل
+اصول~$\LeftR{\Contraction}$ بھی چاہیے ہوگا:
+\[
+\Axiom$!A, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_1$}
+\UnaryInf$!A \land !B, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_2$}
+\UnaryInf$!A \land !B, !A \land !B, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\Contraction}}
+\UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+\end{ex}
+
+ایک اصول سے لگے قدموں کی دوسرے اصولوں سے نقل کرنا یہ دکھانے کا ایک طریقہ ہے کہ اصول جائز ہے۔ لیکن یہی ایک طریقہ نہیں ہے، اور کچھ اصول جائز
+تو ہیں، مگر ان کی ایسی نقل نہیں ہو سکتی۔ جن اصولوں کی ہو سکتی ہے، ان کے بارے میں ہم کہتے ہیں کہ وہ \emph{نکالے جا سکتے ہیں} (derivable)۔
+
+\begin{defn}
+اصول~$R$،
+\[
+\AxiomC{$S_1$}
+\AxiomC{$\dots$}
+\AxiomC{$S_n$}
+\RightLabel{$R$}
+\TrinaryInfC{$S$}
+\DisplayProof
+\]
+کسی سسٹم میں \emph{نکالا جا سکتا ہے} اگر سیکوئنٹ~$S$ کی ایک ایسی سانچے والی !!{proof} ہو جس میں اس سسٹم کے اصول اور ایکسیوم لگے ہوں،
+اور ان کے ساتھ $S_1$، \dots،~$S_n$ کی شکل کے اضافی ابتدائی سیکوئنٹ بھی۔
+\end{defn}
+
+\olref{ex:land-deriv} میں دی گئی !!{proof} دکھاتی ہے کہ $\LeftR{\land}_3$ ایسا اصول ہے جو~\Log{G1c} میں نکالا جا سکتا ہے۔ وجہ یہ ہے کہ وہ
+!!{proof} $\LeftR{\land}_3$ کے نتیجے کی سانچے والی !!{proof} ہے، جو $\LeftR{\land}_3$ کی بنیادوں کو ابتدائی سیکوئنٹ مان کر چلتی ہے اور جس میں صرف \Log{G1c} کے اصول لگے ہیں۔ (\Log{G1c} کا کوئی ایکسیوم اس میں کام نہیں آیا۔)
+
+\begin{prop}\ollabel{prop:lor-G3-adm}
+\Log{G3c} کے اصول $\LeftR{\land}$ اور $\RightR{\lor}$ سسٹم~\Log{G1c} میں نکالے جا سکتے ہیں۔
+\end{prop}
+
+\begin{proof}
+  $\LeftR{\land}$ کا ثبوت \olref{ex:land-deriv} میں دیا گیا ہے۔ $\RightR{\lor}$ کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+\begin{prob}
+دکھائیے کہ \Log{G3c} کا اصول $\RightR{\lor}$ سسٹم~\Log{G1c} میں نکالا جا سکتا ہے۔
+\end{prob}
+
+\begin{prob}
+مان لیجیے $\liff$ تعریف سے بنا ہوا !!{operator} ہے: $(!A \lif !B) \land (!B \lif !A)$ کو مختصر طور پر $!A \liff !B$ لکھتے ہیں۔ دکھائیے کہ یہ اصول
+\begin{enumerate}
+\item \Axiom$\Gamma, !A, !B \fCenter \Delta$
+\Axiom$\Gamma \fCenter \Delta, !A, !B$
+\RightLabel{\LeftR{\liff}}
+\BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
+\DisplayProof
+\item
+\Axiom$!A, \Gamma \fCenter \Delta, !B$
+\Axiom$!B, \Gamma \fCenter \Delta, !A$
+\RightLabel{\RightR{\liff}}
+\BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
+\DisplayProof
+\end{enumerate}
+(a)~\Log{G1c} میں اور (b)~\Log{G3c} میں نکالے جا سکتے ہیں۔
+\end{prob}
+
+
+\begin{ex}\ollabel{ex:weak-adm}
+\Log{G1c} کا اصول $\RightR{\Weakening}$،
+\[
+\Axiom$ \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A$
+\DisplayProof
+\]
+\Log{G3c} میں جائز ہے۔ ثبوت کی ترکیب سیدھی سی ہے: مان لیجیے~\Log{G3c} میں بنیاد $\Gamma \Sequent \Delta$ کی !!a{proof}~$\pi$ ہے۔~$\pi$
+کے ہر سیکوئنٹ کے دائیں حصے میں !!{formula}~$!A$ شامل کر دیجیے۔ ایکسیوم تب بھی ایکسیوم رہتے ہیں، اور صحیح قدم تب بھی صحیح قدم رہتے ہیں۔ نئی
+!![obl]{proof} کا آخری !!{formula} $\Gamma \Sequent \Delta, !A$ ہے۔
+
+لیکن اصول $\RightR{\Weakening}$ سسٹم~\Log{G3c} میں نکالا نہیں جا سکتا۔ مان لیجیے نکالا جا سکتا، یعنی مان لیجیے $\Gamma \Sequent \Delta, !A$
+کی ایسی !!a{proof} مل سکتی جس میں صرف~\Log{G3c} کے ایکسیوم اور اصول لگے ہوں، اور ساتھ میں شاید اضافی ابتدائی سیکوئنٹ~$\Gamma \Sequent \Delta$
+بھی۔ $\RightR{\Weakening}$ نکالا جا سکے، اس کے لیے ضروری ہے کہ یہ !!{proof} پوری طرح ایک سانچہ ہو۔ اگر ایسا ہوتا، تو $\Gamma$ اور~$\Delta$ کو مٹا کر ہم
+اسے~$\Sequent !A$ کی !![obl]{proof} میں بدل سکتے۔ اس سے اضافی ابتدائی سیکوئنٹ~$\Gamma \Sequent \Delta$ خالی سیکوئنٹ~$\quad \Sequent \quad$ بن
+جاتے۔ اب خالی سیکوئنٹ میں کوئی !!{formula} ہوتا ہی نہیں، لیکن~\Log{G3c} کے ہر اصول کی بنیادوں میں کم سے کم ایک ایکٹیو !!{formula} ضرور ہوتا ہے۔ اس لیے
+سانچے والی اس !![obl]{proof} میں خالی سیکوئنٹ کسی بھی قدم کی بنیاد نہیں ہو سکتی۔ تو یہ !!{proof} سانچہ صرف تبھی ہو سکتی ہے جب وہ اضافی
+سیکوئنٹ $\Gamma \Sequent \Delta$ کو اصل میں ابتدائی سیکوئنٹ کے طور پر استعمال ہی نہ کرے۔ دوسرے لفظوں میں، وہ $\Gamma \Sequent \Delta, !A$ کی سانچے والی ایسی ڈیریویشن ہوتی جس میں صرف~\Log{G3c} کے ایکسیوم اور اصول لگے ہوں، اور تب ہم دکھا چکے ہوتے کہ اس شکل کے ہر سیکوئنٹ کی~\Log{G3c} میں !!a{proof} ہے۔ لیکن یہ ہو نہیں سکتا، کیونکہ \Log{G3c} بھروسہ مند ہے اور اس سے صرف وہی سیکوئنٹ نکل سکتے ہیں جو ہر
+!![obl]{structure} میں سچ ہوں۔ $\Gamma = \Delta = \emptyset$ اور $!A \ident \lfalse$ لیں، تو \Log{G3c} سے، مثلاً، سیکوئنٹ $\quad
+\Sequent \lfalse$ بھی نکلنا چاہیے، اور وہ نکلتا نہیں۔
+\end{ex}
+
+ویکننگ~\Log{G3c} میں جائز اصول ہے، اس کا اب انڈکشن سے ایک خوبصورت سا ثبوت دیتے ہیں۔ اصل میں، جیسا اوپر کی موٹی دلیل سے بھی نظر آتا ہے، اس سے تھوڑی مضبوط
+بات صحیح ہے:~$\pi$ کے ہر سیکوئنٹ کی دائیں طرف $!A$ شامل کرنے سے !![obl]{proof} کی بناوٹ نہیں بدلتی، اور خاص طور پر اس کی اونچائی نہیں بڑھتی۔ یہ
+بات اہم ہے، اس لیے اس کی اپنی ایک تعریف بنتی ہے۔
+
+\begin{defn}
+اصول~$R$،
+\[
+\AxiomC{$S_1$}
+\AxiomC{$\dots$}
+\AxiomC{$S_n$}
+\RightLabel{$R$}
+\TrinaryInfC{$S$}
+\DisplayProof
+\]
+کسی سسٹم میں \emph{!!{hp} جائز} (height-preserving admissible، مختصر طور پر hp-admissible) ہے اگر یہ صحیح ہو: جب بھی $i = 1$، \dots،~$n$ کے لیے
+$\Proves[h_i] S_i$ ہو، تب $\Proves_m S$ بھی ہوتا ہے، اور یہاں $m = \max(h_1, \dots, h_n)$ ہے۔
+\end{defn}
+
+غور کیجیے کہ کسی اصول کے !!{hp} جائز ہونے کے لیے اتنا کافی ہے: جب بھی بنیادوں~$S_i$ کی ایسی !!{proof}s~$\pi_i$ ہوں جن کی !!{height}~$h_i =
+\pheight{\pi_i}$ ہے، تب نتیجے کی بھی !!a{proof}~$\pi$ ہو جس کی !!{height}~$\pheight{\pi}$ ان~$h_i$ میں سے سب سے بڑی سے زیادہ نہ ہو۔ خاص طور پر، اگر بنیاد ایک ہی
+ہے،~$S_1$، تو اتنا کافی ہے کہ $\pheight{\pi} \le \pheight{\pi_1}$ ہو۔ $\RightR{\Weakening}$ اور $\LeftR{\Weakening}$ کے
+معاملے میں تو اصل میں $\pheight{\pi} = \pheight{\pi_1}$ ہوتا ہے، لیکن یہ ضروری نہیں ہے۔
+
+\begin{prop}\ollabel{prop:weak-G3c-adm}
+\Log{G1c} کے اصول $\RightR{\Weakening}$ اور $\LeftR{\Weakening}$ سسٹم~\Log{G3c} میں !!{hp} جائز ہیں۔
+\end{prop}
+
+\begin{proof}
+  ہمیں یہ دکھانا ہے: اگر $\Log{G3c} \Proves \Gamma \Sequent \Delta$ ہو، اور اس کی !![obl]{proof}~$\pi$ کی !!{height}~$\pheight{\pi} = n$ ہو، تو
+  $\Gamma \Sequent \Delta, !A$ کی ایک ایسی \Log{G3c}-!!{proof} $\pi'$ ہے جس کے لیے $\pheight{\pi'} = n$۔ اسے ہم~$n$ پر انڈکشن سے ثابت کرتے
+  ہیں۔ اگر $n=0$ ہے، تو $\pi$ بس ایکسیوم $\Gamma \Sequent \Delta$ ہے (یعنی کوئی ایٹمک $!C$ ایسا ہے جو $\Gamma$ میں بھی آتا ہے اور~$\Delta$ میں بھی)، اور تب
+  $\Gamma \Sequent \Delta, !A$ بھی ایکسیوم ہے۔ اگر $n = \pheight{\pi} >0$ ہے، تو !![obl]{proof}~$\pi$ کا ایک آخری قدم ہے۔ اس میں کون سا اصول لگا ہے،
+  اس حساب سے ہم کیس بانٹتے ہیں۔ یہاں ہم بس ایک مثال دیتے ہیں: مان لیجیے آخری قدم $\RightR{\land}$ تھا۔ تب $\Delta = \Delta', !B \land !C$ ہے،
+  اور آخری قدم کے ٹھیک اوپر کی ذیلی !![obl]{proof}s میں سے $\pi_1$ کا آخری سیکوئنٹ $\Gamma \Sequent \Delta', !B$ ہے اور~$\pi_2$ کا $\Gamma \Sequent
+  \Delta', !C$۔ دوسرے لفظوں میں، $\pi$ ایسی نظر آتی ہے:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma \fCenter \Delta', !B$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma \fCenter \Delta', !C$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$\Gamma \fCenter \Delta', !B \land !C$
+  \DisplayProof
+  \]
+  ساتھ ہی، $n = \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1$ ہے۔ اس لیے $\pheight{\pi_1} < n$ اور $\pheight{\pi_2} < n$، اور انڈکشن کا مفروضہ لاگو
+  ہوتا ہے: $\Gamma \Sequent \Delta', !B, !A$ اور $\Gamma \Sequent \Delta', !C, !A$ کی !!{proof}s $\pi_1'$ اور~$\pi_2'$ موجود ہیں۔ ان
+  پر $\RightR{\land}$ اصول لگا کر ہمیں $\Gamma \Sequent \Delta', !B \land !C, !A$ کی !!a{proof}~$\pi'$ ملتی ہے:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$\Gamma \fCenter \Delta', !B, !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$\Gamma \fCenter \Delta', !C, !A$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !A$
+  \DisplayProof
+  \]
+  اور $\pheight{\pi'} = \max(\pheight{\pi_1'}, \pheight{\pi_2'}) + 1 = \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1 = \pheight{\pi}$ ہے۔
+\end{proof}
+
+\olref{prop:weak-G3c-adm} بے حد کام کی ہے۔ اسے بار بار لگانے کے لیے ہم لکھنے کا ایک طریقہ طے کر لیتے ہیں: اگر !!{proof}~$\pi$ سیکوئنٹ~$\Gamma \Sequent \Delta$ کی ہے، تو $\pi[\Pi \Sequent \Lambda]$ وہ !!{proof} ہے جو جائز اصول ویکننگ کو بار بار لگانے سے ملتی ہے: بائیں طرف~$\Pi$ کے
+سارے !![obl]{formula}s کے لیے، اور دائیں طرف~$\Lambda$ کے سارے !![obl]{formula}s کے لیے۔ یہ $\Gamma, \Pi \Sequent \Delta, \Lambda$ کی
+!!a{proof} ہے۔
+
+\end{document}

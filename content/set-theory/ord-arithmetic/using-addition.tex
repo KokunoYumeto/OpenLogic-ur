@@ -1,0 +1,98 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{ord-arithmetic}{using-addition}
+\olsection{آرڈینلوں کی جمع سے کام لینا}
+
+آرڈینلوں کی جمع سے ہم کئی سیٹوں کی رینک صاف صاف بتا سکتے ہیں، اور رینک کا مطلب وہی ہے جو \olref[spine][rank]{defnsetrank} میں
+تھا:
+
+\begin{lem}\ollabel{rankcomputation}
+اگر $\setrank{A} = \alpha$ اور $\setrank{B} = \beta$، تو:
+\begin{enumerate}
+	\item\ollabel{exrankpow} $\setrank{\Pow{A}} = \alpha\ordplus 1$
+	\item\ollabel{exrankpair} $\setrank{\{A, B\}} = \max(\alpha, \beta) \ordplus 1$
+	\item\ollabel{exrankcup} $\setrank{A \cup B} = \max(\alpha, \beta)$
+	\item\ollabel{exranktuple} $\setrank{\tuple{A,B}} = \max(\alpha, \beta) \ordplus  2$
+	\item\ollabel{exranktimes} $\setrank{A \times B} \leq \max(\alpha, \beta) \ordplus  2$
+	\item\ollabel{exrankunion} جب $\alpha$ خالی ہو یا لمٹ آرڈینل ہو، تب $\setrank{\bigcup A} = \alpha$؛ جب
+	$\alpha = \gamma\ordplus 1$ ہو، تب $\setrank{\bigcup A} = \gamma$
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+پورے ثبوت میں ہم \olref[spine][rank]{ranksupstrict} بار بار لگاتے ہیں۔
+
+\emph{\olref{exrankpow}۔} اگر $x \subseteq A$، تو $\setrank{x} \leq \setrank{A}$۔ اس لیے $\setrank{\Pow{A}}
+\leq \alpha \ordplus  1$۔ اور خاص طور پر $A \in \Pow{A}$ ہے، اس لیے $\setrank{\Pow{A}} = \alpha \ordplus  1$۔
+
+\emph{\olref{exrankpair}۔} \olref[spine][rank]{ranksupstrict} سے۔
+
+\emph{\olref{exrankcup}۔} \olref[spine][rank]{ranksupstrict} سے۔
+
+\emph{\olref{exranktuple}۔} \olref{exrankpair} سے، دو بار لگا کر۔
+
+\emph{\olref{exranktimes}۔} غور کیجیے کہ $A \times B \subseteq \Pow{\Pow{A \cup B}}$، اور
+\olref{exranktuple} لگائیے۔
+
+\emph{\olref{exrankunion}۔} اگر $\alpha = \gamma\ordplus 1$، تو کوئی ایسا $c \in A$ ہے جس کے لیے $\setrank{c} =
+\gamma$، اور $A$ کے کسی !![obl]{element} کی رینک اس سے اونچی نہیں ہے؛ اس لیے $\setrank{\bigcup A} = \gamma$۔ اگر
+$\alpha$ لمٹ آرڈینل ہے، تو $A$ میں ایسے !!{element}s ہیں جن کی رینک $\alpha$ کے جتنا چاہیں اتنے قریب ہے (مگر اس سے چھوٹی ہی ہے)۔ اس لیے $\bigcup A$ میں بھی ایسے !!{element}s ہیں جن کی رینک $\alpha$ کے جتنا چاہیں اتنے قریب ہے (مگر اس سے چھوٹی ہی ہے)، اور
+اس طرح $\setrank{\bigcup A} = \alpha$۔
+\end{proof}
+\noindent
+\olref{exranktimes} میں برابر کی جگہ \emph{چھوٹا یا برابر} کیوں ہے، یہ دکھانا ہم آپ پر چھوڑتے ہیں۔
+
+\begin{prob}
+ایسے سیٹ $A$ اور $B$ بتائیے جن کے لیے $\setrank{A \times B}= \max(\setrank{A}, \setrank{B})$ ہو۔ ایسے سیٹ $A$ اور $B$
+بتائیے جن کے لیے $\setrank{A \times B} = \max(\setrank{A}, \setrank{B}) \ordplus  2$ ہو۔ کیا ان کے سوا کوئی اور رینک
+بھی ہو سکتی ہے؟
+\end{prob}
+
+اب ہم یہ بھی دکھا سکتے ہیں کہ کسی آرڈینل کو ``فائنائٹ'' یا ``لامتناہی'' کہنے کے جو کئی ٹھیک ٹھاک مطلب ہو سکتے ہیں، وہ سب ایک ہی
+جگہ پہنچتے ہیں:
+
+\begin{lem}\ollabel{ordinfinitycharacter}
+آرڈینل $\alpha$ کوئی بھی ہو، یہ ساری باتیں ایک ساتھ سچ یا ایک ساتھ جھوٹ ہیں:
+\begin{enumerate}
+	\item\ollabel{ord:notinomega} $\alpha\notin \omega$، یعنی $\alpha$ نیچرل نمبر نہیں ہے
+	\item\ollabel{ord:omegaplus} $\omega \leq \alpha$
+	\item\ollabel{ord:oneplus} $1 \ordplus  \alpha = \alpha$
+	\item\ollabel{ord:plusone} $\alpha \approx \alpha\ordplus 1$، یعنی $\alpha$ اور $\alpha\ordplus 1$ برابر بڑے
+	ہیں
+	\item\ollabel{ord:infinite} $\alpha$ ڈیڈیکنڈ لامتناہی ہے
+	\end{enumerate}
+\end{lem}
+\noindent
+تو آرڈینل کے لامتناہی ہونے (یا فائنائٹ ہونے) کے لیے کیا چاہیے، اسے سمجھنے کے ہمارے پاس پانچ طریقے ہیں، اور ثابت ہو چکا ہے کہ پانچوں ایک ہی
+بات کہتے ہیں۔
+
+\begin{proof}
+\emph{\olref{ord:notinomega} $\Leftarrow$ \olref{ord:omegaplus}۔} ٹرائیکوٹومی سے۔
+
+\emph{\olref{ord:omegaplus} $\Leftarrow$ \olref{ord:oneplus}۔} کوئی بھی $\alpha \geq \omega$ لیجیے۔ لامتناہی کے پار
+انڈکشن سے ایک ایسا سب سے چھوٹا آرڈینل $\gamma$ ہے (جو $0$ بھی ہو سکتا ہے) کہ کسی لمٹ آرڈینل $\beta$ کے لیے $\alpha = \beta
+\ordplus \gamma$ ہو۔ اب:
+\[
+	1 \ordplus \alpha =  
+	1 \ordplus (\beta \ordplus \gamma) = 
+	(1 \ordplus \beta) \ordplus \gamma =  
+	\supstrict_{\delta < \beta} (1 \ordplus  \delta) \ordplus  \gamma = 
+	\beta \ordplus  \gamma = 
+	\alpha.
+\]
+\emph{\olref{ord:oneplus} $\Leftarrow$ \olref{ord:plusone}۔} صاف ہے کہ ایک !!{bijection} $f \colon (\alpha
+\disjointsum 1) \to (1 \disjointsum \alpha)$ ہوتا ہے۔ اگر $1 \ordplus \alpha = \alpha$، تو ایک آئسومورفزم $g
+\colon (1 \disjointsum \alpha) \to \alpha$ بھی ہے۔ اب $\comp{f}{g}$ کو دیکھیے۔
+
+\emph{\olref{ord:plusone} $\Leftarrow$ \olref{ord:infinite}۔} اگر $\alpha \approx \alpha \ordplus 1$، تو ایک
+!!{bijection} $f \colon (\alpha \disjointsum 1) \to \alpha$ ہے۔ ہر ایک $\gamma < \alpha$ کے لیے $g(\gamma) =
+f(\gamma, 0)$ رکھیے؛ یہ !!{injection} دکھاتا ہے کہ $\alpha$ ڈیڈیکنڈ لامتناہی ہے، کیونکہ $f(0,1) \in \alpha
+\setminus \ran{g}$۔
+
+\emph{\olref{ord:infinite} $\Leftarrow$ \olref{ord:notinomega}۔} یہ
+\olref[z][infinity-again]{naturalnumbersarentinfinite} ہی ہے۔
+\end{proof}
+
+\end{document}

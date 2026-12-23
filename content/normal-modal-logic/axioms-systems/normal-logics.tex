@@ -1,0 +1,107 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: normal-logics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{prf}{nor}
+
+\olsection{نارمل موڈل لاجکیں}
+
+موڈل !![obl]{formula}s کے ہر سیٹ کی پہچان آسانی سے یہ کہہ کر نہیں دی جا سکتی کہ یہ وہ !!{formula}s ہیں جو ایکسیوموں کے
+کسی سیٹ سے نکالے جا سکتے ہیں۔ ہم چاہتے ہیں کہ موڈل لاجکیں سلیقے سے پیش آئیں۔ سب سے پہلے تو یہ: کلاسیکل پروپوزیشنل لاجک میں
+ہم جو کچھ نکال سکتے ہیں، وہ سب یہاں بھی نکل آنا چاہیے۔ ہاں، یہ دھیان رکھنا ہوگا کہ اب !![obl]{formula}s میں
+\iftag{prvBox}{$\Box$\iftag{prvDiamond}{
+    اور~}{}}{}\iftag{prvDiamond}{$\Diamond$}{} بھی آ سکتے ہیں۔ اس کے لیے ہم یہ شرط رکھتے ہیں کہ موڈل لاجک میں ٹاٹولوجی کے
+سارے نمونے ہوں، اور وہ موڈس پونینس کے تحت بند ہو۔
+
+\begin{defn}
+  \emph{موڈل لاجک} موڈل !![obl]{formula}s کا ایسا سیٹ~$\Sigma$ ہے جو یہ شرطیں پوری کرے:
+  \begin{enumerate}
+  \item اس میں ساری ٹاٹولوجیاں ہوں، اور
+  \item اس کے ہر !![obl]{formula} کے بدلنے سے بنے سارے نمونے بھی اسی میں ہوں (closed under substitution)، یعنی اگر $!A \in \Sigma$ ہے اور $!D_1$، \dots، $!D_n$
+    !!{formula}s ہیں، تو
+    \[
+    \SSubst{!A}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \in \Sigma,
+    \]
+    \item وہ \emph{موڈس پونینس} کے تحت بند ہو، یعنی اگر $!A$ اور $!A \lif !B \in \Sigma$، تو $!B \in \Sigma$۔
+  \end{enumerate}
+\end{defn}
+
+موڈل لاجکوں کے لیے ریلیشنل سیمینٹکس سے کام لینا ہو، تو ہمیں یہ شرط بھی رکھنی ہوگی کہ جو !!{formula}s سارے موڈل ماڈلوں میں
+ویلیڈ ہیں، وہ سب اس میں آ جائیں۔ پتا چلتا ہے کہ یہ شرط پوری ہونے کے لیے اتنا کافی ہے: \Ax{K}\iftag{prvDiamond}{
+اور~\Dual{}}{} کے سارے نمونے !!{derivable}s ہوں، اور جب بھی کوئی !!{formula}~$!A$ !!{derivable} ہو، تب~$\Box !A$ بھی
+!!{derivable} ہو۔ جو موڈل لاجک یہ شرطیں پوری کرے، اسے \emph{نارمل} (normal) کہتے ہیں۔ (بے شک ایسی موڈل لاجکیں بھی ہوتی ہیں
+جو نارمل نہیں ہیں، لیکن عام ریلیشنل ماڈل ان کے لیے کافی نہیں ہوتے۔)
+
+\begin{defn}
+  موڈل لاجک $\Sigma$ \emph{نارمل} ہے اگر اس میں یہ سب ہو:
+  \begin{align*}
+    \tag{\Ax{K}} & \Box(p \lif q) \lif (\Box p \lif \Box q),
+    \iftag{prvDiamond}{\\
+      \tag{\Dual} & \Diamond p \liff \lnot\Box\lnot p}{}
+  \end{align*}
+  اور وہ \emph{لازمی بنانے کے اصول} کے تحت بند ہو، یعنی اگر $!A \in \Sigma$، تو $\Box !A \in \Sigma$۔
+\end{defn}
+
+غور کیجیے کہ ٹاٹولوجیکل نتیجے (tautological implication) اتنے ``باریک'' ہیں کہ بنیادیں کسی ایک دنیا میں سچ ہوں، تو
+نتیجہ بھی \emph{اسی دنیا میں سچ} ہوتا ہے۔ اصول \Nec{} اتنا باریک نہیں ہے۔ وہ بس اتنا یقینی بناتا ہے کہ بنیاد \emph{پورے
+ماڈل میں سچ} ہو، تو نتیجہ بھی پورے ماڈل میں سچ ہو (اور اس لیے یہی بات کسی فریم میں، یا فریموں کی کسی کلاس میں،
+ویلیڈ ہونے کے لیے بھی صحیح ہے)۔
+
+\begin{prop}\ollabel{prop:rk}
+  ہر نارمل موڈل لاجک اس اصول \RK{} کے تحت بند ہے:
+  \begin{prooftree}
+    \AxiomC{$!A_1 \lif (!A_2 \lif \cdots (!A_{n-1} \lif !A_n)\cdots)$}
+    \RightLabel{\RK}
+    \UnaryInfC{$\Box!A_1 \lif (\Box!A_2 \lif \cdots (\Box!A_{n-1}
+      \lif \Box!A_n)\cdots).$}
+  \end{prooftree}
+\end{prop}
+
+\begin{proof}
+  $n$ پر انڈکشن سے۔ اگر $n = 1$ ہے، تو یہ اصول \Nec{} ہی ہے، اور ہر نارمل موڈل لاجک \Nec{} کے تحت بند ہے۔
+
+  اب مان لیجیے یہ نتیجہ $n-1$ کے لیے صحیح ہے؛ ہم دکھاتے ہیں کہ وہ~$n$ کے لیے بھی صحیح ہے۔
+
+  مان لیجیے
+  \begin{align*}
+  & !A_1 \lif (!A_2 \lif \cdots (!A_{n-1} \lif !A_n)\cdots) \in \Sigma
+  \intertext{انڈکشن کے مفروضے سے ہمیں یہ ملتا ہے:}
+  & \Box!A_1 \lif (\Box!A_2 \lif \cdots \Box(!A_{n-1} \lif !A_n)\cdots)
+  \in \Sigma
+  \intertext{$\Sigma$ نارمل موڈل لاجک ہے، اس لیے اس میں~$\Ax{K}$ کے سارے نمونے ہیں، اور خاص طور پر یہ:}
+  & \Box(!A_{n-1} \lif !A_n) \lif (\Box!A_{n-1} \lif \Box!A_n) \in \Sigma
+  \intertext{موڈس پونینس اور ٹاٹولوجی کے مناسب نمونوں سے ہمیں یہ ملتا ہے:}
+  & \Box!A_1 \lif (\Box!A_2 \lif \cdots (\Box!A_{n-1}
+  \lif \Box!A_n)\cdots) \in \Sigma. 
+  \end{align*}
+\end{proof}
+
+\begin{prop}\ollabel{prop:notDiamondBot}
+  ہر نارمل موڈل لاجک $\Sigma$ میں~$\lnot\Diamond\lfalse$ ہے۔
+\end{prop}
+
+\begin{prob}
+  \olref[nml][prf][nor]{prop:notDiamondBot} ثابت کیجیے۔
+\end{prob}
+
+\begin{prop}
+  مان لیجیے $!A_1$، \dots، $!A_n$ !!{formula}s ہیں۔ تب $!A_1$، \dots، $!A_n$ کے سارے نمونوں والی ایک سب سے چھوٹی
+  موڈل لاجک $\Sigma$ ہوتی ہے۔
+\end{prop}
+
+\begin{proof}
+  $!A_1$، \dots، $!A_n$ دیے ہوں، تو $\Sigma$ کو ان ساری نارمل موڈل لاجکوں کا انٹرسیکشن مانیے جن میں $!A_1$، \dots،
+  $!A_n$ کے سارے نمونے ہیں۔ یہ انٹرسیکشن خالی نہیں ہے، کیونکہ سارے !![obl]{formula}s کا سیٹ $\Frm[L]$ خود
+  ایک ایسی موڈل لاجک ہے۔
+\end{proof}
+
+\begin{defn}
+$!A_1$، \dots، $!A_n$ والی سب سے چھوٹی نارمل موڈل لاجک \emph{موڈل سسٹم} (modal system) کہلاتی ہے، اور اسے
+$\Log{K} !A_1 \dots !A_n$ لکھتے ہیں۔ سب سے چھوٹی نارمل موڈل لاجک کو~\Log{K} لکھتے ہیں۔
+\end{defn}
+
+\end{document}

@@ -1,0 +1,283 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: countermodels
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{tab}{cou}
+
+\olsection{\usetoken{P}{tableau} سے توڑ والا ماڈل کیسے ملتا ہے}
+
+\begin{explain}
+  کمپلیٹنس تھیورم کا ثبوت صرف یہ نہیں دکھاتا کہ اگر $\Entails !A$، تو $\Proves !A$۔ اس سے ہمیں ایک طریقہ بھی ملتا ہے: اگر
+  $\Entails/ !A$ ہو، تو~$!A$ کے توڑ والا ماڈل کیسے بنائیں۔ لاجک~$\Log{K}$ کے لیے یہ طریقہ \emph{فیصلے کا طریقہ} (decision
+  procedure) بھی ہے۔ مان لیجیے $\Entails/ !A$ ہے۔ تب \olref[cpl]{prop:complete-tableau} کے ثبوت سے پوری بن چکی
+  شاخوں والا !!{tableau} بنانے کا طریقہ ملتا ہے۔ اور یہ طریقہ اصل میں ہمیشہ کہیں نہ کہیں ختم ہو جاتا ہے۔ $\Log{K}$ کے لیے
+  پروپوزیشنل لاجک والے اصول پریفکس والے ایسے ہی !!{formula}s جوڑتے ہیں جو کم پیچیدہ ہوں۔ یعنی نشان والا فارمولا
+  $\sFmla{S}{!A}[\sigma]$ کوئی بھی ہو، اس پر پروپوزیشنل لاجک والا اصول ایک شاخ میں ایک ہی بار لگانا پڑتا ہے۔ نئے پریفکس
+  صرف
+  \iftag{prvBox}{$\TRule{\False}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
+    اور }\iftag{prvDiamond}{$\TRule{\True}{\Diamond}$}{}
+  \iftag{notprvBox,notprvDiamond}{اصول}{اصولوں} سے بنتے ہیں، اور انہیں بھی ایک ہی بار لگانا پڑتا ہے (اور ایک بار میں ایک ہی نیا
+  پریفکس بنتا ہے)۔
+  \iftag{prvBox}{$\TRule{\True}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
+    اور }\iftag{prvDiamond}{$\TRule{\False}{\Diamond}$}{}
+  \iftag{notprvBox,notprvDiamond}{اصول کو}{اصولوں کو} ہو سکتا ہے کئی بار لگانا پڑے، لیکن ہر پریفکس کے لیے ایک ہی بار، اور نئے پریفکس تعداد میں فائنائٹ ہی بنتے ہیں۔ تو گنتی کے کچھ مرحلوں کے بعد ہمیں یا تو ایک بند شاخ مل جاتی ہے یا پوری بن چکی شاخ۔
+
+  ایک بار ایسا ٹیبلو بن گیا جس میں پوری بن چکی کھلی شاخ ہو، تو \olref[cpl]{thm:tableau-completeness} کے ثبوت سے ہمیں سیدھے سیدھے
+  وہ ماڈل مل جاتا ہے جس میں پریفکس والے !![obl]{formula}s کا وہ سیٹ پورا اترتا ہے جس سے ہم چلے تھے۔ تو بات صرف اتنی نہیں ہے کہ اگر
+  $\Gamma \Entails !A$ ہو، تو کوئی بند !!{tableau} ہوتا ہے اور $\Gamma \Proves !A$ ہوتا ہے۔ اگر ہم بند !!{tableau} کو صحیح طریقے سے
+  ڈھونڈیں، اور آخر میں ہمارے ہاتھ ``پورا بن چکا'' !!{tableau} آئے، تو ہمیں صرف یہ پتا نہیں چلے گا کہ $\Gamma \Entails/ !A$ ہے،
+  بلکہ ہم توڑ والا ماڈل سچ مچ بنا بھی سکیں گے۔
+\end{explain}
+
+\iftag{prvBox}{
+\begin{ex}
+  ہم جانتے ہیں کہ $\Proves/ \Box(p \lor q) \lif (\Box p \lor \Box
+  q)$۔ ٹیبلو بننا یہاں سے شروع ہوتا ہے:
+  \begin{oltableau}
+    [\pFmla{\False}{\Box(p \lor q) \lif (\Box p \lor \Box q)}{1},
+      just = \TAss, checked
+      [\pFmla{\True}{\Box(p \lor q)}{1},
+        just = {\TRule{\False}{\lif}[1]}, 
+        [\pFmla{\False}{\Box p \lor \Box q}{1},
+          just = {\TRule{\False}{\lif}[1]}, checked
+          [\pFmla{\False}{\Box p}{1},
+            just = {\TRule{\False}{\lor}[3]}, checked
+            [\pFmla{\False}{\Box q}{1},
+              just = {\TRule{\False}{\lor}[3]}, checked
+              [\pFmla{\False}{p}{1.1}, 
+                just = {\TRule{\False}{\Box}[4]}, checked
+                [\pFmla{\False}{q}{1.2}, 
+                  just = {\TRule{\False}{\Box}[5]}, checked
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  ظاہر ہے، !!{tableau} ابھی پورا نہیں ہوا۔ اگلے قدم میں ہم وہ ایک لائن دیکھتے ہیں جس پر ٹک نہیں لگا ہے: لائن~$2$ کا پریفکس
+  والا !!{formula} $\sFmla{\True}{\Box(p \lor q)}[1]$۔ بند ٹیبلو بنانے کا طریقہ کہتا ہے کہ شاخ پر استعمال ہو چکے ہر
+  پریفکس کے لیے $\TRule{\True}{\Box}$ اصول لگایا جائے، یعنی $1.1$ اور $1.2$ دونوں کے لیے:
+  \begin{oltableau}
+    [\pFmla{\False}{\Box(p \lor q) \lif (\Box p \lor \Box q)}{1},
+      just = \TAss, checked
+      [\pFmla{\True}{\Box(p \lor q)}{1},
+        just = {\TRule{\False}{\lif}[1]}, 
+        [\pFmla{\False}{\Box p \lor \Box q}{1},
+          just = {\TRule{\False}{\lif}[1]}, checked
+          [\pFmla{\False}{\Box p}{1},
+            just = {\TRule{\False}{\lor}[3]}, checked
+            [\pFmla{\False}{\Box q}{1},
+              just = {\TRule{\False}{\lor}[3]}, checked
+              [\pFmla{\False}{p}{1.1}, 
+                just = {\TRule{\False}{\Box}[4]}, checked
+                [\pFmla{\False}{q}{1.2}, 
+                  just = {\TRule{\False}{\Box}[5]}, checked
+                  [\pFmla{\True}{p \lor q}{1.1}, 
+                    just = {\TRule{\True}{\Box}[2]}
+                    [\pFmla{\True}{p \lor q}{1.2}, 
+                      just = {\TRule{\True}{\Box}[2]}
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  اب لائن 2، 8 اور 9 پر ٹک نہیں ہے۔ لیکن کوئی نیا پریفکس نہیں جڑا ہے، اس لیے ہم لائن~8 اور~9 پر $\TRule{\True}{\lor}$ لگاتے
+  ہیں، اور وہ بھی بننے والی ساری شاخوں پر (جب تک وہ بند نہ ہو جائیں):
+  \begin{oltableau}
+    [\pFmla{\False}{\Box(p \lor q) \lif (\Box p \lor \Box q)}{1},
+      just = \TAss, checked
+      [\pFmla{\True}{\Box(p \lor q)}{1},
+        just = {\TRule{\False}{\lif}[1]}, checked
+        [\pFmla{\False}{\Box p \lor \Box q}{1},
+          just = {\TRule{\False}{\lif}[1]}, checked
+          [\pFmla{\False}{\Box p}{1},
+            just = {\TRule{\False}{\lor}[3]}, checked
+            [\pFmla{\False}{\Box q}{1},
+              just = {\TRule{\False}{\lor}[3]}, checked
+              [\pFmla{\False}{p}{1.1}, 
+                just = {\TRule{\False}{\Box}[4]}, checked
+                [\pFmla{\False}{q}{1.2}, 
+                  just = {\TRule{\False}{\Box}[5]}, checked
+                  [\pFmla{\True}{p \lor q}{1.1}, 
+                    just = {\TRule{\True}{\Box}[2]}, checked
+                    [\pFmla{\True}{p \lor q}{1.2}, 
+                      just = {\TRule{\True}{\Box}[2]}, checked
+                      [\pFmla{\True}{p}{1.1},
+                        just = {\TRule{\True}{\lor}[8]}, checked, close
+                      ]
+                      [\pFmla{\True}{q}{1.1},
+                        just = {\TRule{\True}{\lor}[8]}, checked
+                        [\pFmla{\True}{p}{1.2},
+                          just = {\TRule{\True}{\lor}[9]}, checked]
+                        [\pFmla{\True}{q}{1.2},
+                          just = {\TRule{\True}{\lor}[9]}, checked, close]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  ایک کھلی شاخ بچی ہے، اور وہ پوری بن چکی ہے۔ اس سے ہم یہ ماڈل بناتے ہیں: اس کی دنیائیں $W = \{1, 1.1, 1.2\}$ ہیں (کھلی شاخ پر
+  یہی پریفکس آتے ہیں، اور کوئی نہیں)، پہنچ کا ریلیشن $R = \{\tuple{1, 1.1}, \tuple{1, 1.2}\}$ ہے، اور ویلیوایشن یہ ہے:
+  $V(p) = \{1.2\}$ (کیونکہ لائن~11 میں $\sFmla{\True}{p}[1.2]$ ہے) اور $V(q) = \{1.1\}$ (کیونکہ لائن~10 میں
+  $\sFmla{\True}{q}[1.1]$ ہے)۔ ماڈل کی تصویر \olref{fig:counter-Box} میں ہے، اور آپ خود جانچ سکتے ہیں کہ وہ
+  $\Box(p \lor q) \lif (\Box p \lor \Box q)$ کے توڑ والا ماڈل ہے۔
+  \begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}}]{$1$}; 
+      \node[world] (w2) [label={[align=right]right:\mFalse{p}\\ \mTrue{q}},
+        above left=of w1]{$1.1$}; 
+      \node[world] (w3) [label={[align=right]right:\mTrue{p}\\ \mFalse{q}},
+        above right=of w1] {$1.2$};
+      \draw[->] (w1) to (w2);
+      \draw[->] (w1) to (w3);
+    \end{tikzpicture}
+  \end{center}
+  \caption{$\Box(p \lor q) \lif (\Box p \lor \Box
+    q)$ کے توڑ والا ماڈل۔}
+  \ollabel{fig:counter-Box}
+\end{figure}
+\end{ex}
+}
+{
+\begin{ex}
+  ہم جانتے ہیں کہ $\Proves/ (\Diamond p \land \Diamond q) \lif \Diamond(p
+  \land q)$۔ ٹیبلو بننا یہاں سے شروع ہوتا ہے:
+  \begin{oltableau}
+    [\pFmla{\False}{(\Diamond p \land \Diamond q) \lif \Diamond(p \land q)}{1},
+      just = \TAss, checked
+      [\pFmla{\True}{\Diamond p \land \Diamond q}{1},
+        just = {\TRule{\False}{\lif}[1]}, checked
+        [\pFmla{\False}{\Diamond(p \land q)}{1},
+          just = {\TRule{\False}{\lif}[1]}
+          [\pFmla{\True}{\Diamond p}{1},
+            just = {\TRule{\True}{\land}[2]}, checked
+            [\pFmla{\True}{\Diamond q}{1},
+              just = {\TRule{\True}{\land}[2]}, checked
+              [\pFmla{\True}{p}{1.1}, 
+                just = {\TRule{\True}{\Diamond}[4]}, checked
+                [\pFmla{\True}{q}{1.2}, 
+                  just = {\TRule{\True}{\Diamond}[5]}, checked
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  ظاہر ہے، !!{tableau} ابھی پورا نہیں ہوا۔ اگلے قدم میں ہم وہ ایک لائن دیکھتے ہیں جس پر ٹک نہیں لگا ہے: لائن~$3$ کا پریفکس
+  والا !!{formula} $\sFmla{\True}{\Diamond(p \land q)}[1]$۔ بند ٹیبلو بنانے کا طریقہ کہتا ہے کہ شاخ پر استعمال ہو چکے ہر
+  پریفکس کے لیے $\TRule{\True}{\Diamond}$ اصول لگایا جائے، یعنی $1.1$ اور $1.2$ دونوں کے لیے:
+  \begin{oltableau}
+    [\pFmla{\False}{\Diamond(p \land q) \lif (\Diamond p \land \Diamond q)}{1},
+      just = \TAss, checked
+      [\pFmla{\True}{\Diamond p \land \Diamond q}{1},
+        just = {\TRule{\False}{\lif}[1]}, checked
+        [\pFmla{\False}{\Diamond (p \land q)}{1},
+          just = {\TRule{\False}{\lif}[1]}
+          [\pFmla{\True}{\Diamond p}{1},
+            just = {\TRule{\True}{\land}[2]}, checked
+            [\pFmla{\True}{\Diamond q}{1},
+              just = {\TRule{\True}{\land}[2]}, checked
+              [\pFmla{\True}{p}{1.1}, 
+                just = {\TRule{\True}{\Diamond}[4]}, checked
+                [\pFmla{\True}{q}{1.2}, 
+                  just = {\TRule{\True}{\Diamond}[5]}, checked
+                  [\pFmla{\False}{p \land q}{1.1}, 
+                    just = {\TRule{\False}{\Diamond}[3]}
+                    [\pFmla{\False}{p \land q}{1.2}, 
+                      just = {\TRule{\False}{\Diamond}[3]}
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  اب لائن 3، 8 اور 9 پر ٹک نہیں ہے۔ لیکن کوئی نیا پریفکس نہیں جڑا ہے، اس لیے ہم لائن~8 اور~9 پر $\TRule{\False}{\land}$
+  لگاتے ہیں، اور وہ بھی بننے والی ساری شاخوں پر (جب تک وہ بند نہ ہو جائیں):
+  \begin{oltableau}
+    [\pFmla{\False}{(\Diamond p \land \Diamond q) \lif \Diamond(p \land q)}{1},
+      just = \TAss, checked
+      [\pFmla{\True}{\Diamond p \land \Diamond q}{1},
+        just = {\TRule{\False}{\lif}[1]}, checked
+        [\pFmla{\False}{\Diamond(p \land q)}{1},
+          just = {\TRule{\False}{\lif}[1]}
+          [\pFmla{\True}{\Diamond p}{1},
+            just = {\TRule{\True}{\land}[2]}, checked
+            [\pFmla{\True}{\Diamond q}{1},
+              just = {\TRule{\True}{\land}[2]}, checked
+              [\pFmla{\True}{p}{1.1}, 
+                just = {\TRule{\True}{\Diamond}[4]}, checked
+                [\pFmla{\True}{q}{1.2}, 
+                  just = {\TRule{\True}{\Diamond}[5]}, checked
+                  [\pFmla{\False}{p \land q}{1.1}, 
+                    just = {\TRule{\False}{\Diamond}[3]}, checked
+                    [\pFmla{\False}{p \land q}{1.2}, 
+                      just = {\TRule{\False}{\Diamond}[3]}, checked
+                      [\pFmla{\False}{p}{1.1},
+                        just = {\TRule{\False}{\land}[8]}, checked, close
+                      ]
+                      [\pFmla{\False}{q}{1.1},
+                        just = {\TRule{\False}{\land}[8]}, checked
+                        [\pFmla{\False}{p}{1.2},
+                          just = {\TRule{\False}{\land}[9]}, checked]
+                        [\pFmla{\False}{q}{1.2},
+                          just = {\TRule{\False}{\land}[9]}, checked, close]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  ایک کھلی شاخ بچی ہے، اور وہ پوری بن چکی ہے۔ اس سے ہم یہ ماڈل بناتے ہیں: اس کی دنیائیں $W = \{1, 1.1, 1.2\}$ ہیں (کھلی شاخ پر
+  یہی پریفکس آتے ہیں، اور کوئی نہیں)، پہنچ کا ریلیشن $R = \{\tuple{1, 1.1}, \tuple{1, 1.2}\}$ ہے، اور ویلیوایشن یہ ہے:
+  $V(p) = \{1.1\}$ (کیونکہ لائن~6 میں $\sFmla{\True}{p}[1.1]$ ہے) اور $V(q) = \{1.2\}$ (کیونکہ لائن~7 میں
+  $\sFmla{\True}{q}[1.1]$ ہے)۔ ماڈل کی تصویر \olref{fig:counter-Diamond} میں ہے، اور آپ خود جانچ سکتے ہیں کہ وہ
+  $(\Diamond p \land \Diamond q) \lif \Diamond (p \land q)$ کے توڑ والا ماڈل ہے۔
+  \begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}}]{$1$}; 
+      \node[world] (w2) [label={[align=right]right:\mTrue{p}\\ \mFalse{q}},
+        above left=of w1]{$1.1$}; 
+      \node[world] (w3) [label={[align=right]right:\mFalse{p}\\ \mTrue{q}},
+        above right=of w1] {$1.2$};
+      \draw[->] (w1) to (w2);
+      \draw[->] (w1) to (w3);
+    \end{tikzpicture}
+  \end{center}
+  \caption{$(\Diamond p \land \Diamond q) \lif
+    \Diamond (p \land q)$ کے توڑ والا ماڈل۔}
+  \ollabel{fig:counter-Diamond}
+\end{figure}
+\end{ex}
+}
+
+\end{document}

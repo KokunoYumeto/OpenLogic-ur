@@ -1,0 +1,198 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: proofs-in-lk
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{inc}{art}{plk}
+\olsection{$\Log{LK}$ میں \usetoken{P}{derivation}، نمبروں کی شکل میں}
+
+\begin{explain}
+!![obl]{derivation}s کو علمِ حساب میں لانا ہے، تو انہیں نمبروں سے دکھانا ہوگا۔ اب !!{derivation}s سیکوئنٹوں کے درخت ہیں، اور ان میں جہاں جہاں اصول لگتا ہے وہاں اس کا نام بھی لکھا ہوتا ہے۔ اس لیے سب سے سیدھا راستہ یہ ہے کہ انہیں ریکرسیو انداز سے دکھایا جائے: !!{derivation} کو ہم ایک ٹپل سے دکھاتے ہیں، جس کے حصے یہ ہیں: آخری سیکوئنٹ، اصول کا نام، اور ان ذیلی !![obl]{derivation}s (یعنی اندر کی چھوٹی !![obl]{derivation}s) کے کوڈ جو آخری اصول کی بنیادوں تک پہنچاتی ہیں۔
+\end{explain}
+
+\begin{defn}
+اگر $\Gamma$ !![obl]{sentence}s کا فائنائٹ سیکوئنس ہے، یعنی $\Gamma = \tuple{!A_1, \dots, !A_n}$، تو $\Gn{\Gamma} = \tuple{\Gn{!A_1}, \dots, \Gn{!A_n}}$۔
+
+اگر $\Gamma \Sequent \Delta$ ایک سیکوئنٹ ہے، تو $\Gamma \Sequent \Delta$ کا ایک گوڈل نمبر یہ ہے:
+\[
+\Gn{\Gamma \Sequent \Delta} = \tuple{\Gn{\Gamma}, \Gn{\Delta}}
+\]
+
+اگر $\pi$ سسٹم $\Log{LK}$ میں !!a{derivation} ہے، تو $\Gn{\pi}$ کی تعریف یہ ہے:
+\begin{enumerate}
+\item اگر $\pi$ میں صرف ابتدائی سیکوئنٹ $\Gamma \Sequent \Delta$ ہے، تو $\Gn{\pi}$ یہ ہے:
+  \[
+    \tuple{0, \Gn{\Gamma \Sequent \Delta}}.
+  \]
+\item مان لیجیے $\pi$ کے آخر میں ایسا اصول لگا ہے جس کی ایک یا دو بنیادیں ہیں اور جس کا نتیجہ $\Gamma \Sequent \Delta$ ہے، اور $\pi_1$ اور $\pi_2$ وہ سیدھی ذیلی ڈیریویشنیں ہیں جن کے آخر میں اس اصول کی بنیادیں ہیں۔ تب $\Gn{\pi}$ یہ ہے (بنیاد ایک ہو تو پہلا، دو ہوں تو دوسرا):
+  \begin{align*}
+    & \tuple{1, \Gn{\pi_1}, \Gn{\Gamma \Sequent \Delta}, k} \text{ یا }\\ 
+    & \tuple{2, \Gn{\pi_1}, \Gn{\pi_2}, \Gn{\Gamma \Sequent \Delta}, k}, 
+  \end{align*}
+  جہاں $k$ نیچے کی ٹیبل سے ملتا ہے، اس حساب سے کہ آخر میں کون سا اصول لگا:
+
+  \begin{tabular}{lccccccc}
+    \text{اصول:} & \LeftR{\Weakening} & \RightR{\Weakening} &
+    \LeftR{\Contraction} & \RightR{\Contraction} &
+    \LeftR{\Exchange} & \RightR{\Exchange} \\
+    $k$: & 1 & 2 & 3 & 4 & 5 & 6 \\[2ex]
+    \text{اصول:} & \LeftR{\lnot} & \RightR{\lnot} &
+    \LeftR{\land} & \RightR{\land} & 
+    \LeftR{\lor} & \RightR{\lor} \\
+    $k$: & 7 & 8 & 9 & 10 & 11 & 12 \\[2ex]
+    \text{اصول:} & \LeftR{\lif} & \RightR{\lif} &
+    \LeftR{\lforall} & \RightR{\lforall} &
+    \LeftR{\lexists} & \RightR{\lexists} \\
+    $k$: & 13 & 14 & 15 & 16 & 17 & 18 \\[2ex]
+    \text{اصول:} & \Cut & = \\
+    $k$: & 19 & 20
+  \end{tabular}
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+  یہ بہت سیدھی سادی !!{derivation} دیکھیے:
+  \begin{prooftree}
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B \fCenter !A$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\fCenter (!A \land !B) \lif !A$
+  \end{prooftree}
+  یہاں ابتدائی سیکوئنٹ کا گوڈل نمبر $p_0 = \tuple{0, \Gn{!A \Sequent !A}}$ ہوگا۔ جو !!{derivation}~$\LeftR{\land}$ کے نتیجے پر ختم ہوتی ہے، اس کا گوڈل نمبر $p_1 = \tuple{1, p_0, \Gn{!A \land !B \Sequent !A}, 9}$ ہوگا ($1$ اس لیے کہ $\LeftR{\land}$ کی ایک بنیاد ہے، پھر نتیجے~$!A \land !B
+    \Sequent !A$ کا گوڈل نمبر، اور $9$ وہ نمبر ہے جو $\LeftR{\land}$ کا کوڈ ہے)۔ تب پوری !![obl]{derivation} کا گوڈل نمبر $\tuple{1, p_1, \Gn{\Sequent (!A \land !B) \lif !A}, 14}$ ہے، یعنی
+  \[
+  \tuple{1, \tuple{1, \tuple{0, \Gn{!A \Sequent !A}}, \Gn{!A \land !B \Sequent !A}, 9},
+    \Gn{\Sequent (!A \land !B) \lif !A}, 14}.
+  \]
+\end{ex}
+
+\begin{explain}
+!![obl]{derivation}s کو نمبروں سے دکھانے کا طریقہ طے ہو گیا۔ اب ہمیں یہ بھی دکھانا ہے کہ ایسی !![obl]{derivation}s کے ساتھ ہم پریمیٹیو ریکرسیو انداز سے کام کر سکتے ہیں، اور ان کی اہم خاصیتیں اور ریلیشن بھی اسی انداز سے بیان کر سکتے ہیں۔ کچھ آپریشن سیدھے سادے ہیں: مثلاً، !!{derivation} کا گوڈل نمبر~$p$ دیا ہو، تو $\fn{EndSeq}(p) =
+(p)_{(p)_0+1}$ ہمیں اس کے آخری سیکوئنٹ کا گوڈل نمبر دے دیتا ہے، اور $\fn{LastRule}(p) = (p)_{(p)_0+2}$ اس کے آخری اصول کا کوڈ۔ اور یہ خاصیت لیجیے، $\fn{Sequent}(s)$:
+\[
+  \len{s} = 2 \land \bforall{i<\len{(s)_0} + \len{(s)_1}}{\fn{Sent}(((s)_0 \concat (s)_1)_i)}
+\]
+وہ $s$ کے لیے تبھی اور صرف تبھی صحیح ہے جب $s$ کسی ایسے سیکوئنٹ کا گوڈل نمبر ہو جو !![obl]{sentence}s سے بنا ہے۔ کچھ اور باتیں اس سے کہیں مشکل ہیں۔ لیکن ان کا خاکہ تو ہم کھینچ ہی دیں گے۔ ہماری منزل یہ دکھانا ہے کہ ``$\pi$ ایک ایسی !!{derivation} ہے جو~$\Gamma$ سے~$!A$ تک پہنچتی ہے''، یہ $\pi$ اور~$!A$ کے گوڈل
+نمبروں کے درمیان ایک پریمیٹیو ریکرسیو ریلیشن ہے۔
+\end{explain}
+
+\begin{prop}\ollabel{prop:followsby}
+  خاصیت $\fn{Correct}(p)$، جو تبھی اور صرف تبھی صحیح ہے جب گوڈل نمبر~$p$ والی !!{derivation}~$\pi$ کا آخری اصول صحیح لگا ہو، پریمیٹیو ریکرسیو ہے۔
+\end{prop}
+
+\begin{proof}
+  $\Gamma \Sequent \Delta$ ابتدائی سیکوئنٹ ہے، اگر یا تو کوئی !!{sentence}~$!A$ ایسا ہو کہ $\Gamma \Sequent \Delta$ ٹھیک $!A \Sequent !A$ ہو، یا کوئی ٹرم~$t$ ایسی ہو کہ $\Gamma \Sequent \Delta$ ٹھیک $\emptyset \Sequent \eq[t][t]$ ہو۔ گوڈل نمبروں میں کہیں تو $\fn{InitSeq}(s)$ تبھی اور صرف تبھی صحیح ہے جب
+  \begin{align*}
+  \bexists{x < s}{} (\fn{Sent}(x) & \land
+  s = \tuple{\tuple{x},\tuple{x}})
+  \lor {}\\
+  \bexists{t<s}{} (\fn{Term}(t) & \land
+  s = \tuple{0, \tuple{\Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)}}}).
+  \end{align*}
+
+  ہمیں یہ بھی دکھانا ہے کہ نتیجہ نکالنے کے ہر اصول~$R$ کے لیے ریلیشن $\fn{FollowsBy}_R(p)$ پریمیٹیو ریکرسیو ہے۔ $\fn{FollowsBy}_R(p)$ تبھی اور صرف تبھی صحیح ہے جب $p$ کسی !!{derivation}~$\pi$ کا گوڈل نمبر ہو، اور~$\pi$ کا آخری سیکوئنٹ~$\pi$ کی سیدھی ذیلی !![obl]{derivation}s سے اصول~$R$ کو صحیح طریقے سے لگانے پر نکلتا ہو۔
+
+  ایک سیدھا سادا کیس اصول \RightR{\land} کا ہے۔ اگر $\pi$ کے آخر میں $\RightR{\land}$ صحیح لگا ہے، تو وہ ایسی نظر آتی ہے:
+  \begin{prooftree}
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\Gamma \fCenter \Delta, !B$
+
+    \RightLabel{\RightR\land}
+    \BinaryInf$\Gamma \fCenter \Delta, !A \land !B$
+  \end{prooftree}
+  تو !!{derivation} $\pi$ کے آخر میں $\RightR{\land}$ صحیح لگا ہے، تبھی اور صرف تبھی جب !![obl]{sentence}s کے ایسے سیکوئنس $\Gamma$ اور $\Delta$ اور ایسے دو !!{sentence}s $!A$ اور~$!B$ ہوں کہ $\pi_1$ کا آخری سیکوئنٹ $\Gamma \Sequent \Delta, !A$ ہو، $\pi_2$ کا آخری سیکوئنٹ $\Gamma \Sequent \Delta, !B$ ہو، اور $\pi$ کا
+  آخری سیکوئنٹ $\Gamma \Sequent \Delta, !A \land !B$ ہو۔ اب بس اسی کو گوڈل نمبروں میں کہنا ہے۔ اگر $s = \Gn{\Gamma \Sequent \Delta}$، تو $(s)_0 = \Gn{\Gamma}$ اور $(s)_1 = \Gn{\Delta}$۔ تو $\fn{FollowsBy}_{\RightR{\land}}(p)$ تبھی اور صرف تبھی صحیح ہے جب
+\begin{align*}
+& \bexists{g < p}{\bexists{d < p}{\bexists{a < p}{\bexists{b < p}{\quad}}}} \\
+& \qquad \fn{EndSequent}(p) = 
+  \tuple{g, d \concat 
+    \tuple{\Gn{(} \concat a \concat \Gn{\land} \concat b \concat \Gn{)}}} \land {} \\
+& \qquad \fn{EndSequent}((p)_1) = \tuple{g, d \concat \tuple{a}} \land {}\\
+& \qquad \fn{EndSequent}((p)_2) = \tuple{g, d \concat \tuple{b}} \land {}\\
+& \qquad (p)_0 = 2 \land \fn{LastRule}(p) = 10.
+\end{align*}
+اسے ایک ایک لائن کر کے پڑھیے، تو وہ باری باری یہ کہتی ہیں: ``گوڈل نمبر~$g$ والا ایک سیکوئنس~($\Gamma$) ہے، گوڈل نمبر~$d$ والا ایک سیکوئنس~($\Delta$) ہے، گوڈل نمبر~$a$ والا ایک !!{formula}~($!A$) ہے، اور گوڈل نمبر~$b$ والا ایک !!{formula}~($!B$) ہے''، اور وہ ایسے ہیں کہ ``$\pi$ کا آخری سیکوئنٹ $\Gamma \Sequent \Delta, !A \land
+!B$ ہے''، ``$\pi_1$ کا آخری سیکوئنٹ $\Gamma \Sequent \Delta, !A$ ہے''، ``$\pi_2$ کا آخری سیکوئنٹ $\Gamma \Sequent \Delta, !B$ ہے''، اور ``$\pi$ کی دو سیدھی ذیلی ڈیریویشنیں ہیں اور آخر میں اصول $\RightR\land$ لگا ہے (جس کا نمبر~$10$ ہے)''۔
+
+$\pi$ کے آخر میں $\RightR\lexists$ صحیح لگا ہے، تبھی اور صرف تبھی جب ایسے سیکوئنس $\Gamma$ اور $\Delta$، ایسا !!{formula}~$!A$، ایسا ویری ایبل~$x$ اور ایسی ٹرم~$t$ ہوں کہ $\pi$ کا آخری سیکوئنٹ $\Gamma \Sequent \Delta, \lexists[x][!A]$ ہو اور $\pi_1$ کا آخری سیکوئنٹ $\Gamma \Sequent \Delta, \Subst{!A}{t}{x}$ ہو۔ تو گوڈل نمبروں
+میں $\fn{FollowsBy}_{\RightR\lexists}(p)$ تبھی اور صرف تبھی صحیح ہے جب
+\begin{align*}
+  & \bexists{g<p}{\bexists{d<p}{\bexists{a<p}{\bexists{x<p}{\bexists{t<p}{\quad}}}}}\\
+  & \qquad \fn{EndSequent}(p) = 
+  \tuple{
+    g,
+    d \concat \tuple{\Gn{\lexists} \concat x \concat a}
+  } \land {}\\
+  & \qquad \fn{EndSequent}((p)_1) = 
+  \tuple{
+    g,
+    d \concat \tuple{\fn{Subst}(a, t, x)}
+  } \land {}\\
+  & \qquad (p)_0 = 1 \land \fn{LastRule}(p) = 18.
+\end{align*}
+پھر $\fn{Correct}(p)$ کی تعریف ایسے دی جاتی ہے:
+\begin{multline*}
+  \fn{Sequent}(\fn{EndSequent}(p)) \land {}\\ 
+  [(\fn{LastRule}(p) = 1 \land 
+  \fn{FollowsBy}_{\LeftR\Weakening}(p)) \lor \dots \lor {}\\
+  (\fn{LastRule}(p) = 20 \land \fn{FollowsBy}_{\eq}(p)) \lor {}\\
+  (p)_0 = 0 \land \fn{InitSeq}(\fn{EndSequent}(p))]
+\end{multline*}
+پہلی لائن یہ یقینی بناتی ہے کہ~$d$ کا آخری سیکوئنٹ سچ مچ !![obl]{sentence}s سے بنا ہوا ایک سیکوئنٹ ہے۔ آخری لائن اس کیس کے لیے ہے جس میں $p$ بس ایک ابتدائی سیکوئنٹ ہے۔
+\end{proof}
+
+\begin{prob}
+  \olref[inc][art][plk]{prop:followsby} کی طرح ان خاصیتوں کی تعریفیں دیجیے:
+  \begin{enumerate}
+  \item $\fn{FollowsBy}_{\Cut}(p)$،
+  \item $\fn{FollowsBy}_{\LeftR\lif}(p)$،
+  \item $\fn{FollowsBy}_{\eq}(p)$،
+  \item $\fn{FollowsBy}_{\RightR{\lforall}}(p)$۔
+  \end{enumerate}
+  آخری والے کے لیے آپ کو یہ بھی دکھانا ہوگا کہ پریمیٹیو ریکرسیو انداز سے جانچا جا سکتا ہے کہ گوڈل نمبر~$p$ والی !![obl]{derivation} کا آخری اصول آئیگن ویری ایبل (eigenvariable) کی شرط پوری کرتا ہے یا نہیں، یعنی کہ $\RightR{\lforall}$ کا آئیگن ویری ایبل~$a$ آخری سیکوئنٹ میں نہیں آتا۔
+\end{prob}
+
+
+\begin{prop}
+  \ollabel{prop:deriv}
+  ریلیشن $\fn{Deriv}(p)$، جو تب صحیح ہے جب $p$ کسی صحیح !!{derivation}~$\pi$ کا گوڈل نمبر ہو، پریمیٹیو ریکرسیو ہے۔
+\end{prop}
+
+\begin{proof}
+  !!^a{derivation}~$\pi$ صحیح ہے، اگر اس میں ہر جگہ اصول صحیح طریقے سے لگا ہو، یعنی اگر اس کی ہر ذیلی !![obl]{derivation} کے آخر میں اصول صحیح لگا ہو۔ تو $\fn{Deriv}(d)$ تبھی اور صرف تبھی صحیح ہے جب
+  \[
+  \bforall{i<\len{\fn{SubtreeSeq}(p)}}{\fn{Correct}((\fn{SubtreeSeq}(p))_i)}.
+  \]
+\end{proof}
+
+
+\begin{prop}
+مان لیجیے $\Gamma$ !![obl]{sentence}s کا پریمیٹیو ریکرسیو سیٹ ہے۔ تب ریلیشن $\Prf[\Gamma](x, y)$ پریمیٹیو ریکرسیو ہے۔ وہ یہ کہتا ہے: ``کسی فائنائٹ $\Gamma_0 \subseteq \Gamma$ کے لیے $x$ اس !!{derivation}~$\pi$ کا کوڈ ہے جو $\Gamma_0 \Sequent !A$ تک پہنچتی ہے، اور $y$ فارمولے~$!A$ کا گوڈل نمبر ہے''۔
+\end{prop}
+
+\begin{proof}
+مان لیجیے پریمیٹیو ریکرسیو پریڈیکیٹ~$R_\Gamma(y)$ بتاتا ہے کہ ``$y \in \Gamma$'' کب صحیح ہے۔ $\Prf[\Gamma](x, y)$ تبھی اور صرف تبھی صحیح ہے جب $y$ کسی جملے~$!A$ کا گوڈل نمبر ہو اور $x$ سسٹم~$\Log{LK}$ کی ایسی !![obl]{derivation} کا کوڈ ہو جس کا آخری سیکوئنٹ $\Gamma_0 \Sequent !A$ ہے۔ ہمیں دکھانا ہے کہ یہ ریلیشن پریمیٹیو
+ریکرسیو ہے۔
+
+پچھلی پروپوزیشن سے خاصیت $\fn{Deriv}(x)$، جو تبھی اور صرف تبھی صحیح ہے جب $x$ سسٹم $\Log{LK}$ کی کسی صحیح !!{derivation}~$\pi$ کا کوڈ ہو، پریمیٹیو ریکرسیو ہے۔ اگر $x$ ایسا کوڈ ہے، تو $\fn{EndSequent}(x)$ !![obl]{derivation}~$\pi$ کے آخری سیکوئنٹ کا کوڈ ہے، اور اس لیے $(\fn{EndSequent}(x))_0$ اس سیکوئنٹ کی بائیں طرف کا کوڈ ہے اور
+$(\fn{EndSequent}(x))_1$ دائیں طرف کا۔ تو ``$\pi$ کے آخری سیکوئنٹ کی دائیں طرف~$!A$ ہے''، یہ بات ہم ایسے کہہ سکتے ہیں: $\len{(\fn{EndSequent}(x))_1} = 1 \land ((\fn{EndSequent}(x))_1)_0 = x$۔ ظاہر ہے، $\pi$ کے آخری سیکوئنٹ کی بائیں طرف تو اپنے آپ فائنائٹ ہے؛ ہمیں بس یہ کہنا ہے کہ اس کا ہر جملہ~$\Gamma$ میں ہے۔ اس
+طرح $\Prf[\Gamma](x, y)$ کی تعریف یوں دی جا سکتی ہے:
+\begin{align*}
+&
+\fn{Deriv}(x) \land {} \\
+& \bforall{i <
+  \len{(\fn{EndSequent}(x))_0}}{R_\Gamma(((\fn{EndSequent}(x))_0)_i)} \land {}\\
+& \len{(\fn{EndSequent}(x))_1} = 1 \land ((\fn{EndSequent}(x))_1)_0 = y.
+\end{align*}
+\end{proof}
+
+\end{document}

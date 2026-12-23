@@ -1,0 +1,125 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: euclidean-filtrations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{fil}{euc}
+
+\olsection{اقلیدسی ماڈلوں کی فلٹریشنیں}
+
+\olref[acc]{sec} والا طریقہ ان ماڈلوں پر نہیں چلتا جو اقلیدسی ہوں، اور ان پر بھی نہیں جو سیریل اور اقلیدسی دونوں ہوں۔
+\olref{fig:ser-eucl} میں اوپر والا ماڈل دیکھیے، جو اقلیدسی بھی ہے اور سیریل بھی۔ مان لیجیے $\Gamma = \{p, \Box p \}$۔ جب ہم
+$\Gamma$ کے ذریعے فلٹریشن لیتے ہیں، تو $[w_1] = [w_3]$ ہو جاتا ہے، کیونکہ صرف $w_1$ اور $w_3$ ہی ایسی دنیائیں ہیں
+جو~$\Gamma$ پر متفق ہیں۔ ہر فلٹریشن میں $\mModel{M}$ سے وراثت میں ملا ہوا تیر بھی ہوگا، جیسا \olref{fig:ser-eucl2} میں دکھایا
+گیا ہے۔ وہ ماڈل اقلیدسی نہیں ہے۔ اتنا ہی نہیں، تیر جوڑ کر ہم اسے اقلیدسی بنا بھی نہیں سکتے۔ ہمیں $[w_2]$ اور $[w_4]$ کے درمیان
+دونوں طرف کے تیر جوڑنے پڑتے، اور پھر $w_2$ اور~$w_5$ کے درمیان بھی۔ لیکن~$w_2$ میں $\Box p$ کو تو سچ ہونا ہے، جبکہ~$w_5$ میں $p$
+جھوٹ ہے۔
+
+\begin{figure}[htpb]
+  \centering
+  \begin{tikzpicture}[modal]
+    \node[world] (w1)
+          [label={left: \mFalse{p}},
+            label={below: $\mSat{{}}{\Box p}$}] {$w_1$}; 
+    \node[world] (w2)
+          [label={right: \mTrue{p}},
+            label = {below: $\mSat{{}}{\Box p}$},
+            right=of w1] {$w_2$}; 
+    \draw[->] (w1) to (w2);
+    \draw[reflexive above] (w2) to (w2);  
+    \node[world] (w3)
+          [label={left: \mFalse{p}},
+            label={below: $\mSat{{}}{\Box p}$},
+            below=of w1] {$w_3$}; 
+    \node[world] (w4)
+          [label={right:\mTrue{p}},
+            label={below: $\mSat/{{}}{\Box p}$},
+            right=of w3] {$w_4$};
+    \draw[->] (w3) to (w4);
+    \draw[reflexive above] (w4) to (w4);     
+    \node[world] (w5)
+          [label={right: \mFalse{p}},
+            label=below:$\mSat/{{}}{\Box p}$,
+            right=of w4] {$w_5$}; 
+    \draw[->, bend left] (w4) to (w5);
+    \draw[->, bend left] (w5) to (w4);
+    \draw[reflexive above] (w5) to (w5);     
+  \end{tikzpicture}
+  \caption{ایک ماڈل جو سیریل بھی ہے اور اقلیدسی بھی۔}
+  \ollabel{fig:ser-eucl}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[modal,every text node part/.style={align=center}]
+    \node[world] (w1)
+          [label={left: \mFalse{p}},
+            label={right:$[w_1]=[w_3]$},
+            label={below: $\mSat{{}}{\Box p}$}] {$[w_1]$}; 
+    \node[world] (w2)
+         [label={right: \mTrue{p}},
+           label = {below: $\mSat{{}}{\Box p}$},
+           right=of w1, yshift=1.5cm] {$[w_2]$}; 
+    \draw[->] (w1) to (w2);
+    \node[world] (w4)
+         [label={right:\mTrue{p}},
+           label={below: $\mSat/{{}}{\Box p}$},
+           right=of w1,yshift=-1.5cm] {$[w_4]$};
+    \draw[->] (w1) to (w4);
+    \draw[reflexive above] (w4) to (w4);     
+    \node[world] (w5)
+         [label={right: \mFalse{p}},
+             label=below:$\mSat/{{}}{\Box p}$,
+             right=of w4] {$[w_5]$}; 
+    \draw[->, bend left] (w4) to (w5);
+    \draw[->, bend left] (w5) to (w4);
+    \draw[reflexive above] (w5) to (w5);     
+  \end{tikzpicture}
+  \caption{\olref{fig:ser-eucl} والے ماڈل کی فلٹریشن۔}
+  \ollabel{fig:ser-eucl2}
+\end{figure}
+
+خاص طور پر، اقلیدسی فلٹریشن حاصل کرنے کے لیے اتنا کافی نہیں کہ ہم کوئی بھی ایسا $\Gamma$ لے لیں جو ذیلی !![obl]{formula}s کے تحت بند ہو، اور اس کے ذریعے فلٹریشن بنائیں۔ ہمیں ایسے سیٹ $\Gamma$ لینے ہوں گے جو \emph{موڈل انداز سے بند} ہوں (دیکھیے
+\olref[pre]{defn:modallyclosed})۔ جملوں کے ایسے سیٹ لامتناہی ہوتے ہیں، اس لیے ان سے فائنائٹ ماڈل والی خاصیت، یا یہ کہ وہ سسٹم
+ڈیسائیڈیبل ہے، سیدھے سیدھے نہیں ملتا۔
+
+\begin{thm}\ollabel{thm:modal-closed-filt}
+  مان لیجیے $\Gamma$ موڈل انداز سے بند ہے، $\mModel{M}=\tuple{W,R,V}$، اور $\mModel{M^*} = \tuple{W^*,R^*,V^*}$ ماڈل
+  $\mModel{M}$ کی سب سے موٹی فلٹریشن ہے۔
+  \begin{enumerate}
+  \item اگر $\mModel{M}$ سمیٹرک ہے، تو $\mModel{M^*}$ بھی سمیٹرک ہے۔
+  \item اگر $\mModel{M}$ ٹرانزیٹیو ہے، تو $\mModel{M^*}$ بھی ٹرانزیٹیو ہے۔
+  \item اگر $\mModel{M}$ اقلیدسی ہے، تو $\mModel{M^*}$ بھی اقلیدسی ہے۔
+  \end{enumerate}
+\end{thm}
+
+\begin{proof}
+\begin{enumerate}
+  \item یہ سوال آپ کے لیے ہے۔ اس میں اس بات کا استعمال کیجیے کہ \Ax{B} اور $\Ax{B_\Diamond}$ سارے سمیٹرک ماڈلوں میں ویلیڈ ہیں۔
+  \item اگر $\mModel{M^*}$ سب سے موٹی فلٹریشن ہے، تو تعریف سے
+    $R^*[u][v]$ تبھی اور صرف تبھی ہے جب $C_1(u,v)$ پوری ہو۔ ٹرانزیٹیو ہونا دکھانے کے لیے
+    مان لیجیے کہ $C_1(u,v)$ اور $C_1(v,w)$ پوری ہیں؛ ہمیں دکھانا ہے کہ
+    $C_1(u,w)$ بھی پوری ہے۔ \iftag{prvBox}{مان لیجیے $\mSat{M}{\Box !A}[u]$؛ تب
+      $\mSat{M}{\Box\Box!A}[u]$ بھی ہے، کیونکہ \Ax{4} سارے
+      ٹرانزیٹیو ماڈلوں میں ویلیڈ ہے۔ موڈل انداز سے بند ہونے کی وجہ سے $\Box\Box!A \in \Gamma$ ہے،
+      اس لیے $C_1(u,v)$ سے $\mSat{M}{\Box!A}[v]$ ملتا ہے، اور $C_1(v,w)$ سے
+      $\mSat{M}{!A}[w]$۔ }{}\iftag{prvDiamond}{اب مان لیجیے
+      $\mSat{M}{!A}[w]$؛ تب $C_1(v,w)$ سے $\mSat{M}{\Diamond !A}[v]$ ہے،
+      کیونکہ موڈل انداز سے بند ہونے کی وجہ سے $\Diamond !A \in \Gamma$ ہے۔
+      $C_1(u,v)$ سے ہمیں $\mSat{M}{\Diamond\Diamond !A}[u]$ ملتا ہے، کیونکہ
+      اسی وجہ سے $\Diamond\Diamond!A \in \Gamma$ بھی ہے۔ اور
+      $\Ax{4}_\Diamond$ سارے ٹرانزیٹیو ماڈلوں میں ویلیڈ ہے، اس لیے
+      $\mSat{M}{\Diamond!A}[u]$۔}{}
+  \item یہ بھی آپ کے لیے ہے۔ یہاں اس بات کا استعمال کیجیے کہ \Ax{5} اور $\Ax{5_\Diamond}$،
+    دونوں سارے اقلیدسی ماڈلوں میں ویلیڈ ہیں۔
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[nml][fil][euc]{thm:modal-closed-filt} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+\end{document}

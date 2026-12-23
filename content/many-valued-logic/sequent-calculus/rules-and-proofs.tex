@@ -1,0 +1,56 @@
+% Part: many-valued-logic
+% Chapter: sequent-calculus
+% Section: rules-and-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mvl}{seq}{rul}
+
+\olsection{اصول اور \usetoken{P}{derivation}}
+
+آگے $\Gamma, \Delta, \Pi, \Lambda$ کا مطلب !![obl]{sentence}s کے، یعنی یہاں !![obl]{formula}s کے، فائنائٹ سیکوئنس ہوگا۔
+
+\begin{defn}[سیکوئنٹ]
+\emph{$n$ خانوں والا سیکوئنٹ} ($n$-sided sequent) اس شکل کا ایکسپریشن ہے:
+\[
+\Gamma_1 \nSequent \dots \nSequent \Gamma_n
+\]
+یہاں ہر $\Gamma_1$ زبان~$\Lang L$ کے !![obl]{sentence}s کا ایک فائنائٹ سیکوئنس ہے (وہ خالی بھی ہو سکتا ہے)۔
+\end{defn}
+
+\begin{defn}[ابتدائی سیکوئنٹ]
+زبان کا کوئی بھی !!{sentence} $!A$ لیں، تو $n$ خانوں والا سیکوئنٹ $!A \nSequent \dots \nSequent !A$ \emph{$n$ خانوں والا
+ابتدائی سیکوئنٹ} ہے۔
+
+اگر زبان میں کوئی $0$ جگہوں والا آپریٹر~$\star$ ہو، یعنی کوئی پروپوزیشنل کانسٹنٹ، تو ہم $\dots \nSequent
+\star \nSequent \dots$ کو بھی ابتدائی سیکوئنٹ مانتے ہیں، جس میں $\star$ اس خانے میں ہے جو~$\tf{\star} \in V$ والی ویلیو
+کا ہے، اور باقی خانے خالی ہیں۔
+\end{defn}
+
+$n$ ویلیوز والی لاجک~$\Log{L}$ کا کوئی بھی آپریٹر لیں،~$\Log{L}$ میں وہ جو جو ویلیو لے سکتا ہے، ان میں سے ہر ایک کے لیے
+لاجک کا ایک اصول ہے۔~$\Log{L}$ کے $n$ خانوں والے سیکوئنٹ کیلکولس میں !!{derivation}s سیکوئنٹوں کے درخت ہیں۔ ان میں سب سے
+اوپر کے سیکوئنٹ ابتدائی سیکوئنٹ ہوتے ہیں، اور جو سیکوئنٹ کسی ایک یا زیادہ سیکوئنٹوں کے نیچے ہو، وہ اوپر والوں سے~$\Log{L}$ کے آپریٹروں کا کوئی اصول لگا کر ٹھیک ٹھیک نکلنا چاہیے۔
+
+\begin{defn}[تھیورم]
+!!^[obl]a{sentence}~$!A$ کو $n$ ویلیوز والی لاجک~$\Log{L}$ کی \emph{تھیورم} کہتے ہیں اگر $n$ خانوں والے اس سیکوئنٹ کی
+!!a{derivation} ہو جس کے ہر اس خانے میں $!A$ ہے جو~$\Log{L}$ کی کسی سچ گنی جانے والی ویلیو کا ہے۔ اگر $!A$ تھیورم ہے،
+تو ہم $\Proves[\Log{L}] !A$ لکھتے ہیں، اور اگر نہیں ہے، تو $\Proves/[\Log{L}] !A$۔
+\end{defn}
+
+\begin{defn}[!!^{derivability}]
+$n$ ویلیوز والی لاجک~$\Log{L}$ میں !!^a{sentence}~$!A$ !![obl]{sentence}s کے کسی سیٹ~$\Gamma$ سے تبھی اور صرف تبھی
+\emph{!!{derivable} ہے}، یعنی $\Gamma \Proves[\Log{L}] !A$، جب کوئی فائنائٹ ذیلی سیٹ~$\Gamma_0 \subseteq \Gamma$ ہو اور
+$\Gamma_0$ کے !![obl]{sentence}s کا ایسا سیکوئنس $\Gamma_0'$ ہو کہ اس سیکوئنٹ کی !!a{derivation} موجود ہو:
+\[ \Lambda_1 \nSequent \dots \nSequent \Lambda_n \] یہاں $\Lambda_i$ کی جگہ $!A$ ہے اگر خانہ $i$ کسی سچ گنی جانے والی ویلیو کا ہو، ورنہ $\Gamma_0'$۔ اگر $!A$
+سیٹ $\Gamma$ سے نہیں !!{derivable}، تو ہم $\Gamma \Proves/ !A$ لکھتے ہیں۔
+\end{defn}
+
+مثلاً، $3$ ویلیوز والی لوکاشیویچ لاجک کا ایک سیکوئنٹ کیلکولس ہے جس میں $3$ خانے ہیں۔ $3$ خانوں والے سیکوئنٹ $\Gamma
+\nSequent \Pi \nSequent \Delta$ میں $\Gamma$ کا خانہ~$\False$ کا ہے، $\Delta$ کا~$\True$ کا، اور $\Pi$ کا~$\Undef$ کا۔
+ابتدائی سیکوئنٹ، یعنی ایکسیوم، $!A \nSequent !A \nSequent !A$ ہیں۔ سچ صرف $\True$ کو گنا جاتا ہے، اس لیے $\Gamma \Proves[\LogLuk[3]] !A$
+تبھی اور صرف تبھی جب سیکوئنٹ $\Gamma \nSequent \Gamma \nSequent !A$ کی !!a{derivation} ہو۔ (اگر $\Undef$ کو بھی سچ گنتے،
+تو ہمیں $\Gamma \nSequent !A \nSequent !A$ کی !!a{derivation} چاہیے ہوتی۔)
+
+\end{document}

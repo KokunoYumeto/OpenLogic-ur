@@ -1,0 +1,185 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: henkin-expansion
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{com}{hen}
+
+\olsection{ہینکن ایکسپینشن: ہر “کوئی” کے لیے ایک گواہ}
+
+\begin{explain}
+کمپلیٹنس تھیورم ثابت کرنے میں ایک چیلنج یہ ہے: کمپلیٹ اور تضاد سے پاک سیٹ~$\Gamma$ سے ہم جو ماڈل بناتے ہیں، اس میں~$\Gamma$ کے
+سارے کوانٹیفائر والے !!{formula}s سچ ہونے چاہییں۔ اسے یقینی بنانے کے لیے ہم لیون ہینکن کی ایک ترکیب سے کام لیتے ہیں۔ موٹے طور پر
+ترکیب یہ ہے کہ زبان میں لامتناہی نئے !!{constant}s جوڑ دیے جائیں، اور ایک کھلے !![obl]{variable} والے ہر !![obl]{formula} $!A(x)$ کے
+لیے اس شکل کا ایک فارمولا شامل کر دیا جائے:
+\iftag{prvEx}
+      {$\lexists[x][!A(x)] \lif !A(c)$}
+      {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$}،
+جہاں $c$ نئے !![obl]{constant}s میں سے ایک ہے۔ جب ہم وہ !!{structure} بنائیں گے جس میں~$\Gamma$ پورا اترتا ہے، تب اس سے یہ یقینی ہو
+جائے گا کہ
+\iftag{prvEx}
+{``کوئی'' والے ہر سچے جملے کا ایک گواہ (witness)}
+{``ہر'' والے ہر جھوٹے جملے کو کاٹنے والی ایک مثال (counterexample)}
+ان نئے کانسٹنٹوں میں موجود ہے۔
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:lang-exp}
+اگر $\Gamma$ زبان $\Lang L$ میں تضاد سے پاک ہے، اور $\Lang L'$ وہ زبان ہے جو $\Lang L$ میں نئے !![obl]{constant}s $\Obj d_0$،
+$\Obj d_1$، \dots\ کا ایک !!{denumerable} سیٹ شامل کرنے سے بنتی ہے، تو $\Gamma$ زبان~$\Lang L'$ میں بھی تضاد سے پاک ہے۔
+\end{prop}
+
+\begin{defn}[گواہوں والا سیٹ]
+زبان $\Lang {L}$ کے !![obl]{formula}s کا سیٹ $\Gamma$ تبھی اور صرف تبھی \emph{گواہوں والا} (saturated) ہے جب ایک کھلے
+!![obl]{variable}~$x$ والے ہر !![obl]{formula}~$!A(x) \in \Frm[L]$ کے لیے ایسا کوئی !!{constant}~$c \in \Lang{L}$ ہو کہ
+\iftag{prvEx}
+      {$\lexists[x][!A(x)] \lif !A(c) \in \Gamma$}
+      {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c) \in \Gamma$}۔
+\end{defn}
+
+نیچے کی تعریف اگلی تھیورم کے ثبوت میں کام آئے گی۔
+
+\begin{defn}
+\ollabel{defn:henkin-exp}
+مان لیجیے $\Lang L'$ وہی ہے جو \olref{prop:lang-exp} میں تھی۔ زبان~$\Lang L'$ کے ان سارے !![obl]{formula}s~$!A_i(x_i)$ کی، جن میں
+ایک ویری ایبل ($x_i$) کھلا آتا ہے، ایک لسٹ $!A_0(x_0)$، $!A_1(x_1)$، \dots\ طے کر لیجیے۔ !![obl]{sentence}s~$!D_n$ کی تعریف ہم~$n$
+پر انڈکشن سے دیتے ہیں۔
+
+$\Lang{L}$ میں ہم نے جو $\Obj d_i$ جوڑے تھے، ان میں سے پہلا ایسا !!{constant} لیجیے جو~$!A_0(x_0)$ میں نہیں آتا، اور اسے $c_0$ کہیے۔
+اب مان لیجیے $!D_0$، \dots،~$!D_{n-1}$ طے ہو چکے ہیں۔ تب نئے !![obl]{constant}s~$\Obj d_i$ میں سے پہلا ایسا سمبل لیجیے جو نہ
+$!D_0$، \dots،~$!D_{n-1}$ میں آتا ہے، نہ~$!A_n(x_n)$ میں، اور اسے $c_n$ کہیے۔
+
+اور $!D_{n}$ یہ !!{formula} ہے: \iftag{prvEx}
+{$\lexists[x_{n}][!A_{n}(x_{n})] \lif
+  !A_{n}(c_{n})$}{$\lnot\lforall[x_{n}][!A_{n}(x_{n})] \lif \lnot
+  !A_{n}(c_{n})$}۔
+\end{defn}
+
+\begin{lem}
+\ollabel{lem:henkin}
+ہر تضاد سے پاک سیٹ~$\Gamma$ کو بڑھا کر ایسا سیٹ~$\Gamma'$ بنایا جا سکتا ہے جو گواہوں والا بھی ہو اور تضاد سے پاک بھی۔
+\end{lem}
+
+\begin{proof}
+مان لیجیے زبان~$\Lang{L}$ میں جملوں کا ایک تضاد سے پاک سیٹ~$\Gamma$ دیا گیا ہے۔ زبان میں نئے !![obl]{constant}s کا ایک
+!!{denumerable} سیٹ شامل کر کے~$\Lang{L'}$ بنا لیجیے۔ \olref{prop:lang-exp} سے اس بڑی زبان میں بھی $\Gamma$ تضاد سے پاک ہی ہے۔ اور
+مان لیجیے $!D_i$ وہی ہیں جو \olref{defn:henkin-exp} میں تھے۔ اب
+\begin{align*}
+\Gamma_0 & = \Gamma \\
+\Gamma_{n+1} & = \Gamma_n \cup \{!D_n \}
+\end{align*}
+یعنی $\Gamma_{n+1} = \Gamma \cup \{ !D_0, \dots, !D_n \}$، اور $\Gamma' = \bigcup_{n} \Gamma_n$ رکھیے۔ ظاہر ہے، $\Gamma'$
+گواہوں والا ہے۔
+
+اگر $\Gamma'$ تضاد والا ہوتا، تو کسی $n$ کے لیے $\Gamma_n$ بھی تضاد والا ہوتا (سوال: سمجھائیے کہ کیوں)۔ تو $\Gamma'$
+تضاد سے پاک ہے، یہ دکھانے کے لیے~$n$ پر انڈکشن سے اتنا دکھانا کافی ہے کہ ہر سیٹ~$\Gamma_n$ تضاد سے پاک ہے۔
+
+پہلا قدم بس یہ دعویٰ ہے کہ $\Gamma_0 = \Gamma$ تضاد سے پاک ہے، اور یہ تو ہم نے مانا ہی ہے۔ اگلے قدم کے لیے مان لیجیے کہ
+$\Gamma_{n}$ تضاد سے پاک ہے، لیکن $\Gamma_{n+1} = \Gamma_n \cup \{!D_n\}$ تضاد والا ہے۔ یاد کیجیے کہ $!D_n$~یہ ہے:
+\iftag{prvEx}
+{$\lexists[x_{n}][!A_{n}(x_n)] \lif !A_{n}(c_{n})$}
+{$\lnot\lforall[x_{n}][!A_{n}(x_n)] \lif \lnot !A_{n}(c_{n})$}،
+جہاں $!A_n(x_n)$ زبان $\Lang{L'}$ کا ایسا !!{formula} ہے جس میں صرف ویری ایبل~$x_n$ کھلا ہے۔ ہم نے~$c_n$ کو جس طرح چنا ہے
+(\olref{defn:henkin-exp} دیکھیے)، اس سے $c_n$ نہ~$!A_n(x_n)$ میں آتا ہے، نہ~$\Gamma_n$ میں۔
+
+اگر $\Gamma_n \cup \{!D_n\}$ تضاد والا ہے، تو $\Gamma_n \Proves \lnot !D_n$، اور اس لیے یہ دونوں باتیں صحیح ہیں:
+\iftag{prvEx}{
+\[
+\Gamma_n \Proves \lexists[x_n][!A_n(x_n)]
+\qquad
+\Gamma_n \Proves \lnot !A_n(c_n)
+\]}{
+\[
+\Gamma_n \Proves \lnot\lforall[x_n][!A_n(x_n)]
+\qquad
+\Gamma_n \Proves !A_n(c_n)
+\]}
+$c_n$ نہ $\Gamma_n$ میں آتا ہے، نہ~$!A_n(x_n)$ میں، اس لیے یہاں
+\tagrefs{prfAX/{fol:axd:qpr:thm:strong-generalization},prfSC/{fol:seq:qpr:thm:strong-generalization},prfND/{fol:ntd:qpr:thm:strong-generalization},prfTab/{fol:tab:qpr:thm:strong-generalization}}
+لاگو ہوتی ہے۔ \iftag{prvEx}
+{$\Gamma_n \Proves \lnot !A_n(c_n)$}
+{$\Gamma_n \Proves !A_n(c_n)$}
+سے ہمیں
+\iftag{prvEx}
+{$\Gamma_n \Proves \lforall[x_n][\lnot !A_n(x_n)]$}
+{$\Gamma_n \Proves \lforall[x_n][!A_n(x_n)]$}
+ملتا ہے۔ تو
+\iftag{prvEx}
+{$\Gamma_n \Proves \lexists[x_n][!A_n(x_n)]$ اور
+$\Gamma_n \Proves \lforall[x_n][\lnot !A_n(x_n)]$}
+{$\Gamma_n \Proves \lnot\lforall[x_n][!A_n(x_n)]$ اور
+$\Gamma_n \Proves \lforall[x_n][!A_n(x_n)]$}
+دونوں صحیح ہیں، اس لیے خود $\Gamma_n$ ہی تضاد والا ہے۔
+\iftag{prvEx}
+{(غور کیجیے کہ
+\iftag{prvAll}
+{$\lforall[x_n][\lnot !A_n(x_n)] \Proves
+  \lnot\lexists[x_n][!A_n(x_n)]$}
+{$\lforall[x_n][\lnot !A_n]$ کا مطلب تعریف سے
+  $\lnot\lexists[x_n][\lnot\lnot !A_n(x_n)]$ ہے، اور
+  $\lnot\lexists[x_n][\lnot\lnot !A_n(x_n)] \Proves
+  \lnot\lexists[x_n][!A_n(x_n)]$}۔)}{}
+یہ تضاد ہے: $\Gamma_n$ کو تو تضاد سے پاک ہونا تھا۔ اس لیے $\Gamma_n \cup \{ !D_n\}$ تضاد سے پاک ہے۔
+\end{proof}
+
+\begin{explain}
+اب ہم دکھائیں گے کہ جو سیٹ \emph{کمپلیٹ}، تضاد سے پاک اور گواہوں والے، تینوں ہوں، ان میں یہ خاصیت ہوتی ہے:
+\iftag{prvAll}{``ہر'' والا !!{sentence} ان میں تبھی اور صرف تبھی ہوتا ہے جب اس کے سارے نمونے ان میں
+  ہوں}{}\iftag{defAll,defEx}{}{، اور }\iftag{prvEx}{``کوئی'' والا !!{sentence} ان میں تبھی اور صرف
+  تبھی ہوتا ہے جب اس کا کم سے کم ایک نمونہ ان میں ہو}{}۔ اسی سے ہم دکھائیں گے کہ کمپلیٹ، تضاد سے پاک اور گواہوں والے سیٹ سے ہم جو
+!!{structure} بنائیں گے، اس میں اس سیٹ کے سارے کوانٹیفائر والے جملے سچ ہوتے ہیں۔
+\end{explain}
+
+\begin{prop}\ollabel{prop:saturated-instances}
+مان لیجیے $\Gamma$ کمپلیٹ، تضاد سے پاک اور گواہوں والا، تینوں ہے۔
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$\lexists[x][!A(x)] \in \Gamma$ تبھی اور صرف تبھی جب کم سے کم ایک بند ٹرم~$t$ کے لیے
+  $!A(t) \in \Gamma$ ہو۔}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \in \Gamma$ تبھی اور صرف تبھی جب ہر بند ٹرم~$t$ کے لیے
+  $!A(t) \in \Gamma$ ہو۔}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{tagenumerate}{prvEx,prvAll}
+  \tagitem{prvEx}{
+    \iftag{probEx}{یہ سوال آپ کے لیے ہے۔}{پہلے مان لیجیے کہ $\lexists[x][!A(x)]
+      \in \Gamma$۔ $\Gamma$ گواہوں والا ہے، اس لیے کسی !![obl]{constant}~$c$ کے لیے
+      $(\lexists[x][!A(x)] \lif !A(c)) \in \Gamma$ ہے۔
+      \tagrefs{prfAX/{fol:axd:ppr:prop:provability-lif},prfSC/{fol:seq:ppr:prop:provability-lif},prfND/{fol:ntd:ppr:prop:provability-lif},prfTab/{fol:tab:ppr:prop:provability-lif}}، بات~(1)،
+      اور \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in} سے $!A(c)
+      \in \Gamma$۔
+
+    دوسری طرف جانے کے لیے سیٹ کا گواہوں والا ہونا ضروری نہیں۔ مان لیجیے $!A(t) \in \Gamma$۔ تب
+      \tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}}، بات~(1)، سے
+    $\Gamma \Proves \lexists[x][!A(x)]$۔
+    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in} سے
+    $\lexists[x][!A(x)] \in \Gamma$۔}}{}
+  \tagitem{prvAll}{
+    \iftag{probAll}{یہ سوال آپ کے لیے ہے۔}{مان لیجیے ہر بند ٹرم~$t$ کے لیے $!A(t) \in \Gamma$ ہے۔ اور
+      الٹا مان کر چلتے ہیں کہ $\lforall[x][!A(x)] \notin \Gamma$۔ $\Gamma$ کمپلیٹ ہے، اس لیے
+      $\lnot\lforall[x][!A(x)] \in \Gamma$۔ اور $\Gamma$ گواہوں والا ہے، اس لیے
+      \iftag{prvEx}{$(\lexists[x][\lnot !A(x)] \lif \lnot !A(c)) \in
+        \Gamma$}{$(\lnot\lforall[x][!A(x)] \lif \lnot !A(c)) \in
+        \Gamma$} ہے، جہاں $c$ کوئی !!{constant} ہے۔ $c$ ایک بند ٹرم ہے، اس لیے جیسا ہم نے مانا ہے، $!A(c) \in \Gamma$۔ لیکن اس سے
+      تو $\Gamma$ تضاد والا ہو جائے گا۔ (سوال: وہ !!{derivation} دیجیے جو دکھاتی ہے کہ
+      \[
+      \lnot \lforall[x][!A(x)],
+      \iftag{prvEx}{\lexists[x][\lnot !A(x)] \lif \lnot
+        !A(c)}{\lnot\lforall[x][!A(x)] \lif \lnot
+        !A(c)}, !A(c)
+      \]
+      تضاد والا ہے۔)
+
+      الٹی طرف کے لیے سیٹ کا گواہوں والا ہونا ضروری نہیں۔ مان لیجیے
+      $\lforall[x][!A(x)] \in \Gamma$۔ تب
+      \tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}}،
+      بات~(2)، سے $\Gamma \Proves !A(t)$۔ اور \olref[ccs]{prop:ccs} سے ہمیں
+      $!A(t) \in \Gamma$ ملتا ہے۔}}{}
+  \end{tagenumerate}
+\end{proof}
+
+\end{document}

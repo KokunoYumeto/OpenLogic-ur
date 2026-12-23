@@ -1,0 +1,74 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: logics-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{prf}{prf}
+
+\olsection{ڈیریویشنیں اور موڈل سسٹم}
+
+پہلے ہم طے کرتے ہیں کہ نارمل موڈل لاجکوں کے لیے !!{derivation} کیا ہے۔ موٹے طور پر، !!{derivation} !![obl]{formula}s
+کا ایک سیکوئنس ہے، جس کا ہر ممبر یا تو کچھ طے شدہ \emph{ایکسیوموں} میں سے کسی ایک (کے بدلنے سے بنا ہوا نمونہ) ہو، یا اپنے سے پہلے
+کے ممبروں سے نتیجہ نکالنے کے گنے چنے اصولوں میں سے کسی ایک کے ذریعے ملتا ہو۔ نارمل موڈل لاجکوں کے لیے ٹاٹولوجیوں کے سارے
+نمونے ایکسیوم گنے جاتے ہیں، اور ساتھ میں\iftag{prvDiamond}{ \Ax{K} اور~\Dual{}}{~\Ax{K}} کے سارے نمونے بھی۔ اس سے موڈل
+سسٹم~$\Log{K}$ ملتا ہے، یعنی سب سے چھوٹی نارمل موڈل لاجک۔ دوسرے سسٹم حاصل کرنے کے لیے ہم اس میں اور ایکسیوم بھی جوڑ سکتے ہیں۔
+لیکن اصول ہمیشہ یہی دو رہتے ہیں: موڈس پونینس~\MP{} اور لازمی بنانے کا اصول~\Nec۔
+
+\begin{defn}
+  مان لیجیے $\Log{K} !A_1 \dots !A_n$ ایک موڈل سسٹم ہے اور $!B$ ایک !!{formula}۔ ہم کہتے ہیں کہ $!B$ سسٹم
+  $\Log{K} !A_1 \dots !A_n$ میں \emph{!!{derivable}} ہے، اور $\Log{K} !A_1 \dots !A_n \Proves !B$ لکھتے ہیں، تبھی اور
+  صرف تبھی جب ایسے !!{formula}s $!C_1$، \dots، $!C_k$ ہوں جن میں $!C_k = !B$ ہے، اور ہر $!C_i$ یا تو ٹاٹولوجی کا
+  نمونہ ہے، یا $\Ax{K}$،\iftag{prvDiamond}{ $\Dual$،}{} $!A_1$، \dots، $!A_n$ میں سے کسی ایک کا نمونہ، یا
+  اصول \MP{} یا~\Nec{} کے ذریعے اپنے سے پہلے کے !![obl]{formula}s سے ملتا ہے۔
+\end{defn}
+
+نیچے کی پروپوزیشن کی مدد سے ہم $!B \in \Sigma$ اس طرح دکھا سکتے ہیں کہ~$!B$ کی ایک $\Sigma$-!!{derivation} سامنے رکھ
+دیں۔
+
+\begin{prop}
+  $\Log{K} !A_1 \dots !A_n = \Setabs{!B}{\Log{K} !A_1 \dots !A_n \Proves !B}$۔
+\end{prop}
+
+\begin{proof}
+  !![obl]{derivation}s کی لمبائی پر انڈکشن سے ہم دکھاتے ہیں کہ
+  $\Setabs{!B}{\Log{K} !A_1 \dots !A_n \Proves !B} \subseteq
+  \Log{K} !A_1 \dots !A_n$۔
+
+  اگر~$!B$ کی !![obl]{derivation} کی لمبائی~$1$ ہے، تو اس میں ایک ہی !!{formula} ہے۔ وہ !!{formula} \MP{} یا \Nec{}
+  کے ذریعے پہلے کے فارمولوں سے تو مل نہیں سکتا۔ اس لیے وہ ٹاٹولوجی کا نمونہ ہوگا، یا \Ax{K} کا نمونہ،\iftag{prvDiamond}{
+  یا $\Dual$ کا،}{} یا $!A_1$، \dots،~$!A_n$ میں سے کسی ایک کا نمونہ۔ لیکن یہ سب $\Log{K}!A_1\dots!A_n$ میں بھی ہیں،
+  اس لیے $!B \in \Log{K}!A_1 \dots !A_n$۔
+
+  اگر $!B$ کی !![obl]{derivation} کی لمبائی~$> 1$ ہے، تو ان کے علاوہ یہ بھی ہو سکتا ہے کہ $!B$ \MP{} یا \Nec{} کے ذریعے
+  ایسے !![obl]{formula}s سے ملا ہو جو !![obl]{derivation} کی آخری لائن سے پہلے آتے ہیں۔ اگر $!B$ (\MP{} کے ذریعے)
+  $!C$ اور $!C \lif !B$ سے ملتا ہے، تو انڈکشن کے مفروضے سے $!C$ اور $!C \lif !B \in \Log{K}!A_1 \dots !A_n$۔ لیکن
+  ہر موڈل لاجک موڈس پونینس کے تحت بند ہے، اس لیے $!B \in \Log{K}!A_1 \dots !A_n$۔ اگر $!B \equiv \Box !C$ فارمولے
+  $!C$ سے \Nec{} کے ذریعے ملتا ہے، تو انڈکشن کے مفروضے سے $!C \in \Log{K}!A_1 \dots !A_n$۔ لیکن ہر نارمل موڈل
+  لاجک $\Nec$ کے تحت بند ہے، اس لیے $!B \in \Log{K}!A_1\dots!A_n$۔
+
+  الٹی طرف سے ذیلی سیٹ ہونا ایسے ملتا ہے: ہم دکھاتے ہیں کہ $\Sigma = \Setabs{!B}{\Log{K} !A_1 \dots !A_n \Proves !B }$
+  ایک نارمل موڈل لاجک ہے جس میں $!A_1$، \dots، $!A_n$ کے سارے نمونے ہیں۔ اور $\Log{K} !A_1 \dots !A_n$ تو اپنی
+  تعریف سے ہی ایسی سب سے چھوٹی لاجک ہے۔
+  \begin{enumerate}
+    \item ہر ٹاٹولوجی~$!B$ ٹاٹولوجی کا نمونہ بھی ہے، اس لیے $\Log{K}!A_1\dots!A_n \Proves !B$، اور اس طرح $\Sigma$ میں
+      ساری ٹاٹولوجیاں ہیں۔
+    \item اگر $\Log{K}!A_1\dots!A_n \Proves !C$ اور $\Log{K}!A_1\dots!A_n \Proves !C \lif !B$، تو
+      $\Log{K}!A_1\dots!A_n \Proves !B$: $!C$ کی !![obl]{derivation} اور $!C \lif !B$ کی !![obl]{derivation} کو
+      ملائیے، اور نیچے لائن~$!B$ جوڑ دیجیے۔ یہ آخری لائن \MP{} سے جائز ہے۔ اس لیے $\Sigma$ موڈس پونینس کے تحت بند ہے۔
+    \item اگر $!B$ کی کوئی !!{derivation} ہے، تو~$!B$ کے بدلنے سے بنے ہر نمونے کی بھی !!{derivation} ہے: وہی تبدیلی
+      !![obl]{derivation} کے ہر !![obl]{formula} میں کر دیجیے۔ (سوال: !![obl]{derivation}s کی لمبائی پر انڈکشن سے
+      ثابت کیجیے کہ اس سے جو ملتا ہے، وہ بھی صحیح !!{derivation} ہے۔) اس لیے $\Sigma$ میں اپنے ہر !![obl]{formula} کے بدلنے سے بنے سارے نمونے
+      بھی ہیں (uniform substitution)۔
+      (اب ہم دیکھ چکے ہیں کہ $\Sigma$ موڈل لاجک ہونے کی ساری شرطیں پوری کرتا ہے۔)
+    \item $\Log{K}!A_1\dots!A_n \Proves \Ax{K}$ ہے، اس لیے $K \in \Sigma$۔
+    \tagitem{prvDiamond}{$\Log{K}!A_1\dots!A_n \Proves \Dual$ ہے، اس لیے
+      $\Dual \in \Sigma$۔}{}
+    \item اگر $\Log{K}!A_1\dots!A_n \Proves !C$، تو آگے جوڑی گئی لائن~$\Box !C$ اصول~\Nec{} سے جائز ہے۔ اس لیے
+      $\Sigma$ اصول~\Nec{} کے تحت بند ہے۔ اس طرح $\Sigma$ نارمل ہے۔
+  \end{enumerate}
+\end{proof}
+
+\end{document}

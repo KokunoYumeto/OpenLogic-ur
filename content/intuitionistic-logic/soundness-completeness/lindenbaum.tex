@@ -1,0 +1,111 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: lindenbaum
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{int}{sc}{lin}
+
+\olsection{لنڈنباؤم کا لیما: سیٹ کو پرائم بنانا}
+
+انٹیوشنسٹک لاجک کی کمپلیٹنس تھیورم ایسے ثابت ہوتی ہے: ہم مان لیتے ہیں کہ $\Gamma \Proves/ !A$، اور ایک ایسا ماڈل بناتے ہیں
+جس میں $\mSat{M}{\Gamma}$ ہو اور~$\mSat/{M}{!A}$ بھی۔
+
+کلاسیکل لاجک میں نکالے جا سکنے کے سوال کو تضاد سے پاک ہونے کا سوال بنایا جا سکتا ہے۔ وجہ یہ ہے کہ کوئی !!{formula}~$!A$
+!![obl]{formula}s کے کسی سیٹ سے تبھی اور صرف تبھی !!{derivable} ہے جب وہ سیٹ~$!A$ کی نفی کے ساتھ مل کر تضاد والا ہو۔
+انٹیوشنسٹک لاجک میں ایسا نہیں ہو سکتا۔ وہاں اگر $\lnot!A$ تضاد والا ہے، تو ہمیں صرف اتنا ملتا ہے کہ
+$\Proves \lnot\lnot !A$۔ اور $\lnot\lnot!A \lif !A$ انٹیوشنسٹک لاجک میں ہر $!A$ کے لیے صحیح نہیں ہے، اس لیے اس سے ہم اس نتیجے
+پر نہیں پہنچ سکتے کہ~$\Proves !A$۔
+
+تو ماڈل~$\mModel{M}$ بناتے وقت ہمیں اس بات کا حساب رکھنا ہوگا کہ !!{formula}~$!A$ نہیں نکالا جا سکتا۔ اس لیے ماڈل $\mModel{M}$
+بنانے کے لیے ہم کسی کمپلیٹ سیٹ $\Gamma^* \supseteq \Gamma$ سے کام نہیں لے پائیں گے، کیونکہ ہر کمپلیٹ سیٹ $\Gamma^*$ میں
+$\Gamma^* \Proves !A \lor \lnot !A$ ہوتا ہے۔
+
+کمپلیٹ سیٹ~$\Gamma^*$ کی جگہ ہم فارمولوں کے پرائم سیٹ (prime set) سے کام لیں گے:
+
+\begin{defn}\ollabel{defn:prime}
+  !![obl]{formula}s کا سیٹ~$\Gamma$ تبھی اور صرف تبھی \emph{پرائم} ہے جب یہ تینوں باتیں صحیح ہوں:
+  \begin{enumerate}
+  \item\ollabel{defn:prime1} $\Gamma$ تضاد سے پاک ہے، یعنی $\Gamma \Proves/ \lfalse$؛
+  \item\ollabel{defn:prime2} اگر $\Gamma \Proves !A$، تو $!A \in \Gamma$؛ اور
+  \item\ollabel{defn:prime3} اگر $!A \lor !B \in \Gamma$، تو $!A \in
+    \Gamma$ یا $!B \in \Gamma$۔
+  \end{enumerate}
+\end{defn}
+
+\begin{lem}[لنڈنباؤم کا لیما]
+  \ollabel{lem:lindenbaum} اگر $\Gamma \Proves/ !A$، تو ایسا کوئی
+  $\Gamma^* \supseteq \Gamma$ ہے کہ $\Gamma^*$ پرائم ہے اور
+  $\Gamma^* \Proves/ !A$۔
+\end{lem}
+
+\begin{proof}
+  مان لیجیے $!B_1 \lor !C_1$، $!B_2 \lor !C_2$، \dots{} ان سارے !![obl]{formula}s کی لسٹ ہے جو~$!B \lor !C$ کی شکل کے ہیں۔
+  ہم !![obl]{formula}s کے سیٹوں~$\Gamma_n$ کا ایک بڑھتا ہوا سیکوئنس طے کریں گے، جس میں ہر $\Gamma_{n+1}$ میں $\Gamma_n$ اور
+  ساتھ میں ایک نیا !!{formula} ہوگا۔ ان سارے~$\Gamma_n$ کا یونین $\Gamma^*$ ہوگا۔ نئے !!{formula}s ہم ایسے چنیں گے کہ
+  $\Gamma^*$ پرائم ہو اور تب بھی $\Gamma^* \Proves/ !A$ رہے۔ اس کا مطلب ہے کہ ہر مرحلے پر ہمیں ``یا'' والا وہ پہلا
+  فارمولا~$!B_i \lor !C_i$ ڈھونڈنا ہے جس کے لیے:
+  \begin{enumerate}
+  \item\ollabel{gamma-1} $\Gamma_n \Proves !B_i \lor !C_i$
+  \item\ollabel{gamma-2} $!B_i \notin \Gamma_n$ اور $!C_i \notin \Gamma_n$
+  \end{enumerate}
+  اگر $\Gamma_n \cup \{!B_i\} \Proves/ !A$ ہے، تو ہم $\Gamma_n$ میں $!B_i$ شامل کرتے ہیں، ورنہ $!C_i$۔ یہ طریقہ چلتا ہے،
+  یہ ہمیں دکھانا ہوگا۔ ابھی کے لیے ہم $i(n)$ کو وہ سب سے چھوٹا $i$ مانتے ہیں جس کے لیے \olref{gamma-1} اور~\olref{gamma-2} صحیح
+  ہوں۔
+
+  $\Gamma_0 = \Gamma$ لیجیے، اور
+  \[
+  \Gamma_{n+1} = \begin{cases}
+    \Gamma_n \cup \{!B_{i(n)}\} &
+    \text{اگر $\Gamma_n \cup \{!B_{i(n)}\} \Proves/ !A$ ہو؛} \\
+    \Gamma_n \cup \{!C_{i(n)}\} & \text{ورنہ۔}
+    \end{cases}
+  \]
+  ہو سکتا ہے کہ $i(n)$ طے ہی نہ ہو۔ یعنی جب بھی $\Gamma_n \Proves !B \lor !C$ ہو، تب $!B \in \Gamma_n$ یا $!C \in \Gamma_n$
+  پہلے سے ہی ہو۔ ایسے میں ہم $\Gamma_{n+1} = \Gamma_n$ رکھتے ہیں۔ اب مان لیجیے $\Gamma^* = \bigcup_{n=0}^\infty \Gamma_n$۔
+
+  پہلے ہم دکھاتے ہیں کہ ہر $n$ کے لیے $\Gamma_n \Proves/ !A$ ہے۔ یہ ہم~$n$ پر انڈکشن سے کرتے ہیں۔ $n = 0$ کے لیے دعویٰ وہی ہے
+  جو تھیورم میں مان لیا گیا ہے، یعنی $\Gamma \Proves/ !A$۔ اگر $n>0$، تو ہمیں دکھانا ہے کہ اگر $\Gamma_n \Proves/ !A$، تو
+  $\Gamma_{n+1} \Proves/ !A$۔ اگر $i(n)$ طے نہیں ہے، تو $\Gamma_{n+1} = \Gamma_n$ ہے اور ثابت کرنے کو کچھ ہے ہی نہیں۔ تو مان
+  لیجیے $i(n)$ طے ہے۔ لکھنے کی آسانی کے لیے $i = i(n)$ رکھ لیتے ہیں۔
+
+  ہم دعوے کا کانٹراپازیٹیو ثابت کریں گے۔ مان لیجیے $\Gamma_{n+1} \Proves !A$۔ ہم نے سیٹ بنائے ہی ایسے ہیں کہ اگر
+  $\Gamma_n \cup \{!B_i\} \Proves/ !A$ ہو، تو $\Gamma_{n+1} = \Gamma_n \cup \{!B_i\}$ ہوتا ہے، ورنہ
+  $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\}$۔ صاف ہے کہ یہاں پہلی بات نہیں ہو سکتی، کیونکہ تب $\Gamma_{n+1} \Proves/ !A$ ہوتا۔
+  تو $\Gamma_n \cup \{!B_i\} \Proves !A$ ہے، اور $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\}$۔ $i(n)$ کی تعریف سے
+  $\Gamma _n \Proves !B_i \lor !C_i$ ہے۔ ہمارے پاس $\Gamma_n \cup \{!B_i\} \Proves !A$ ہے۔ ہمارے پاس
+  $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\} \Proves !A$ بھی ہے۔ تو $\Gamma_n \Proves !A$، اور یہی ہمیں دکھانا تھا۔
+
+  اگر $\Gamma^* \Proves !A$ ہوتا، تو ایسا کوئی فائنائٹ ذیلی سیٹ $\Gamma' \subseteq \Gamma^*$ ہوتا کہ $\Gamma' \Proves !A$۔ ہر
+  $!D \in \Gamma'$ کو کسی نہ کسی~$i$ کے لیے $\Gamma_i$ میں ہونا ہی ہے۔ مان لیجیے ان $i$ میں سب سے بڑا $n$ ہے۔ اگر $i \le n$،
+  تو $\Gamma_i \subseteq \Gamma_n$، اس لیے $\Gamma' \subseteq \Gamma_n$۔ لیکن تب $\Gamma_n \Proves !A$ ہے، جبکہ اوپر ہم
+  ثابت کر چکے ہیں کہ $\Gamma_n \Proves/ !A$۔
+
+  آخر میں ہم دکھاتے ہیں کہ $\Gamma^*$ پرائم ہے، یعنی \olref{defn:prime} کی شرطیں \olref{defn:prime1}، \olref{defn:prime2}
+  اور~\olref{defn:prime3} پوری کرتا ہے۔
+
+  پہلی شرط: $\Gamma^* \Proves/ !A$ ہے، اس لیے $\Gamma^*$ تضاد سے پاک ہے، اس لیے \olref{defn:prime1} پوری ہوتی ہے۔
+
+  اب ہم دکھاتے ہیں کہ اگر $\Gamma^* \Proves !B \lor !C$، تو $!B \in \Gamma^*$ یا $!C \in \Gamma^*$۔ اس سے
+  \olref{defn:prime3} ثابت ہو جاتی ہے، کیونکہ اگر $!B \lor !C \in \Gamma^*$، تو $\Gamma^* \Proves !B \lor !C$ بھی ہے۔ تو مان
+  لیجیے $\Gamma^* \Proves !B \lor !C$ ہے، لیکن $!B \notin \Gamma^*$ اور $!C \notin \Gamma^*$۔
+  $\Gamma^* \Proves !B \lor !C$ ہے، اس لیے کسی~$n$ کے لیے $\Gamma_n \Proves !B \lor !C$ ہے۔ $!B \lor !C$ اس لسٹ میں آتا ہے
+  جس میں ``یا'' والے سارے فارمولے ہیں؛ مان لیجیے وہاں وہ $!B_j \lor !C_j$ ہے۔ $!B_j \lor !C_j$ میں وہ خاصیتیں ہیں جو $i(n)$ کی تعریف میں مانگی گئی ہیں، یعنی $\Gamma_n \Proves !B_j \lor !C_j$ ہے، جبکہ $!B_j \notin \Gamma_n$ اور $!C_j \notin
+  \Gamma_n$۔ ہر مرحلے پر ان شرطوں کو پورا کرنے والے ``یا'' والے فارمولوں $!B_i \lor !C_i$ میں سے کم سے کم ایک گھٹ جاتا ہے
+  (کیونکہ ہر مرحلے پر ہم یا تو $!B_i$ شامل کرتے ہیں یا $!C_i$)، اس لیے کسی نہ کسی مرحلے~$m$ پر $j = i(m)$ ہوگا۔ لیکن تب
+  $!B \in \Gamma_{m+1}$ یا $!C \in \Gamma_{m+1}$ ہے، اور یہ ہمارے مفروضے کے خلاف ہے کہ $!B \notin \Gamma^*$ اور
+  $!C \notin \Gamma^*$۔
+
+  اب مان لیجیے $\Gamma^* \Proves !B$۔ تب $\Gamma^* \Proves !B \lor !B$۔ لیکن ابھی ابھی ہم نے ثابت کیا ہے کہ اگر
+  $\Gamma^* \Proves !B \lor !B$، تو $!B \in \Gamma^*$۔ تو $\Gamma^*$~\olref{defn:prime} کی شرط~\olref{defn:prime2} بھی پوری
+  کرتا ہے۔
+\end{proof}
+
+\begin{prob}
+دکھائیے کہ اگر $\Gamma \Proves/ \bot$، تو $\Gamma$ کلاسیکل لاجک میں تضاد سے پاک ہے، یعنی ایسی کوئی ویلیوایشن ہے جو~$\Gamma$ کے
+سارے فارمولوں کو سچ بناتی ہے۔
+\end{prob}
+
+\end{document}

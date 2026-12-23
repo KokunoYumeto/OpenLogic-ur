@@ -1,0 +1,106 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: lob-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{inc}{inp}{lob}
+
+\olsection{لوب کی تھیورم}
+
+تھیوری~$\Th{T}$ کا گوڈل جملے $\lnot
+\OProv[\Th{T}](y)$ کا فکسڈ پوائنٹ ہے، یعنی ایسا !!a{sentence}~$!G$ کہ
+\[
+\Th{T} \Proves \lnot \OProv[\Th{T}](\gn{!G}) \liff !G.
+\]
+اسے نہیں !!{derivable}۔ وجہ یہ ہے: اگر $\Th{T} \Proves !G$، تو (a) !![obl]{derivability} کی شرط~P1 سے $\Th{T} \Proves \OProv[\Th{T}](\gn{!G})$، اور (b) $\Th{T}
+\Proves !G$ اور $\Th{T} \Proves \lnot \OProv[\Th{T}](\gn{!G})
+\liff !G$، دونوں کو ملا کر $\Th{T} \Proves \lnot \OProv[\Th{T}](\gn{!G})$ نکلتا ہے، اور تب $\Th{T}$ میں تضاد ہوتا۔ اب یہ سوال اپنے آپ اٹھتا ہے کہ $\OProv[\Th{T}](y)$ کے فکسڈ پوائنٹ کا کیا حال ہے، یعنی ایسے !![obl]{sentence}~$!H$ کا کہ
+\[
+\Th{T} \Proves \OProv[\Th{T}](\gn{!H}) \liff !H.
+\]
+اگر وہ !!{derivable}، تو شرط~P1 سے $\Th{T} \Proves \OProv[\Th{T}](\gn{!H})$ ہوتا؛ لیکن اوپر والی بات پر موڈس پونینس لگائیں، تب بھی یہی نکلتا ہے۔ اس لیے یہاں یہ نہیں نکلتا کہ $\Th{T}$ میں تضاد ہے، کم سے کم اس دلیل سے نہیں جو گوڈل جملے کے لیے چلی تھی۔ ظاہر ہے، اس سے یہ بھی پتا نہیں چلتا کہ $\Th{T}$ سے~$!H$ \emph{نکلتا ہے}۔
+
+اس سوال کو تھوڑا پھیلا دیں، تو ہم آگے بڑھ سکتے ہیں۔ فکسڈ پوائنٹ والی بات کی بائیں سے دائیں سمت، یعنی $\OProv[\Th{T}](\gn{!H}) \lif !H$، ایک زیادہ وسیع سانچے کا نمونہ ہے، اور وہ سانچہ یہ ہے: $\OProv[\Th{T}](\gn{!A}) \lif !A$۔ اسے \emph{اپنے بارے میں سوچنے کا اصول} (reflection principle) کہتے ہیں۔ یہ نام اس لیے کہ ایک معنی میں یہ کہتا ہے کہ $\Th{T}$ اس بارے میں ``سوچ'' سکتی ہے کہ اس سے کیا کیا نکالا جا سکتا ہے؛ اصل میں یہ ہر~$!A$ کے لیے
+کہتا ہے: ``اگر $\Th{T}$ سے~$!A$ نکالا جا سکتا ہے، تو~$!A$ سچ ہے۔'' ظاہر ہے، یہ صرف بھروسہ مند تھیوریوں کے لیے سچ ہے، اور اس سے لگتا ہے کہ ضروری نہیں کہ تھیوریوں سے اس کا ہر نمونہ نکلے۔ تو پھر (کافی طاقتور، اور !![obl]{derivability} کی شرطیں پوری کرنے والی) تھیوری سے اس کے کون سے نمونے نکلتے ہیں؟ وہ سب تو ضرور جن میں $!A$ خود !!{derivable} ہے۔ اور بس اتنے ہی، جیسا اگلا نتیجہ دکھاتا ہے۔
+
+\begin{thm}\ollabel{thm:lob}
+مان لیجیے $\Th{T}$ ایک !!{axiomatizable} تھیوری ہے جو $\Th{Q}$ کی ایکسٹینشن ہے، اور مان لیجیے $\OProv[\Th{T}](y)$ ایسا فارمولا ہے جو \olref[prc]{sec} کی شرطیں P1--P3 پوری کرتا ہے۔ اگر $\Th{T}$ سے $\OProv[\Th{T}](\gn{!A}) \lif !A$ نکلتا ہے، تو اصل میں $\Th{T}$ سے $!A$ ہی نکلتا ہے۔
+\end{thm}
+
+دوسرے انداز سے کہیں، تو اگر $\Th{T} \Proves/ !A$، تو $\Th{T} \Proves/
+\OProv[\Th{T}](\gn{!A}) \lif !A$۔ اس نتیجے کو لوب کی تھیورم کہتے ہیں۔
+
+\begin{explain}
+لوب کی تھیورم کے ثبوت کا خیال ایک چالاک دلیل سے آیا ہے، اور وہ دلیل ثابت کرتی ہے کہ سانتا کلاز سچ مچ ہوتے ہیں۔ (یہ نتیجہ پسند نہ ہو، تو اس کی جگہ جو چاہیں رکھ لیجیے، پوری آزادی ہے۔) دلیل یہ رہی:
+\begin{enumerate}
+\item مان لیجیے $X$ یہ جملہ ہے: ``اگر $X$ سچ ہے، تو سانتا کلاز ہیں۔''
+\item مان لیجیے $X$ سچ ہے۔
+\item تب وہ جو کہتا ہے، وہ صحیح ہے؛ یعنی یہ بات صحیح ہے: اگر $X$ سچ ہے، تو سانتا کلاز ہیں۔
+\item ہم مان رہے ہیں کہ $X$ سچ ہے، اس لیے (2) اور~(3) سے موڈس پونینس لگا کر ہم اس نتیجے پر پہنچتے ہیں کہ سانتا کلاز ہیں۔
+\item ہم مفروضہ~(2)، ``$X$ سچ ہے''، سے (4)، ``سانتا کلاز ہیں''، نکالنے میں کامیاب رہے۔ مان کر آگے بڑھنے والے ثبوت سے ہم نے دکھا دیا: ``اگر $X$ سچ ہے، تو سانتا کلاز ہیں۔''
+\item لیکن یہ تو جملہ~$X$ ہی ہے۔ تو ہم نے دکھا دیا کہ $X$ سچ ہے۔
+\item اور تب، اوپر کی دلیل (2)--(4) سے، سانتا کلاز ہیں۔
+\end{enumerate}
+اسی سوچ کو فارمل شکل دیں، اور ``سچ ہے'' کی جگہ ``!!{derivable} ہے'' رکھیں، اور ``سانتا کلاز ہیں'' کی جگہ~$!A$، تو لوب کی تھیورم کا ثبوت مل جاتا ہے۔ ترکیب یہ ہے کہ فکسڈ پوائنٹ لیما کو !![obl]{formula}~$\OProv[\Th{T}](y) \lif !A$ پر لگایا جائے۔ اس کا فکسڈ پوائنٹ ہی اوپر کے خاکے کا جملہ~$X$ ہے۔
+\end{explain}
+
+\begin{proof}[\olref{thm:lob} کا ثبوت]
+مان لیجیے $!A$ ایسا !!a{sentence} ہے کہ $\Th{T}$ سے $\OProv[\Th{T}](\gn{!A}) \lif !A$ نکلتا ہے۔ مان لیجیے $!B(y)$ !!{formula}~$\OProv[\Th{T}](y)
+\lif !A$ ہے، اور فکسڈ پوائنٹ لیما سے ایسا !!a{sentence}~$!D$ ڈھونڈیے کہ $\Th{T}$ سے $!D \liff !B(\gn{!D})$ نکلے۔ تب ان میں سے ہر ایک $\Th{T}$ میں !!{derivable} ہے:
+\begin{align}
+  & !D \liff (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-1}\\
+  & \qquad \text{$!D$ فارمولے~$!B(y)$ کا فکسڈ پوائنٹ ہے}\notag \\
+  & !D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-2}\\
+  & \qquad\text{\olref{L-1} سے}\notag\\
+  & \OProv[\Th{T}](\gn{!D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A)}) \ollabel{L-3}\\
+  & \qquad \text{\olref{L-2} سے، شرط P1 کی مدد سے}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D}) \lif !A})
+  \ollabel{L-4}\\
+  &\qquad \text{\olref{L-3} سے، شرط P2 کی مدد سے}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \lif (\OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \lif \OProv[\Th{T}](\gn{!A})) \ollabel{L-5}\\
+  &\qquad \text{\olref{L-4} سے، پھر P2 کی مدد سے} \notag\\
+& \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \ollabel{L-6}\\
+  & \qquad\text{!![obl]{derivability} کی شرط P3 سے} \notag\\
+  & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{!A}) \ollabel{L-7} \\
+  &\qquad\text{\olref{L-5} اور \olref{L-6} سے}\notag\\
+  & \OProv[\Th{T}](\gn{!A}) \lif !A \ollabel{L-8}\\
+  &\qquad\text{یہی تھیورم میں مانا گیا ہے} \notag\\
+  & \OProv[\Th{T}](\gn{!D}) \lif !A \ollabel{L-9}\\
+  &\qquad\text{\olref{L-7} اور \olref{L-8} سے}\notag\\
+  & (\OProv[\Th{T}](\gn{!D}) \lif !A) \lif !D \ollabel{L-10}\\
+  & \qquad \text{\olref{L-1} سے}\notag \\
+  & !D \ollabel{L-11}\\
+  & \qquad\text{\olref{L-9} اور \olref{L-10} سے}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \ollabel{L-12}\\
+  & \qquad\text{\olref{L-11} سے، شرط~P1 کی مدد سے}\notag \\
+  & !A \qquad\qquad\text{\olref{L-9} اور \olref{L-12} سے}\notag
+\end{align}
+\end{proof}
+
+لوب کی تھیورم ہاتھ میں ہو، تو دوسری انکمپلیٹنس تھیورم کا ثبوت چھوٹا سا رہ جاتا ہے (ان تھیوریوں کے لیے جن میں !![obl]{derivability} کا ایسا پریڈیکیٹ ہے جو شرطیں P1--P3 پوری کرتا ہے): اگر $\Th{T} \Proves
+\OProv[\Th{T}](\gn{\lfalse}) \lif \lfalse$، تو $\Th{T} \Proves \lfalse$۔ اگر $\Th{T}$ تضاد سے پاک ہے، تو $\Th{T} \Proves/ \lfalse$۔ تو $\Th{T}
+\Proves/ \OProv[\Th{T}](\gn{\lfalse}) \lif \lfalse$، یعنی $\Th{T} \Proves/
+\OCon[\Th{T}]$۔ اسی سے ہم یہ بھی دکھا سکتے ہیں کہ~$!H$، یعنی $\OProv[\Th{T}](x)$ کا فکسڈ پوائنٹ، !!{derivable} ہے۔ کیونکہ
+\begin{align*}
+  \Th{T} & \Proves \OProv[\Th{T}](\gn{!H}) \liff !H\\
+  \intertext{ہے، اس لیے خاص طور پر}
+    \Th{T} & \Proves \OProv[\Th{T}](\gn{!H}) \lif !H
+\end{align*}
+اور اس لیے لوب کی تھیورم سے $\Th{T} \Proves !H$۔
+
+
+\begin{prob}
+مان لیجیے $\Th{T}$ ایسی تھیوری ہے جس کے ایکسیوموں کا سیٹ کمپیوٹیبل ہے، اور مان لیجیے $\OProv[\Th{T}]$ تھیوری $\Th{T}$ کے لیے !![obl]{derivability} کا پریڈیکیٹ ہے۔ ان چار باتوں کو دیکھیے:
+\begin{enumerate}
+\item اگر $T \Proves !A$، تو $T \Proves \OProv[\Th{T}](\gn{!A})$۔
+\item $T \Proves !A \lif \OProv[\Th{T}](\gn{!A})$۔
+\item اگر $T \Proves \OProv[\Th{T}](\gn{!A})$، تو $T \Proves !A$۔
+\item $T \Proves \OProv[\Th{T}](\gn{!A}) \lif !A$
+\end{enumerate}
+ان میں سے ہر ایک بات کن شرطوں پر سچ ہے؟
+\end{prob}
+
+\end{document}

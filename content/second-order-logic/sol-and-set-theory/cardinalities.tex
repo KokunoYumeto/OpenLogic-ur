@@ -1,0 +1,46 @@
+% Part: second-order-logic
+% Chapter: sol-and-set-theory
+% Section: cardinalities
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sol}{set}{crd}
+
+\olsection{سیٹ کتنے بڑے ہیں}
+
+\begin{explain}
+جیسے ہم کہہ سکتے ہیں کہ ڈومین فائنائٹ ہے یا لامتناہی، !!{enumerable} ہے یا !!{nonenumerable}، ویسے ہی ہم~$\Domain{M}$ کے کسی ذیلی سیٹ کے بارے میں بھی فارمولے سے بتا سکتے ہیں کہ وہ فائنائٹ ہے یا لامتناہی، اور !!{enumerable} ہے یا !!{nonenumerable}۔
+\end{explain}
+
+\begin{prop}
+فارمولا $\fn{Inf}(X) \ident$
+\begin{multline*}
+\lexists[u][(\lforall[x][(X(x) \lif X(u(x)))] \land {} \\\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif
+      \eq[x][y])]] \land {} \\\lexists[y][(X(y) \land \lforall[x][(X(x)
+      \lif \eq/[y][u(x)])])])]
+\end{multline*}
+ویری ایبل اسائنمنٹ~$s$ پر تبھی اور صرف تبھی پورا اترتا ہے جب $s(X)$ لامتناہی ہو۔
+\end{prop}
+
+\begin{prop}
+فارمولا $\fn{Count}(X) \ident $
+\begin{multline*}
+\lforall[x][\lnot X(x)] \lor {} \\
+\lexists[z][\lexists[u][(X(z) \land
+    \lforall[x][(X(x) \lif X(u(x)))] \land {} \\ \lforall[Y][((Y(z) \land
+      \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X \subseteq Y)])]]
+\end{multline*}
+ویری ایبل اسائنمنٹ~$s$ پر تبھی اور صرف تبھی پورا اترتا ہے جب $s(X)$ !!{enumerable} ہو۔
+\end{prop}
+
+کانٹور کی تھیورم سے ہمیں پتا ہے کہ !!{nonenumerable} سیٹ ہوتے ہیں، اور اصل میں یہ بھی کہ لامتناہی سائزوں کی سیڑھیاں بھی تعداد میں لامتناہی ہیں، سب الگ الگ۔ سیٹ تھیوری میں سیٹوں کے سائز کا پورا کا پورا علمِ حساب بنایا جاتا ہے، اور لامتناہی سیٹوں کو لامتناہی کارڈینل نمبر (cardinal number) دیے جاتے ہیں۔ فائنائٹ سیٹوں کا سائز ناپنے والے کارڈینل نمبر نیچرل نمبر ہی ہیں۔ !!{denumerable} سیٹوں کا کارڈینل سب سے پہلا لامتناہی کارڈینل ہے، جس کا نام~$\aleph_0$ ہے
+(پڑھیے ``الف ناٹ'' یا ``الف زیرو'')۔ اس کے بعد کا لامتناہی سائز~$\aleph_1$ ہے۔ یہ وہ سب سے چھوٹا سائز ہے جو کسی سیٹ کا ہو سکتا ہے جب وہ کاؤنٹیبل نہ ہو (یعنی سائز~$\aleph_0$ کا نہ ہو)۔ ``$X$ کا سائز $\aleph_0$ ہے''، اس کی تعریف یوں دی جا سکتی ہے: $\fn{Aleph}_0(X) \liff \fn{Inf}(X) \land \fn{Count}(X)$۔ $X$ کا سائز $\aleph_1$ ہے، تبھی اور صرف تبھی جب وہ لامتناہی ہو، سائز~$\aleph_0$ کا نہ ہو، اور اس کا ہر وہ ذیلی سیٹ جو
+اس کے برابر سائز کا نہیں ہے، یا تو فائنائٹ ہو یا سائز~$\aleph_0$ کا۔ اس لیے یہ بات ہم اس فارمولے سے کہہ سکتے ہیں: $\fn{Aleph_1}(X) \ident \fn{Inf}(X) \land \lnot\fn{Aleph}_0(X) \land
+\lforall[Y][((Y \subseteq X \land \lnot\cardeq{X}{Y}) \lif
+  (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))]$۔ سائز $\aleph_2$ کا ہونا بھی اسی طرح طے ہوتا ہے، اور اسی طرح آگے۔
+
+ایک سائز میں لوگوں کی خاص دلچسپی ہے: اسے کنٹینیوم کا کارڈینل کہتے ہیں۔ یہ $\Pow{\Nat}$ کا سائز ہے، یا، جو ایک ہی بات ہے،~$\Real$ کا سائز۔ کوئی سیٹ کنٹینیوم کے سائز کا ہے، یہ بھی سیکنڈ آرڈر لاجک میں کہا جا سکتا ہے، لیکن اس میں تھوڑی اور محنت لگتی ہے۔
+
+\end{document}

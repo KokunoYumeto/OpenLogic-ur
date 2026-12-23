@@ -1,0 +1,105 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: public-announcement-logic-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{aml}{el}{psm}
+
+\olsection{کھلے اعلان کی لاجک کی سیمینٹکس}
+
+کھلے اعلان والی لاجکوں کے ریلیشنل ماڈل وہی ہیں جو ایپسٹیمک لاجکوں میں تھے۔ لیکن کھلے اعلان کے آپریٹر کی سیمینٹکس نئی چیز ہے۔
+
+\begin{defn}\ollabel{defn:mmodels} \emph{ماڈل~$\mModel M = \tuple{W, R, V}$ میں !!{formula}~$!A$ دنیا~$w$ میں سچ
+  ہے}، سمبلوں میں $\mSat{M}{!A}[w]$: اس کی تعریف انڈکشن سے یہ ہے:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat{M}{\lfalse}[w]$ کبھی نہیں}۔}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M}{\ltrue}[w]$ ہمیشہ}۔}{}
+  \item $\mSat{M}{p}[w]$ تبھی اور صرف تبھی جب $w \in V(p)$۔
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    $\mSat/{M}{!B}[w]$}۔}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    $\mSat{M}{!B}[w]$ اور $\mSat{M}{!C}[w]$، دونوں ہوں}۔}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    $\mSat{M}{!B}[w]$ یا $\mSat{M}{!C}[w]$} (یا دونوں)۔}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    $\mSat/{M}{!B}[w]$ یا $\mSat{M}{!C}[w]$}۔}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    یا تو $\mSat{M}{!B}[w]$ اور $\mSat{M}{!C}[w]$ دونوں ہوں، یا
+    نہ $\mSat{M}{!B}[w]$ ہو، نہ $\mSat{M}{!C}[w]$}۔}{}
+  \item\ollabel{defn:sub:mmodels-box}
+    \indcase{!A}{\Knows_a !B}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    $R_a ww'$ والے ہر $w' \in W$ کے لیے $\mSat{M}{!B}[w']$ ہو۔}
+  \item\ollabel{defn:sub:mmodels-pal}
+    \indcase{!A}{[!B] !C}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب یہ صحیح ہو:
+    اگر $\mSat{M}{!B}[w]$، تو $\mSat{M \mid !B}{!C}[w]$۔}
+
+
+  یہاں $\mModel M \mid !B = \tuple{W', R', V'}$ کی تعریف یہ ہے:
+  \begin{enumerate}
+    \item $W' = \Setabs{ u \in W}{\mSat{M}{!B}[u]}$۔ یعنی $\mModel M \mid !B$ کی دنیائیں ماڈل~$\mModel M$ کی وہ دنیائیں
+      ہیں جن میں $!B$ سچ ہے۔
+    \item $R'_a = R_a \cap (W' \times W')$۔ یعنی ہر شخص کا پہنچ کا ریلیشن بس انہی دنیاؤں تک رہ جاتا ہے
+      جو~$W'$ میں بچی ہیں۔
+    \item $V'(p) = \Setabs{ u \in W'}{u \in V(p) }$۔ اسی طرح، باقی دنیاؤں میں پروپوزیشنل ویری ایبلوں کی ویلیو بھی وہی رہتی
+      ہے۔ اس کے پیچھے یہ خیال ہے کہ معلومات کے واقعات سے پروپوزیشنل ویری ایبلوں کی سچ جھوٹ کی ویلیو نہیں بدلتی۔
+  \end{enumerate}
+
+  \end{enumerate}
+\end{defn}
+
+تو کھلے اعلان والی لاجکوں کی خاص بات یہ ہے کہ کوئی !!{formula}~$\mModel M$ میں سچ ہے یا نہیں، یہ کبھی کبھی خود~$\mModel M$ سے نہیں، کسی
+دوسرے ماڈل کو دیکھ کر ہی طے ہو پاتا ہے۔
+
+اس پر بھی غور کیجیے کہ ہماری سیمینٹکس اعلان کے آپریٹر کو $\Box$~جیسا آپریٹر مانتی ہے۔ اس لیے اگر کسی دنیا میں
+!![obl]{formula}~$!A$ کا سچا اعلان ہو ہی نہیں سکتا، تو $[!A]!B$ وہاں اپنے آپ صحیح ہے، ٹھیک ویسے ہی جیسے $\Box$ والے سارے
+!!{formula}s ان دنیاؤں میں صحیح ہوتے ہیں جن سے آگے کہیں پہنچ نہیں ہے۔
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={below left:$p, \lnot q$}]{$w_1$}; 
+      \node[world] (w2) [left=of w1, label={left:$\lnot p, \lnot q$}]{$w_2$}; 
+      \node[world] (w3) [above=of w1, label={right:$p, q$}] {$w_3$};
+      \draw[<->] (w1) to [swap] node {$b$} (w2);
+      \draw[->,loop below] (w1) to node {$a, b$} (w1);
+      \draw[<->] (w1) to [swap] node {$a$} (w3);
+      \draw[->,loop above] (w2) to node {$a, b$} (w2) ;
+      \draw[->,loop above] (w3) to node {$a, b$} (w3) ;
+      
+      \node[world](v1)[right of=w1, xshift=1.25in, label={right:$p, \lnot q$}]{$w'_1$};
+      \node[world](v3)[above of=v1,label={right:$p,q$}]{$w'_3$};
+      \draw[<->] (v1) to node {$a$} (v3);
+      \draw[->,loop below] (v1) to node {$a,b$} (v1);
+      \draw[->,loop above] (v3) to node {$a,b$} (v3) ;
+      
+      \node(m)[below=of w1]{$\mModel M$};
+      \node(m')[below=of v1]{$\mModel M \mid p$}; 
+
+      \draw[-,dotted] (w1) to node {\footnotesize $p$ کا اعلان}(v1) ;
+     
+    \end{tikzpicture}
+  \end{center}
+  \caption{$p$ کے کھلے اعلان سے پہلے اور اس کے بعد۔}
+  \ollabel{fig:announcement-example}
+\end{figure}
+
+کسی !![obl]{formula} کے کھلے اعلان کو ہم یوں دیکھ سکتے ہیں کہ وہ ماڈل کو چھوٹا کر دیتا ہے، یعنی اسے انہی دنیاؤں تک سمیٹ دیتا ہے
+جن میں وہ !!{formula} سچ تھا۔ \olref{fig:announcement-example} میں ایک مثال ہے کہ~$p$ کے کھلے اعلان کا کیا اثر ہوتا ہے۔ اس ماڈل میں
+ایک بات دیکھنے کے لائق ہے: اعلان سے شخص~$b$ کو پتا چلتا ہے کہ~$p$، جبکہ شخص~$a$ کو اس سے کوئی نئی بات پتا نہیں چلتی (کیونکہ $a$ کو پہلے سے پتا
+تھا کہ~$p$ سچ ہے)۔
+
+ٹھیک ٹھیک کہیں، تو $\mSat{M}{\lnot \Knows_b p}[w_1]$ ہے، لیکن $\mSat{M \mid p}{\Knows_b p}[w'_1]$۔ اس سے یہ نکلتا ہے کہ
+$\mSat{M}{[p] \Knows_b p}[w_1]$۔ لیکن اعلان کے نتیجے کے بارے میں ہم اس سے بھی مضبوط باتیں کہہ سکتے ہیں۔ اصل میں
+$\mSat{M}{[p]\CKnows_{\{a,b\}} p}[w_1]$ صحیح ہے۔ دوسرے لفظوں میں، $p$ کا اعلان ہونے کے بعد وہ \emph{مشترک علم} بن جاتا ہے۔
+
+لیکن ذہن میں سوال اٹھ سکتا ہے کہ کیا یہ ہر حال میں صحیح ہے، یعنی کیا~$!A$ کے سچے اعلان سے $!A$ \emph{ہمیشہ} مشترک علم بن
+جائے گا۔ شاید آپ کو حیرانی ہو، لیکن جواب ہے: نہیں۔ سچ تو یہ ہے کہ ایسے !![obl]{formula}s کا سچا اعلان بھی ممکن ہے جو اعلان ہوتے ہی سچ نہیں رہتے۔ مثلاً، سوچیے کہ \olref{fig:announcement-example} میں دنیا~$w_1$ پر $p \land \lnot \Knows_b p$ کا اعلان کرنے سے کیا ہوگا۔ اصل
+میں $\mModel M \mid p$ اور $\mModel M \mid (p \land \lnot \Knows_b p)$ ایک ہی ماڈل ہیں۔ لیکن، جیسا ہم دیکھ چکے ہیں،
+$\mSat{M \mid p}{\Knows_b p}[w'_1]$ ہے۔ اس لیے
+$\mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot (p \land \lnot \Knows_b p)}[w'_1]$۔ تو یہ ایسا !!{formula} ہے جو اعلان ہو جانے
+کے بعد جھوٹ ہو جاتا ہے۔ 
+
+\end{document}

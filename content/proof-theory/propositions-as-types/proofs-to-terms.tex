@@ -1,0 +1,80 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: proofs-to-terms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{int}{pty}{pt}
+
+\olsection{ڈیریویشنوں سے پروف ٹرموں تک}
+
+نیچرل ڈیڈکشن کی !![obl]{proof}s کو پروف ٹرموں میں بدلنا، یعنی~\Log{N2i} کی !![obl]{proof}s کا ترجمہ~\Log{tN2i} کی
+!![obl]{proof}s میں کرنا، بالکل سیدھا کام ہے۔ بس اتنا کرنا ہے کہ !![obl]{derivation} میں ہر سیکوئنٹ کی دائیں طرف کے
+!![obl]{formula} کے بائیں طرف ایک پروف ٹرم لکھ دیں۔ اس سے سیکوئنٹوں کی شکل $\Gamma \Sequent M : !A$ ہو جاتی ہے۔ تب ہم کہیں گے
+کہ کانٹیکسٹ~$\Gamma$ میں $M$ !![obl]{formula}~$!A$ کی \emph{گواہی دیتا ہے} (witnesses)۔ کون سی پروف ٹرم لکھنی ہے، یہ پوری طرح
+\Log{tN2i} کے اصولوں سے طے ہوتا ہے۔
+
+\begin{prop}
+\Log{N2i} میں $\Gamma \Sequent !A$ کی ہر !!{proof}~$\delta$ \Log{tN2i} میں $\Gamma \Sequent N : !A$ کی کسی
+!![obl]{proof}~$\delta'$ سے میل کھاتی ہے۔ پروف ٹرم $N$ اسی~$\delta$ سے طے ہوتی ہے، اور ایک ہی ہوتی ہے۔
+\end{prop}
+
+\begin{proof}
+ہم~$\delta$ کی اونچائی پر انڈکشن سے چلتے ہیں۔ اگر $\delta$ ایکسیوم $x:!A \Sequent !A$ ہے، تو $\delta'$ ایکسیوم~$x:!A \Sequent
+x:!A$ ہے۔ اگر $\delta$ کے آخر میں کوئی اصول لگا ہے، تو انڈکشن کے مفروضے سے ہمیں ہر بنیاد کے لیے ایک پروف ٹرم ملتی ہے۔ ساتھ میں ہر بنیاد سے میل کھانے والے اس سیکوئنٹ کی \Log{tN2i}-!!{proof} بھی ملتی ہے جس میں یہ پروف ٹرم لگی ہے۔ اب ہم \Log{tN2i} کا وہی اصول لگاتے ہیں؛ اس کے ساتھ کون سی پروف ٹرم آئے گی، یہ \Log{tN2i} کے اس اصول سے ہی طے ہے۔
+\end{proof}
+
+\begin{ex}
+  \Log{N1i} میں $(!A \land !B) \lif (!B \land !A)$ کی یہ بہت سیدھی سادی !!{proof} دیکھیے:
+  \[
+  \AxiomC{$\Discharge{!A\land !B}{x}$}
+  \RightLabel{\Elim\land[2]}
+  \UnaryInfC{$!B$}
+  \AxiomC{$\Discharge{!A\land !B}{x}$}
+  \RightLabel{\Elim\land[1]}
+  \UnaryInfC{$!A$}
+  \RightLabel{\Intro\land}
+  \BinaryInfC{$!B \land !A$}
+  \DischargeRule{\Intro\lif}{x}
+  \UnaryInfC{$(!A \land !B) \lif (!B \land !A)$}
+  \DisplayProof
+  \]
+  \Log{N2i} میں وہ ایسی نظر آتی ہے:
+  \[
+  \Axiom$x : !A\land !B \fCenter !A\land !B$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter !B$
+  \Axiom$x : !A\land !B \fCenter !A\land !B$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter !A$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter !B \land !A$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter (!A \land !B) \lif (!B \land !A)$
+  \DisplayProof
+  \]
+  پروف ٹرم ہم اوپر سے شروع کر کے نیچے کی طرف دیتے جاتے ہیں۔ ایکسیوموں کی پروف ٹرم وہی ویری ایبل ہے جو کانٹیکسٹ میں ہے، یعنی~$x$۔ پھر $\Elim\land[i]$ کے ساتھ والی پروف ٹرمیں طے ہو جاتی ہیں: $\proj{2}{x}$ اور~$\proj{1}{x}$۔ جب ہم \Intro{\land}
+  لگاتے ہیں، تب ان دونوں پروف ٹرموں کو جوڑ دیتے ہیں: $\pair{\proj{2}{x}}{\proj{1}{x}}$۔ آخر میں \Intro{\lif} اصول ایک
+  $\lambd$-ایبسٹریکشن لگاتا ہے، جو~$x$ کو باندھ لیتی ہے اور یہ بھی درج کر دیتی ہے کہ $x$ مفروضے~$!A \land !B$ کا لیبل تھا:
+  $\lambd[\typeof{x}{!A \land !B}][\pair{\proj{2}{x}}{\proj{1}{x}}]$۔ تو \Log{tN2i} میں !!{proof} یہ ہے:
+  \[
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !B$
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !A$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !B \land !A$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!B \land !A)$
+  \DisplayProof
+  \]
+\end{ex}
+
+
+\end{document}

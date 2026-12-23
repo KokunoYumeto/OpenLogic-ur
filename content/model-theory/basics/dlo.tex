@@ -1,0 +1,74 @@
+% Part: model-theory
+% Chapter: basics
+% Section: dlo
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mod}{bas}{dlo}
+\section{گھنے لینیئر آرڈر}
+
+\begin{defn}
+  مان لیجیے کسی !![obl]{language} میں دو جگہوں والا بس ایک !!{predicate}~$<$ ہے۔ اس زبان کا
+  !!{structure} $\Struct{M}$ \emph{بغیر سِروں کا گھنا لینیئر آرڈر} (dense linear ordering without
+  endpoints) ہے، اگر اس میں یہ جملے پورے اتریں:
+  \begin{enumerate}
+  \item $\lforall[x][\lnot x < x]$؛
+  \item $\lforall[x][\lforall[y][\lforall[z][(x < y \lif (y < z \lif x
+    <z ))]]]$؛
+  \item $\lforall[x][\lforall[y][(x< y \lor \eq[x][y] \lor y < x)]]$؛
+  \item $\lforall[x][\lexists[y][x < y]]$؛
+  \item $\lforall[x][\lexists[y][y < x]]$؛
+  \item $\lforall[x][\lforall[y][(x < y \lif \lexists[z][(x < z \land
+        z < y))]]]$۔
+ \end{enumerate}
+\end{defn}
+
+\begin{thm}\ollabel{thm:cantorQ}
+  کوئی بھی دو !!{enumerable} گھنے لینیئر آرڈر، جن کے سرے نہ ہوں، آئسومورفک ہوتے ہیں۔
+\end{thm}
+
+\begin{proof}
+  مان لیجیے $\Struct{M_1}$ اور $\Struct{M_2}$ بغیر سِروں کے !!{enumerable} گھنے لینیئر آرڈر ہیں، ${<_1}
+  = \Assign{<}{M_1}$ اور ${<_2} = \Assign{<}{M_2}$ ہے، اور $\PIso{I}$ ان دونوں کے درمیان کے سارے پارشل
+  آئسومورفزموں کا سیٹ ہے۔ $\PIso{I}$ خالی نہیں ہے، کیونکہ کم سے کم $\emptyset \in \PIso{I}$ تو ہے ہی۔ ہم
+  دکھاتے ہیں کہ $\PIso{I}$ میں آنے جانے والی خاصیت ہے۔ تب $\Struct{M_1} \iso[p] \Struct{M_2}$ ہے، اور
+  ہماری تھیورم \olref[pis]{thm:p-isom1} سے نکل آتی ہے۔
+
+  پہلے یہ دکھاتے ہیں کہ $\PIso{I}$ ``جانا'' والی شرط پوری کرتا ہے۔ مان لیجیے $p \in \PIso{I}$ ہے، اور $i = 1$، \dots،~$n$ کے لیے $p(a_i) = b_i$
+  ہے۔ یہ بھی مان سکتے ہیں کہ $a_1 <_1 a_2 <_1 \cdots <_1 a_n$ ہے؛ نہ ہو، تو بس نمبر بدل لیجیے۔ اب کوئی $a \in
+  \Domain{M_1}$ دیا ہو۔ اگر کسی~$i$ کے لیے $a = a_i$ ہے، تو $q = p$ سے کام چل جائے گا۔ ورنہ $b \in
+  \Domain{M_2}$ اس طرح ڈھونڈیے:
+  \begin{enumerate}
+  \item اگر $p = \emptyset$ ہے، تو $b \in \Domain{M_2}$ کوئی بھی لے لیجیے؛
+  \item اگر $a <_1 a_1$ ہے، تو ایسا $b \in \Domain{M_2}$ لیجیے کہ $b <_2
+    b_1$؛
+  \item اگر $a_n <_1 a$ ہے، تو ایسا $b \in \Domain{M_2}$ لیجیے کہ $b_n <_2 b$؛
+ \item اگر کسی $i$ کے لیے $a_i <_1 a <_1 a_{i+1}$ ہے، تو ایسا $b \in
+   \Domain{M_2}$ لیجیے کہ $b_i <_2 b <_2 b_{i+1}$۔
+  \end{enumerate}
+  ایسا $b$ ہمیشہ مل جائے گا، کیونکہ $\Struct{M_2}$ بغیر سِروں کا گھنا لینیئر آرڈر ہے۔ اب $q = p \cup \{
+  \langle a, b \rangle \}$ رکھیے۔ تب $q \in \PIso{I}$ ہے، اور یہی $p$ کو ویسے آگے بڑھاتا ہے جیسا ہمیں چاہیے۔
+  ``جانا'' والی شرط پوری ہوئی۔ ``آنا'' والی شرط بھی اسی طرح دکھائی جاتی ہے۔ تو $\Struct{M_1} \iso[p]
+  \Struct{M_2}$، اور \olref[pis]{thm:p-isom1} سے $\Struct{M_1} \iso
+  \Struct{M_2}$۔
+\end{proof}
+
+\begin{prob}
+  \olref[mod][bas][dlo]{thm:cantorQ} کا ثبوت پورا کیجیے: جانچیے کہ $\PIso{I}$ ``آنا'' والی شرط پوری کرتا
+  ہے۔
+\end{prob}
+
+\begin{rem}
+  مان لیجیے $\Struct{S}$ بغیر سِروں کا کوئی بھی !!{enumerable} گھنا لینیئر آرڈر ہے۔ تب
+  (\olref{thm:cantorQ} سے) $\Struct{S} \iso \Struct{Q}$ ہے، جہاں $\Struct{Q} = (\Rat, <)$ وہ
+  !!{enumerable} گھنا لینیئر آرڈر ہے جس کا ڈومین ریشنل نمبروں کا سیٹ $\Rat$ ہے۔ اب
+  \olref[thm]{remark:R} والے !![obl]{structure}~$\Struct{R} = (\Real, <)$ کو پھر سے دیکھیے۔ ہم نے دیکھا تھا
+  کہ ایک ایسا !!{enumerable} !!{structure}~$\Struct{S}$ ہے کہ $\Struct{R} \elemequiv \Struct{S}$۔
+  لیکن $\Struct{S}$ بغیر سِروں کا ایک !!{enumerable} گھنا لینیئر آرڈر ہے، اس لیے وہ
+  !![obl]{structure}~$\Struct{Q}$ کے ساتھ آئسومورفک ہے (اور اس لیے دونوں میں ہوبہو وہی جملے سچ ہیں)۔ اور
+  ``ہوبہو وہی جملے سچ کرنا'' ٹرانزیٹیو ہے، اس لیے $\Struct{R} \elemequiv \Struct{Q}$۔ (ہم اسے سیدھا بھی
+  دکھا سکتے تھے: اسی آنے جانے والی دلیل سے $\Struct{R} \iso[p] \Struct{Q}$ ثابت کر کے۔)
+\end{rem}
+\end{document}

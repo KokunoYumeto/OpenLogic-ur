@@ -1,0 +1,212 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: rules-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pt}{nat}{rp}
+
+\olsection{اصول اور \usetoken{P}{proof}}
+
+شروعات ہم کچھ تعریفوں سے کرتے ہیں، اور کچھ لفظ طے کر لیتے ہیں۔
+
+\Log{N1c} اور~\Log{N1i} کے وہ دو اصول دیکھیے جن میں $!A \lif !B$ آتا ہے۔
+\[
+\bottomAlignProof
+\AxiomC{$\Discharge{!A}{x}$}
+\shortDeduce
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\DisplayProof
+\qquad
+\bottomAlignProof
+\AxiomC{$!A \lif !B$}
+\AxiomC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+\Elim{\lif} اصول تو سیدھا ہے۔ لائن کے اوپر والے !!{formula}s \emph{بنیادیں} (premise) ہیں۔ بائیں طرف کا !!{formula} \emph{مرکزی} !!{formula}~$!A \lif !B$ (principal formula) ہے۔ !!{elimination}s سارے اصولوں میں ایک ایسی بنیاد ہوتی ہے، اور وہ ہمیشہ سب سے بائیں طرف ہوتی ہے۔ اسے اس قدم کی \emph{مرکزی بنیاد} (major premise) کہتے ہیں۔ اگر اور بھی بنیادیں ہوں، جیسے یہاں ہیں، تو وہ \emph{مددگار بنیادیں} (minor premise) کہلاتی ہیں۔ !!{introduction}s اصولوں کی بنیاد (یا بنیادوں) کو بھی مرکزی بنیاد ہی کہتے ہیں۔ لائن کے
+نیچے والا !!{formula} \emph{نتیجہ} (conclusion) ہے۔
+
+\Intro{\lif} اصول کی ایک ہی بنیاد ہے، اور یہاں مرکزی فارمولا~$!A \lif !B$ نتیجہ ہے۔ !!{introduction}s سارے اصول ایسے ہی ہیں: نتیجہ ہی مرکزی فارمولا ہوتا ہے، اور اس کا مرکزی آپریٹر وہی ہے جو ``لایا'' جا رہا ہے۔
+
+$\Discharge{!A}{x}$ لکھنے کا مطلب یہ ہے۔ کسی !![obl]{proof} میں \Intro{\lif} والا قدم کسی !![obl]{formula}~$!B$ پر لگتا ہے، جو اس کی بنیاد ہے۔~$!B$ پر ختم ہونے والی ذیلی !!{proof} میں، یعنی !![obl]{proof} کے اتنے حصے میں، سب سے اوپر کچھ ابتدائی !!{formula}s ہوتے ہیں۔ انہیں \emph{مفروضے} کہتے ہیں۔~$!A$ کی شکل کے ایک یا زیادہ مفروضوں سے~$!B$ کی !!^a{proof} اس بات کی !!a{proof} ہے کہ !!{formula}~$!B$ مفروضے~$!A$ کا نتیجہ ہے۔ جب ہم \Intro{\lif} اصول لگاتے ہیں، تو ہم~$!A \lif !B$ پر پہنچتے ہیں، اور یہ نتیجہ اب مفروضے~$!A$ پر منحصر نہیں ہے۔ یہ دکھانے کے لیے، جس !![obl]{proof} میں~\Intro{\lif} والا یہ قدم بھی شامل ہے، اس میں~$!A$ کی شکل کے مفروضے \emph{نمٹے ہوئے} (discharged) یا \emph{بند} (closed) گنے جاتے ہیں۔ کون سے مفروضے نمٹائے جا سکتے ہیں، یہ اصول بتاتا ہے۔ $!A
+\lif !B$ نتیجے والے \Intro{\lif} میں یہ وہ مفروضے ہیں جن کی شکل~$!A$ ہے، یعنی جو کنڈیشنل کے پہلے حصے سے میل کھاتے ہیں۔ کبھی کبھی یہ بتانا ضروری ہوتا ہے کہ کون سے مفروضے کس اصول پر نمٹے، اور یہ کام نمٹانے کا لیبل~$x$ (discharge label)
+کرتا ہے۔ دھیان دینے کی بات یہ ہے کہ مفروضہ نمٹانے والے اصولوں کے لیے یہ \emph{ضروری نہیں} کہ وہ صحیح شکل کے \emph{سارے} مفروضے نمٹائیں، بلکہ یہ بھی نہیں کہ ایک بھی نمٹائیں۔ مثلاً، نیچے والی !!{proof} صحیح ہے، حالانکہ پہلا \Intro{\lif} کوئی بھی
+مفروضہ نہیں نمٹاتا:
+\[
+\AxiomC{$\Discharge{!A}{y}$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !A$}
+\DischargeRule{\Intro{\lif}}{y}
+\UnaryInfC{$!A \lif (!B \lif !A)$}
+\DisplayProof
+\]
+جب کوئی اصول ایک بھی مفروضہ نہ نمٹائے، تو نمٹانے کا لیبل ہم بس چھوڑ دیتے ہیں (جیسا یہاں کیا)۔
+
+اس !![obl]{proof} میں
+\[
+\AxiomC{$\Discharge{!A}{x}$}
+\AxiomC{$\Discharge{!A}{y}$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!A \land !A$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!A$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !A$}
+\DischargeRule{\Intro{\lif}}{y}
+\UnaryInfC{$!A \lif (!A \lif !A)$}
+\DisplayProof
+\]
+پہلا \Intro{\lif} بائیں طرف والے مفروضے $!A^x$ کو نمٹاتا ہے، اور دوسرا دائیں طرف والے مفروضے~$!A^y$ کو۔ یعنی جن مفروضوں پر لیبل~$x$ ہے، وہ سب لیبل~$x$ والے \Intro{\lif} سے نمٹتے ہیں، اور جن پر لیبل~$y$ ہے، وہ سب لیبل~$y$ والے سے۔ یہ ٹھیک
+چلے، اس کے لیے ضروری ہے کہ ایک ہی لیبل والے سارے مفروضے ایک ہی !!{formula} بھی ہوں۔
+
+کوانٹیفائروں کے اصول تھوڑے زیادہ پیچیدہ ہیں۔ مثلاً، $\lexists$ کے لیے \Log{N1i} کے اصول یہ ہیں:
+\[
+\bottomAlignProof
+\AxiomC{$!A(t)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!A(x)]$}
+\DisplayProof
+\qquad
+\bottomAlignProof
+\AxiomC{$\lexists[x][!A(x)]$} 
+\AxiomC{$\Discharge{!A(c)}{x}$}
+\shortDeduce
+\DeduceC{$!B$}
+\DischargeRule{\Elim{\lexists}}{x}
+\BinaryInfC{$!B$} \DisplayProof 
+\bottomAlignProof
+\]
+\Intro{\lexists} اصول میں بنیاد~$!A(t)$ ہے، اور یہاں $t$~ایک بند ٹرم ہے، یعنی ایسی ٹرم جس میں کوئی ویری ایبل نہ ہو۔ ایسا قدم صحیح ہے، یعنی وہ \Intro{\lexists} اصول کے سانچے پر ٹھیک بیٹھتا ہے، اگر کوئی ایسا !!{formula}~$!A$، کوئی ایسا ویری ایبل~$x$ اور کوئی ایسی بند ٹرم~$t$ ہو کہ نتیجہ $\lexists[x][!A]$ ہو اور بنیاد~$\Subst{!A}{t}{x}$۔ \Elim{\lexists} ہمیں~$!A(c)$ کی شکل کے مفروضے نمٹانے دیتا ہے۔ یعنی ایسے ہر قدم کے لیے کوئی !!{constant}~$c$ ہوتا ہے، اور $\Subst{!A}{c}{x}$ کی شکل کے
+مفروضے نمٹائے جا سکتے ہیں۔ ایک قدم میں نمٹنے والے سارے مفروضوں میں~$c$ ایک ہی ہونا چاہیے۔ اس !![obl]{constant} کو \Elim{\lexists} قدم کا \emph{آئیگن ویری ایبل} (eigenvariable) کہتے ہیں۔ یہ قدم صرف تبھی صحیح ہے جب $c$~نمٹائے گئے~$!A(c)$ کو چھوڑ کر
+کسی اور چالو مفروضے میں نہ آتا ہو،~$!B$ میں نہ آتا ہو، اور~$!A$ میں بھی نہ آتا ہو۔ اسے \emph{آئیگن ویری ایبل کی شرط} (eigenvariable condition) کہتے ہیں۔
+
+\Log{N1c} اور~\Log{N1i} کی !!^{proof}s سیکوئنٹوں کے فائنائٹ درخت ہیں، جو ایکسیوموں سے شروع کر کے، نتیجہ نکالنے کے اصول لگاتے ہوئے، انڈکشن سے بنتے ہیں۔ ہر پتّا ایک مفروضہ ہے، جس پر نمٹانے کا لیبل لگا ہو سکتا ہے، اور باقی ہر !!{formula} سسٹم کا کوئی اصول لگا کر ٹھیک اپنے اوپر والے
+!![obl]{formula}s سے نکلتا ہے۔ اگر درخت میں کسی قدم کے اوپر کوئی !!{formula} مفروضہ بن کر آیا ہو، اور اسے اوپر کے کسی قدم نے نہ نمٹایا ہو، تو اسے (اس قدم پر) \emph{چالو} (open) کہتے ہیں۔
+
+\begin{defn}\ollabel{defn:proof}
+\Log{N1c} اور~\Log{N1i} کی \emph{!!^{proof}s} !![obl]{formula}s کے فائنائٹ درخت ہیں، جو انڈکشن سے اس طرح طے ہوتے ہیں:
+\begin{enumerate}
+  \item\ollabel{defn:prf:assumption} ہر !!{formula}، جس پر $x$ یا $y$ جیسا نمٹانے کا کوئی لیبل لگا ہو، اپنے آپ میں !!a{proof} ہے۔ جس !![obl]{proof} میں بس ایک ہی !!{formula} ہو، اس میں وہ !!{formula} چالو مفروضہ گنا جاتا ہے۔
+  \item\ollabel{defn:prf:one-prem} مان لیجیے $R$ ایک، دو یا تین بنیادوں $!A_1$، $!A_2$، $!A_3$ والا اصول ہے، جس کا نتیجہ~$!A$ ہے، اور
+  $\delta_1$، $\delta_2$، $\delta_3$ ایسی !!{proof}s ہیں جو اسی ترتیب میں $!A_1$،
+  $!A_2$، $!A_3$ پر ختم ہوتی ہیں۔ تب جتنی بنیادیں ہوں، اس حساب سے
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \RightLabel{$R$}
+  \UnaryInfC{$!A$}
+  \DisplayProof
+\qquad
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A_2$}
+  \RightLabel{$R$}
+  \BinaryInfC{$!A$}
+  \DisplayProof
+\qquad
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A_2$}
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \DeduceC{$!A_2$}
+  \RightLabel{$R$}
+  \TrinaryInfC{$!A$}
+  \DisplayProof
+  \]
+  بھی !!a{proof} ہے، بشرطیکہ !![obl]{proof}s کے مفروضوں کے لیبل آپس میں نہ ٹکرائیں (یعنی دو الگ الگ !![obl]{formula}s پر نمٹانے کا ایک ہی لیبل نہ ہو)، اور~$R$ ہر بار صحیح طریقے سے لگا ہو۔
+  \item نئی !![obl]{proof} میں سب سے اوپر جو !!{formula}s آتے ہیں، وہ اس کے
+  \emph{چالو مفروضے} (open assumption) گنے جاتے ہیں اگر وہ $\delta_1$، $\delta_2$ یا~$\delta_3$ کے چالو مفروضے ہوں؛ صرف وہ نہیں گنے جاتے جنہیں یہ اصول نمٹا دیتا ہے۔ اگر اصول پر لیبل~$x$ (یا
+  $x\, y$) لگا ہے، تو یہ اصول انہیں نمٹاتا ہے: \Intro{\lif} اور~\Intro{\lnot} میں~$\delta_1$ کے وہ سارے چالو مفروضے جن پر لیبل~$x$ ہے؛ \Elim{\lexists} میں~$\delta_2$ کے وہ سارے چالو مفروضے جن پر لیبل~$x$ ہے؛ اور \Elim{\lor}
+  میں~$\delta_2$ کے وہ سارے چالو مفروضے جن پر لیبل~$x$ ہے، اور~$\delta_3$ کے وہ سارے چالو مفروضے جن پر لیبل~$y$ ہے۔
+\end{enumerate}
+\end{defn}
+
+!![obl]{proof} کو انڈکشن سے بناتے ہوئے جو جو !!{proof}s کام میں آتی ہیں، وہ اس کی \emph{ذیلی !!{proof}s} (subproof) کہلاتی ہیں۔ جو ذیلی !!{proof}s کسی قدم کی بنیادوں پر ختم ہوتی ہیں، وہ اس قدم کی \emph{ٹھیک اوپر کی
+ذیلی !!{proof}s} (immediate subproof) کہلاتی ہیں۔ \Log{N2c} اور \Log{N2i} کے اصول \olref{tab:N1} میں دیے گئے ہیں۔
+
+\subfile{rules-N1}
+
+\begin{defn}
+!![obl]{proof}~$\delta$ کی \emph{!!{height}} (height)~$\pheight{\delta}$ انڈکشن سے اس طرح طے ہوتی ہے۔
+\begin{enumerate}
+  \item اگر $\delta$ میں بس ایک مفروضہ ہے، تو $\pheight{\delta} = 0$۔
+  \item اگر $\delta$ ایک بنیاد والے قدم پر ختم ہوتی ہے، اور اس کے ٹھیک اوپر کی ذیلی !!{proof}~$\delta_1$ ہے، تو $\pheight{\delta} = \pheight{\delta_1} + 1$۔
+  \item اگر $\delta$ دو بنیادوں والے قدم پر ختم ہوتی ہے، اور اس کے ٹھیک اوپر کی ذیلی !!{proof}s~$\delta_1$ اور~$\delta_2$ ہیں، تو $\pheight{\delta} =
+  \max(\pheight{\delta_1}, \pheight{\delta_2}) + 1$۔
+  \item اگر !!{proof}~$\delta$ اصول \Elim{\lor} پر ختم ہوتی ہے، اور اس کے ٹھیک اوپر کی ذیلی !!{proof}s~$\delta_1$، $\delta_2$ اور~$\delta_3$ ہیں، تو $\pheight{\delta} =
+  \max(\pheight{\delta_1}, \pheight{\delta_2}, \pheight{\delta_3}) + 1$۔
+\end{enumerate}
+اگر سیکوئنٹ~$S$ کی ایسی !!a{proof} ہے جس کی اونچائی $\le n$ ہے، تو ہم $\Proves[n] S$ لکھتے ہیں۔
+\end{defn}
+
+\begin{ex}
+\Log{N1i} میں ہر !!{formula} خود اپنی !!a{proof} گنا جاتا ہے، جس میں وہ خود ہی چالو مفروضہ ہے۔ تو
+\[
+!A \land !B^x
+\]
+ایک !!{proof}~$\delta_1$ ہے۔ اس کی اونچائی~$0$ ہے۔ $\delta_1$ پر~\Elim{\land} کی دونوں صورتوں میں سے کوئی ایک لگا کر ہمیں دو !!{proof}s~$\delta_2$ اور~$\delta_3$ مل سکتی ہیں:
+\[
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!B$}
+\DisplayProof
+\qquad
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!A$}
+\DisplayProof
+\]
+$\delta_2$ اور~$\delta_3$، دونوں میں آخری قدم کے ٹھیک اوپر کی ذیلی !!{proof} ایک ہی ہے: $!A \land !B$۔ دونوں !![obl]{proof}s میں $!A\land !B$ چالو مفروضے کے طور پر آتا ہے۔ یہاں $\pheight{\delta_1} = \pheight{\delta_2} = 1$ ہے۔
+
+\Intro{\land} اصول کو $!B \land !A$ کی شکل کے نتیجے کے لیے $!B$ اور $!A$ کی شکل کی دو بنیادیں چاہییں۔ اس لیے یہ !!a{proof}~$\delta_4$ ہے:
+\[
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!B$}
+\LeftSubproofLabel{$\delta_2$}
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!A$}
+\RightSubproofLabel{$\delta_3$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !A$}
+\DisplayProof
+\]
+اس کی اونچائی $\pheight{\delta_4} = \max(\pheight{\delta_2},
+\pheight{\delta_3})+1 = \max(1,1) + 1 = 2$ ہے۔ اس میں مفروضے کے طور پر $!A \land !B$ دو جگہ آتا ہے، اور دونوں چالو ہیں۔
+
+آخر میں ہم \Intro{\lif} لگا سکتے ہیں، اور $\delta_5$ مل جاتی ہے:
+\[
+\AxiomC{$\Discharge{!A \land !B}{x}$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!B$}
+\LeftSubproofLabel{$\delta_2$}
+\AxiomC{$\Discharge{!A \land !B}{x}$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!A$}
+\RightSubproofLabel{$\delta_3$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !A$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$(!A \land !B) \lif (!B \land !A)$}
+\DisplayProof
+\]
+اس کی اونچائی $\pheight{\delta_4} + 1 = 3$ ہے۔ \Intro{\lif} والا قدم $!A \land !B$ کی شکل کے وہ سارے مفروضے نمٹا دیتا ہے جن پر لیبل~$x$ ہے، یعنی ٹھیک اوپر کی ذیلی ڈیریویشن کے وہ دونوں مفروضے جو اب تک چالو تھے۔ $\delta_5$ کے مفروضے بس یہی ہیں، اس لیے
+اس میں کوئی چالو مفروضہ نہیں بچا، اور اس طرح وہ اپنے آخری !![obl]{formula} $(!A \land !B) \lif (!B \land !A)$ \emph{کی} !!a{proof} ہے۔
+\end{ex}
+
+\end{document}

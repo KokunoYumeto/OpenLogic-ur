@@ -1,0 +1,200 @@
+% Part: model-theory
+% Chapter: models-of-arithmetic
+% Section: models-of-pa
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mod}{mar}{mpa}
+\section{$\Th{PA}$ کے ماڈل}
+
+\begin{explain}
+$\Th{TA}$ کا ہر نان سٹینڈرڈ ماڈل~$\Th{PA}$ کا بھی نان سٹینڈرڈ ماڈل ہے۔ ہمیں پتا ہے کہ~$\Th{TA}$ کے، اور اس لیے~$\Th{PA}$ کے بھی،
+نان سٹینڈرڈ ماڈل ہوتے ہیں۔ یہ بھی پتا ہے کہ ایسے نان سٹینڈرڈ ماڈلوں میں نان سٹینڈرڈ ``نمبر'' ہوتے ہیں، یعنی ڈومین کے ایسے
+!!{element}s جو سارے سٹینڈرڈ ``نمبروں'' کے ``پار'' ہیں۔ لیکن وہ کس ترتیب میں ہیں؟ اور ہیں کتنے؟ ہم نے دیکھا کہ کمزور تھیوری~$\Th{Q}$
+کے ماڈل میں صرف ایک نان سٹینڈرڈ نمبر بھی ہو سکتا ہے۔ مگر یہ سیدھے سادے !!{structure}s $\Th{PA}$ یا $\Th{TA}$ کے ماڈل نہیں ہیں۔
+
+$\Th{PA}$ یا $\Th{TA}$ کے ماڈلوں کی بناوٹ سمجھنے کی کنجی یہ دیکھنا ہے کہ ان تھیوریوں سے کون سی باتیں نکالی جا سکتی ہیں۔ مثلاً،
+$\Th{PA}$ سے ہی $\lforall[x][\eq/[x][x']]$ اور $\lforall[x][\lforall[y][\eq[(x+y)][(y+x)]]]$ نکل آتے ہیں۔ اس لیے جن
+سیدھے سادے سٹرکچروں میں یہ !!{sentence}s جھوٹ ہیں، وہ~$\Th{PA}$ کے ماڈل نہیں ہو سکتے۔
+
+مان لیجیے~$\Struct{M}$ تھیوری~$\Th{PA}$ کا ایک ماڈل ہے۔ تب اگر $\Th{PA} \Proves !A$ ہے، تو $\Sat{M}{!A}$ ہے۔ پھر سے
+$\Assign{\Obj{0}}{M}$ کو ہم $\nszero$ لکھیں گے، $\Assign{\prime}{M}$ کو $\nssucc$، $\Assign{+}{M}$ کو $\nsplus$،
+$\Assign{\times}{M}$ کو $\nstimes$، اور $\Assign{<}{M}$ کو $\nsless$۔ تب $\nszero$، $\nssucc$، $\nsplus$، $\nstimes$ اور
+$\nsless$ کے بارے میں ہر !!{sentence}~$!A$ کوئی شرط بتاتا ہے، اور اگر $\Sat{M}{!A}$ ہے، تو وہ شرط لازماً پوری ہوتی ہے۔ مثلاً،
+اگر $\Sat{M}{!Q_1}$ ہے، یعنی $\Sat{M}{\lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]]}$، تو $\nssucc$ کو
+!!{injective} ہونا پڑے گا۔
+\end{explain}
+
+\begin{prop}
+سٹرکچر $\Struct{M}$ میں $\nsless$ ایک لینیئر سٹرکٹ آرڈر ہے، یعنی اس میں یہ باتیں صحیح ہیں:
+\begin{enumerate}
+\item ایسا کوئی~$x \in \Domain{M}$ نہیں جس کے لیے $x \nsless x$ ہو۔
+\item اگر $x \nsless y$ اور $y \nsless z$، تو $x \nsless z$۔
+\item جب بھی $x \neq y$ ہو، تب $x \nsless y$ ہے یا $y \nsless x$۔
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+$\Th{PA}$ سے یہ نکلتے ہیں:
+\begin{enumerate}
+\item $\lforall[x][\lnot x < x]$
+\item $\lforall[x][\lforall[y][\lforall[z][((x < y \land y < z) \lif x < z)]]]$
+\item $\lforall[x][\lforall[y][((x < y \lor y < x) \lor \eq[x][y])]]$
+\end{enumerate}
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:M-discrete} $\nsless$ کے آرڈر میں $\nszero$ ڈومین~$\Domain{M}$ کا سب سے چھوٹا !!{element} ہے۔ ہر $x$ کے لیے $x
+\nsless x^\nssucc$ ہے، اور $x$ سے بڑے !![obl]{element}s میں $\nsless$ کے حساب سے $x^\nssucc$ سب سے چھوٹا !!{element} ہے۔ ہر $x$
+کے لیے ایسا $y$ ہے، اور ایک ہی ہے، کہ $y^\nssucc = x$ ہے۔ ($y$ کو ہم~$\Struct{M}$ میں~$x$ کا ``ٹھیک پچھلا'' (predecessor)
+کہتے ہیں، اور اسے~$^\nssucc x$ لکھتے ہیں۔)
+\end{prop}
+
+\begin{proof}
+یہ سوال آپ کے لیے ہے۔
+\end{proof}
+
+\begin{prob}
+$\Lang{L_A}$ میں ایسے !!{sentence}s ڈھونڈیے جو~$\Th{PA}$ سے نکالے جا سکیں (اور اس لیے~$\Struct{N}$ میں سچ ہوں)، اور جو $\nszero$،
+$\nssucc$ اور $\nsless$ کی ان خاصیتوں کی گارنٹی دیں جو \olref[mod][mar][mpa]{prop:M-discrete} میں بتائی گئی ہیں۔
+\end{prob}
+
+\begin{prop}
+$\Struct{M}$ کا ہر سٹینڈرڈ !!{element} ہر نان سٹینڈرڈ !![obl]{element} سے ($\nsless$ کے حساب سے) چھوٹا ہے۔
+\end{prop}
+
+\begin{proof}
+$\Value{\num{n}}{M}$ کو، جو~$\Struct{M}$ کا ایک سٹینڈرڈ !!{element} ہے، ہم مختصر طور پر $n$ لکھیں گے۔ $\Th{Q}$ سے ہی یہ نکل آتا ہے
+کہ ہر~$n \in \Nat$ کے لیے $\lforall[x][(x < \num{n}' \lif (\eq[x][\num{0}] \lor \eq[x][\num{1}] \lor \dots \lor
+\eq[x][\num{n}]))]$۔ اور $\nszero$ سے چھوٹا کوئی !!{element} نہیں ہے۔ تو اگر $n$ سٹینڈرڈ ہے اور $x$ نان سٹینڈرڈ، تو $x
+\nsless n$ نہیں ہو سکتا۔ تعریف سے، نان سٹینڈرڈ ممبر وہ ہے جو کسی بھی~$n \in \Nat$ کے لیے $\Value{\num{n}}{M}$ نہ ہو، اس لیے
+$x \neq n$ بھی ہے۔ اور $\nsless$ لینیئر آرڈر ہے، اس لیے $n \nsless x$ ہی ہونا پڑے گا۔
+\end{proof}
+
+\begin{prop}
+$\Domain{M}$ کا ہر نان سٹینڈرڈ !!{element}~$x$ اس ذیلی سیٹ کا ممبر ہے:
+\[
+\dots ^{\nssucc\nssucc\nssucc}x \nsless ^{\nssucc\nssucc}x \nsless
+^{\nssucc}x \nsless x \nsless x^{\nssucc} \nsless x^{\nssucc\nssucc}
+\nsless x^{\nssucc\nssucc\nssucc} \nsless \dots
+\]
+اس ذیلی سیٹ کو ہم \emph{$x$ کا بلاک} (block) کہتے ہیں اور $[x]$ لکھتے ہیں۔ اس میں نہ کوئی سب سے چھوٹا !!{element} ہے، نہ کوئی سب سے بڑا۔ اس کی
+پوری پہچان یہ ہے: وہ ان $y \in \Domain{M}$ کا سیٹ ہے جن کے لیے، کسی سٹینڈرڈ~$n$ کو لے کر، $x \nsplus n = y$ ہو یا $y \nsplus
+n = x$۔
+\end{prop}
+
+\begin{proof}
+ظاہر ہے، ایسا سیٹ~$[x]$ ہمیشہ ہوتا ہے، کیونکہ $\Domain{M}$ کے ہر !![obl]{element}~$y$ کا ٹھیک اگلا~$y^\nssucc$ ایک ہی ہوتا ہے،
+اور ٹھیک پچھلا~$^\nssucc y$ بھی ایک ہی۔ جو دو !!{element}s $y$، $y^\nssucc$ ایک کے ٹھیک بعد ایک آتے ہیں، ان میں $y \nsless y^\nssucc$
+ہے، اور~$\Domain{M}$ کے جتنے !!{element}s $\nsless$ کے حساب سے $y$ سے بڑے ہیں، ان میں $\nsless$ کے حساب سے سب سے چھوٹا
+$y^\nssucc$ ہے۔ ہمیشہ $^\nssucc y \nsless y$ اور $y \nsless y^\nssucc$ ہوتا ہے، اس لیے $[x]$ میں نہ کوئی سب سے چھوٹا !!{element} ہے،
+نہ سب سے بڑا۔ اگر $y \in [x]$ ہے، تو $x \in [y]$ بھی ہے، کیونکہ تب یا تو $y^{\nssucc\dots\nssucc} = x$ ہے یا
+$x^{\nssucc\dots\nssucc} = y$۔ اگر $y^{\nssucc\dots\nssucc} = x$ ہے (جس میں $\nssucc$ کل $n$ بار آتا ہے)، تو $y \nsplus n
+= x$ ہے، اور یہ الٹی سمت میں بھی صحیح ہے، کیونکہ $\Th{PA} \Proves \lforall[x][\eq[x^{\prime\dots\prime}][(x + \num{n})]]$ (جہاں
+$\prime$ کل $n$ بار آتا ہے)۔
+\end{proof}
+
+\begin{prop}
+اگر $[x] \neq [y]$ اور $x \nsless y$، تو ہر $u \in [x]$ اور ہر $v \in [y]$ کے لیے $u \nsless v$۔
+\end{prop}
+
+\begin{proof}
+غور کیجیے کہ $\Th{PA} \Proves \lforall[x][\lforall[y][(x < y \lif (x' < y \lor x' = y))]]$۔ اس لیے اگر $u \nsless v$ ہے،
+تو ہر~$n$ کے لیے $u \nsplus n^\nssucc \nsless v$ بھی ہے، بشرطیکہ $[u] \neq [v]$ ہو۔
+
+ہر $u \in [x]$ کے لیے $u \nsless y$ ہے۔ دیکھیے کیوں: $x \nsless y$ تو ہم نے مانا ہی ہے۔ اگر $u \nsless x$ ہے، تو ٹرانزیٹیو ہونے سے $u
+\nsless y$۔ اور اگر $x \nsless u$ ہے، مگر $u \in [x]$، تو کسی~$n$ کے لیے $u = x\nsplus n^\nssucc$ ہے، اور اس لیے ابھی ابھی ثابت
+ہوئی بات سے $u \nsless y$۔
+
+اب مان لیجیے کہ $v \in [y]$ ہے اور $v \nsless y$، یعنی کسی سٹینڈرڈ~$m$ کے لیے $v \nsplus m^\nssucc = y$۔ تب $v \nsless x$
+نہیں ہو سکتا، ورنہ $y = v \nsplus m^\nssucc \nsless x$ ہوتا۔ ظاہر ہے، $x \neq v$ بھی ہے، ورنہ $x \nsplus m^\nssucc =
+v \nsplus m^\nssucc = y$ ہوتا، اور ہمیں $[x] = [y]$ ملتا۔ تو $x \nsless v$ ہے۔ لیکن تب ہر~$n$ کے لیے $x \nsplus n^\nssucc
+\nsless v$ بھی ہے۔ اس لیے اگر $x \nsless u$ اور $u \in [x]$ ہیں، تو $u \nsless v$ ہے۔ اور اگر $u \nsless x$ ہے، تو ٹرانزیٹیو
+ہونے سے $u \nsless v$۔
+
+آخر میں، اگر $y \nsless v$ ہے، تو بھی $u \nsless v$ ہے، کیونکہ جیسا ہم دکھا چکے ہیں، $u \nsless y$ ہے اور $y \nsless v$ ہے۔
+\end{proof}
+
+\begin{cor}
+اگر $[x] \neq [y]$، تو $[x] \cap [y] = \emptyset$۔
+\end{cor}
+
+\begin{proof}
+مان لیجیے $z \in [x]$ اور $x \nsless y$۔ تب ہر $u \in [y]$ کے لیے $z \nsless u$ ہے۔ اگر $z \in [y]$ ہوتا، تو $z \nsless z$
+ہوتا۔ $y \nsless x$ ہو، تو بھی یہی دلیل چلتی ہے۔
+\end{proof}
+
+\begin{explain}
+اس کا مطلب ہے کہ بلاکوں کو بھی آپس میں آرڈر میں رکھا جا سکتا ہے، اور وہ بھی ایسے کہ $\nsless$ کے ساتھ میل برقرار رہے: $[x] \nsless [y]$ تبھی
+اور صرف تبھی جب $x \nsless y$، یا، جو اسی کے برابر ہے، جب ہر $u \in [x]$ اور $v \in [y]$ کے لیے $u \nsless v$ ہو۔ ظاہر ہے،
+سٹینڈرڈ بلاک $[0]$ سب سے چھوٹا بلاک ہے۔ اس میں اور کسی نان سٹینڈرڈ بلاک میں کوئی ممبر مشترک نہیں ہے، اور کسی دو نان سٹینڈرڈ
+بلاکوں میں بھی نہیں۔ خاص طور پر، بار بار ٹھیک اگلے یا ٹھیک پچھلے پر جاتے رہنے سے آپ کسی دوسرے بلاک تک ``پہنچ'' نہیں سکتے۔
+\end{explain}
+
+\begin{prop}
+اگر $x$ اور $y$ نان سٹینڈرڈ ہیں، تو $x \nsless x \nsplus y$ اور $x \nsplus y \notin [x]$۔
+\end{prop}
+
+\begin{proof}
+اگر $y$ نان سٹینڈرڈ ہے، تو $y \neq \nszero$۔ اور $\Th{PA} \Proves \lforall[x][(y \neq \Obj{0} \lif x < (x+y))]$ ہے۔ اب
+مان لیجیے $x \nsplus y \in [x]$۔ $x \nsless x \nsplus y$ ہے، اس لیے $x \nsplus n^\nssucc = x \nsplus y$ ہوتا۔ لیکن
+$\Th{PA} \Proves \lforall[x][\lforall[y][\lforall[z][(\eq[(x+y)][(x+z)] \lif y = z)]]]$ ہے (جمع میں کاٹنے کا اصول،
+cancellation law)۔ اس سے کسی سٹینڈرڈ~$n$ کے لیے $y = n^\nssucc$ ملتا، جبکہ $y$ کو ہم نے نان سٹینڈرڈ مانا ہے۔
+\end{proof}
+
+\begin{prop}
+سب سے چھوٹا نان سٹینڈرڈ بلاک کوئی نہیں ہے۔
+\end{prop}
+
+\begin{proof}
+$\Th{PA} \Proves \lforall[x][\lexists[y][(\eq[(y+y)][x] \lor \eq[(y+y)'][x])]]$، یعنی ہر $x$ کو~$2$ پر تقسیم کیا جا سکتا ہے
+(ہو سکتا ہے~$1$ باقی بچے)۔ اگر $x$ نان سٹینڈرڈ ہے، تو~$y$ بھی ہے۔ پچھلی پروپوزیشن سے $y \nsless y \nsplus y$ اور $y \nsplus y
+\notin [y]$۔ تب $y \nsless (y \nsplus y)^\nssucc$ اور $(y \nsplus y)^\nssucc \notin [y]$ بھی ہے۔ لیکن $x = y \nsplus y$
+ہے یا $x = (y \nsplus y)^\nssucc$، اس لیے $y \nsless x$ اور $y \notin [x]$۔
+\end{proof}
+
+\begin{prop}
+سب سے بڑا بلاک کوئی نہیں ہے۔
+\end{prop}
+
+\begin{proof}
+اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+\begin{prob}
+دکھائیے کہ~$\Th{PA}$ کے نان سٹینڈرڈ ماڈل میں سب سے بڑا بلاک کوئی نہیں ہوتا۔
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:blocks-dense}
+بلاکوں کا آرڈر گھنا ہے۔ یعنی اگر $x \nsless y$ اور $[x] \neq [y]$، تو ان دونوں کے درمیان ایک ایسا بلاک $[z]$ ہے جو دونوں سے الگ ہے۔
+\end{prop}
+
+\begin{proof}
+مان لیجیے $x \nsless y$۔ پہلے کی طرح، $x \nsplus y$ کو دو پر تقسیم کیا جا سکتا ہے (ہو سکتا ہے کچھ باقی بچے): ایسا $z \in \Domain{M}$
+ہے کہ یا تو $x \oplus y = z \oplus z$ ہے یا $x \oplus y = (z \oplus z)^\nssucc$۔ ممبر $z$ ایک طرح سے $x$ اور~$y$ کا ``اوسط'' ہے،
+اور $x \nsless z$ اور $z \nsless y$ ہیں۔
+\end{proof}
+
+\begin{prob}
+\olref[mod][mar][mpa]{prop:blocks-dense} کا ثبوت پوری تفصیل کے ساتھ لکھیے۔~$z$ کے ہونے کی گارنٹی کے لیے $\Th{PA}$ سے کون سا
+!!{sentence} نکلنا چاہیے؟ $x \nsless z$ اور $z \nsless y$ کیوں ہیں، اور $[x] \neq [z]$ اور $[z] \neq [y]$ کیوں؟
+\end{prob}
+
+\begin{explain}
+تو نان سٹینڈرڈ بلاک ویسے ہی لگے ہیں جیسے ریشنل نمبر: ان سے بغیر سِروں کا ایک !!{denumerable} گھنا لینیئر آرڈر بنتا ہے۔ اور یہ دکھایا
+جا سکتا ہے کہ ایسے کوئی بھی دو !!{denumerable} آرڈر آئسومورفک ہوتے ہیں۔ اس سے یہ ملتا ہے کہ سچے علمِ حساب (true arithmetic)، یعنی
+تھیوری~$\Th{TA}$، کے کسی بھی دو
+!!{enumerable} نان سٹینڈرڈ ماڈلوں $\Struct{M}_1$ اور $\Struct{M_2}$ کے وہ ریڈکٹ، جن کی زبان میں صرف $<$ اور $=$ ہوں، آئسومورفک
+ہیں۔ اصل میں ایک ایسا آئسومورفزم $h$ ہم اس طرح بنا بھی سکتے ہیں: $\Struct{M_1}$ اور $\Struct{M_2}$ کے سٹینڈرڈ حصے سٹینڈرڈ ماڈل
+$\Struct{N}$ کے ساتھ آئسومورفک ہیں، اور اس لیے ایک دوسرے کے ساتھ بھی۔ جن بلاکوں سے نان سٹینڈرڈ حصہ بنا ہے، وہ خود ریشنل نمبروں کی
+طرح لگے ہیں، اور اس لیے آئسومورفک ہیں۔ بلاکوں کے اس آئسومورفزم کو بلاکوں کے \emph{اندر} تک بڑھایا جا سکتا ہے: ہر بلاک سے کوئی بھی
+ایک ممبر لے کر اسے سامنے والے بلاک کے کسی بھی ممبر سے جوڑ دیجیے، اور پھر $\Struct{M_1}$ میں $x$ کے ٹھیک اگلے کو $\Struct{M_2}$ میں
+اس چیز کے ٹھیک اگلے پر لے جائیے جس پر $x$ گیا تھا۔ غور کیجیے کہ اس سے یہ \emph{نہیں} ملتا کہ $\mathfrak{M}_1$ اور
+$\mathfrak{M}_2$ علمِ حساب کی پوری زبان میں آئسومورفک ہیں (آئسومورفک ہونا تو ہمیشہ کسی !![obl]{language} کے حساب سے ہی ہوتا
+ہے)، کیونکہ $\Domain{M_1}$ اور $\Domain{M_2}$ پر جمع اور ضرب ایسے الگ الگ انداز سے بھی طے کی جا سکتی ہیں جو آئسومورفک نہ ہوں۔ (یہ
+واٹ کی ایک مشہور تھیورم سے بھی نکلتا ہے: کسی کمپلیٹ تھیوری کے کاؤنٹیبل ماڈلوں کی تعداد~2 نہیں ہو سکتی۔)
+\end{explain}
+\end{document}

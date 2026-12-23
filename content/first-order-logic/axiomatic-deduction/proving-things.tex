@@ -1,0 +1,112 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: proving-things
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{axd}{pro}}
+      {\olfileid[ur]{pl}{axd}{pro}}
+
+\olsection{ڈیریویشنوں کی مثالیں}
+
+
+\begin{ex}
+مان لیجیے ہمیں $(\lnot !D \lor !E) \lif (!D \lif !E)$ نکالنا ہے۔ ظاہر ہے، یہ ہمارے کسی ایکسیوم کا نمونہ نہیں ہے، اس لیے اسے
+\MP{} اصول سے ہی نکالنا ہوگا۔ ہمارے پاس اصول ایک ہی ہے، MP: $!A$ اور $!A \lif !B$ دیے گئے ہوں، تو وہ~$!B$ کو جائز ٹھہرانے دیتا ہے۔
+ایک حکمتِ عملی یہ ہو سکتی ہے کہ \olref[prp]{ax:lor3} لیں، اور اس میں $!A$ کی جگہ $\lnot !D$ رکھیں، $!B$ کی جگہ $!E$، اور $!C$ کی جگہ
+$!D \lif !E$، یعنی یہ نمونہ لیں:
+\[
+(\lnot !D \lif (!D \lif !E)) \lif ((!E \lif (!D \lif !E)) \lif ((\lnot
+!D \lor !E) \lif (!D \lif !E))).
+\]
+کیوں؟ دو بار MP لگائیں، تو اس کا آخری حصہ مل جاتا ہے، اور ہمیں وہی چاہیے۔ اور آسانی سے نظر آ جاتا ہے کہ $\lnot !D \lif (!D
+\lif !E)$ ایکسیوم \olref[prp]{ax:lnot2} کا نمونہ ہے، اور $!E \lif (!D \lif !E)$ ایکسیوم \olref[prp]{ax:lif1} کا۔ تو ہماری
+!!{derivation} یہ ہے:
+\begin{derivation}
+  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\
+  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\
+  &\qquad $((!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E)))$ & \olref[prp]{ax:lor3}\\
+  3. & $(!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E))$ & 1، 2، \MP\\
+  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\
+  5. & $(\lnot !D \lor !E) \lif (!D \lif !E)$ & 3، 4، \MP
+\end{derivation}
+\end{ex}
+
+\begin{ex}\ollabel{ex:identity}
+چلیے، $!D \lif !D$ کی ایک !!{derivation} ڈھونڈنے کی کوشش کرتے ہیں۔ یہ کسی ایکسیوم کا نمونہ نہیں ہے، اس لیے اسے \MP{} سے نکالنا
+ہوگا۔ \olref[prp]{ax:lif1} ایسا ایکسیوم ہے جس کی شکل~$!A \lif !B$ ہے، اور اس پر ہم~\MP{} لگا سکتے ہیں۔ لیکن ظاہر ہے، اس سے کام
+تبھی بنے گا جب \MP{} یہاں جس $!B$ کو جائز لائن ٹھہرائے، وہ~$!D \lif !D$ ہو، کیونکہ نکالنا تو ہمیں وہی ہے۔ تب $!A$ کو بھی $!D$
+ہی ہونا پڑے گا، یعنی ہم \olref[prp]{ax:lif1} کا یہ نمونہ دیکھ سکتے ہیں:
+\[
+!D \lif (!D \lif !D)
+\]
+\MP{} لگانے کے لیے ہمیں اس کے ساتھ کی دوسری بنیاد بھی جائز ٹھہرانی ہوگی، یعنی~$!A$۔ لیکن ہمارے یہاں وہ~$!D$ ہے، اور اکیلے~$!D$ کو ہم
+نکال نہیں پائیں گے۔ تو ہمیں کوئی اور حکمتِ عملی چاہیے۔
+
+صرف~$\lif$ والا دوسرا ایکسیوم \olref[prp]{ax:lif2} ہے، یعنی
+\[
+(!A \lif (!B \lif !C)) \lif ((!A \lif !B) \lif (!A \lif !C))
+\]
+سب سے اندر جو آخری کنڈیشنل ہے، اس تک ہم دو بار \MP{} لگا کر پہنچ سکتے ہیں۔ یعنی پھر ہمیں \olref[prp]{ax:lif2} کا ایسا نمونہ چاہیے
+جس میں $!A \lif !C$ ہی $!D \lif !D$ ہو، وہ !!{formula} جس تک ہمیں پہنچنا ہے۔ تب ظاہر ہے، $!A$ اور $!C$ دونوں~$!D$ ہیں۔
+اب $!B$ کسے چنیں کہ $!A \lif (!B \lif !C)$ اور $!A \lif !B$ بھی، یعنی ہمارے یہاں $!D \lif (!B \lif !D)$ اور $!D \lif !B$ بھی،
+نکالے جا سکیں؟ دیکھیے، ان میں سے پہلا تو پہلے سے ہی \olref[prp]{ax:lif1} کا نمونہ ہے، ہم $!B$ چاہے جو بھی طے کریں۔ اور $!D \lif
+!B$ بھی \olref[prp]{ax:lif1} کا ہی ایک اور نمونہ ہوگا، اگر $!B$ کی جگہ $(!D \lif !D)$ ہو۔ تو ہماری !!{derivation} یہ ہے:
+\begin{derivation}
+  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\
+  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\
+  & \qquad $((!D \lif (!D \lif !D)) \lif (!D \lif !D))$ & \olref[prp]{ax:lif2}\\
+  3. & $(!D \lif (!D \lif !D)) \lif (!D \lif !D)$ & 1، 2، \MP\\
+  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\
+  5. & $!D \lif !D$ & 3، 4، \MP
+\end{derivation}
+\end{ex}
+
+\begin{ex}\ollabel{ex:chain}
+کبھی کبھی ہم یہ دکھانا چاہتے ہیں کہ کچھ دوسرے !![obl]{formula}s کے سیٹ~$\Gamma$ سے کسی !![obl]{formula} کی ایک !!{derivation} ہے۔
+مثلاً، چلیے دکھاتے ہیں کہ $\Gamma = \{!A \lif !B, !B \lif !C\}$ سے ہم $!A \lif !C$ نکال سکتے ہیں۔
+\begin{derivation}
+  1. & $!A \lif !B$ & \Hyp\\
+  2. & $!B \lif !C$ & \Hyp\\
+  3. & $(!B \lif !C) \lif (!A \lif (!B \lif !C))$ & \olref[prp]{ax:lif1} \\
+  4. & $!A \lif (!B \lif !C)$ & 2، 3، \MP\\
+  5. & $(!A \lif (!B \lif !C)) \lif {}$\\
+  & \qquad $((!A \lif !B) \lif (!A \lif !C))$ & \olref[prp]{ax:lif2}\\
+  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4، 5، \MP\\
+  7. & $!A \lif !C$ & 1، 6، \MP
+\end{derivation}
+جن لائنوں پر ``\Hyp'' لکھا ہے (انگریزی کے ``hypothesis'' سے)، ان پر لکھا !!{formula} سیٹ~$\Gamma$ کا !!{element} ہے۔
+\end{ex}
+
+\begin{prop}
+  \ollabel{prop:chain} اگر $\Gamma \Proves !A \lif !B$ اور $\Gamma
+  \Proves !B \lif !C$، تو $\Gamma \Proves !A \lif !C$۔
+\end{prop}
+
+\begin{proof}
+  مان لیجیے $\Gamma \Proves !A \lif !B$ اور $\Gamma \Proves !B \lif
+  !C$۔ تب~$\Gamma$ سے $!A \lif !B$ کی ایک !!{derivation} ہے، اور~$\Gamma$ سے
+  ہی~$!B \lif !C$ کی بھی ایک !!{derivation} ہے۔ انہیں سرے سے سرا جوڑ کر ایک ہی
+  !!{derivation} بنا لیجیے۔ اب اس کے آگے پچھلی مثال کی !![obl]{derivation} کی
+  لائنیں 3--7 لکھ دیجیے۔ یہ~$\Gamma$ سے $!A \lif !C$ کی !!{derivation} ہے، کیونکہ
+  نئی !![obl]{derivation} کی آخری لائن یہی ہے۔ غور کیجیے کہ لائن 4 اور~7 جن وجہوں سے
+  جائز ہیں، وہ اب بھی ٹھیک رہتی ہیں: بس لائن نمبر~1 کے حوالے کی جگہ~$!A \lif !B$ کی
+  !![obl]{derivation} کی آخری لائن کا حوالہ رکھ دیجیے، اور لائن نمبر~2 کے حوالے کی
+  جگہ~$!B \lif !C$ کی !![obl]{derivation} کی آخری لائن کا۔
+\end{proof}
+
+\begin{prob}
+ایکسیوموں سے !!{derivation}s دے کر دکھائیے کہ یہ صحیح ہیں:
+\begin{enumerate}
+\item $(!A \land !B) \lif (!B \land !A)$
+\item $((!A \land !B) \lif !C) \lif (!A \lif (!B \lif !C))$
+\item $\lnot(!A \lor !B) \lif \lnot !A$
+\end{enumerate}
+\end{prob}
+
+
+
+\end{document}

@@ -1,0 +1,164 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: properties-accessibility
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{frd}{acc}
+
+\olsection{پہنچ کے ریلیشن کی خاصیتیں}
+
+پتا چلتا ہے کہ بہت سے موڈل !!{formula}s پہنچ کے ریلیشن کی سیدھی سادی، یہاں تک کہ جانی پہچانی، خاصیتوں کی پہچان ہیں۔ اس کی ایک
+سمت کا مطلب یہ ہے: جس ماڈل میں وہ خاصیت ہو، اس میں اس سے میل کھاتا !!{formula} (اور اس کے بدلنے سے بنے سارے نمونے) سچ
+ہوگا۔ ہم پانچ کلاسیکل مثالوں سے شروع کرتے ہیں: پہنچ کے پانچ طرح کے ریلیشن، اور وہ فارمولے جن کا سچ ہونا ان
+ریلیشنوں سے یقینی ہو جاتا ہے۔
+
+\begin{thm}\ollabel{thm:soundschemas}
+  مان لیجیے $\mModel{M} = \tuple{W, R, V}$ ایک ماڈل ہے۔ اگر $R$ میں \olref{tab:five} کی بائیں طرف کی کوئی خاصیت ہے، تو
+  دائیں طرف اس کے سامنے لکھے !![obl]{formula} کا ہر نمونہ~$\mModel{M}$ میں سچ ہے۔
+\end{thm}
+
+\begin{table}[t]
+    \begin{tabular}{| l || l |}
+      \hline
+      {\emph{اگر $R$ \dots\ ہو}} & {\emph{تو~$\mModel{M}$ میں \dots\ سچ ہے:}} \\
+      \hline \hline
+      \emph{سیریل} (serial): $\forall u \exists v Ruv$ & \hbox to.43\textwidth
+           {$\Box p \lif \Diamond p$ \hfill (\Ax{D})} \\
+      \hline
+      \emph{ریفلیکسیو}: $\forall w Rww$  
+      & \hbox to.43\textwidth
+          {$\Box p \lif p$ \hfill (\Ax{T})} \\
+      \hline
+      \emph{سمیٹرک} (symmetric): &  \hbox to .43\textwidth
+           {$p \lif \Box\Diamond p$ \hfill (\Ax{B})} \\
+           $\forall u\forall v(Ruv \lif Rvu)$ & \\
+      \hline
+      \emph{ٹرانزیٹیو} (transitive): & \hbox to.43\textwidth
+           {$\Box p \lif \Box \Box p$ \hfill (\Ax{4})} \\
+      $\forall u \forall v \forall w ((Ruv \land Rvw) \lif Ruw)$ & \\
+      \hline 
+      \emph{اقلیدسی} (euclidean): & \hbox to .43\textwidth
+        {$\Diamond p \lif \Box\Diamond p$ \hfill (\Ax{5})} \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif Ruv)$ &\\
+      \hline
+    \end{tabular}
+    \caption{خاصیت اور فارمولے کے میل کی پانچ باتیں۔}
+    \ollabel{tab:five}
+  \end{table}
+
+
+\begin{proof}
+  \Ax{B} والا کیس یہ رہا۔ سانچہ کسی ماڈل میں سچ ہے، یہ دکھانے کے لیے ہمیں دکھانا ہے کہ اس کے سارے نمونے اس ماڈل کی
+  ساری دنیاؤں میں سچ ہیں۔ تو مان لیجیے $!A \lif \Box\Diamond !A$ سانچے \Ax{B} کا کوئی نمونہ ہے، اور $w \in W$ کوئی
+  بھی دنیا ہے۔ مان لیجیے پہلا حصہ $!A$ دنیا $w$ میں سچ ہے۔ ہمیں دکھانا ہے کہ تب $\Box \Diamond !A$ بھی $w$
+  میں سچ ہے۔ یعنی ہمیں دکھانا ہے کہ~$w$ سے جن $w'$ تک پہنچ ہے، ان سب میں $\Diamond !A$ سچ ہے۔ اب $Rww'$ والا کوئی بھی
+  $w'$ لیجیے۔ ہم نے مانا ہے کہ ریلیشن سمیٹرک ہے، اس لیے $Rw'w$ بھی ہے (\olref{fig:Bsymm} دیکھیے)۔
+  $\mSat{M}{!A}[w]$ ہے، اس لیے $\mSat{M}{\Diamond !A}[w']$۔ اور $w'$ کوئی بھی ایسی دنیا ہو سکتی تھی جس کے لیے $Rww'$
+  ہو، اس لیے $\mSat{M}{\Box\Diamond!A}[w]$۔
+
+  باقی کیس ہم سوال کے طور پر آپ کے لیے چھوڑتے ہیں۔
+\end{proof}
+
+\begin{prob}
+  \olref[nml][frd][acc]{thm:soundschemas} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={below:$\mSat{{}}{\formula{A}}$\\
+          $\mSat{{}}{\Box\Diamond \formula{A}}$}] {$w$}; 
+      \node[world] (w2) [label=below:{$\mSat{{}}{\Diamond \formula{A}}$},
+        right=of w1] {$w'$}; 
+      \draw[->, bend left] (w1) to (w2); 
+      \draw[->, bend left] (w2) to (w1); 
+    \end{tikzpicture}
+  \end{center}
+\caption{سمیٹرک ہونے سے چلنے والی دلیل۔}
+\ollabel{fig:Bsymm}
+\end{figure}
+
+غور کیجیے کہ \olref{thm:soundschemas} کو الٹی سمت میں نہیں پڑھا جا سکتا: کوئی سانچہ کسی ماڈل میں سچ ہو، تو اس سے یہ نہیں
+ملتا کہ اس ماڈل کے پہنچ کے ریلیشن میں اس سانچے سے میل کھاتی خاصیت بھی ہے۔ \Ax{T} اور ریفلیکسیو ماڈلوں کے معاملے میں ایسا
+ماڈل دینا آسان ہے جس میں خود \Ax{T} ہی سچ نہ ہو: مان لیجیے $W = \{w\}$ اور $V(p) = \emptyset$۔ تب $R$ ریفلیکسیو نہیں
+ہے، لیکن $\mSat{M}{\Box p}[w]$ ہے اور $\mSat/{M}{p}[w]$۔ مگر یہاں تو \Ax{T} کا بس ایک نمونہ ہے جو~$\mModel{M}$ میں سچ
+نہیں ہوتا؛ دوسرے نمونے، جیسے $\Box \lnot p \lif \lnot p$، سچ ہیں۔ اس سے مشکل ہے ایسی مثالیں دینا جہاں~\Ax{T}
+\emph{کے بدلنے سے بنا ہوا ہر نمونہ}~$\mModel{M}$ میں سچ ہو اور پھر بھی $\mModel{M}$ ریفلیکسیو نہ ہو۔ لیکن ایسے ماڈل بھی
+ہوتے ہیں:
+
+\begin{prop}\ollabel{prop:reflexive}
+  مان لیجیے $\mModel{M} = \tuple{W, R, V}$ ایسا ماڈل ہے جس میں $W = \{u, v \}$ ہے، اور دنیائیں $u$ اور $v$ ریلیشن $R$
+  سے آپس میں جڑی ہیں: یعنی $Ruv$ بھی ہے اور $Rvu$ بھی۔ مان لیجیے ہر $p$ کے لیے $u \in V(p) \Leftrightarrow v \in
+  V(p)$۔ تب:
+  \begin{enumerate}
+  \item ہر $!A$ کے لیے: $\mSat{M}{!A}[u]$ تبھی اور صرف تبھی جب $\mSat{M}{!A}[v]$ ($!A$ پر انڈکشن کیجیے)۔
+  \item \Ax{T} کا ہر نمونہ $\mModel{M}$ میں سچ ہے۔
+  \end{enumerate}
+  $\mModel{M}$ ریفلیکسیو نہیں ہے (بلکہ وہ تو \emph{اِریفلیکسیو} ہے)، اس لیے \Ax{T} کے معاملے میں \olref{thm:soundschemas} الٹی سمت میں صحیح نہیں ہے (\olref{thm:soundschemas} میں آنے والے باقی سانچوں میں سے بھی کچھ کے
+  لیے، حالانکہ سب کے لیے نہیں، ایسی ہی دلیلیں دی جا سکتی ہیں)۔
+\end{prop}
+
+\begin{prob}
+  \olref[nml][frd][acc]{prop:reflexive} کے دعوے ثابت کیجیے۔
+\end{prob}
+
+ہمارا دھیان تو پانچ کلاسیکل !![obl]{formula}s \Ax{D}، \Ax{T}، \Ax{B}، \Ax{4} اور \Ax{5} پر رہے گا، لیکن
+\olref{tab:anotherfive} میں ہم پہنچ کے ریلیشنوں کی کچھ اور خاصیتیں بھی درج کر لیتے ہیں۔ اگر ہر دنیا سے زیادہ سے زیادہ ایک
+دنیا تک پہنچ ہو، تو پہنچ کا ریلیشن~$R$ پارشل فنکشن والا (partially functional) ہے۔ اگر ہر دنیا سے ٹھیک ایک
+دنیا تک پہنچ ہو، تو اسے ہم فنکشن والا (functional) کہتے ہیں۔ (تو فنکشن والے ریلیشن ٹھیک وہی ہیں جو سیریل بھی ہوں
+اور پارشل فنکشن والے بھی۔) نام میں ``فنکشن'' اس لیے ہے کہ ایسا ریلیشن (پارشل) فنکشن کی طرح ہی کام کرتا ہے۔ ریلیشن
+کمزور معنی میں گھنا (weakly dense) ہے اگر ایسا ہو: جب بھی $Ruv$ ہو، تب $u$ اور~$v$ کے ``بیچ'' بھی کوئی~$w$ ہو۔ تو کمزور معنی میں
+گھنے ریلیشن ایک طرح سے ٹرانزیٹیو ریلیشنوں کے الٹ ہیں۔ ٹرانزیٹیو ریلیشن میں، جب بھی آپ~$u$ سے $w$ کے راستے، گھوم کر، $v$ تک پہنچ سکیں، تب
+$u$ سے $v$ تک براہ راست بھی پہنچ سکتے ہیں۔ کمزور معنی میں گھنے ریلیشن میں، جب بھی آپ~$u$ سے $v$ تک براہ راست پہنچ سکیں، تب کسی نہ
+کسی~$w$ سے ہو کر، گھوم کر، بھی پہنچ سکتے ہیں۔ ریلیشن کمزور معنی میں ڈائریکٹڈ (weakly directed) ہے اگر ایسا ہو: جب بھی آپ کسی
+دنیا~$w$ سے دنیاؤں $u$ اور~$v$ تک پہنچ سکیں، تب کوئی ایک دنیا~$t$ ہو جہاں آپ $u$ سے بھی پہنچ سکیں اور~$v$ سے بھی۔
+اسے کبھی کبھی ``ہیرے والی خاصیت'' (diamond property) یا ``کنفلوئنس'' بھی کہتے ہیں۔
+
+\begin{table}[t]
+    \begin{tabular}{| p{.50\textwidth} || p{.43\textwidth} |}
+      \hline
+      {\emph{اگر $R$ \dots\ ہو}} & {\emph{تو~$\mModel{M}$ میں \dots\ سچ ہے:}} \\
+      \hline \hline
+      \emph{پارشل فنکشن والا}: & 
+      \multirow{2}{*}{$\Diamond p \lif \Box p$} \\
+      $ \forall w \forall u \forall v ((Rwu \land Rwv) \lif u =v )$ & \\
+      \hline
+      \multirow{2}{*}{\emph{فنکشن والا}: $\forall w \exists v \forall u(Rwu \liff \eq[u][v]) $} 
+      & \multirow{2}{*}{$\Diamond p \liff \Box p$} \\
+      & \\
+      \hline
+      \emph{کمزور معنی میں گھنا}: &  \multirow{2}{*}{$\Box \Box p \lif
+        \Box p$} \\
+      $\forall u\forall v(Ruv \lif \exists w(Ruw \land Rwv))$ & \\
+      \hline
+      \emph{کمزور معنی میں کنیکٹڈ}: &
+      \multirow{3}{*}{\hbox to.43\textwidth{$
+        \begin{array}{@{}l@{}}
+          \Box ((p \land \Box p) \lif q) \lor {} \\
+          \qquad \Box ((q \land \Box q) \lif p)
+        \end{array}$ \hfill (\Ax{L})}
+      } \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif {}$ &\\
+      \qquad $(Ruv \lor u=v \lor Rvu))$ & \\
+      \hline 
+      \emph{کمزور معنی میں ڈائریکٹڈ}: & \multirow{3}{*}{\hbox to .43\textwidth
+        {$\Diamond\Box p \lif \Box\Diamond p$\hfill (\Ax{G})}} \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif {}$ & \\
+      \qquad $\exists t (Rut \land Rvt))$ & \\
+      \hline
+    \end{tabular}
+    \caption{خاصیت اور فارمولے کے میل کی پانچ اور باتیں۔}
+    \ollabel{tab:anotherfive}
+  \end{table}
+
+\begin{prob}
+  مان لیجیے $\mModel{M} = \tuple{W, R, V}$ ایک ماڈل ہے۔ دکھائیے کہ اگر $R$ میں \olref[nml][frd][acc]{tab:anotherfive}
+  کی بائیں طرف کی کوئی خاصیت ہے، تو دائیں طرف اس کے سامنے لکھے فارمولے کا ہر نمونہ~$\mModel{M}$ میں سچ ہے۔
+\end{prob}
+
+
+
+\end{document}

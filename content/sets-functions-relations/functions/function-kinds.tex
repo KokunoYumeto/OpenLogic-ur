@@ -1,0 +1,102 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: kinds
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sfr}{fun}{kin}
+\olsection{فنکشن کی قسمیں: ون ون اور آن ٹو}
+
+\begin{explain}
+کچھ قسموں کے فنکشن ہمیں سب سے زیادہ ملتے ہیں۔ انہیں چھانٹ کر نام دے دینا کام آئے گا۔
+
+شروع میں ہم ان فنکشنوں کو لے سکتے ہیں جن میں یہ خاصیت ہے کہ کوڈومین کا ہر ممبر فنکشن کی ویلیو ہے۔ ایسے فنکشن
+کو !!{surjective} (آن ٹو، onto, surjective) کہتے ہیں، اور \olref{fig:surjective} میں اس کی تصویر ہے۔
+
+\begin{figure}
+  \olasset{assets/diagrams/surjective.tikz}
+  \caption{!!{surjective} فنکشن میں کوڈومین کا ہر !!{element} کسی نہ کسی انپٹ کی ویلیو ہوتا ہے۔}
+  \ollabel{fig:surjective}
+\end{figure}
+\end{explain}
+
+\begin{defn}[!!{surjective} فنکشن]
+فنکشن $f \colon A \rightarrow B$ تبھی اور صرف تبھی \emph{!!{surjective}} ہے جب $B$ ہی~$f$ کی رینج بھی ہو۔
+یعنی ہر $y \in B$ کے لیے کم سے کم ایک ایسا $x \in A$ ہو کہ~$f(x) = y$، یا سمبلوں میں:
+\[
+  (\forall y \in B)(\exists x \in A)f(x) = y.
+\]
+ایسے فنکشن کو ہم $A$ سے $B$ پر !!{surjection} کہتے ہیں۔
+\end{defn}
+
+\begin{explain}
+اگر آپ دکھانا چاہتے ہیں کہ $f$ ایک !!{surjection} ہے، تو آپ کو یہ دکھانا ہوگا کہ $f$ کے کوڈومین کی ہر چیز کسی نہ
+کسی انپٹ $x$ کے لیے $f(x)$ کی ویلیو ہے۔
+
+غور کیجیے کہ ہر فنکشن سے ایک !!{surjection} اپنے آپ \emph{بن جاتا} ہے۔ آخر فنکشن $f \colon A \to B$ دیا
+ہو، تو ہم $f' \colon A \to \ran{f}$ کی تعریف یوں دے سکتے ہیں: $f'(x) = f(x)$۔ $\ran{f}$ کی تو
+\emph{تعریف} ہی $\Setabs{f(x) \in B}{x \in A}$ ہے، اس لیے یہ فنکشن $f'$ یقیناً !!{surjection} ہے۔
+\end{explain}
+
+\begin{explain}
+اب، ہر فنکشن ایک انپٹ پر ایک ہی آؤٹ پٹ دیتا ہے۔ لیکن ایسے فنکشن بھی ہوتے ہیں جو الگ الگ انپٹوں پر کبھی ایک ہی
+آؤٹ پٹ نہیں دیتے۔ ایسے فنکشن کو !!{injective} (ون ون، one-to-one, injective) کہتے ہیں، اور
+\olref{fig:injective} میں اس کی تصویر ہے۔
+\begin{figure}
+  \olasset{assets/diagrams/injective.tikz}
+  \caption{!!{injective} فنکشن دو الگ الگ انپٹوں کو کبھی ایک ہی ویلیو پر نہیں لے جاتا۔}
+  \ollabel{fig:injective}
+\end{figure}
+\end{explain}
+
+\begin{defn}[!!{injective} فنکشن]
+فنکشن $f \colon A \rightarrow B$ تبھی اور صرف تبھی \emph{!!{injective}} ہے جب ہر ایک $y \in B$ کے لیے زیادہ
+سے زیادہ ایک ایسا $x \in A$ ہو کہ~$f(x) = y$۔ ایسے فنکشن کو ہم $A$ سے~$B$ میں !!{injection} کہتے ہیں۔
+\end{defn}
+
+\begin{explain}
+اگر آپ دکھانا چاہتے ہیں کہ $f$ ایک !!{injection} ہے، تو آپ کو یہ دکھانا ہوگا کہ $f$ کے ڈومین کے کوئی بھی
+!!{element}s $x$ اور $y$ لیں، اگر $f(x)=f(y)$ ہو، تو $x=y$ ہوتا ہے۔
+\end{explain}
+
+\begin{ex}
+کانسٹنٹ فنکشن (constant) $f\colon \Nat \to \Nat$ ہر انپٹ پر وہی ایک ویلیو دیتا ہے: $f(x) =
+1$۔ یہ نہ !!{injective} ہے، نہ !!{surjective}۔
+
+جو ملے، وہی لوٹا دینے والا فنکشن (identity function) $f\colon \Nat \to \Nat$ یہ ہے: $f(x) = x$۔ یہ
+!!{injective} بھی ہے اور !!{surjective} بھی۔
+
+``اگلا'' فنکشن $f \colon \Nat \to \Nat$ یہ ہے: $f(x) = x+1$۔ یہ !!{injective} ہے،
+لیکن !!{surjective} نہیں۔
+
+اب فنکشن $f \colon \Nat \to \Nat$ لیجیے، جس کی تعریف یہ ہے:
+\[
+  f(x) =
+  \begin{cases}
+    \frac{x}{2} & \text{اگر $x$ جفت ہے} \\
+    \frac{x+1}{2} & \text{اگر $x$ طاق ہے۔}
+  \end{cases}
+\]
+یہ !!{surjective} ہے، لیکن !!{injective} نہیں۔
+\end{ex}
+
+\begin{explain}
+اکثر ہمیں ایسے فنکشن چاہیے ہوتے ہیں جو !!{injective} بھی ہوں اور !!{surjective} بھی۔ ایسے فنکشن کو ہم
+!!{bijection} (bijection) کہتے ہیں۔ وہ \olref{fig:bijective} والے فنکشن جیسا نظر آتا ہے۔ !![obl]{bijection}s کو
+کبھی کبھی \emph{ایک سے ایک جوڑی} (one-to-one correspondence) بھی کہتے ہیں، کیونکہ وہ کوڈومین کے ہر ممبر کی
+جوڑی ڈومین کے ایک ہی ممبر سے بناتے ہیں۔
+\begin{figure}
+  \olasset{assets/diagrams/bijective.tikz}
+  \caption{!!{bijective} فنکشن کوڈومین کے ہر ممبر کی جوڑی ڈومین کے ایک ہی ممبر سے بناتا ہے۔}
+  \ollabel{fig:bijective}
+\end{figure}
+\end{explain}
+
+\begin{defn}[!!{bijection}]
+فنکشن $f \colon A \to B$ کو $A$ سے~$B$ پر (یا $A$ اور~$B$ کے درمیان) \emph{!!{bijection}} تبھی اور صرف تبھی کہتے
+ہیں جب وہ !!{surjective} بھی ہو اور !!{injective} بھی۔
+\end{defn}
+
+\end{document}

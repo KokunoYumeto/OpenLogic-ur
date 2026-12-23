@@ -1,0 +1,90 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: second-incompleteness-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{inc}{inp}{2in}
+
+\olsection{دوسری انکمپلیٹنس تھیورم}
+
+$\Th{PA}$ اپنا تضاد سے پاک ہونا ثابت نہیں کر سکتی، یہ دعویٰ ہم بیان کیسے کریں؟ $\Th{PA}$ میں تضاد ہے، یہ کہنا اور $\Th{PA} \Proves \eq[0][1]$ کہنا ایک ہی بات ہے۔ تو تضاد سے پاک ہونے کا جملہ $\OCon[\Th{PA}]$ ہم !![obl]{sentence} $\lnot
+\OProv[\Th{PA}](\gn{\eq[0][1]})$ کو مان سکتے ہیں، اور تب یہ تھیورم ہمارا کام کر دیتی ہے:
+
+\begin{thm}
+\ollabel{thm:second-incompleteness} 
+اگر مان لیں کہ $\Th{PA}$ تضاد سے پاک ہے، تو $\Th{PA}$ سے $\OCon[\Th{PA}]$ نہیں نکلتا۔
+\end{thm}
+
+یہ بات ذہن میں رکھنا ضروری ہے کہ تھیورم اس پر منحصر ہے کہ $\OCon[\Th{PA}]$ کو کس خاص انداز سے لکھا گیا ہے (یعنی $\OProv[\Th{PA}](y)$ کو کس خاص انداز سے لکھا گیا ہے)۔ ہم صرف اتنے سے کام لیں گے کہ $\OProv[\Th{PA}](y)$ جس انداز سے لکھا ہے، وہ !![obl]{derivability} کی تینوں شرطیں پوری کرتا ہے۔ اس لیے یہ تھیورم ہر اس تھیوری پر لاگو ہے جس کے !![obl]{derivability} والے پریڈیکیٹ میں یہ خاصیتیں ہوں۔
+
+گوڈل نے دلیل کا جو خاکہ دیا ہے، اسے پڑھنے سے بہت کچھ سمجھ میں آتا ہے، کیونکہ اس میں تھیورم ایسے آتی ہے جیسے اچھے لطیفے کی آخری لائن۔ وہ اس طرح چلتی ہے۔ مان لیجیے $!G_\Th{PA}$ وہی گوڈل جملہ ہے جو ہم نے \olref[1in]{thm:first-incompleteness} کے ثبوت میں بنایا تھا۔ ہم دکھا چکے ہیں: ``اگر $\Th{PA}$ تضاد سے پاک ہے، تو $\Th{PA}$ سے $!G_\Th{PA}$ نہیں نکلتا۔'' اسے اگر ہم $\Th{PA}$ کے \emph{اندر}
+فارمل شکل دے دیں، تو ہمارے ہاتھ میں اس کی ڈیریویشن آ جاتی ہے:
+\[
+\OCon[\Th{PA}] \lif \lnot \OProv[\Th{PA}](\gn{!G_\Th{PA}}).
+\]
+اب مان لیجیے $\Th{PA}$ سے $\OCon[\Th{PA}]$ نکلتا ہے۔ تب اس سے $\lnot
+\Prov[\Th{PA}](\gn{!G_\Th{PA}})$ نکلتا ہے۔ لیکن $!G_\Th{PA}$ گوڈل جملہ ہے، اس لیے یہ اور $!G_\Th{PA}$ ایک ہی بات ہیں۔ تو $\Th{PA}$ سے $!G_\Th{PA}$ نکلتا ہے۔
+
+لیکن ہمیں پتا ہے کہ اگر $\Th{PA}$ تضاد سے پاک ہے، تو اس سے $!G_\Th{PA}$ نکلتا ہی نہیں!{} تو اگر $\Th{PA}$ تضاد سے پاک ہے، تو اس سے $\OCon[\Th{PA}]$ نہیں نکل سکتا۔
+
+دلیل کو اور ٹھیک ٹھیک بیان کرنے کے لیے ہم $!G_\Th{PA}$ کو~$\Th{PA}$ کا گوڈل جملہ مانیں گے، اور !![obl]{derivability} کی شرطوں (P1)--(P3) سے دکھائیں گے کہ $\Th{PA}$ سے $\OCon[\Th{PA}] \lif
+!G_\Th{PA}$ نکلتا ہے۔ اس سے پتا چل جائے گا کہ $\Th{PA}$ سے $\OCon[\Th{PA}]$ نہیں نکلتا۔ ثبوت کا خاکہ یہ رہا،~$\Th{PA}$ کے اندر۔ (آسانی کے لیے نیچے لگا ہوا $\Th{PA}$ ہم چھوڑ دیتے ہیں۔)
+\begin{align}
+& !G \liff \lnot \OProv(\gn{!G}) \ollabel{G2-1}\\
+& \qquad\text{$!G$ ایک گوڈل جملہ ہے}\notag \\
+& !G \lif \lnot \OProv(\gn{!G}) \ollabel{G2-2}\\
+  & \qquad\text{\olref{G2-1} سے} \notag\\
+& !G \lif
+  (\OProv(\gn{!G}) \lif \lfalse) \ollabel{G2-3}\\
+  & \qquad\text{\olref{G2-2} سے، لاجک کی مدد سے}\notag\\
+& \OProv(\gn{
+    !G \lif
+    (\OProv(\gn{!G}) \lif \lfalse)
+  }) \ollabel{G2-4}\\
+  & \qquad\text{\olref{G2-3} سے، شرط P1 کی مدد سے} \notag\\
+& \OProv(\gn{!G}) \lif
+  \OProv(\gn{
+    (\OProv(\gn{!G}) \lif \lfalse)
+    }) \ollabel{G2-5}\\
+  & \qquad\text{\olref{G2-4} سے، شرط P2 کی مدد سے} \notag\\
+& \OProv(\gn{!G}) \lif (\OProv(\gn{\OProv(\gn{!G})}) \lif \OProv(\gn{\lfalse})) \ollabel{G2-6}\\
+  & \qquad\text{\olref{G2-5} سے، شرط P2 اور لاجک کی مدد سے} \notag\\
+& \OProv(\gn{!G}) \lif 
+  \OProv(\gn{\OProv(\gn{!G})}) \ollabel{G2-7}\\
+   & \qquad\text{P3 سے} \notag\\
+& \OProv(\gn{!G}) \lif \OProv(\gn{\lfalse}) \ollabel{G2-8}\\
+  & \qquad \text{\olref{G2-6} اور \olref{G2-7} سے، لاجک کی مدد سے}\notag\\
+& \OCon \lif \lnot \OProv(\gn{!G}) \ollabel{G2-9}\\
+  & \qquad\text{\olref{G2-8} کا کانٹراپازیٹیو، اور $\OCon \ident \lnot \OProv(\gn{\lfalse})$}\notag \\
+& \OCon \lif !G \notag\\
+  & \qquad\text{\olref{G2-1} اور \olref{G2-9} سے، لاجک کی مدد سے}\notag
+\end{align}
+اوپر جہاں لاجک کام آئی ہے، وہاں پروپوزیشنل لاجک کی بس سیدھی سادی باتیں ہیں؛ مثلاً، \olref{G2-3} میں $\Proves \lnot!A \liff (!A\lif
+\lfalse)$ کام آتا ہے، اور \olref{G2-8} میں $!A \lif (!B \lif !C), !A \lif !B
+\Proves !A \lif !C$۔ \olref{G2-5} اور \olref{G2-6} میں شرط~P2 سے کام لینا~P2 کے ان نمونوں پر منحصر ہے: $\OProv(\gn{!A \lif !B}) \lif
+(\OProv(\gn{!A}) \lif \OProv(\gn{!B}))$۔ پہلے میں $!A \ident
+!G$ اور $!B \ident \OProv(\gn{!G}) \lif \lfalse$ ہے؛ دوسرے میں $!A
+\ident \OProv(\gn{!G})$ اور $!B \ident \lfalse$۔
+
+دوسری انکمپلیٹنس تھیورم کی زیادہ ایبسٹریکٹ صورت یہ ہے:
+
+\begin{thm}
+\ollabel{thm:second-incompleteness-gen} مان لیجیے $\Th{T}$ ایکسیوموں سے بنی کوئی بھی تضاد سے پاک تھیوری ہے جو $\Th{Q}$ کی ایکسٹینشن ہے، اور مان لیجیے $\OProv[\Th{T}](y)$ ایسا کوئی بھی فارمولا ہے جو~$\Th{T}$ کے لیے !![obl]{derivability} کی شرطیں P1--P3 پوری کرتا ہے۔ تب $\Th{T}$ سے~$\OCon[T]$ نہیں نکلتا۔
+\end{thm}
+
+\begin{prob}
+دکھائیے کہ $\Th{PA}$ سے $!G_{\Th{PA}} \lif \OCon[\Th{PA}]$ نکلتا ہے۔
+\end{prob}
+
+\begin{digress}
+اس کہانی سے سبق یہ ملتا ہے کہ ریاضی کی کوئی بھی ``ڈھنگ کی'' تضاد سے پاک تھیوری اپنے تضاد سے پاک ہونے کا جملہ نہیں نکال سکتی۔ مان لیجیے $\Th{T}$ ریاضی کی ایسی تھیوری ہے جس میں $\Th{Q}$ بھی ہے اور ہلبرٹ کی ``فائنائٹری'' سوچ بھی (وہ جو بھی ہو)۔ تب پوری کی پوری $\Th{T}$ بھی $\Th{T}$ کے تضاد سے پاک ہونے کا جملہ نہیں نکال سکتی، تو اس کا فائنائٹری حصہ~$\Th{T}$ کے تضاد سے پاک ہونے کا جملہ بھلا کیسے نکالے گا۔
+اس معنی میں ``ساری ریاضی'' کے تضاد سے پاک ہونے کا فائنائٹری ثبوت ہو ہی نہیں سکتا۔
+
+لفظ ``فائنائٹری'' کا مطلب نکالنے میں تھوڑی ڈھیل ہے، اور گوڈل 1931 والے پیپر میں اس کی گنجائش چھوڑتے ہیں کہ کوئی چیز ایسی ہو جسے ہم ``فائنائٹری'' مان لیں، لیکن جو اس ریاضی سے باہر ہو جسے ہلبرٹ فارمل شکل دینا چاہتے تھے۔ لیکن گوڈل دریا دلی دکھا رہے تھے؛ آج یہ سوچ پانا مشکل ہے کہ ایسی کوئی چیز کیسے ملے گی جسے ڈھنگ سے فائنائٹری کہا جا سکے، اور جسے پھر بھی، مثلاً، $\Th{ZFC}$ میں، یعنی چننے کے
+ایکسیوم والی زرمیلو--فرینکل سیٹ تھیوری میں، فارمل شکل نہ دی جا سکے۔
+\end{digress}
+
+\end{document}

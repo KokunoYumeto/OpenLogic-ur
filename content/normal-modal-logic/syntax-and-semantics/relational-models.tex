@@ -1,0 +1,49 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: relational-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{syn}{rel}
+
+\olsection{ریلیشنل ماڈل: دنیائیں اور ان کے درمیان کی پہنچ}
+
+نارمل موڈل لاجکوں کی سیمینٹکس میں سب سے بنیادی چیز \emph{ریلیشنل ماڈل} (relational model) ہے۔ اس میں دنیاؤں کا
+ایک سیٹ ہوتا ہے، اور یہ دنیائیں دو جگہوں والے ایک ``پہنچ کے ریلیشن'' سے آپس میں جڑی ہوتی ہیں۔ ساتھ میں ایک ویلیوایشن (valuation) ہوتی ہے، جو طے کرتی ہے کہ کون سے !!{propositional variable}s کن دنیاؤں میں ``سچ'' گنے جائیں گے۔
+
+\begin{defn}
+  بنیادی موڈل زبان کا \emph{ماڈل} ایک تِکڑی $\mModel{M} = \tuple{W, R, V}$ ہے، جہاں
+  \begin{enumerate}
+  \item $W$ ``دنیاؤں'' کا ایک سیٹ ہے جو خالی نہیں ہے،
+  \item $R$ سیٹ~$W$ پر پہنچ کا دو جگہوں والا ریلیشن ہے، اور
+  \item $V$ ایک فنکشن ہے جو ہر !![obl]{propositional variable}~$p$ کو ممکن دنیاؤں کا ایک سیٹ $V(p)$ دیتا ہے۔
+  \end{enumerate}
+  جب $Rww'$ صحیح ہو، تو ہم کہتے ہیں کہ~$w$ سے $w'$ تک \emph{پہنچ ہے} (accessible)۔ جب $w \in V(p)$ ہو، تو ہم کہتے
+  ہیں کہ $p$ دنیا~$w$ میں \emph{سچ ہے} (true at)۔
+\end{defn}
+
+ریلیشنل سیمینٹکس کا بڑا فائدہ یہ ہے کہ ماڈلوں کو سیدھی سادی تصویروں سے دکھایا جا سکتا ہے، جیسے \olref{fig:simple}
+میں۔ دنیائیں نوڈوں سے دکھائی جاتی ہیں، اور~$w$ سے دنیا~$w'$ تک پہنچ ٹھیک تبھی ہے جب~$w$ سے~$w'$ تک ایک تیر ہو۔ اس کے
+علاوہ، جب $w \in V(p)$ ہو، تو ہم نوڈ (یعنی دنیا) کے پاس~$\mTrue{p}$ لکھتے ہیں، ورنہ~\mFalse{p}۔
+\olref{fig:simple} میں وہ ماڈل ہے جس میں $W = \{w_1, w_2, w_3\}$، $R = \{\tuple{w_1, w_2},\tuple{w_1, w_3}\}$،
+$V(p) = \{w_1, w_2\}$، اور $V(q) = \{w_2\}$ ہے۔
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={[align=right]right:\mTrue{p}\\ \mFalse{q}}]{$w_1$}; 
+      \node[world] (w2) [label={[align=right]right:\mTrue{p}\\ \mTrue{q}},
+        above right=of w1]{$w_2$}; 
+      \node[world] (w3) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}},
+        below right=of w1] {$w_3$};
+      \draw[->] (w1) to (w2);
+      \draw[->] (w1) to (w3);
+    \end{tikzpicture}
+  \end{center}
+  \caption{ایک سیدھا سادا ماڈل۔}
+  \ollabel{fig:simple}
+\end{figure}
+
+\end{document}

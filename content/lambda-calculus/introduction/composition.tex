@@ -1,0 +1,25 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: composition
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{lam}{int}{com}
+\olsection{\usetoken{S}{lambda definable} فنکشن کمپوزیشن کے تحت بند ہیں}
+
+\begin{lem}
+!!{lambda definable} فنکشن کمپوزیشن کے تحت بند ہیں۔
+\end{lem}
+
+\begin{proof}
+مان لیجیے فنکشن $f$ ان فنکشنوں کی کمپوزیشن سے بنا ہے: $h$، $g_0,$ \dots،~$g_{k-1}$۔ یہ بھی مان لیجیے کہ $h$، $g_0$، \dots،~$g_{k-1}$ اسی ترتیب میں ٹرموں $H$، $G_0$، \dots،~$G_{k-1}$ سے لیمبڈا میں لکھے جاتے ہیں۔ ہمیں ایسی ٹرم~$F$ ڈھونڈنی ہے جس سے~$f$ لیمبڈا میں لکھا جائے۔ لیکن~$F$ تو ہم سیدھے سیدھے یہی رکھ سکتے ہیں:
+\[
+F(x_0, \dots, x_{l-1}) = H(G_0(x_0, \dots, x_{l-1}),
+\dots, G_{k-1}(x_0, \dots, x_{l-1})).
+\]
+دوسرے لفظوں میں، کمپوزیشن لکھنے کے لیے لیمبڈا کیلکولس کی زبان بہت موزوں ہے۔
+\end{proof}
+
+\end{document}

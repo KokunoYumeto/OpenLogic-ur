@@ -1,0 +1,113 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{syn}{sub}
+
+\olsection{ویری ایبل کی جگہ ٹرم رکھنے کے اصول}
+
+\begin{defn}[ٹرم کے اندر ایک کی جگہ دوسرا رکھنا]
+$s$ میں~$x$ کی ہر جگہ پر $t$ \emph{رکھ دینے} سے جو ملتا ہے، اسے $\Subst{s}{t}{x}$ لکھتے ہیں۔ اس کی ریکرسیو تعریف یہ
+ہے:
+\begin{enumerate}
+\item \indcase{s}{c}{$\Subst{\indfrm}{t}{x}$ بس $s$ ہی ہے۔}
+
+\item \indcase{s}{y}{$\Subst{\indfrm}{t}{x}$ یہاں بھی بس~$s$ ہی ہے،
+  بشرطیکہ $y$ کوئی ویری ایبل ہو اور $y \not\ident x$۔}
+
+\item \indcase{s}{x}{$\Subst{\indfrm}{t}{x}$ ہے~$t$۔}
+
+\item\indcase{s}{\Atom{f}{t_1, \dots, t_n}}{$\Subst{\indfrmp}{t}{x}$ ہے
+  $\Atom{f}{\Subst{t_1}{t}{x}, \dots, \Subst{t_n}{t}{x}}$۔}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+ٹرم~$t$ فارمولے $!A$ میں $x$ کے لیے \emph{!![f]{free for}} (free for) ہے، اگر $!A$ میں~$x$ کی کوئی بھی کھلی جگہ کسی ایسے
+کوانٹیفائر کے دائرے میں نہ آتی ہو جو~$t$ کے کسی ویری ایبل کو باندھتا ہے۔
+\end{defn}
+
+\begin{ex} ~
+\begin{enumerate}
+\item $\Obj v_8$ فارمولے $\lexists[\Obj
+  v_3]\Atom{\Obj A^2_4}{\Obj v_3,\Obj v_1}$ میں $\Obj v_1$ کے لیے کھلی ہے
+
+\item $\Obj f^2_1(\Obj v_1, \Obj v_2)$ فارمولے $\lforall[\Obj v_2]\Atom{\Obj A^2_4}{\Obj v_0,\Obj v_2}$
+  میں $\Obj v_0$ کے لیے کھلی \emph{نہیں} ہے
+\end{enumerate}
+\end{ex}
+
+\begin{defn}[فارمولے کے اندر ایک کی جگہ دوسرا رکھنا]
+اگر $!A$ !!{formula} ہے، $x$~کوئی !!{variable} ہے، اور $t$~ایسی ٹرم ہے جو~$!A$ میں~$x$ کے لیے !![f]{free for} ہے، تو~$!A$ میں~$x$ کی ساری کھلی جگہوں پر $t$ رکھ دینے سے $\Subst{!A}{t}{x}$ ملتا ہے۔
+\begin{enumerate}
+\tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\Subst{\indfrm}{t}{x}$ ہے
+    $\lfalse$۔}}{}
+
+\tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\Subst{\indfrm}{t}{x}$ ہے
+    $\ltrue$۔}}{}
+
+\item \indcase{!A}{\Atom{P}{t_1,\dots,
+    t_n}}{$\Subst{\indfrm}{t}{x}$ ہے $\Atom{P}{\Subst{t_1}{t}{x},
+    \dots, \Subst{t_n}{t}{x}}$۔}
+
+\item \indcase{!A}{\eq[t_1][t_2]}{$\Subst{\indfrmp}{t}{x}$ ہے
+  $\Subst{t_1}{t}{x} = \Subst{t_2}{t}{x}$۔}
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\Subst{\indfrmp}{t}{x}$ ہے
+    $\lnot \Subst{!B}{t}{x}$۔}}{}
+
+\tagitem{prvAnd}{\indcase{!A}{(!B \land
+    !C)}{$\Subst{\indfrmp}{t}{x}$ ہے $(\Subst{!B}{t}{x} \land
+    \Subst{!C}{t}{x})$۔}}{}
+
+\tagitem{prvOr}{\indcase{!A}{(!B \lor
+    !C)}{$\Subst{\indfrmp}{t}{x}$ ہے $(\Subst{!B}{t}{x} \lor
+    \Subst{!C}{t}{x})$۔}}{}
+
+\tagitem{prvIf}{\indcase{!A}{(!B \lif
+    !C)}{$\Subst{\indfrmp}{t}{x}$ ہے $(\Subst{!B}{t}{x} \lif
+    \Subst{!C}{t}{x})$۔}}{}
+
+\tagitem{prvIff}{\indcase{!A}{(!B \liff
+    !C)}{$\Subst{\indfrmp}{t}{x}$ ہے $(\Subst{!B}{t}{x} \liff
+    \Subst{!C}{t}{x})$۔}}{}
+
+\tagitem{prvAll}{
+\indcase{!A}{\lforall[y][!B]}{$\Subst{\indfrmp}{t}{x}$ ہے
+    $\lforall[y][\Subst{!B}{t}{x}]$، بشرطیکہ $y$ کوئی ایسا ویری ایبل ہو
+    جو $x$ نہ ہو؛ ورنہ $\Subst{\indfrmp}{t}{x}$
+    بس $\indfrm$ ہی ہے۔}}{}
+
+\tagitem{prvEx}{
+\indcase{!A}{\lexists[y][!B]}{$\Subst{\indfrmp}{t}{x}$ ہے
+    $\lexists[y][\Subst{!B}{t}{x}]$، بشرطیکہ $y$ کوئی ایسا ویری ایبل ہو
+    جو $x$ نہ ہو؛ ورنہ $\Subst{\indfrmp}{t}{x}$
+    بس $\indfrm$ ہی ہے۔}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+غور کیجیے کہ ایسا بھی ہو سکتا ہے کہ رکھنے سے کچھ بدلے ہی نہیں: اگر $x$ فارمولے $!A$ میں آتا ہی نہ ہو، تو
+$\Subst{!A}{t}{x}$ بس~$!A$ ہی ہے۔
+
+یہ شرط کہ $t$ کو~$!A$ میں~$x$ کے لیے !!{free for} ہونا چاہیے، اس لیے ضروری ہے کہ اس طرح کے کیس باہر رہیں۔ اگر $!A
+\ident \lexists[y][x < y]$ اور $t \ident y$، تو $\Subst{!A}{t}{x}$ یہ ہوتا: $\lexists[y][y < y]$۔ یہاں کھلا ویری ایبل
+$y$ جیسے ہی رکھا گیا، کوانٹیفائر $\lexists[y]$ نے اسے ``پکڑ لیا''، اور یہ ہمیں نہیں چاہیے۔ مثلاً، ہم تو چاہیں گے کہ جب
+بھی $\lforall[x][!B]$ صحیح ہو، تب $\Subst{!B}{t}{x}$ بھی صحیح ہو۔ لیکن $\lforall[x][\lexists[y][x < y]]$ کو دیکھیے
+(یہاں $!B$ ہے $\lexists[y][x < y]$)۔ مثلاً، نیچرل نمبروں کے بارے میں یہ جملہ سچ ہے: ہر نمبر~$x$ کے لیے اس سے
+بڑا کوئی نمبر~$y$ ہے۔ اگر ہم~$x$ کی جگہ $y$ رکھنے کی اجازت دے دیتے، تو آخر میں ہمیں $\Subst{!B}{y}{x} \ident
+\lexists[y][y < y]$ ملتا، جو جھوٹ ہے۔ اسے روکنے کے لیے ہی ہم یہ شرط رکھتے ہیں کہ~$t$ کا کوئی کھلا ویری ایبل~$!A$ کے
+کسی کوانٹیفائر سے نہ بندھ جائے۔
+\end{explain}
+
+لکھائی بھاری نہ ہو جائے، اس لیے ہم اکثر یہ رواج اپناتے ہیں: اگر $!A$ ایسا !!{formula} ہے جس میں !!{variable}~$x$ کھلا آ
+سکتا ہے، تو یہ جتانے کے لیے ہم اسے~$!A(x)$ بھی لکھتے ہیں۔ جب صاف ہو کہ کون سا $!A$ اور کون سا~$x$ ہمارے ذہن میں ہے، اور
+$t$ کوئی ٹرم ہو (یہ مانتے ہوئے کہ وہ $!A(x)$ میں $x$ کے لیے کھلی ہے)، تو $\Subst{!A}{t}{x}$ کو ہم مختصر طور پر $!A(t)$
+لکھتے ہیں۔ تو ہم، مثلاً، کہہ سکتے ہیں: ``$!A(t)$ کو ہم~$\lforall[x][!A(x)]$ کا نمونہ (instance) کہتے ہیں۔'' اس سے ہمارا
+مطلب یہ ہے: اگر $!A$~کوئی بھی !!{formula} ہے، $x$~کوئی !!{variable} ہے، اور $t$~ایسی ٹرم ہے جو~$!A$ میں~$x$ کے لیے کھلی ہے، تو $\Subst{!A}{t}{x}$ فارمولے~$\lforall[x][!A]$ کا نمونہ ہے۔
+
+\end{document}

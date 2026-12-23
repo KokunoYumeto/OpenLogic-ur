@@ -1,0 +1,171 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: multiple-designation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mvl}{thr}{mul}
+
+\olsection{صرف $\True$ کو ہی سچ کیوں گنیں}
+
+اب تک ہم نے جتنی لاجکیں دیکھیں، ان سب میں سچ گنی جانے والی ویلیوز کا سیٹ $V^+ = \{\True\}$ تھا۔ یعنی کوئی بات تبھی اور صرف
+تبھی سچ گنی جاتی تھی جب اس کی ویلیو~$\True$ ہو۔ لیکن کوئی یہ بھی کہہ سکتا ہے کہ بات سچ گنی جائے اگر اس کی ویلیو بس~$\False$
+نہ ہو۔ تب میٹرکس میں، مثلاً، $V^+ = \{\True, \Undef\}$ رکھ دیں، تو ایک اور لاجک بن جاتی ہے۔
+
+\begin{defn}
+\emph{پیراڈوکس کی لاجک} (logic of paradox)~$\LogLP$ اس میٹرکس سے بنتی ہے:
+\begin{enumerate}
+  \item پروپوزیشنل لاجک کی عام زبان $\Lang L_0$، جس میں
+  $\lnot$، $\land$، $\lor$، $\lif$ ہیں۔
+  \item سچ جھوٹ کی ویلیوز کا سیٹ $V = \{\True, \Undef, \False\}$۔
+  \item $\True$ اور $\Undef$ دونوں سچ گنی جاتی ہیں، یعنی $V^+ = \{\True, \Undef\}$۔
+  \item سچ جھوٹ کے فنکشن وہی ہیں جو مضبوط کلینی لاجک میں ہیں۔
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+ہالڈین کا \emph{بے معنی باتوں کی لاجک} (logic of nonsense)~$\LogHal$ اس میٹرکس سے بنتی ہے:
+\begin{enumerate}
+  \item پروپوزیشنل لاجک کی عام زبان $\Lang L_0$، جس میں
+  $\lnot$، $\land$، $\lor$، $\lif$ ہیں، اور ساتھ میں $1$ جگہ والا ایک آپریٹر~$+$۔
+  \item سچ جھوٹ کی ویلیوز کا سیٹ $V = \{\True, \Undef, \False\}$۔
+  \item $\True$ اور $\Undef$ دونوں سچ گنی جاتی ہیں، یعنی $V^+ = \{\True, \Undef\}$۔
+  \item سچ جھوٹ کے فنکشن وہی ہیں جو کمزور کلینی لاجک میں ہیں، اور ساتھ میں ``بے معنی ہے'' والا آپریٹر:
+  \begin{center}
+    \begin{tabular}{c|c} 
+    $\tf{+}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\False$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+ان کی ٹیبلیں وہی ہیں جو کلینی کی لاجکوں کی ہیں، لیکن ان کے برعکس، ان میں ٹاٹولوجی \emph{ہیں}۔
+
+\begin{prop}\ollabel{prop:LP-taut-CL} $\LogLP$ کی ٹاٹولوجیاں وہی ہیں جو کلاسیکل پروپوزیشنل لاجک کی ہیں۔
+\end{prop}
+
+\begin{proof}
+  \olref[syn][sub]{prop:mvl-cl} سے، اگر $\Entails[\LogLP] !A$، تو $\Entails[\LogCL] !A$۔ دوسری سمت کے لیے ہم یہ دکھاتے ہیں: اگر ایسی کوئی !!a{valuation}~$\pAssign v\colon \PVar \to \{\False, \True, \Undef\}$ ہے کہ $\pValue
+  v(!A)[\LogKs] = \False$، تو ایسی !!a{valuation}~$\pAssign {v'}\colon \PVar \to \{\False, \True\}$ بھی ہے کہ $\pValue
+  {v'}(!A)[\LogCL] = \False$۔ اس سے $\LogLP$ والا نتیجہ ثابت ہو جاتا ہے۔ وجہ یہ ہے کہ $\LogKs$ اور $\LogLP$ میں سچ جھوٹ کے
+  فنکشن ایک ہی ہیں، اور $\LogLP$ میں $\False$ ہی واحد ویلیو ہے جو سچ نہیں گنی جاتی ($\LogLP$ اور~$\LogKs$ میں بس یہی
+  فرق ہے)۔ اس لیے اگر $\Entails/[\LogLP] !A$، تو کسی !![obl]{valuation}~$\pAssign v$ کے لیے $\pValue v(!A)[\LogLP] =
+  \pValue v[\LogKs](!A) = \False$۔ جو دعویٰ ہم ثابت کر رہے ہیں، اس سے $\pValue{v'}[\LogCL](!A) = \False$، یعنی
+  $\Entails/[\LogCL] !A$۔
+
+  دعویٰ ثابت کرنے کے لیے پہلے ہم $\pAssign {v'}$ کو اس طرح طے کرتے ہیں:
+  \[
+    \pAssign {v'}(p) = 
+    \begin{cases}
+    \True & \text{اگر $\pAssign {v}(p) \in \{\True, \Undef\}$}\\
+    \False & \text{باقی ہر کیس میں}
+  \end{cases}
+  \]
+  اب ہم $!A$ پر انڈکشن سے دو باتیں دکھاتے ہیں: (a)~اگر $\pValue v(!A)[\LogKs] = \False$، تو $\pValue
+  {v'}(!A)[\LogCL] = \False$، اور (b)~اگر $\pValue v(!A)[\LogKs] = \True$، تو $\pValue {v'}(!A)[\LogCL] = \True$۔
+  \begin{enumerate}
+    \item انڈکشن کا پہلا قدم: $!A \ident p$۔ \olref[syn][val]{defn:pValue} سے $\pValue v(!A)[\LogKs]
+    = \pAssign v(p) = \pValue {v'}(!A)[\LogCL]$، اور اس سے (a) اور~(b) دونوں نکل آتی ہیں۔
+
+    اگلے قدم کے لیے ان کیسوں کو دیکھیے:
+    \item $!A \ident \lnot !B$۔
+    \begin{enumerate}
+      \item مان لیجیے $\pValue v(\lnot!B)[\LogKs] = \False$۔ $\tf{\lnot}[\LogKs]$ کی تعریف سے $\pValue
+      v(!B)[\LogKs]  = \True$۔ انڈکشن کے مفروضے کی بات~(b) سے ہمیں $\pValue {v'}(!B)[\LogCL]  = \True$ ملتا ہے،
+      اس لیے $\pValue {v'}(\lnot !B)[\LogCL] = \False$۔
+      \item مان لیجیے $\pValue v(\lnot!B)[\LogKs] = \True$۔ $\tf{\lnot}[\LogKs]$ کی تعریف سے $\pValue
+      v(!B)[\LogKs]  = \False$۔ انڈکشن کے مفروضے کی بات~(a) سے ہمیں $\pValue {v'}(!B)[\LogCL]  = \False$ ملتا ہے،
+      اس لیے $\pValue {v'}(\lnot !B)[\LogCL] = \True$۔
+    \end{enumerate}
+
+    \item $!A \ident (!B \land !C)$۔
+    \begin{enumerate}
+      \item مان لیجیے $\pValue v(!B \land !C)[\LogKs] = \False$۔ $\tf{\land}[\LogKs]$ کی تعریف سے $\pValue
+      v(!B)[\LogKs]  = \False$ یا $\pValue v(!B)[\LogKs]  = \False$۔ انڈکشن کے مفروضے کی بات~(a) سے ہمیں $\pValue
+      {v'}(!B)[\LogCL]  = \False$ یا $\pValue {v'}(!C)[\LogCL]  = \False$ ملتا ہے، اس لیے $\pValue {v'}(!B \land
+      !C)[\LogCL] = \False$۔
+      \item مان لیجیے $\pValue v(!B \land !C)[\LogKs] = \True$۔ $\tf{\land}[\LogKs]$ کی تعریف سے $\pValue
+      v(!B)[\LogKs]  = \True$ اور $\pValue v(!B)[\LogKs]  = \True$۔ انڈکشن کے مفروضے کی بات~(b) سے ہمیں $\pValue
+      {v'}(!B)[\LogCL]  = \True$ اور $\pValue {v'}(!C)[\LogCL]  = \True$ ملتا ہے، اس لیے $\pValue {v'}(!B \land
+      !C)[\LogCL] = \True$۔
+    \end{enumerate}
+  \end{enumerate}
+
+  باقی دو کیس بھی ایسے ہی ہیں، اور آپ کے لیے چھوڑے گئے ہیں۔ ایک دوسرا راستہ بھی ہے۔ اوپر کے ثبوت سے دعویٰ ان سارے !![obl]{formula}s کے لیے ثابت ہو چکا ہے جن میں صرف $\lnot$ اور~$\land$ ہوں۔ اب اتنا یاد کر لینا کافی ہے کہ $\LogKs$ اور
+  $\LogCL$ دونوں میں، $\pAssign v$ کوئی بھی ہو، $\pValue v(!B \lor !C) = \pValue v(\lnot(\lnot!B \land \lnot !C))$ اور
+  $\pValue v(!B \lif !C) = \pValue v(\lnot(!B \land \lnot !C))$۔
+\end{proof}
+
+\begin{prob}
+  \olref[mvl][thr][mul]{prop:LP-taut-CL} کا ثبوت پورا کیجیے۔ یعنی جن کیسوں میں $!A \ident (!B \lor !C)$ اور $!A \ident
+  (!B \lif !C)$ ہیں، ان کے لیے (a) اور~(b) ثابت کیجیے۔
+\end{prob}
+
+\begin{prob}
+ثابت کیجیے کہ کلاسیکل لاجک کی ہر ٹاٹولوجی~$\LogHal$ میں بھی ٹاٹولوجی ہے۔
+\end{prob}
+
+ان کی ٹاٹولوجیاں تو وہی ہیں جو کلاسیکل لاجک کی، لیکن لاجیکل نتیجے الگ ہیں۔ مثلاً، $\LogLP$ \emph{تضاد جھیلنے والی}
+(paraconsistent) لاجک ہے: اس میں $\lnot p, p \Entails/ q$۔ یعنی تضاد سے سب کچھ نکل آنے کا جو اصول ہے، $\lnot !A,
+!A \Entails !B$، وہ یہاں ہر حال میں صحیح نہیں ہے۔ ($!A$ اور $!B$ کے کچھ کیسوں میں وہ صحیح ہے، جیسے جب $!B$~ٹاٹولوجی ہو۔)
+
+\begin{prob}
+  ان میں سے کون سی باتیں (a)~$\LogLP$ میں اور (b)~$\LogHal$ میں صحیح ہیں؟ ہر ایک کے لیے سچ جھوٹ کی ٹیبل دیجیے۔
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $\lnot q, p \lif q \Entails \lnot p$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $\lnot p, p \Entails q$
+    \item $p \Entails p \lor q$
+    \item $p \lif q, q\lif r \Entails p \lif r$
+  \end{enumerate}
+\end{prob}
+
+اور اگر $\LogLuk[3]$ میں $\Undef$ کو بھی سچ گننے لگیں، تو؟
+
+\begin{defn}
+  \emph{3 ویلیوز والی R-مِنگل} (R-Mingle)~$\LogRM[3]$ لاجک اس میٹرکس سے بنتی ہے:
+  \begin{enumerate}
+    \item پروپوزیشنل لاجک کی عام زبان $\Lang L_0$، جس میں
+    $\lfalse$، $\lnot$، $\land$، $\lor$، $\lif$ ہیں۔
+    \item سچ جھوٹ کی ویلیوز کا سیٹ $V = \{\True, \Undef, \False\}$۔
+    \item $\True$ اور $\Undef$ دونوں سچ گنی جاتی ہیں، یعنی $V^+ = \{\True, \Undef\}$۔
+    \item سچ جھوٹ کے فنکشن وہی ہیں جو لوکاشیویچ لاجک~$\LogLuk[3]$ میں ہیں۔
+  \end{enumerate}
+\end{defn}
+
+\begin{prob}
+  ان میں سے کون سی باتیں $\LogRM[3]$ میں صحیح ہیں؟
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $\lnot p, p \Entails q$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+کبھی کبھی سچ جھوٹ کی الگ الگ ٹیبلوں سے بھی ایک ہی لاجک (یعنی لاجیکل نتیجوں کا ایک ہی ریلیشن) بن سکتی ہے، بس سچ گنی جانے والی ویلیوز بدلنی پڑتی ہیں۔ مثلاً، یہ تب ہوتا ہے جب ہم گوڈل لاجک میں~$\{\True\}$ کی جگہ $V^+ = \{\True, \Undef\}$ لیں۔
+
+\begin{prop}\ollabel{prop:gl-udes}
+  جس میٹرکس میں $V = \{\False, \Undef,\True\}$، $V^+=\{\True,
+  \Undef\}$، اور سچ جھوٹ کے فنکشن $3$ ویلیوز والی گوڈل لاجک کے ہوں، اس سے کلاسیکل لاجک ہی بنتی ہے۔
+\end{prop}
+
+\begin{proof}
+  اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+\begin{prob}
+  \olref[mvl][thr][mul]{prop:gl-udes} ثابت کیجیے۔ اس کے لیے ایسی لاجک~$\Log L$ لیجیے جو ہوبہو گوڈل لاجک کی طرح بنی ہو، لیکن جس میں $V^+=\{\True,\Undef\}$ ہو، اور دکھائیے کہ اگر $\Gamma \Entails/[\Log L] !B$، تو $\Gamma
+  \Entails/[\LogCL] !B$۔ \olref[mvl][thr][mul]{prop:LP-taut-CL} والی ترکیب سے کام لیجیے، بس (a) اور~(b) ثابت کرنے کے بجائے یہ دکھائیے کہ $\pValue v(!A)[\LogGod] = \False$ تبھی اور صرف تبھی جب $\pValue {v'}(!A)[\LogCL] = \False$ (اور
+  اس لیے $\pValue v(!A)[\LogGod] \in \{\True,\Undef\}$ تبھی اور صرف تبھی جب $\pValue {v'}(!A)[\LogCL] = \True$)۔ سمجھائیے کہ
+  اس سے پروپوزیشن کیوں ثابت ہو جاتی ہے۔
+\end{prob}
+
+\end{document}

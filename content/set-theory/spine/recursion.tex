@@ -1,0 +1,117 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{spine}{recursion}
+\olsection{لامتناہی کے پار ریکرژن کی تھیورمیں}
+
+لیکن سب سے پہلے ہمیں اس کی تصدیق کرنی ہے کہ \olref[valpha]{defValphas} تعریف کے طور پر ٹکتی ہے۔ اصل میں ہمیں یہ ثابت کرنا ہے کہ
+(لامتناہی کے پار) ریکرژن سے تعریف دینے کی ہر کوشش کامیاب ہوگی۔ اس حصے کا مقصد یہی ہے۔
+
+\emph{تنبیہ: یہاں بات پیچیدہ ہے}۔ لیکن پوری کہانی کا سبق کافی سیدھا ہے: لامتناہی کے پار انڈکشن اور بدلنے کا سانچہ، دونوں مل کر اس کی
+گارنٹی دیتے ہیں کہ لامتناہی کے پار ریکرژن (اور اس کی کئی صورتیں) ٹھیک ہیں۔\footnote{یاد دلا دیں: ہر فارمولے اور ہر ٹرم میں پیرامیٹر ہو سکتے
+ہیں (جب تک صاف صاف کچھ اور نہ کہا گیا ہو)۔}
+
+\begin{defn}
+	مان لیجیے $\tau(x)$ ایک ٹرم ہے؛ $f$ ایک فنکشن ہے؛ اور $\alpha$ ایک آرڈینل ہے۔ ہم کہتے ہیں کہ $f$ ٹرم $\tau$ کی \emph{$\alpha$-اپروکسیمیشن} (approximation) ہے تبھی اور صرف تبھی جب $\dom{f} = \alpha$ اور $(\forall \beta \in
+	\alpha)f(\beta) = \tau(\funrestrictionto{f}{\beta})$، دونوں ہوں۔
+\end{defn}
+
+\begin{lem}[حد والا ریکرژن]\ollabel{transrecursionfun}
+ٹرم $\tau(x)$ اور آرڈینل $\alpha$ کوئی بھی ہوں، $\tau$ کی ایک $\alpha$-اپروکسیمیشن ہوتی ہے، اور ایک ہی ہوتی ہے۔
+\end{lem}
+\begin{proof}
+ہم دکھائیں گے کہ ہر $\gamma \leq \alpha$ کے لیے ایک $\gamma$-اپروکسیمیشن ہوتی ہے، اور ایک ہی ہوتی ہے۔
+
+پہلے ہم ثابت کرتے ہیں کہ وہ ایک ہی ہے۔ مان لیجیے $g$ کوئی $\gamma$-اپروکسیمیشن ہے، اور $h$ کوئی $\delta$-اپروکسیمیشن۔ ان کے
+انپٹ پر لامتناہی کے پار انڈکشن سے پتا چلتا ہے کہ ہر $\beta \in \dom{g} \cap \dom{h} = \gamma \cap \delta =
+\min(\gamma, \delta)$ کے لیے $g(\beta) = h(\beta)$ ہے۔ تو ہماری اپروکسیمیشنیں (اگر وہ ہیں) ایک ہی ہیں، اور ہر ویلیو پر آپس میں ملتی ہیں۔
+
+وہ ہوتی ہیں، یہ ثابت کرنے کے لیے اب ہم آرڈینلوں $\delta \leq \alpha$ پر لامتناہی کے پار سیدھی انڈکشن
+(\olref[ordinals][opps]{simpletransrecursion}) کرتے ہیں۔
+
+خالی فنکشن $\emptyset$-اپروکسیمیشن ہے، یہ تو صاف ہی ہے۔
+
+اگر $g$ ایک $\gamma$-اپروکسیمیشن ہے، تو $g \cup \{\tuple{\gamma, \tau(g)}\}$ ایک
+$\ordsucc{\gamma}$-اپروکسیمیشن ہے۔
+
+اگر $\gamma$ لمٹ آرڈینل ہے، اور ہر $\delta < \gamma$ کے لیے $g_\delta$ ایک $\delta$-اپروکسیمیشن ہے، تو مان لیجیے $g =
+\bigcup_{\delta \in \gamma} g_\delta$۔ یہ ایک فنکشن ہے، کیونکہ ہمارے الگ الگ $g_\delta$ ہر ویلیو پر آپس میں ملتے ہیں۔
+اور اگر $\delta \in \gamma$، تو $g(\delta) = g_{\ordsucc{\delta}}(\delta) =
+\tau(\funrestrictionto{g_{\ordsucc{\delta}}}{\delta}) = \tau(\funrestrictionto{g}{\delta})$۔
+
+اس کے ساتھ لامتناہی کے پار انڈکشن والا ثبوت پورا ہوا۔
+\end{proof}
+
+اگر ہم فنکشن کی جگہ ایک \emph{ٹرم} کی تعریف دینے کی آزادی لے لیں، تو پچھلے نتیجے سے $\alpha$ والی حد ہٹائی جا سکتی ہے۔ اگلے نتیجے میں
+اور اس کے ثبوت میں، جب $\sigma$ کوئی ٹرم ہو، تب $\funrestrictionto{\sigma}{\alpha} = \Setabs{\tuple{\beta,
+\sigma(\beta)}}{\beta \in \alpha}$ مان لیجیے۔
+
+\begin{thm}[بغیر حد کا ریکرژن]\ollabel{transrecursionschema}
+ٹرم $\tau(x)$ کوئی بھی ہو، ہم صاف صاف ایک ایسی ٹرم $\sigma(x)$ کی تعریف دے سکتے ہیں کہ ہر آرڈینل~$\alpha$ کے لیے
+$\sigma(\alpha) = \tau(\funrestrictionto{\sigma}{\alpha})$ ہو۔
+\end{thm}
+
+\begin{proof}
+ہر ایک $\alpha$ کے لیے، \olref{transrecursionfun} سے،~$\tau$ کی ایک ہی $\alpha$-اپروکسیمیشن ہے؛ اسے $f_\alpha$ کہیے۔
+$\sigma(\alpha)$ کی تعریف $f_{\ordsucc{\alpha}}(\alpha)$ رکھیے۔ اب:
+	\begin{align*}
+		\sigma(\alpha) &= 
+		f_{\ordsucc{\alpha}}(\alpha) \\&= 
+		\tau(\funrestrictionto{f_{\ordsucc{\alpha}}}{\alpha}) \\&= 
+		\tau(\Setabs{\tuple{\beta, f_{\ordsucc{\alpha}}(\beta)}}{\beta \in \alpha}) \\&= 
+		\tau(\Setabs{\tuple{\beta, f_{\ordsucc{\beta}}(\beta)}}{\beta \in \alpha})\\&=
+		\tau(\funrestrictionto{\sigma}{\alpha})
+	\end{align*}
+یہاں غور کیجیے کہ ہر $\beta < \alpha$ کے لیے $f_{\ordsucc{\beta}}(\beta) =
+f_{\ordsucc{\alpha}}(\beta)$ ہے، جیسا \olref{transrecursionfun} میں تھا۔
+\end{proof}
+\noindent
+غور کیجیے کہ \olref{transrecursionschema} ایک \emph{سانچہ} ہے۔ اصل بات یہ ہے کہ ہم یہ امید نہیں کر سکتے کہ $\sigma$ سے
+کوئی فنکشن طے ہوگا، یعنی ایک خاص طرح کا \emph{سیٹ}۔ کیونکہ تب $\dom{\sigma}$ سارے آرڈینلوں کا سیٹ ہوتا، اور یہ بورالی فورتی کے
+پیراڈوکس (\olref[ordinals][basic]{buraliforti}) سے ٹکراتا۔
+
+لیکن یہ دکھانا ابھی باقی ہے کہ \olref{transrecursionschema} سے ان سارے $V_\alpha$ کی ہماری تعریف صحیح ٹھہرتی ہے۔ ہو سکتا ہے،
+یہ فوراً نظر نہ آئے؛ لیکن لامتناہی کے پار ریکرژن کی ایک آخری، سیدھی صورت سے یہ صاف ہو جائے گا۔
+
+\begin{thm}[سیدھا ریکرژن]\ollabel{simplerecursionschema}
+ٹرم $\tau(x)$ اور $\theta(x)$، اور سیٹ $A$، کوئی بھی ہوں، ہم صاف صاف ایک ایسی ٹرم $\sigma(x)$ کی تعریف دے سکتے ہیں کہ:
+\begin{align*}
+	\sigma(\emptyset) &= A\\
+	\sigma(\ordsucc{\alpha}) &= \tau(\sigma(\alpha)) &&
+		\text{ہر آرڈینل $\alpha$ کے لیے}\\
+	\sigma(\alpha) &= \theta(\ran{\funrestrictionto{\sigma}{\alpha}})&&
+	\text{جب $\alpha$ لمٹ آرڈینل ہو}
+\end{align*}
+\end{thm}
+
+\begin{proof}
+ہم شروعات ایک ٹرم $\xi(x)$ سے کرتے ہیں، جس کی تعریف یہ ہے:
+\[
+	\xi(x) = 
+	\begin{cases}
+			A &\text{اگر $x$ ایسا فنکشن نہ ہو جس کا}\\
+			&\hspace{1em}\text{ڈومین آرڈینل ہے؛ ورنہ:}\\
+			\tau(x(\alpha)) & \text{اگر $\dom{x} = \ordsucc{\alpha}$ ہو}\\
+			\theta(\ran{x}) & \text{اگر $\dom{x}$ لمٹ آرڈینل ہو}
+	\end{cases}
+\]
+\olref{transrecursionschema} سے ایک ایسی ٹرم $\sigma(x)$ ہے کہ ہر آرڈینل $\alpha$ کے لیے $\sigma(\alpha) =
+\xi(\funrestrictionto{\sigma}{\alpha})$ ہے؛ اتنا ہی نہیں، $\funrestrictionto{\sigma}{\alpha}$ ایک فنکشن ہے جس کا
+ڈومین $\alpha$ ہے۔ $\sigma$ میں وہ خاصیتیں ہیں جو ہمیں چاہییں، یہ ہم لامتناہی کے پار سیدھی انڈکشن
+(\olref[ordinals][opps]{simpletransrecursion}) سے دکھاتے ہیں۔
+
+پہلے، $\sigma(\emptyset) = \xi(\emptyset) = A$۔
+
+پھر، $\sigma(\ordsucc{\alpha}) = \xi(\funrestrictionto{\sigma}{\ordsucc{\alpha}}) =
+\tau(\funrestrictionto{\sigma}{\ordsucc{\alpha}}(\alpha)) = \tau(\sigma(\alpha))$۔
+
+آخر میں، جب $\alpha$ لمٹ آرڈینل ہو، تب $\sigma(\alpha) = \xi(\funrestrictionto{\sigma}{\alpha}) =
+\theta(\ran{\funrestrictionto{\sigma}{\alpha}})$۔
+\end{proof}
+\noindent
+اب \olref[valpha]{defValphas} کو صحیح ٹھہرانے کے لیے بس $A = \emptyset$، $\tau(x) = \Pow{x}$ اور $\theta(x) = \bigcup
+x$ لے لیجیے۔ لیجیے، آخرکار ان سارے $V_\alpha$ کی تعریف صحیح ٹھہر گئی!{}
+
+
+\end{document}

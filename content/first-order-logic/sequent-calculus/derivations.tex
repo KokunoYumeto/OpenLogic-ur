@@ -1,0 +1,107 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: derivations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{seq}{der}}
+      {\olfileid[ur]{pl}{seq}{der}}
+
+\olsection{ڈیریویشنیں کیسے بنتی ہیں}
+
+\begin{explain}
+ابتدائی سیکوئنٹ کیسا نظر آتا ہے، یہ ہم بتا چکے ہیں، اور نتیجہ نکالنے کے اصول بھی دے چکے ہیں۔ سیکوئنٹ کیلکولس کی
+!!{derivation}s انہی سے انڈکشن کے ذریعے بنتی ہیں: ہر !!{derivation} یا تو اپنے آپ میں ایک ابتدائی سیکوئنٹ ہے، یا اس میں ایک یا دو
+!!{derivation}s ہیں اور ان کے بعد ایک اصول لگا ہے۔
+\end{explain}
+
+\begin{defn}[$\Log{LK}$ !!{derivation}]
+سیکوئنٹ~$S$ کی \emph{$\Log{LK}$-!!{derivation}} سیکوئنٹوں کا ایسا فائنائٹ درخت ہے جو یہ شرطیں پوری کرے:
+\begin{enumerate}
+\item درخت کے سب سے اوپر کے سیکوئنٹ ابتدائی سیکوئنٹ ہیں۔
+\item درخت کا سب سے نیچے کا سیکوئنٹ~$S$ ہے۔
+\item درخت میں $S$ کو چھوڑ کر ہر سیکوئنٹ نتیجہ نکالنے کے کسی اصول کی بنیاد ہے، جو صحیح طرح سے لگا ہے اور جس کا نتیجہ درخت میں
+  ٹھیک اس سیکوئنٹ کے نیچے ہے۔
+\end{enumerate}
+تب ہم کہتے ہیں کہ $S$ اس !![obl]{derivation} کا \emph{آخری سیکوئنٹ} (end-sequent) ہے، اور یہ کہ $S$ \emph{$\Log{LK}$ میں
+!!{derivable} ہے} (یا یوں کہیے کہ $\Log{LK}$ سے !!{derivable} ہے)۔
+\end{defn}
+
+\begin{ex}
+ہر ابتدائی سیکوئنٹ، جیسے $!C \Sequent !C$، اپنے آپ میں ایک !!{derivation} ہے۔ اس سے ہم ایک نئی !!{derivation} بنا سکتے ہیں، جیسے اصول $\LeftR{\Weakening}$ لگا کر:
+\begin{prooftree}
+\Axiom$ \Gamma \fCenter \Delta $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !A, \Gamma \fCenter \Delta$
+\end{prooftree}
+لیکن اصول کسی ایک !![obl]{sentence} کے لیے نہیں ہوتا: اس میں $!A$ کی جگہ ہم کوئی بھی !!{sentence} رکھ سکتے ہیں، جیسے~$!D$ بھی۔ اگر بنیاد کو ہمارے ابتدائی سیکوئنٹ
+$!C \Sequent !C$ سے میل کھانا ہے، تو اس کا مطلب ہے کہ $\Gamma$ اور $\Delta$ دونوں بس~$!C$ ہیں، اور تب نتیجہ $!D, !C \Sequent
+!C$ ہوگا۔ تو یہ ایک !!{derivation} ہے:
+\begin{prooftree}
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\end{prooftree}
+اب ہم ایک اور اصول لگا سکتے ہیں، جیسے $\LeftR{\Exchange}$، جو ہمیں بائیں طرف کے دو !![obl]{sentence}s کی ادلا بدلی کرنے
+دیتا ہے۔ تو یہ بھی ایک صحیح !!{derivation} ہے:
+\begin{prooftree}
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !C, !D \fCenter !C$
+\end{prooftree}
+اصول ہمیں اس شکل میں دیا گیا تھا:
+\begin{prooftree}
+\Axiom$ \Gamma, !A, !B, \Pi \fCenter \Delta $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ \Gamma, !B, !A, \Pi \fCenter \Delta,$
+\end{prooftree}
+یہاں جب ہم نے اسے لگایا، تو $\Gamma$ اور $\Pi$ دونوں خالی تھے، $\Delta$ کی جگہ $!C$ تھا، $!A$ کا کام $!D$ نے کیا اور $!B$
+کا~$!C$ نے۔ کچھ اسی طرح ہم دیکھتے ہیں کہ
+\begin{prooftree}
+\Axiom$ !D \fCenter !D $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !C, !D \fCenter !D$
+\end{prooftree}
+بھی ایک !!{derivation} ہے۔ اب ان دونوں !![obl]{derivation}s کو لے کر ہم $\RightR{\land}$ سے جوڑ سکتے ہیں۔ وہ اصول یہ تھا:
+\begin{prooftree}
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$ \Gamma \fCenter \Delta, !B$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ \Gamma \fCenter \Delta, !A \land !B $
+\end{prooftree}
+ہمارے معاملے میں بنیادوں کو ان !![obl]{derivation}s کے آخری سیکوئنٹوں سے میل کھانا ہے جو ان بنیادوں پر ختم ہوتے ہیں۔ مطلب یہ کہ
+$\Gamma$ کی جگہ $!C, !D$ ہے، $\Delta$ خالی ہے، $!A$ کی جگہ $!C$ ہے، اور $!B$ کی جگہ $!D$۔ تو اگر اصول صحیح لگنا ہے، تو نتیجہ $!C, !D \Sequent
+!C \land !D$ ہوگا۔
+\begin{prooftree}
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !C, !D \fCenter !C$
+\Axiom$ !D \fCenter !D $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !C, !D \fCenter !D$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ !C, !D \fCenter !C \land !D $
+\end{prooftree}
+ظاہر ہے، ہم بنیادوں کو آپس میں بدل بھی سکتے ہیں۔ تب $!A$ ہوگا $!D$، اور $!B$ ہوگا~$!C$۔
+\begin{prooftree}
+\Axiom$ !D \fCenter !D $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !C, !D \fCenter !D$
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !C, !D \fCenter !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ !C, !D \fCenter !D \land !C $
+\end{prooftree}
+\end{ex}
+
+\end{document}

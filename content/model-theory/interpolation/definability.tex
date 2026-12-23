@@ -1,0 +1,107 @@
+% Part: model-theory
+% Chapter: interpolation
+% Section: definability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mod}{int}{def}
+
+\olsection{تعریف پر بیتھ کی تھیورم}
+
+بیچ کے جملے کی تھیورم کئی جگہ کام آتی ہے، اور ان میں سے ایک اہم جگہ ہے تعریف پر بیتھ کی تھیورم کا ثبوت۔ $n$ جگہوں والے ریلیشن~$R$ کی تعریف دینے کے
+لیے ہم $n$ کھلے ویری ایبلوں والا ایک ایسا !!{formula}~$!C$ دے سکتے ہیں جس میں~$R$ نہ آئے۔ یہ $!C$ کی مدد سے~$R$ کی \emph{سیدھی} تعریف
+(explicit definition) ہوگی۔ پھر ہم یہ بھی کہہ سکتے ہیں: مان لیجیے کسی !![obl]{language} میں $n$ جگہوں والا !!{predicate}~$P$ ہے۔
+اس زبان کی تھیوری~$\Sigma(P)$ سمبل~$P$ کی سیدھی تعریف دیتی ہے، اگر اس میں فارمل شکل میں ایک سیدھی تعریف ہو (یا کم سے کم اس سے
+نکلتی ہو)، یعنی
+\[
+\Sigma(P) \Entails \lforall[x_1][\dots
+  \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1, \dots,
+    x_n))]].
+\]
+لیکن تعریف دینے کا، یعنی ریلیشن کو پوری طرح طے کر دینے کا، سیدھی تعریف بس ایک طریقہ ہے۔ تھیوری ایسی بھی ہو سکتی ہے کہ اس کے ہر ماڈل
+میں باقی !![obl]{language} کا مطلب طے ہوتے ہی~$P$ کا مطلب بھی طے ہو جائے۔ بیتھ کی تھیورم کہتی ہے: جب بھی تھیوری اس طرح~$P$ کا مطلب طے
+کر دیتی ہے، یعنی جب بھی وہ~$P$ کی \emph{چھپی ہوئی تعریف دیتی ہے} (implicitly defines)، تب وہ اس کی سیدھی تعریف بھی دیتی ہے۔
+
+\begin{defn}
+مان لیجیے $\Lang{L}$ ایسی !!{language} ہے جس میں !!{predicate}~$P$ نہیں ہے۔ $\Lang{L} \cup \{P\}$ کے
+!![obl]{sentence}s کا سیٹ $\Sigma(P)$ تبھی اور صرف تبھی سمبل~$P$ کی \emph{سیدھی تعریف دیتا ہے} (explicitly defines) جب
+$\Lang{L}$ کا ایسا کوئی !!{formula}~$!C(x_1, \dots, x_n)$ ہو کہ
+\[
+\Sigma(P) \Entails \lforall[x_1][\dots
+  \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1, \dots,
+    x_n))]].
+\]
+\end{defn}
+
+\begin{defn}
+مان لیجیے $\Lang{L}$ ایسی !!{language} ہے جس میں !!{predicate}s~$P$ اور~$P'$ نہیں ہیں۔ $\Lang{L} \cup \{P\}$ کے
+!![obl]{sentence}s کا سیٹ $\Sigma(P)$ تبھی اور صرف تبھی سمبل~$P$ کی \emph{چھپی ہوئی تعریف دیتا ہے} جب
+\[
+\Sigma(P) \cup \Sigma(P') \Entails \lforall[x_1][\dots
+  \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff \Atom{P'}{x_1,\dots,
+      x_n})]],
+\]
+یہاں $\Sigma(P')$ وہ سیٹ ہے جو $\Sigma(P)$ میں ہر جگہ $P$ کی جگہ $P'$ رکھنے سے ملتا ہے۔
+\end{defn}
+
+دوسرے لفظوں میں، ماڈل $\Struct{M}$ اور ریلیشن $R, R' \subseteq \Domain{M}^n$ چاہے جو بھی ہوں، اگر $\Expan{M}{R} \Entails
+\Sigma(P)$ ہے اور $\Expan{M}{R'} \Entails \Sigma(P')$ بھی، تو $R=R'$ ہے۔ یہاں $\Expan{M}{R}$ وہ
+!!{structure}~$\Struct{M'}$ ہے جو $\Lang{L}$ کو بڑھا کر $\Lang{L} \cup \{P\}$ کرنے پر ملتا ہے اور جس میں $\Assign{P}{M'}
+= R$ ہے، اور $\Expan{M}{R'}$ کا مطلب بھی اسی طرح ہے۔
+
+\begin{thm}[تعریف پر بیتھ کی تھیورم] $\Lang{L} \cup\{P\}$ کے !![obl]{formula}s کا سیٹ $\Sigma(P)$ تبھی اور صرف تبھی
+  سمبل~$P$ کی چھپی ہوئی تعریف دیتا ہے جب $\Sigma(P)$ سمبل~$P$ کی سیدھی تعریف دیتا ہو۔
+\end{thm}
+
+\begin{proof}
+اگر $\Sigma(P)$ سمبل~$P$ کی سیدھی تعریف دیتا ہے، تو یہ دونوں باتیں صحیح ہیں:
+\begin{align*}
+  \Sigma(P) & \Entails & \lforall[x_1][\dots \lforall[x_n]
+    [(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1,\dots,x_n))]]\\
+  \Sigma(P') & \Entails & \lforall[x_1][\dots \lforall[x_n]
+    [(\Atom{P'}{x_1,\dots, x_n} \liff !C(x_1,\dots,x_n))]]
+\end{align*}
+اور نتیجہ انہی سے نکل آتا ہے۔ اب دوسری طرف سے: مان لیجیے کہ $\Sigma(P)$ سمبل~$P$ کی چھپی ہوئی تعریف دیتا ہے۔ پہلے ہم $\Lang{L}$
+میں !!{constant}s $c_1$، \dots،~$c_n$ شامل کرتے ہیں۔ تب
+\[
+\Sigma(P) \cup \Sigma(P') \Entails
+\Atom{P}{c_1, \dots, c_n} \to  \Atom{P'}{c_1, \dots, c_n}.
+\]
+کمپیکٹنس سے ایسے فائنائٹ سیٹ $\Delta_0 \subseteq \Sigma(P)$ اور $\Delta_1 \subseteq \Sigma(P')$ ہیں کہ
+\[
+\Delta_0 \cup \Delta_1 \Entails
+\Atom{P}{c_1, \dots, c_n} \to \Atom{P'}{c_1, \dots, c_n}.
+\]
+مان لیجیے $!D(P)$ ان سارے !![obl]{sentence}s $!A(P)$ کو ``اور'' سے جوڑ کر بنا ہے جن کے لیے یا تو $!A(P) \in \Delta_0$ ہے یا
+$!A(P') \in \Delta_1$۔ اور $!D(P')$ ان سارے !![obl]{sentence}s $!A(P')$ کو ``اور'' سے جوڑ کر بنا ہے جن کے لیے یا تو $!A(P)
+\in \Delta_0$ ہے یا $!A(P') \in \Delta_1$۔ تب $!D(P) \land !D(P') \Entails \Atom{P}{c_1, \dots, c_n} \to
+P'c_1\dots c_n$۔ اسے ہم اس طرح آگے پیچھے کر سکتے ہیں کہ ہر !!{predicate} $\Entails$ کے ایک ہی طرف آئے:
+\[
+!D(P) \land \Atom{P}{c_1, \dots, c_n} \Entails
+!D(P') \to \Atom{P'}{c_1, \dots, c_n}.
+\]
+کریگ کی تھیورم سے ایک ایسا !!{sentence} $!C(c_1,\dots, c_n)$ ہے جس میں نہ $P$ آتا ہے، نہ $P'$، اور جس کے لیے یہ باتیں صحیح ہیں:
+\begin{align*}
+  !D(P) \land \Atom{P}{c_1, \dots, c_n} & \Entails !C(c_1,\dots, c_n); \\
+  !C(c_1,\dots, c_n) & \Entails !D(P') \to \Atom{P'}{c_1, \dots, c_n}.
+\end{align*}
+ان دونوں میں سے پہلی بات سے ہمیں یہ ملتا ہے: $!D(P) \Entails \Atom{P}{c_1,\dots, c_n} \lif !C(c_1,\dots, c_n)$۔ اب دوسری
+بات۔ $\Lang{L} \cup \{P\}$ کے ماڈل کے لیے $\Expan{M}{R} \Entails !A(P)$ تبھی اور صرف تبھی ہوتا ہے جب اس سے جڑے $\Lang{L}
+\cup \{P'\}$ کے ماڈل کے لیے $\Expan{M}{R} \models !A(P')$ ہو۔ اس لیے ہمیں $!C(c_1,\dots, c_n) \Entails !D(P) \lif
+\Atom{P}{c_1,\dots, c_n}$ ملتا ہے، اور اس سے:
+\[
+!D(P) \Entails !C(c_1,\dots,c_n) \to \Atom{P}{c_1,\dots, c_n}.
+\]
+دونوں کو ملا دیں، تو $!D(P) \Entails \Atom{P}{c_1,\dots, c_n} \liff !C(c_1, \dots, c_n)$ ہے۔ اور مونوٹونیسیٹی اور ``ہر'' تک
+پہنچنے کے اصول سے یہ بھی:
+\[
+\Sigma(P) \Entails
+\lforall[x_1][\dots\lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff
+    !C(x_1,\dots, x_n))]].
+\]
+\end{proof}
+
+\end{document}
+

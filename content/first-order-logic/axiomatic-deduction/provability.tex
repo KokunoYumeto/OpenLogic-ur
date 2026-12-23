@@ -1,0 +1,249 @@
+% Part: first-order-logic 
+% Chapter: axiomatic-deduction 
+% Section: provability
+
+% verification of properties of provability needed for maximally 
+% consistent sets in the completeness chapter.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{axd}{prv}}
+      {\olfileid[ur]{pl}{axd}{prv}}
+
+\olsection{نکالے جا سکنے کی خاصیتیں}
+
+\begin{prop}[مونوٹونیسیٹی] اگر $\Gamma \subseteq \Delta$ اور $\Gamma \Proves !A$، تو $\Delta \Proves !A$ بھی۔ \end{prop}
+
+\begin{proof} $\Gamma$ کا ہر فائنائٹ ذیلی سیٹ $\Gamma_0 \subseteq \Gamma$ سیٹ~$\Delta$ کا بھی فائنائٹ ذیلی سیٹ ہے۔ اس لیے $\Gamma_0
+\Proves !A$ کی !!a{derivation} یہ بھی دکھاتی ہے کہ $\Delta \Proves !A$۔ \end{proof}
+
+\begin{prop}\ollabel{prop:provability} $\Gamma \Proves !A$ تبھی اور صرف تبھی جب $\Gamma\cup \{\lnot!A \}$ تضاد والا ہو۔
+\end{prop}
+
+\begin{prop}\ollabel{prop:provability-properties} \begin{enumerate}
+\item \ollabel{prop:provability-contr} اگر $\Gamma \Proves !A$ اور $\Gamma \cup \{ !A\} \Proves \lfalse$، تو $\Gamma$
+تضاد والا ہے۔
+
+\item \ollabel{prop:provability-lnot} اگر $\Gamma \cup \{!A\} \Proves \lfalse$، تو $\Gamma \Proves \lnot !A$۔
+
+\item \ollabel{prop:provability-exhaustive} اگر $\Gamma \cup \{!A\} \Proves \lfalse$ اور $\Gamma \cup \{\lnot !A\}
+\Proves \lfalse$، تو $\Gamma \Proves \lfalse$۔
+
+\tagitem{prvOr}{\ollabel{prop:provability-lor-left} اگر $\Gamma \cup \{!A\} \Proves \lfalse$ اور $\Gamma \cup \{!B\}
+\Proves \lfalse$، تو $\Gamma \cup \{!A \lor !B\} \Proves \lfalse$۔}{}
+
+\tagitem{prvOr}{\ollabel{prop:provability-lor-right} اگر $\Gamma \Proves !A$ یا $\Gamma \Proves !B$، تو $\Gamma \Proves
+!A \lor !B$۔}{}
+
+\tagitem{prvAnd}{\ollabel{prop:provability-land-left} اگر $\Gamma \Proves !A \land !B$، تو $\Gamma \Proves !A$ اور
+$\Gamma \Proves !B$۔}{}
+
+\tagitem{prvAnd}{\ollabel{prop:provability-land-right} اگر $\Gamma \Proves !A$ اور $\Gamma \Proves !B$، تو $\Gamma
+\Proves !A \land !B$۔}{}
+
+\tagitem{prvIf}{\ollabel{prop:provability-mp} اگر $\Gamma \Proves !A$ اور $\Gamma \Proves !A \lif !B$، تو $\Gamma
+\Proves !B$۔}{}
+
+\tagitem{prvIf}{\ollabel{prop:provability-lif} اگر $\Gamma \Proves \lnot !A$ یا $\Gamma \Proves !B$، تو $\Gamma \Proves
+!A \lif !B$۔}{} \end{enumerate} \end{prop}
+
+\begin{proof} 
+\begin{enumerate}
+\item مان لیجیے $\Gamma_0 \cup \{!A\} \Proves \lfalse$۔
+
+\begin{derivation} 
+1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & مفروضہ \\
+2. & $\Gamma_1 \Proves !A$ & مفروضہ\\ 
+3. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & کٹ \\ 
+\end{derivation}
+
+$\Gamma_0 \subseteq \Gamma$ اور $\Gamma_1 \subseteq \Gamma$ ہے، اس لیے $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$، اور اس
+طرح $\Gamma \Proves \lfalse$۔
+
+\item مان لیتے ہیں کہ $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$۔
+
+\begin{derivation} 
+1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & مفروضہ \\ 
+2. & $\Gamma_0 \Proves \lnot !A \lif \lfalse$ & ڈیڈکشن تھیورم\\
+3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0\\ 
+4. & $\Gamma_0 \Proves !A$ & MP 2, 3 \\ 
+\end{derivation}
+
+\item مان لیتے ہیں کہ $\Gamma \cup \{ !A \} \Proves \lfalse$ اور $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$۔
+
+\begin{derivation} 
+1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & مفروضہ \\
+2. & $\Gamma_0 \Proves !A \lif \lfalse$ & ڈیڈکشن تھیورم \\ 
+3. & $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$ & مفروضہ\\ 
+4. & $\Gamma_0 \Proves (!A \lif \lfalse) \lif \lnot !A$ & Ax0\\ 
+5. & $\Gamma_0 \Proves \lnot !A$ & MP 2، 4\\ 
+6. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & کٹ 3، 5 \\
+\end{derivation}
+
+$\Gamma_0 \subseteq \Gamma$ اور $\Gamma_1 \subseteq \Gamma$ ہے، اس لیے $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$۔ اس طرح
+$\Gamma \Proves \lfalse$۔
+
+\tagitem{defOr}{}{
+\iftag{probOr}{یہ سوال آپ کے لیے ہے۔}{یہ سوال آپ کے لیے ہے۔}}
+
+\tagitem{defOr}{}{ \iftag{probOr}{یہ سوال آپ کے لیے ہے۔}{
+مان لیتے ہیں کہ $\Gamma_0 \Proves !A$۔
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves !A$ & مفروضہ \\ 
+2. & $\Gamma_0 \Proves !A \lif (!A \lor !B)$ & Ax0\\ 
+3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
+\end{derivation}
+
+اس لیے $\Gamma \Proves !A \lor !B$۔ جب $\Gamma \Proves !B$ ہو، تو اس کیس کا ثبوت بھی ایسا ہی ہے۔}}
+
+\tagitem{defAnd}{}{ \iftag{probAnd}{یہ سوال آپ کے لیے ہے۔}{
+مان لیجیے $\Gamma_0 \Proves !A \land !B$
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves !A \land !B$ & مفروضہ \\ 
+2. & $\Gamma_0 \Proves (!A\land !B) \lif !A $ & Ax0\\ 
+3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
+\end{derivation}
+
+اس طرح $\Gamma \Proves !A$۔ ایسے ہی شروع ہونے والی ایک !!{derivation} دکھاتی ہے کہ $\Gamma \Proves !B$۔}}
+
+\tagitem{defAnd}{}{\iftag{probAnd}{یہ سوال آپ کے لیے ہے۔}{یہ سوال آپ کے لیے ہے۔}}
+
+\tagitem{defIf}{}{ \iftag{probIf}{یہ سوال آپ کے لیے ہے۔}{ مان لیتے ہیں کہ $\Gamma_0 \Proves !A$ اور $\Gamma_0 \Proves !A
+\lif !B $، دونوں صحیح ہیں۔
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves !A$ & مفروضہ \\ 
+2. & $\Gamma_0 \Proves !A \lif !B $ & مفروضہ\\ 
+3. & $\Gamma_0 \Proves !B$ & MP 1, 2\\
+\end{derivation}
+
+$\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$ ہے، اس لیے اس کا مطلب ہے کہ $\Gamma \Proves !B$۔}}
+
+\tagitem{defIf}{}{\iftag{probIf}{یہ سوال آپ کے لیے ہے۔}{پہلے مان لیجیے $\Gamma \Proves \lnot !A$۔
+    
+\begin{derivation} 
+1. & $\Gamma_0 \Proves \lnot !A$ & مفروضہ \\ 
+2. & $\Gamma_0 \Proves \lnot !A \lif (!A \lif !B) $ & Ax0\\ 
+3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1,
+2\\ \end{derivation}
+
+$\Gamma \Proves !B$ کے لیے بھی ثبوت ایسا ہی ہے:
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves !B$ & مفروضہ \\ 
+2. & $\Gamma_0 \Proves !B \lif (!A \lif !B) $ & Ax0\\ 
+3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1, 2\\
+\end{derivation}}}
+
+\end{enumerate} 
+\end{proof}
+
+\begin{probtag}{probOr,probAnd,probIf} \olref[fol][axd][prv]{prop:provability-properties} کا ثبوت پورا کیجیے۔
+\end{probtag}
+
+\begin{thm}[``ہر'' تک پہنچنے کا اصول (generalization)] \ollabel{thm:Generalization} اگر $\Gamma \Proves !A$ اور سیٹ $\Gamma$ کے کسی بھی !![obl]{formula} میں $x$ کھلا نہیں ہے، تو $\Gamma \Proves \lforall[x][!A]$۔
+\end{thm}
+
+\begin{proof} $\mathsf{Thm}_\Gamma$ پر انڈکشن سے۔ اگر $!A$ ایکسیوم ہے، تو $\lforall[x][!A]$ بھی ایکسیوم ہے۔ اگر $!A\in
+\Gamma$، تو $!A$ میں $x$ کھلا نہیں ہے، اس لیے $!A \lif \lforall[x][!A]$ ایکسیوم ہے (\textbf{Ax3})، اور موڈس پونینس سے
+$\Gamma \Proves \lforall[x][!A]$۔ اب مان لیجیے $!A$ موڈس پونینس سے ملتا ہے، کیونکہ $\Gamma \Proves !B$ اور $\Gamma \Proves
+!B \lif !A$۔ انڈکشن کے مفروضے سے $\Gamma \Proves \lforall[x][!B]$ اور $\Gamma \Proves \lforall[x][( !B \lif !A)]$۔
+لیکن \textbf{Ax2} سے یہ بھی ہے: \[ \Gamma \Proves
+\lforall[x][( !B \lif !A)] \lif (\lforall[x][ !B] \lif \lforall[x][!A]), \]
+اور دو بار موڈس پونینس لگانے سے $\Gamma \Proves \lforall[x][!A]$ ملتا ہے، جو ہمیں چاہیے تھا۔ \end{proof}
+
+\begin{thm}\ollabel{thm:WeakGen} (\emph{کانسٹنٹ سمبل سے ``ہر'' تک، کمزور صورت})
+اگر $\Gamma \Proves !A$ اور $c$ ایسا !!{constant} ہے جو $\Gamma$ میں نہیں آتا، تو ایک ایسا ویری ایبل $x$ ہے جو $!A$ میں نہیں آتا اور
+جس کے لیے $\Gamma \Proves \lforall[x][\Subst{!A}{x}{c}]$، اور اس کی ڈیریویشن میں $c$ نہیں آتا۔
+\end{thm}
+
+\begin{proof} مان لیجیے سیکوئنس $!A_1,\ldots,!A_n$ سیٹ $\Gamma$ سے $!A$ کی ڈیریویشن ہے، یعنی $!A=!A_n$۔ ایسا ویری ایبل $x$ چنیے جو
+$!A_1,\ldots,!A_n$ میں نہ آتا ہو، اور یہ نیا سیکوئنس دیکھیے: $\Subst{!A_1}{x}{c},\ldots,\Subst{!A_n}{x}{c}.$ ایسا سیکوئنس
+$\Gamma$ سے $\Subst{!A}{x}{c}$ کی ڈیریویشن ہے۔ اصل میں، ہر $i=1,\ldots,n$ کے لیے: \begin{itemize} \item اگر $!A$ ایکسیوم ہے،
+تو $\Subst{!A_i}{x}{c}$ بھی ایکسیوم ہے؛ \item اگر $!A_i \in \Gamma$، تو $\Subst{!A_i}{x}{c} = !A_i \in \Gamma$، کیونکہ $\Gamma$ میں $c$ نہیں آتا؛ \item اگر $!A_i$ فارمولوں $!A_j$ اور $!A_j \lif !A_i$ سے ملا ہے، تو
+$\Subst{!A_i}{x}{c}$ موڈس پونینس سے $\Subst{!A_j}{x}{c}$ اور $\Subst{(!A_j \lif !A_i)}{x}{c} = \Subst{!A_j}{x}{c} \lif
+\Subst{!A_i}{x}{c}$ سے ملتا ہے۔ \end{itemize} صاف ہے کہ نئے سیکوئنس میں !!{constant} $c$ اب کہیں نہیں آتا۔ اب مان لیجیے
+$\Gamma'$ میں $\Gamma$ کے وہ !!{formula}s ہیں جو $\Subst{!A}{x}{c}$ کی !![obl]{derivation} میں آتے ہیں۔ تب $\Gamma'$ کے کسی
+بھی !![obl]{formula} میں $x$ کھلا نہیں ہے، اور $\Gamma' \Proves \Subst{!A}{x}{c}$۔ ``ہر'' تک پہنچنے کے اصول
+(\olref{thm:Generalization}) سے $\Gamma' \Proves \lforall[x][\Subst{!A}{x}{c}]$، اور پھر مونوٹونیسیٹی سے $\Gamma \Proves
+\lforall[x][\Subst{!A}{x}{c}]$، جو ہمیں چاہیے تھا۔
+\end{proof}
+
+\begin{explain}
+\olref{thm:WeakGen} کی شرط یہ ہے کہ فارمولے $!A$ میں $x$ (کہیں بھی) نہ آئے۔ ہم اس کی جگہ یہ کمزور شرطیں رکھنا چاہتے ہیں: $!A$ میں $x$ کی کوئی کھلی جگہ نہ ہو، اور $!A$ میں $c$ کے لیے $x$ !!{free for} ہو، یعنی $c$ کی جگہ $x$ رکھیں، تو وہ کسی کوانٹیفائر سے بندھ نہ جائے۔ ظاہر ہے، یہ بندھے !![obl]{variable} کا نام بدل کر کیا جا سکتا ہے، اور
+اس لیے پہلے ہم وہی ثابت کرنے چلتے ہیں۔
+\end{explain}
+
+\begin{lem}
+\ollabel{lem:free-for} 
+اگر $!A$ میں $c$ کے لیے $x$ کھلا ہے، اور $!A$ میں $y$ کھلا نہیں ہے، تو $\Subst{!A}{y}{c}$ میں $y$ کے لیے $x$ !!{free for} ہے۔
+\end{lem}
+
+\begin{proof} اگر $\Subst{!A}{y}{x}$ میں $y$ کے لیے $x$ !!{free for} نہیں ہے، تو $\Subst{!A}{y}{c}$ میں $y$ کی کوئی
+کھلی جگہ کوانٹیفائر $\lforall[x]$ کے دائرے میں پڑتی ہے۔ لیکن ہم نے مانا ہے کہ $!A$ میں $y$ کھلا نہیں ہے، اس لیے ایسی ساری جگہیں
+$\Subst{}{y}{c}$ سے، یعنی $c$ کی جگہ $y$ رکھنے سے، آئی ہیں۔ تو $c$ کی کوئی جگہ $\lforall[x]$ کے دائرے میں پڑتی ہے، اور $!A$ میں $c$ کے
+لیے $x$ !!{free for} نہیں ہے۔
+\end{proof}
+
+\begin{lem}[بندھے ویری ایبل کا نام بدلنا]
+\ollabel{lem:ChangeBdVar} 
+اگر فارمولے $!A$ میں $x$ اور $y$ کھلے نہیں ہیں، اور دونوں $!A$ میں $c$ کے لیے !!{free for}s ہیں، تو $\Proves
+\lforall[x][\Subst{!A}{x}{c}] \equiv \lforall[y][\Subst{!A}{y}{c}]$ (اور اس کی ڈیریویشن میں $c$ نہیں آتا)۔
+\end{lem}
+
+\begin{proof} 
+جو ہم نے مانا ہے، اس کے مطابق $!A$ میں $c$ کے لیے $y$ !!{free for} ہے، اور $!A$ میں $x$ کھلا نہیں ہے۔ اس لیے پچھلے
+\olref{lem:free-for} سے، $\Subst{!A}{x}{c}$ میں $x$ کے لیے $y$ !!{free for} ہے۔ اس سے پتا چلتا ہے کہ
+$\lforall[x][\Subst{!A}{x}{c}] \lif \Subst{!A}{x}{c} \Subst{}{y}{x}$ ایکسیوم ہے (\textbf{Ax1})۔ $!A$ میں $x$ کھلا نہیں ہے، اس لیے $\Subst{!A}{x}{c} \Subst{}{y}{x} = \Subst{!A}{y}{c}$، اور اس طرح
+\[
+\Proves \lforall[x][\Subst{!A}{x}{c}] \lif \Subst{!A}{y}{c}, 
+\]
+اور ڈیڈکشن تھیورم سے $\lforall[x][\Subst{!A}{x}{c}] \Proves \Subst{!A}{y}{c}$۔ $!A$ میں $y$ کھلا نہیں ہے، اس لیے $\lforall[x][\Subst{!A}{x}{c}]$ میں بھی کھلا نہیں ہے۔ تو ``ہر'' تک پہنچنے کے اصول سے $\lforall[x][\Subst{!A}{x}{c}]
+\Proves \lforall[y][\Subst{!A}{y}{c}]$، اور ایک بار پھر ڈیڈکشن تھیورم سے $\Proves \lforall[x][\Subst{!A}{x}{c}] \lif
+\lforall[y][\Subst{!A}{y}{c}]$۔ $\Proves \lforall[y][\Subst{!A}{y}{c}] \lif \lforall[x] [\Subst{!A}{x}{c}]$ کی ڈیریویشن بھی بالکل ایسی ہی ہے، اس لیے ہماری بات اب پروپوزیشنل لاجک سے (Taut) نکل آتی ہے۔
+\end{proof}
+
+\begin{thm}[کانسٹنٹ سمبل سے ``ہر'' تک، مضبوط صورت]
+\ollabel{thm:StrongGen} 
+اگر $\Gamma \Proves !A$، سیٹ $\Gamma$ میں !!{constant} $c$ نہیں آتا، اور $!A$ میں $x$ کی کوئی کھلی جگہ نہیں ہے لیکن $!A$ میں $c$ کے لیے $x$ !!{free for} ہے، تو $\Gamma \Proves \lforall[x][\Subst{!A}{x}{c}]$۔
+\end{thm}
+
+\begin{proof} 
+$\Gamma \Proves !A$ ہے اور $\Gamma$ میں $c$ نہیں آتا، اس لیے کانسٹنٹ سمبل سے ``ہر'' تک والی تھیورم کی کمزور صورت سے ایک ایسا !!{variable} $y$ ہے جو $!A$ میں نہیں آتا اور جس کے
+لیے $\Gamma \Proves \lforall[y][\Subst{!A}{y}{c}]$۔ $!A$ میں $y$ (کہیں بھی) نہیں آتا، اس لیے وہ $!A$ میں کھلا بھی نہیں
+ہے، اور $!A$ میں $c$ کے لیے !!{free for} بھی ہے۔ ساتھ ہی (جیسا ہم نے مانا ہے) $x$ بھی $!A$ میں کھلا نہیں ہے اور $!A$ میں $c$ کے لیے
+!!{free for} ہے۔ تو بندھے !![obl]{variable} کا نام بدلنے کی ساری شرطیں پوری ہو جاتی ہیں۔ اس لیے $\Proves
+\lforall[x][\Subst{!A}{x}{c}] \equiv \lforall[y][\Subst{!A}{y}{c}]$، اور اس سے $\Gamma \Proves
+\lforall[x][\Subst{!A}{x}{c}]$۔
+\end{proof}
+
+\begin{thm} 
+\ollabel{thm:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll} 
+\tagitem{prvEx}{اگر $\Gamma \Proves !A(t)$، تو $\Gamma \Proves
+  \lexists[x][!A(x)]$۔}{} 
+\tagitem{prvAll}{اگر $\Gamma \Proves \lforall[x][!A(x)]$، تو $\Gamma
+  \Proves !A(t)$۔}{}
+\end{tagenumerate} 
+\end{thm}
+
+\begin{proof} 
+\begin{tagenumerate}{prvEx,prvAll} 
+\tagitem{prvEx}{یہ سوال آپ کے لیے ہے۔}{}
+\tagitem{prvAll} {مان لیجیے $\Gamma_0 \Proves \lforall[x][!A(x)]$۔
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves \lforall[x][!A(x)]$ & مفروضہ \\
+2. & $\Gamma_0 \Proves \lforall[x][!A(x)] \lif \Subst{!A}{t}{x}$ & Ax1 \\ 
+3. & $\Gamma_0 \Proves \Subst{!A}{t}{x}$ & MP 1, 2 \\ 
+\end{derivation}}{}
+
+\end{tagenumerate} 
+\end{proof}
+
+\end{document}

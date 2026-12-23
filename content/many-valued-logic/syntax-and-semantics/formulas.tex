@@ -1,0 +1,36 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mvl}{syn}{fml}
+
+\olsection{\usetoken{P}{formula}}
+
+\begin{defn}[فارمولا]
+\ollabel{defn:formulas}
+پروپوزیشنل زبان~$\Lang L$ کے \emph{!![obl]{formula}s} کا سیٹ~$\Frm[L]$ قدم بہ قدم اس طرح بنتا ہے:
+\begin{enumerate}
+\item ہر !!{propositional variable}~$\Obj p_i$ ایک ایٹمک !!{formula} ہے۔
+\item~$\Lang L$ کا ہر $0$ جگہوں والا آپریٹر (پروپوزیشنل کانسٹنٹ) ایک ایٹمک !!{formula} ہے۔
+\item اگر~$\Lang L$ میں $\star$ ایسا آپریٹر ہے جس میں $n$ جگہیں ہیں، اور $!A_1$، \dots، $!A_n$ !!{formula}s ہیں، تو
+  $\star(!A_1, \dots, !A_n)$ ایک !!{formula} ہے۔
+\tagitem{limitClause}{ان کے سوا اور کچھ بھی !!a{formula} نہیں ہے۔}{}
+\end{enumerate}
+اگر $\star$ میں $1$ ہی جگہ ہو، تو $\star(!A_1)$ کو اکثر صرف $\star !A_1$ لکھیں گے۔ اگر $\star$ میں $2$ جگہیں ہوں، تو
+$\star(!A_1,!A_2)$ کو اکثر $(!A_1 \star !A_2)$ لکھیں گے۔
+\end{defn}
+
+ہمیشہ کی طرح، سب سے باہر والے بریکٹ ہم اکثر چپ چاپ چھوڑ دیں گے۔
+
+\begin{ex}
+  عام زبان~$\Lang{L_0}$ میں $\Obj p_1 \lif (\Obj p_1
+  \land \lnot \Obj p_2)$ ایک فارمولا ہے۔ پروڈکٹ لاجک کی زبان میں اسی کی جگہ $\Obj p_1 \lif (\Obj p_1 \odot
+  \lnot \Obj p_2)$ لکھا جائے گا۔ اگر ہم زبان میں $1$ جگہ والا $\triangle$ بھی شامل کر لیں، تو $\triangle (\Obj p_1
+  \land \Obj p_2) \lif (\triangle \Obj p_1 \land \triangle \Obj p_2)$ جیسے فارمولے بھی ملیں گے۔
+\end{ex}
+
+\end{document}

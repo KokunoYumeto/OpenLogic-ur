@@ -1,0 +1,137 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: provability-propositional
+
+% verification of properties of provability needed for maximally
+% consistent sets in the completeness chapter.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{seq}{ppr}}
+      {\olfileid[ur]{pl}{seq}{ppr}}
+
+\olsection{نکالا جا سکنا اور لاجک کے آپریٹر}
+
+\begin{explain}
+  ہم دکھاتے ہیں کہ سیکوئنٹ کیلکولس کا ریلیشن~$\Proves$ اتنا طاقتور ہے کہ اس سے پروپوزیشنل
+  آپریٹروں کی کچھ بنیادی باتیں مل جائیں، جیسے یہ کہ $!A \land !B \Proves !A$ اور
+  $!A, !A \lif !B \Proves !B$ (موڈس پونینس)۔ کمپلیٹنس تھیورم کے ثبوت میں ان باتوں کی
+  ضرورت پڑتی ہے۔
+\end{explain}
+
+\begin{prop}\ollabel{prop:provability-land}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-land-left} $!A \land !B \Proves
+    !A$ اور $!A \land !B \Proves !B$ دونوں صحیح ہیں۔
+  \item \ollabel{prop:provability-land-right} $!A, !B \Proves !A \land
+    !B$۔
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item دونوں سیکوئنٹ، $!A \land !B \Sequent !A$ اور $!A \land !B \Sequent
+    !B$، نکالے جا سکتے ہیں:
+    \begin{prooftree}
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\LeftR{\land}}
+      \UnaryInf$!A \land !B \fCenter !A$
+      \DisplayProof\qquad\bottomAlignProof
+      \Axiom$!B \fCenter !B$
+      \RightLabel{\LeftR{\land}}
+      \UnaryInf$!A \land !B \fCenter !B$
+    \end{prooftree}
+    \item یہ رہا سیکوئنٹ $!A, !B \Sequent !A \land !B$ کی ایک !!{derivation}:
+    \begin{prooftree}
+      \Axiom$!A \fCenter !A$
+      \Axiom$!B \fCenter !B$
+      \RightLabel{\RightR{\land}}
+      \BinaryInf$!A, !B \fCenter !A \land !B$
+    \end{prooftree}
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-lor}
+  \begin{enumerate}
+  \item $!A \lor !B, \lnot !A, \lnot !B$ تضاد والا ہے۔
+  \item $!A \Proves !A \lor !B$ اور $!B \Proves !A \lor !B$ دونوں صحیح ہیں۔
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item ہم سیکوئنٹ $!A \lor !B, \lnot !A,
+    \lnot !B \Sequent$ کی ایک !!{derivation} دیتے ہیں:
+    \begin{prooftree}
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\LeftR{\lnot}}
+      \UnaryInf$\lnot !A, !A \fCenter$
+      \doubleLine
+      \UnaryInf$!A, \lnot !A, \lnot !B \fCenter$
+      \Axiom$!B \fCenter !B$
+      \RightLabel{\LeftR{\lnot}}
+      \UnaryInf$\lnot !B, !B \fCenter$
+      \doubleLine
+      \UnaryInf$!B, \lnot !A, \lnot !B \fCenter$
+      \RightLabel{\LeftR{\lor}}
+      \BinaryInf$ !A \lor !B, \lnot !A, \lnot !B \fCenter $
+    \end{prooftree}
+    (یاد کیجیے کہ دوہری لائن کا مطلب ہے کہ وہاں ویکننگ، کانٹریکشن اور ایکسچینج کئی بار
+    لگے ہیں۔)
+  \item دونوں سیکوئنٹوں، $!A \Sequent !A \lor !B$ اور $!B \Sequent !A
+    \lor !B$، کی !!{derivation}s ہیں:
+    \begin{prooftree}
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\RightR{\lor}}
+      \UnaryInf$!A \fCenter !A \lor !B$
+      \DisplayProof\qquad\bottomAlignProof
+      \Axiom$!B \fCenter !B$
+      \RightLabel{\RightR{\lor}}
+      \UnaryInf$!B \fCenter !A \lor !B$
+    \end{prooftree}
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-lif}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-lif-left}  $!A, !A \lif !B \Proves !B$۔
+  \item \ollabel{prop:provability-lif-right}
+    $\lnot !A \Proves !A \lif !B$ اور $!B \Proves !A \lif !B$ دونوں صحیح ہیں۔
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item سیکوئنٹ $!A \lif !B, !A \Sequent !B$ نکالا جا سکتا ہے:
+      \begin{prooftree}
+        \Axiom$!A \fCenter !A$
+        \Axiom$!B \fCenter !B$
+        \RightLabel{\LeftR{\lif}}
+        \BinaryInf$!A \lif !B, !A  \fCenter !B$
+      \end{prooftree}
+    \item دونوں سیکوئنٹ، $\lnot !A \Sequent !A \lif !B$ اور $!B
+      \Sequent !A \lif !B$، نکالے جا سکتے ہیں:
+      \begin{prooftree}
+        \Axiom$!A \fCenter !A$
+        \RightLabel{\LeftR{\lnot}}
+        \UnaryInf$\lnot !A, !A \fCenter$
+        \RightLabel{\LeftR{\Exchange}}
+        \UnaryInf$!A, \lnot !A \fCenter$
+        \RightLabel{\RightR{\Weakening}}
+        \UnaryInf$!A, \lnot !A \fCenter !B$
+        \RightLabel{\RightR{\lif}}
+        \UnaryInf$\lnot !A \fCenter !A \lif !B$
+        \DisplayProof\qquad\bottomAlignProof
+        \Axiom$!B \fCenter !B$
+        \RightLabel{\LeftR{\Weakening}}
+        \UnaryInf$!A, !B \fCenter !B$
+        \RightLabel{\RightR{\lif}}
+        \UnaryInf$!B \fCenter !A \lif !B$
+      \end{prooftree}
+  \end{enumerate}
+\end{proof}
+
+\end{document}

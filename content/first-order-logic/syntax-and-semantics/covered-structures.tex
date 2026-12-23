@@ -1,0 +1,64 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: covered-structures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{syn}{cov}
+
+\olsection{ناموں والے سٹرکچر}
+
+\begin{explain}
+یاد کیجیے کہ ٹرم \emph{بند} تب ہے جب اس میں ایک بھی !!{variable} نہ ہو۔
+\end{explain}
+
+\begin{defn}[بند ٹرموں کی ویلیو]
+اگر $t$ زبان~$\Lang L$ کی بند ٹرم ہے اور $\Struct M$ زبان~$\Lang L$ کا !!{structure}، تو ٹرم~$t$ کی
+\emph{!!{value}}~$\Value{t}{M}$ اس طرح طے ہوتی ہے:
+\begin{enumerate}
+\item اگر $t$ بس !!{constant}~$c$ ہے، تو $\Value{c}{M} = \Assign{c}{M}$۔
+\item اگر $t$ کی شکل $\Atom{f}{t_1, \ldots, t_n}$ ہے، تو
+  \[
+  \Value{t}{M} = \Assign{f}{M}(\Value{t_1}{M}, \ldots,
+  \Value{t_n}{M}).
+  \]
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[ناموں والا سٹرکچر]
+!!{structure} \emph{ناموں والا} (covered) ہے، اگر ڈومین کا ہر ممبر کسی نہ کسی بند ٹرم کی !!{value} ہو۔
+\end{defn}
+
+\begin{ex}
+مان لیجیے~$\Lang L$ وہ زبان ہے جس میں !!{constant}s $\Obj{zero}$، $\Obj{one}$، $\Obj{two}$، \dots\ ہیں، دو جگہوں
+والا !!{predicate}~$<$ ہے، اور دو جگہوں والے !!{function}s $+$ اور $\times$ ہیں۔ تب زبان~$\Lang L$ کا ایک
+!!{structure}~$\Struct M$ وہ ہے جس کا ڈومین $\Domain M = \{0, 1, 2, \ldots \}$ ہے، اور جس میں
+$\Assign{\Obj{zero}}{M} = 0$، $\Assign{\Obj{one}}{M} = 1$، $\Assign{\Obj{two}}{M} = 2$، اور اسی طرح آگے۔ دو جگہوں والے
+ریلیشن سمبل $<$ کے لیے سیٹ $\Assign{<}{M}$ ان سارے جوڑوں $\tuple{c_1, c_2} \in \Domain{M}^2$ کا سیٹ ہے جن میں
+$c_1$ نمبر~$c_2$ سے چھوٹا ہے۔ مثلاً، $\tuple{1, 3} \in \Assign{<}{M}$ صحیح ہے، لیکن $\tuple{2, 2} \notin
+\Assign{<}{M}$۔ دو جگہوں والے !!{function} $+$ کے لیے $\Assign{+}{M}$ وہی رکھیے جو عام طور پر ہوتا ہے: مثلاً،
+$\Assign{+}{M}(2,3)$ کی ویلیو~$5$ ہے۔ دو جگہوں والے !!{function}~$\times$ کے ساتھ بھی یہی کیجیے۔ اس لیے $\Obj{four}$ کی
+!!{value} بس~$4$ ہے، اور $\times(\Obj{two}, +(\Obj{three},\Obj{zero}))$ کی !!{value} (سمبل کو بیچ میں رکھ کر لکھیں، تو
+$\Obj{two} \times (\Obj{three} + \Obj{zero})$ کی) یہ ہے:
+\begin{multline*}
+\Value{\times(\Obj{two}, +(\Obj{three},\Obj{zero}))}{M} =\\
+\begin{aligned}
+& =\Assign{\times}{M}(\Value{\Obj{two}}{M}, \Value{+(\Obj{three}, \Obj{zero})}{M})\\
+& = \Assign{\times}{M}(\Value{\Obj{two}}{M}, \Assign{+}{M}(\Value{\Obj{three}}{M},
+\Value{\Obj{zero}}{M})) \\
+& = \Assign{\times}{M}(\Assign{\Obj{two}}{M}, \Assign{+}{M}(\Assign{\Obj{three}}{M},
+\Assign{\Obj{zero}}{M})) \\
+& = \Assign{\times}{M}(2, \Assign{+}{M}(3, 0)) \\
+& = \Assign{\times}{M}(2, 3) \\
+& = 6
+\end{aligned}
+\end{multline*}
+\end{ex}
+
+\begin{prob}
+کیا علمِ حساب کا سٹینڈرڈ ماڈل $\Struct N$ ناموں والا ہے؟ سمجھائیے۔
+\end{prob}
+
+\end{document}

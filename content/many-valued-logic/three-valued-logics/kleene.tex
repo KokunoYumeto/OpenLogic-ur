@@ -1,0 +1,178 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: kleene
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mvl}{thr}{skl}
+
+\olsection{کلینی لاجک}
+
+سٹیفن کلینی تین ویلیوز والی دو لاجکیں لائے۔ ان کے پیچھے سوچ یہ تھی کہ سچ جھوٹ کی ویلیو کو ہم حساب
+لگانے کے کسی طریقے کا نتیجہ مانیں۔ ایسے طریقے سے $\True$ یا $\False$ مل سکتا ہے، لیکن یہ بھی ہو سکتا ہے کہ وہ کبھی
+رکے ہی نہیں۔ تب اس بات کی سچ جھوٹ کی کوئی ویلیو نہیں ہوتی، اور یہ ہم ویلیو~$\Undef$ سے دکھاتے ہیں۔
+
+کسی بات~$!A$ کی نفی کا حساب لگانا ہو، تو پہلے آپ~$!A$ کی ویلیو نکالیں گے، اور پھر جو ملے اس کی الٹی ویلیو لوٹا
+دیں گے۔ اگر $!A$ کا حساب کبھی نہ رکے، تو پورا کام بھی نہیں رکتا: اس لیے $\Undef$ کی نفی $\Undef$ ہے۔
+
+``اور'' والے فارمولے $!A \land !B$ کا حساب لگانے کے دو راستے ہیں۔ ایک یہ کہ پہلے~$!A$ کا حساب لگائیں، پھر $!B$ کا، اور
+دونوں~$\True$ نکلیں تو $\True$ لوٹائیں، ورنہ $\False$۔ اگر دونوں میں سے کسی کا بھی حساب نہ رکے، تو پورا کام بھی نہیں
+رکتا۔ تو اس راستے پر، اگر ایک حصے کی ویلیو نہ ہو، تو پورے فارمولے کی بھی نہیں ہوتی۔ ``یا'' والے فارمولے میں بھی یہی بات ہے۔
+
+لیکن اگر ہم $!A$ اور $!B$ کا حساب ساتھ ساتھ چلا سکیں، تو اس سے اچھا کر سکتے ہیں۔ تب جیسے ہی دونوں میں سے ایک کا حساب
+رکے اور $\False$ لوٹائے، ہم رک سکتے ہیں، کیونکہ جواب تو اب جھوٹ ہی ہوگا۔ تو اس راستے پر ``اور'' والا فارمولا، جس کا ایک حصہ جھوٹ ہو، جھوٹ ہی ہے، چاہے دوسرے حصے کی ویلیو نہ بھی ہو۔ اسی طرح ``یا'' والے فارمولے کا حساب ساتھ ساتھ لگائیں، تو جیسے
+ہی ایک حصے سے سچ ملے، ہم رک سکتے ہیں: تب پورا فارمولا سچ ہی ہوگا۔ تو اس راستے پر کبھی کبھی ہمیں جوڑ کر بنی بات کا نتیجہ پتا چل جاتا ہے، چاہے اس کے ایک حصے کی ویلیو نہ ہو۔ اس مطلب کے ساتھ ہم $\Undef$ کو ``ویلیو ہے نہیں'' کی جگہ
+``پتا نہیں'' پڑھ سکتے ہیں۔
+
+ان دو معنوں سے کلینی کی دو لاجکیں بنتی ہیں، مضبوط اور کمزور۔ کنڈیشنل کو دونوں میں $\lnot !A \lor !B$ کے برابر رکھا جاتا
+ہے۔
+
+\begin{defn}
+\emph{مضبوط کلینی لاجک} (strong Kleene logic)~$\LogKs$ کا میٹرکس یہ ہے:
+\begin{enumerate}
+  \item پروپوزیشنل لاجک کی عام زبان $\Lang L_0$، جس میں
+  $\lnot$، $\land$، $\lor$، $\lif$ ہیں۔
+  \item سچ جھوٹ کی ویلیوز کا سیٹ $V = \{\True, \Undef, \False\}$۔
+  \item سچ گنی جانے والی ویلیو صرف $\True$ ہے، یعنی $V^+ = \{\True\}$۔
+  \item سچ جھوٹ کے فنکشن ان ٹیبلوں سے ملتے ہیں:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\False$\\ 
+      $\False$ & $\False$ & $\False$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\True$ & $\True$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$  \\ 
+      $\False$ & $\True$ & $\True$ & $\True$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+\emph{کمزور کلینی لاجک} (weak Kleene logic)~$\LogKw$ کا میٹرکس یہ ہے:
+\begin{enumerate}
+  \item پروپوزیشنل لاجک کی عام زبان $\Lang L_0$، جس میں
+  $\lnot$، $\land$، $\lor$، $\lif$ ہیں۔
+  \item سچ جھوٹ کی ویلیوز کا سیٹ $V = \{\True, \Undef, \False\}$۔
+  \item سچ گنی جانے والی ویلیو صرف $\True$ ہے، یعنی $V^+ = \{\True\}$۔
+  \item سچ جھوٹ کے فنکشن ان ٹیبلوں سے ملتے ہیں:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$\\ 
+      $\False$ & $\False$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\True$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$  \\ 
+      $\False$ & $\True$ & $\Undef$ & $\True$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+\begin{prop}
+  $\LogKs$ اور $\LogKw$ میں کوئی ٹاٹولوجی نہیں ہے۔
+\end{prop}
+
+\begin{proof}
+  اگر ہر !![obl]{propositional variable}~$p$ کے لیے $\pAssign v(p) = \Undef$، تو ہر فارمولے~$!A$ کی ویلیو~$\pValue
+  v(!A) = \Undef$ ہوگی، کیونکہ دونوں لاجکوں میں
+  \[
+    \tf{\lnot}(\Undef) = \tf{\lor}(\Undef, \Undef) = \tf{\land}(\Undef,
+  \Undef) = \tf{\lif}(\Undef, \Undef) = \Undef
+  \]
+  اور $\Undef \notin V^+$، چاہے $\LogKs$ لیں یا $\LogKw$۔ اس لیے اس !![obl]{valuation} میں $!A$ کی ویلیو سچ گنی جانے والی
+  ویلیو نہیں ہوگی۔
+\end{proof}
+
+کمزور اور مضبوط، دونوں کلینی لاجکوں میں کوئی ٹاٹولوجی نہیں ہے۔ پھر بھی ان میں لاجیکل نتیجے کا ریلیشن معمولی نہیں ہے۔
+
+\begin{prob}
+  ان میں سے کون سی باتیں (a) مضبوط اور
+  (b) کمزور کلینی لاجک میں صحیح ہیں؟ ہر ایک کے لیے سچ جھوٹ کی ٹیبل دیجیے۔
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $p \land q \Entails p$
+    \item $p \Entails p \land p$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+دمتری بوچوار نے $\Undef$ کا مطلب ``بے معنی'' لیا، اور اس سے جھوٹے کے پیراڈوکس جیسے پیراڈوکس سلجھانے
+کی کوشش کی: انہوں نے طے کر دیا کہ ایسے پیراڈوکس والے جملوں کی ویلیو~$\Undef$ ہے۔ ان کی لاجک اصل میں کمزور کلینی
+لاجک ہی ہے، جس میں کچھ اور آپریٹر شامل کر دیے گئے ہیں۔ ان میں سے دو ہیں ``بیرونی نفی'' (external negation) اور ``کی ویلیو
+نہیں ہے'' والا آپریٹر:
+\begin{center}
+  \begin{tabular}{c|c} 
+    $\tf{\sim}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\True$ 
+  \end{tabular}
+\quad
+  \begin{tabular}{c|c} 
+    $\tf{+}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\False$ 
+  \end{tabular}
+\end{center}
+
+\begin{prob}
+  کیا آپ بوچوار کی لاجک میں $\sim$ کو $\lnot$ اور~$+$ سے بنا سکتے ہیں؟ یعنی ایسا !!a{formula} ڈھونڈیے جس میں صرف
+  !!{propositional variable}~$p$ ہو، $\sim$ کہیں نہ آئے، اور جس کی ویلیو ہمیشہ وہی ہو جو~$\mathord{\sim}p$ کی ہے۔
+  آپ کا جواب صحیح ہے، یہ سچ جھوٹ کی ٹیبل دے کر دکھائیے۔
+\end{prob}
+
+
+\end{document}

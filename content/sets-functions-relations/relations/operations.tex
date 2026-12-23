@@ -1,0 +1,61 @@
+% Part: sets-functions-relations
+% Chapter: relations
+% Section: operations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sfr}{rel}{ops}
+\olsection{ریلیشنوں سے نئے ریلیشن بنانا}
+
+ریلیشنوں کو بدلنا یا آپس میں جوڑنا اکثر کام آتا ہے۔ \olref[sfr][rel][ord]{prop:stricttopartial} میں ہم نے
+ریلیشنوں کا \emph{یونین} لیا تھا۔ یہ اور کچھ نہیں، ان دو ریلیشنوں کا یونین ہی ہے جب ہم انہیں جوڑوں کے سیٹ
+مانتے ہیں۔ اسی طرح \olref[sfr][rel][ord]{prop:partialtostrict} میں ہم نے ریلیشنوں کا فرق لیا تھا۔ ریلیشنوں پر
+کچھ اور آپریشن بھی کیے جا سکتے ہیں۔ وہ یہ رہے۔
+
+\begin{defn}\ollabel{relationoperations}
+مان لیجیے $R$ اور $S$ ریلیشن ہیں، اور $A$ کوئی بھی سیٹ ہے۔
+
+$R$ کا \emph{الٹا ریلیشن} (inverse) $R^{-1} = \Setabs{\tuple{y, x}}{\tuple{x, y} \in R}$ ہے۔
+
+$R$ اور $S$ کو \emph{آگے پیچھے جوڑنے} (relative product) سے ریلیشن $(R \mid S) = \{\tuple{x, z} : \exists
+y(Rxy \land Syz)\}$ بنتا ہے۔
+
+$R$ کو $A$ \emph{تک محدود} (restriction) کر دیں، تو $\funrestrictionto{R}{A}= R \cap A^2$ بنتا ہے۔
+
+$R$ کو $A$ پر \emph{لگائیں} (application)، تو $\funimage{R}{A} = \{y : (\exists x \in A)Rxy\}$ ملتا ہے۔
+\end{defn}
+
+\begin{ex}
+مان لیجیے $S \subseteq \Int^2$ سیٹ~$\Int$ پر ``ٹھیک اگلا'' والا ریلیشن ہے، یعنی $S = \Setabs{\tuple{x, y}
+\in \Int^2}{x + 1 = y}$۔ تو $Sxy$ تبھی اور صرف تبھی جب $x + 1 = y$۔
+
+$S^{-1}$ سیٹ $\Int$ پر ``ٹھیک پچھلا'' والا ریلیشن ہے، یعنی $\Setabs{\tuple{x,y}\in\Int^2}{x -1 =y}$۔
+
+$S\mid S$ یہ ہے: $ \Setabs{\tuple{x,y}\in\Int^2}{x + 2 =y}$۔
+
+$\funrestrictionto{S}{\Nat}$ سیٹ~$\Nat$ پر ``ٹھیک اگلا'' والا ریلیشن ہے۔
+
+$\funimage{S}{\{1,2,3\}}$ کا مطلب ہے $\{2, 3, 4\}$۔
+\end{ex}
+
+\begin{defn}[ٹرانزیٹیو کلوژر]مان لیجیے $R \subseteq A^2$ دو جگہوں والا ریلیشن ہے۔
+
+$R$ کا \emph{ٹرانزیٹیو کلوژر} (transitive closure) $R^+ = \bigcup_{0 < n \in \Nat} R^n$ ہے۔ یہاں تعریف
+ریکرسیو ہے: $R^1 = R$ اور $R^{n+1} = R^n \mid R$۔
+
+$R$ کا \emph{ریفلیکسیو ٹرانزیٹیو کلوژر} (reflexive transitive closure) $R^* = R^+ \cup \Id{A}$ ہے۔
+\end{defn}
+
+\begin{ex}
+``ٹھیک اگلا'' والا ریلیشن $S \subseteq \Int^2$ لیجیے۔ $S^2xy$ تبھی اور صرف تبھی جب $x + 2 = y$، $S^3xy$ تبھی اور
+صرف تبھی جب $x + 3 = y$، وغیرہ۔ تو $S^+xy$ تبھی اور صرف تبھی جب کسی $n \geq 1$ کے لیے $x + n = y$ ہو۔ دوسرے
+لفظوں میں، $S^+xy$ تبھی اور صرف تبھی جب $x < y$، اور $S^*xy$ تبھی اور صرف تبھی جب $x \le y$۔
+\end{ex}
+
+\begin{prob}
+دکھائیے کہ $R$ کا ٹرانزیٹیو کلوژر سچ مچ ٹرانزیٹیو ہے۔
+\end{prob}
+
+\end{document}

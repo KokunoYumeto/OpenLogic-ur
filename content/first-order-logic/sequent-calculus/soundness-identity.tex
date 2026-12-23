@@ -1,0 +1,35 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: soundness-identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{seq}{sid}
+
+\olsection{برابری شامل کرنے پر بھی سسٹم بھروسہ مند ہے}
+
+\begin{prop}
+برابری کے ابتدائی سیکوئنٹ اور اصول شامل کرنے کے بعد بھی $\Log{LK}$ بھروسہ مند ہے۔
+\end{prop}
+
+\begin{proof}
+${} \Sequent \eq[t][t]$ کی شکل کے ابتدائی سیکوئنٹ ویلیڈ ہیں، کیونکہ ہر !![obl]{structure}~$\Struct M$ کے لیے
+$\Sat{M}{\eq[t][t]}$ ہے۔ (غور کیجیے کہ ہم ٹرم $t$ کو بند مان رہے ہیں، یعنی اس میں کوئی ویری ایبل نہیں ہے، اس لیے ویری ایبل
+اسائنمنٹ سے کوئی فرق نہیں پڑتا۔)
+
+مان لیجیے !![obl]{derivation} کا آخری اصول $=$ ہے۔ تب بنیاد $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_1)$ ہے اور
+نتیجہ $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_2)$۔ کوئی بھی !!{structure}~$\Struct M$ لیجیے۔ ہمیں دکھانا ہے کہ
+نتیجہ ویلیڈ ہے، یعنی یہ کہ اگر $\Sat{M}{\eq[t_1][t_2]}$ اور $\Sat{M}{\Gamma}$ ہیں، تو یا تو کم سے کم ایک $!C \in \Delta$ کے
+لیے $\Sat{M}{!C}$ ہے، یا $\Sat{M}{!A(t_2)}$ ہے۔
+
+انڈکشن کے مفروضے سے بنیاد ویلیڈ ہے۔ مطلب یہ کہ اگر $\Sat{M}{\eq[t_1][t_2]}$ اور $\Sat{M}{\Gamma}$ ہیں، تو یا تو (a) کم سے کم ایک
+$!C \in \Delta$ کے لیے $\Sat{M}{!C}$ ہے، یا (b) $\Sat{M}{!A(t_1)}$ ہے۔ کیس (a) میں کام ہو گیا۔ اب کیس (b) دیکھیے۔ مان لیجیے $s$ ایسی ویری ایبل اسائنمنٹ ہے کہ $s(x) = \Value{t_1}{M}$۔ \olref[syn][ass]{prop:sentence-sat-true} سے
+$\Sat{M}{!A(t_1)}[s]$۔ $\varAssign{s}{s}{x}$ ہے، اس لیے \olref[syn][ext]{prop:ext-formulas} سے $\Sat{M}{!A(x)}[s]$۔
+$\Sat{M}{\eq[t_1][t_2]}$ ہے، اس لیے $\Value{t_1}{M} = \Value{t_2}{M}$ ہے، اور اس طرح $s(x) = \Value{t_2}{M}$۔
+\olref[syn][ext]{prop:ext-formulas} کو ایک بار پھر لگائیں، تو ہمیں $\Sat{M}{!A(t_2)}[s]$ بھی ملتا ہے۔ اور
+\olref[syn][ass]{prop:sentence-sat-true} سے $\Sat{M}{!A(t_2)}$۔
+\end{proof}
+
+\end{document}

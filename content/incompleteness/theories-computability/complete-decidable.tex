@@ -1,0 +1,29 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: complete-decidable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{inc}{tcp}{cdc}
+
+\olsection{جو تھیوری \printtoken{S}{axiomatizable} اور کمپلیٹ ہے، وہ ڈیسائیڈیبل ہے}
+
+ہم کہتے ہیں کہ تھیوری {\em کمپلیٹ} ہے، اگر ہر جملے $!A$ کے لیے یا تو $!A$ نکالا جا سکتا ہو یا $\lnot !A$۔
+
+\begin{lem}
+مان لیجیے تھیوری $\Th{T}$ کمپلیٹ اور !!{axiomatizable} ہے۔ تب $\Th{T}$ ڈیسائیڈیبل ہے۔
+\end{lem}
+
+\begin{proof}
+مان لیجیے $\Th{T}$ کمپلیٹ ہے، اور~$A$ اس کے ایکسیوموں کا ایک کمپیوٹیبل سیٹ ہے۔ اگر $\Th{T}$ میں تضاد ہے، تو ظاہر ہے، وہ کمپیوٹیبل ہے۔ (الگورتھم: ``بس ہاں کہہ دیجیے۔'') تو ہم مان سکتے ہیں کہ $\Th{T}$ تضاد سے پاک بھی ہے۔
+
+جملہ $!A$ تھیوری~$\Th{T}$ میں ہے یا نہیں، یہ طے کرنے کے لیے ایک ساتھ دو چیزیں ڈھونڈیے:~$\Th{T}$ سے~$!A$ کی !!a{derivation}، اور~$\lnot !A$ کی !!a{derivation}۔ $\Th{T}$ کمپلیٹ ہے، اس لیے دونوں میں سے ایک آپ کو ملے گی ہی؛ اور $\Th{T}$ تضاد سے پاک ہے، اس لیے اگر~$\lnot !A$ کی !!a{derivation} مل جائے، تو~$!A$ کی کوئی !!{derivation} ہے ہی نہیں۔
+
+اسی کو دوسرے انداز سے کہیں: ہمیں پہلے سے پتا ہے کہ $\Th{T}$ !!{c.e.} ہے؛ تو پہلے ثابت کی ہوئی ایک تھیورم سے اتنا دکھانا کافی ہے کہ~$\Th{T}$ کا کمپلیمنٹ بھی !!{c.e.} ہے۔ لیکن !!{formula}~$!A$ سیٹ~$\Th{\bar
+T}$ میں تبھی اور صرف تبھی ہے جب $\lnot !A$ تھیوری~$\Th{T}$ میں ہے؛ اس لیے $\Th{\bar T} \leq_m
+\Th{T}$۔
+\end{proof}
+
+\end{document}

@@ -1,0 +1,44 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: representing-relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{inc}{req}{rel}
+
+\olsection{ریلیشنوں کو ظاہر کرنا}
+
+اب بتاتے ہیں کہ \emph{ریلیشن} کے ظاہر کیے جا سکنے کا مطلب کیا ہے۔
+
+\begin{defn}
+\ollabel{defn:representing-relations} نیچرل نمبروں پر ریلیشن $R(x_0,\dots,x_k)$ {\em $\Th{Q}$ میں ظاہر کیا جا سکتا ہے}، اگر ایک ایسا فارمولا $!A_R(x_0,\dots,x_k)$ ہو کہ جب بھی $R(n_0,\dots,n_k)$ سچ ہو، تب $\Th{Q}$ سے $!A_R(\num{n_0},\dots,\num{n_k})$ نکلے، اور جب بھی $R(n_0,\dots,n_k)$ جھوٹ ہو، تب $\Th{Q}$ سے $\lnot !A_R(\num{n_0},
+\dots, \num{n_k})$ نکلے۔
+\end{defn}
+
+\begin{thm}
+\ollabel{thm:representing-rels} ریلیشن $\Th{Q}$ میں تبھی اور صرف تبھی ظاہر کیا جا سکتا ہے جب وہ کمپیوٹیبل ہو۔
+\end{thm}
+
+\begin{proof}
+پہلے سیدھی سمت۔ مان لیجیے $R(x_0,\dots,x_k)$ کو فارمولا $!A_R(x_0,\dots,x_k)$ ظاہر کرتا ہے۔ $R$ کا حساب لگانے کا الگورتھم یہ رہا: انپٹ $n_0$، \dots،~$n_k$ پر ایک ساتھ دو چیزیں ڈھونڈیے، $!A_R(\num{n_0}, \dots, \num{n_k})$ کی ڈیریویشن اور $\lnot !A_R(\num{n_0}, \dots, \num{n_k})$ کی ڈیریویشن۔ ہم نے جو مانا ہے، اس کے مطابق اس تلاش میں دونوں میں سے ایک ملے گی ہی؛ اگر پہلی ملے، تو جواب ``ہاں'' دیجیے، ورنہ ``نہیں''۔
+
+اب دوسری سمت۔ مان لیجیے $R(x_0, \dots, x_k)$ کمپیوٹیبل ہے۔ تعریف سے اس کا مطلب ہے کہ فنکشن $\Char{R}(x_0, \dots, x_k)$ کمپیوٹیبل ہے۔ \olref[int]{thm:representable-iff-comp} سے $\Char{R}$ کو کوئی فارمولا ظاہر کرتا ہے، مان لیجیے $!A_{\Char{R}}(x_0, \dots, x_k,
+y)$۔ اب $!A_R(x_0, \dots, x_k)$ یہ فارمولا ہو: $!A_{\Char{R}}(x_0,
+\dots, x_k, \num{1})$۔ تب $n_0$، \dots،~$n_k$ کوئی بھی ہوں، اگر $R(n_0,
+\dots, n_k)$ سچ ہے، تو $\Char{R}(n_0, \dots, n_k) = 1$؛ تب $\Th{Q}$ سے $!A_{\Char{R}}(\num{n_0}, \dots, \num{n_k},
+\num{1})$ نکلتا ہے، اور اس لیے $\Th{Q}$ سے $!A_R(\num{n_0}, \dots,
+\num{n_k})$ نکلتا ہے۔ دوسری طرف، اگر $R(n_0, \dots, n_k)$ جھوٹ ہے، تو $\Char{R}(n_0, \dots, n_k) = 0$۔ اس کا مطلب ہے کہ $\Th{Q}$ سے یہ نکلتا ہے:
+\[
+\lforall[y][(!A_{\Char{R}}(\num{n_0}, \dots, \num{n_k}, y) \lif y =
+  \num{0})].
+\]
+$\Th{Q}$ سے $\eq/[\num{0}][\num{1}]$ نکلتا ہے، اس لیے $\Th{Q}$ سے $\lnot !A_{\Char{R}}(\num{n_0}, \dots, \num{n_k}, \num{1})$ نکلتا ہے، اور اس لیے $\lnot !A_R(\num{n_0}, \dots, \num{n_k})$ بھی۔
+\end{proof}
+
+\begin{prob}
+دکھائیے کہ اگر $R$ تھیوری~$\Th{Q}$ میں ظاہر کیا جا سکتا ہے، تو~$\Char{R}$ بھی ظاہر کیا جا سکتا ہے۔
+\end{prob}
+
+\end{document}

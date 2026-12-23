@@ -1,0 +1,72 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: public-announcement-logic-lang
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{aml}{el}{pal}
+
+\olsection{کھلے اعلان کی لاجک}
+
+ڈائنیمک ایپسٹیمک لاجکوں سے ہم یہ دکھا سکتے ہیں کہ لوگوں کا علم وقت کے ساتھ، یا نئی معلومات ملنے پر، کیسے بدلتا ہے۔ ان میں سے
+بہت سی لاجکیں علم کی تبدیلی کو علم کے \emph{واقعات} (event) یا \emph{اپ ڈیٹ} (update) سے دکھاتی ہیں۔ سب سے بنیادی
+اپ ڈیٹ ہے کھلا اعلان (public announcement): کسی فارمولے کا سچا اعلان ہوتا ہے، اور سارے لوگ ایک ساتھ اس کے گواہ ہوتے ہیں۔ اس کے لیے
+ہم زبان کو اس طرح بڑھاتے ہیں:
+
+\begin{defn}
+مان لیجیے $G$ ایسے سمبلوں کا سیٹ ہے جو لوگوں کے لیے آتے ہیں۔ کئی لوگوں اور کھلے اعلان والی ایپسٹیمک لاجک کی بنیادی زبان میں یہ
+چیزیں ہیں:
+\begin{enumerate}
+  \tagitem{prvFalse}{!!{falsity} کا پروپوزیشنل کانسٹنٹ~$\lfalse$۔}{}
+  \tagitem{prvTrue}{!!{truth} کا پروپوزیشنل کانسٹنٹ~$\ltrue$۔}{}
+  \item !![obl]{propositional variable}s کا ایک !!{denumerable} سیٹ: $\Obj
+    p_0$، $\Obj p_1$، $\Obj p_2$، \dots
+  \item پروپوزیشنل لاجک کے آپریٹر: \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (نفی)}{}
+  \iftag{prvAnd}{\ycomma $\land$ (اور)}{}
+  \iftag{prvOr}{\ycomma $\lor$ (یا)}{}
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}
+  \item علم کا آپریٹر $\Knows_a$، جہاں $a \in G$۔
+  \item کھلے اعلان کا آپریٹر $[!B]$، جہاں $!B$ !!{formula} ہے۔
+\end{enumerate}
+\end{defn}
+
+کھلے اعلان کا آپریٹر باکس کی طرح کام کرتا ہے، اور انڈکشن سے زبان کی ہماری تعریف بھی اسی حساب سے ہے:
+
+\begin{defn}
+  ایپسٹیمک زبان کے \emph{!!{formula}s} انڈکشن سے اس طرح طے ہوتے ہیں:
+  \begin{enumerate}
+  \tagitem{prvFalse}{$\lfalse$ ایک ایٹمک !!{formula} ہے۔}{}
+
+  \tagitem{prvTrue}{$\ltrue$ ایک ایٹمک !!{formula} ہے۔}{}
+
+  \item ہر پروپوزیشنل ویری ایبل $\Obj p_i$ ایک (ایٹمک) !!{formula} ہے۔
+
+  \tagitem{prvNot}{اگر $!A$ !!{formula} ہے، تو $\lnot !A$ بھی !!{formula} ہے۔}{}
+
+  \tagitem{prvAnd}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \land !B)$ بھی
+  !!{formula} ہے۔}{}
+
+  \tagitem{prvOr}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \lor !B)$ بھی
+  !!{formula} ہے۔}{}
+
+  \tagitem{prvIf}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \lif !B)$ بھی
+  !!{formula} ہے۔}{}
+
+  \tagitem{prvIff}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \liff !B)$ بھی
+  !!{formula} ہے۔}{}
+
+  \item اگر $!A$ !!{formula} ہے اور $a \in G$، تو $\Knows_a !A$ بھی !!{formula} ہے۔
+
+  \item اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $[!A] !B$ بھی !!{formula} ہے۔
+
+  \tagitem{limitClause}{ان کے سوا کچھ بھی !!{formula} نہیں ہے۔}{}
+\end{enumerate}
+\end{defn}
+
+!![obl]{formula} $[!A] !B$ کو یوں پڑھنا ہے: ``$!A$ کے سچے اعلان کے بعد $!B$~صحیح ہوتا ہے۔'' کھلے اعلانوں کے ساتھ کبھی کبھی مشترک علم
+کی بات کرنا بھی کام آئے گا، اس لیے زبان میں مشترک علم کا آپریٹر~$\CKnows_G !A$ بھی ہو سکتا ہے۔
+
+\end{document}

@@ -1,0 +1,138 @@
+% Part: model-theory
+% Chapter: models-of-arithmetic
+% Section: standard-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mod}{mar}{stm}
+\olsection{علمِ حساب کے سٹینڈرڈ ماڈل}
+
+ظاہر ہے، علمِ حساب کی زبان~$\Lang{L_A}$ نمبروں کی بات کرنے کے لیے بنی ہے، اور نمبروں میں بھی نیچرل نمبروں کی۔ اس لیے وہ ایک خاص سٹینڈرڈ
+ماڈل~$\Struct{N}$ سب سے الگ ہے: ہم اسی کے بارے میں بات کرنا چاہتے ہیں۔ لیکن لاجک میں اکثر ہمیں صرف بناوٹ والی خاصیتوں سے مطلب ہوتا
+ہے، اور جو دو !!{structure}s آئسومورفک ہوں، ان میں یہ خاصیتیں ایک ہی ہوتی ہیں۔ تو ہم تھوڑا دل بڑا کر سکتے ہیں، اور جو بھی
+!!{structure}~$\Struct{N}$ کے ساتھ آئسومورفک ہو، اسے ``سٹینڈرڈ'' مان سکتے ہیں۔
+
+\begin{defn}
+$\Lang{L_A}$ کا کوئی !!{structure} \emph{سٹینڈرڈ} ہے، اگر وہ~$\Struct{N}$ کے ساتھ آئسومورفک ہو۔
+\end{defn}
+
+\begin{prop}
+\ollabel{prop:standard-domain} اگر !!{structure}~$\Struct{M}$ سٹینڈرڈ ہے، تو اس کا ڈومین سٹینڈرڈ نیومرلوں کی ویلیوز کا سیٹ
+ہے، یعنی
+\[
+\Domain{M} = \Setabs{\Value{\num{n}}{M}}{n \in \Nat}
+\]
+\end{prop}
+
+\begin{proof}
+ظاہر ہے، ہر $\Value{\num{n}}{M} \in \Domain{M}$ ہے۔ ہمیں بس اتنا دکھانا ہے کہ ہر $x \in \Domain{M}$ کسی نہ کسی~$n$ کے لیے
+$\Value{\num{n}}{M}$ کے برابر ہے۔ $\Struct{M}$ سٹینڈرڈ ہے، اس لیے وہ~$\Struct{N}$ کے ساتھ آئسومورفک ہے۔ مان لیجیے $g\colon
+\Nat \to \Domain{M}$ ایک آئسومورفزم ہے۔ تب $g(n) = g(\Value{\num{n}}{N}) = \Value{\num{n}}{M}$۔ لیکن $g$
+!!{surjective} ہے، اس لیے ہر $x \in \Domain{M}$ کے لیے ایسا کوئی~$n \in \Nat$ ہے کہ $g(n) = x$۔
+\end{proof}
+
+\begin{explain}
+اگر $\Lang{L_A}$ کا سٹرکچر~$\Struct{M}$ سٹینڈرڈ ہے، تو اس کے !![obl]{domain} کے ہر ممبر کا نام کوئی سٹینڈرڈ نیومرل ہے: $\num{0}$، $\num{1}$، $\num{2}$، \dots، یعنی ٹرمیں $\Obj{0}$، $\Obj{0}'$، $\Obj{0}''$، وغیرہ۔ ظاہر ہے، اس کا مطلب یہ نہیں کہ $\Domain{M}$ کے !!{element}s خود ہی نمبر
+\emph{ہیں}۔ بس اتنا کہ ہم ان کی طرف ویسے ہی اشارہ کر سکتے ہیں جیسے~$\Domain{N}$ میں نمبروں کی طرف کرتے ہیں۔
+\end{explain}
+
+\begin{prob}
+دکھائیے کہ \olref[mod][mar][stm]{prop:standard-domain} الٹی سمت میں جھوٹ ہے۔ یعنی $\Domain{M} =
+\Setabs{\Value{\num{n}}{M}}{n \in \Nat}$ والے ایسے !![obl]{structure}~$\Struct{M}$ کی ایک مثال دیجیے جو~$\Struct{N}$ کے
+ساتھ آئسومورفک نہ ہو۔
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:thq-standard}
+اگر $\Sat{M}{\Th{Q}}$ ہے، اور $\Domain{M} = \Setabs{\Value{\num{n}}{M}}{n \in \Nat}$ ہے، تو $\Struct{M}$ سٹینڈرڈ ہے۔
+\end{prop}
+
+\begin{proof}
+ہمیں دکھانا ہے کہ $\Struct{M}$ سٹرکچر~$\Struct{N}$ کے ساتھ آئسومورفک ہے۔ وہ فنکشن $g\colon \Nat \to \Domain{M}$ دیکھیے
+جس میں $g(n) = \Value{\num{n}}{M}$ ہے۔ ہم نے جو مانا ہے، اس سے $g$ !!{surjective} ہے۔ وہ !!{injective} بھی ہے: جب بھی $n \neq m$
+ہو، تب $\Th{Q} \Proves \eq/[\num{n}][\num{m}]$ ہے۔ اور $\Sat{M}{\Th{Q}}$ ہے، اس لیے جب بھی $n \neq m$ ہو، تب
+$\Sat{M}{\eq/[\num{n}][\num{m}]}$۔ تو اگر $n \neq m$ ہے، تو $\Value{\num{n}}{M} \neq \Value{\num{m}}{M}$، یعنی $g(n)
+\neq g(m)$۔
+
+ہمیں یہ بھی جانچنا ہے کہ $g$ ایک آئسومورفزم ہے۔
+\begin{enumerate}
+\item $\Assign{\Obj{0}}{N} = 0$ ہے، اس لیے $g(\Assign{\Obj{0}}{N}) = g(0)$ ہے۔~$g$ کی تعریف سے $g(0) =
+  \Value{\num{0}}{M}$۔ لیکن $\num{0}$ تو بس $\Obj{0}$ ہی ہے۔ اور جو ٹرم !!{constant} ہو، اس کی
+  ویلیو وہی چیز ہے جو !!{structure} اس !![obl]{constant} کو دیتا ہے، یعنی
+  $\Value{\Obj{0}}{M} = \Assign{\Obj{0}}{M}$۔ تو ہمیں
+  $g(\Assign{\Obj{0}}{N}) = \Assign{\Obj{0}}{M}$ ملتا ہے، جو چاہیے تھا۔
+\item $g(\Assign{\prime}{N}(n)) = g(n+1)$ ہے، کیونکہ $\Struct{N}$ میں $\prime$ کا مطلب~$\Nat$ پر اگلا نمبر
+  دینے والا فنکشن ہے۔ پھر~$g$ کی تعریف سے $g(n+1) = \Value{\num{n+1}}{M}$۔ لیکن $\num{n+1}$ وہی
+  ٹرم ہے جو $\num{n}'$، اس لیے $\Value{\num{n+1}}{M} =
+  \Value{\num{n}'}{M}$۔ ٹرم کی ویلیو کی تعریف سے یہ
+  $= \Assign{\prime}{M}(\Value{\num{n}}{M})$ ہے۔ اور
+    $\Value{\num{n}}{M} = g(n)$ ہے، اس لیے ہمیں $g(\Assign{\prime}{N}(n)) =
+  \Assign{\prime}{M}(g(n))$ ملتا ہے۔
+\item $g(\Assign{+}{N}(n,m)) = g(n+m)$ ہے، کیونکہ $\Struct{N}$ میں $+$ کا مطلب~$\Nat$ پر جمع کا فنکشن ہے۔
+  پھر~$g$ کی تعریف سے $g(n+m) = \Value{\num{n+m}}{M}$۔ لیکن $\Th{Q} \Proves
+  \num{n+m} = (\num{n} + \num{m})$، اس لیے $\Value{\num{n+m}}{M} =
+  \Value{\num{n}+\num{m}}{M}$۔ ٹرم کی ویلیو کی تعریف سے یہ $=
+  \Assign{+}{M}(\Value{\num{n}}{M},\Value{\num{m}}{M})$ ہے۔ اور
+    $\Value{\num{n}}{M} = g(n)$ اور $\Value{\num{m}}{M} = g(m)$ ہیں، اس لیے ہمیں
+    $g(\Assign{+}{N}(n, m)) = \Assign{+}{M}(g(n), g(m))$ ملتا ہے۔
+\item $g(\Assign{\times}{N}(n, m)) = \Assign{\times}{M}(g(n), g(m))$:
+  یہ آپ خود دکھائیے۔
+\item $\tuple{n,m} \in \Assign{<}{N}$ تبھی اور صرف تبھی جب $n < m$۔ اگر $n < m$ ہے، تو
+  $\Th{Q} \Proves \num{n} < \num{m}$، اور $\Sat{M}{\num{n} <
+  \num{m}}$ بھی۔ اس لیے $\tuple{\Value{\num{n}}{M}, \Value{\num{m}}{M}} \in
+  \Assign{<}{M}$، یعنی $\tuple{g(n), g(m)} \in \Assign{<}{M}$۔ اگر $n
+  \not< m$ ہے، تو $\Th{Q} \Proves \lnot \num{n} < \num{m}$، اور اس لیے
+  $\Sat/{M}{\num{n} < \num{m}}$۔ تب پہلے کی طرح
+  $\tuple{g(n), g(m)} \notin \Assign{<}{M}$۔ دونوں کو ملا کر ہمیں یہ ملتا ہے:
+  $\tuple{n,m} \in \Assign{<}{N}$ تبھی اور صرف تبھی جب $\tuple{g(n), g(m)} \in
+  \Assign{<}{M}$۔
+\end{enumerate}
+\end{proof}
+
+\begin{explain}
+$\Nat$ سے $\Lang{L_A}$ کے کسی بھی دوسرے !![obl]{structure}~$\Struct{M}$ کے ڈومین پر لے جانے والا جو فنکشن سب سے پہلے ذہن میں آتا ہے،
+وہ~$g$ ہی ہے۔ آخر ایسے ہر $\Struct{M}$ میں وہ !!{element}s ہوتے ہی ہیں جن کے نام $\num{0}$، $\num{1}$، $\num{2}$، وغیرہ ہیں۔
+تو یہ چونکانے والی بات نہیں ہے: اگر $\num{n}$ کے بارے میں کم سے کم کچھ بنیادی جملے $\Struct{M}$ میں بھی ویسے ہی سچ ہوں جیسے~$\Struct{N}$ میں،
+اور $g$ ون ون اور آن ٹو بھی ہو، تو $g$ ایک آئسومورفزم بن جاتا ہے۔ سچ تو یہ ہے کہ اگر $\Domain{M}$ میں صرف وہی !!{element}s ہوں جن کے نام $\num{n}$ ہیں، اور ان کے سوا
+کوئی نہیں، تو واحد آئسومورفزم یہی ہے۔
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:thq-unique-iso} اگر $\Struct{M}$ سٹینڈرڈ ہے، تو $\Struct{N}$ سے~$\Struct{M}$ پر واحد آئسومورفزم وہی $g$ ہے
+جو \olref{prop:thq-standard} کے ثبوت میں تھا۔
+\end{prop}
+
+\begin{proof}
+مان لیجیے $h\colon \Nat \to \Domain{M}$ سٹرکچر $\Struct{N}$ اور~$\Struct{M}$ کے درمیان ایک آئسومورفزم ہے۔ ہم~$n$ پر انڈکشن
+سے دکھاتے ہیں کہ $g = h$ ہے۔ اگر $n = 0$ ہے، تو~$g$ کی تعریف سے $g(0) = \Assign{\Obj{0}}{M}$۔ لیکن $h$ آئسومورفزم ہے،
+اس لیے $h(0) = h(\Assign{\Obj{0}}{N}) =\Assign{\Obj{0}}{M}$۔ تو $g(0) = h(0)$۔
+
+اب $n+1$ والا کیس دیکھیے۔ ہمیں یہ ملتا ہے:
+\begin{align*}
+  g(n+1) & = \Value{\num{n+1}}{M} \text{ $g$ کی تعریف سے }\\
+  & = \Value{\num{n}'}{M} \text{ کیونکہ $\num{n+1}\ident \num{n}'$ }\\
+  & = \Assign{\prime}{M}(\Value{\num{n}}{M}) 
+    \text{ $\Value{t'}{M}$ کی تعریف سے }\\
+  & = \Assign{\prime}{M}(g(n))  \text{ $g$ کی تعریف سے }\\
+  & = \Assign{\prime}{M}(h(n)) \text{ انڈکشن کے مفروضے سے }\\
+  & = h(\Assign{\prime}{N}(n)) \text{ کیونکہ $h$ آئسومورفزم ہے }\\
+  & = h(n+1)
+\end{align*}
+\end{proof}
+
+\begin{explain}
+ہر !!{denumerable} سیٹ~$M$ کے لیے $\Nat$ اور $M$ کے درمیان ایک !!{bijection} ہوتا ہے۔ اس لیے ایسا ہر سیٹ~$M$ کسی سٹینڈرڈ
+ماڈل~$\Struct{M}$ کا !!{domain} بن سکتا ہے۔ اصل میں، ایک بار آپ نے $\Assign{\Obj{0}}{M}$ کے لیے کوئی چیز $z \in M$ چن لی اور
+$\Assign{\prime}{M}$ کے لیے کوئی ٹھیک بیٹھنے والا فنکشن $s$، تو $+$، $\times$ اور $<$ کے مطلب اپنے آپ طے ہو جاتے ہیں۔ سٹینڈرڈ
+ماڈل میں~$\Assign{\prime}{M}$ کی جگہ وہی فنکشن~$s\colon M \to M \setminus \{z\}$ ٹھیک بیٹھتے ہیں جو !!{injective} بھی ہوں اور
+!!{surjective} بھی۔ $s$ کی رینج میں~$z$ نہیں ہو سکتا، ورنہ $\lforall[x][\eq/[\Obj 0][x']]$ جھوٹ ہو جاتا۔ لیکن وہ !!{sentence}~$\Struct{N}$ میں سچ ہے، اس لیے اسے $\Struct{M}$ میں بھی سچ ہونا پڑے گا۔ فنکشن~$s$ کو !!{injective} ہونا پڑے گا،
+کیونکہ~$\Struct{N}$ میں اگلا نمبر دینے والا فنکشن~$\Assign{\prime}{N}$ ون ون ہے، اور یہ بات کہ $\Assign{\prime}{N}$ ون ون ہے،
+ایک ایسے !![obl]{sentence} سے کہی جا سکتی ہے جو~$\Struct{N}$ میں سچ ہے۔ اور اسے !!{surjective} ہونا پڑے گا، کیونکہ ورنہ کوئی $x \in M \setminus
+\{z\}$ ایسا ہوتا جو~$s$ کے ڈومین میں نہ ہو۔ یعنی !!{sentence} $\lforall[x][(\eq[x][\Obj 0] \lor
+\lexists[y][\eq[y'][x]])]$ سٹرکچر~$\Struct{M}$ میں جھوٹ ہوتا، جبکہ~$\Struct{N}$ میں وہ سچ ہے۔
+\end{explain}
+
+
+\end{document}

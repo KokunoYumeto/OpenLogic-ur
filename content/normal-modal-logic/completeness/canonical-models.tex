@@ -1,0 +1,31 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: canonical-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{com}{cmd}
+
+\olsection{کینونیکل ماڈل}
+
+کسی موڈل سسٹم~$\Sigma$ کا \emph{کینونیکل ماڈل} (canonical model) ایک خاص ماڈل~$\mModel{M^\Sigma}$ ہے، جس کی
+دنیائیں سارے کمپلیٹ $\Sigma$-تضاد سے پاک سیٹ ہیں۔ اس کا پہنچ کا ریلیشن~$R^\Sigma$ اور ویلیوایشن $V^\Sigma$ اس طرح
+طے کیے جاتے ہیں کہ دنیا~$\Delta$ میں ٹھیک وہی !!{formula}s سچ ہوں جن سے~$\Delta$ بنا ہے۔
+
+\begin{defn}
+  مان لیجیے $\Sigma$ ایک نارمل موڈل لاجک ہے۔ $\Sigma$ کا \emph{کینونیکل ماڈل}
+  $\mModel{M}^\Sigma = \tuple{W^\Sigma, R^\Sigma, V^\Sigma}$ ہے، جہاں:
+  \begin{enumerate}
+  \item $W^\Sigma = \Setabs{ \Delta }{\Delta \text{
+      کمپلیٹ $\Sigma$-تضاد سے پاک ہے } }$۔
+  \item $R^\Sigma \Delta\Delta'$ تبھی اور صرف تبھی صحیح ہے جب
+    \iftag{prvBox}{$\Box^{-1}\Delta \subseteq
+      \Delta'$}{$\Diamond\Delta' \subseteq \Delta$} ہو۔
+  \item $V^\Sigma(p) = \Setabs{\Delta}{p \in \Delta}$۔
+  \end{enumerate}
+\end{defn}
+
+
+\end{document}

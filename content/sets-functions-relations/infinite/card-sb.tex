@@ -1,0 +1,82 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sfr}{infinite}{card-sb}
+
+\olsection{الگ سے: شروڈر--برنسٹین کا ثبوت}
+
+سیدھی سادی سیٹ تھیوری سے رخصت لینے سے پہلے ایک آخری سیدھا سادا (مگر پہنچا ہوا!) ثبوت دیکھنا باقی ہے۔ یہ شروڈر--برنسٹین
+(\olref[sfr][siz][sb]{thm:schroder-bernstein}) کا ثبوت ہے: اگر $\cardle{A}{B}$ اور $\cardle{B}{A}$، تو
+$\cardeq{A}{B}$؛ یعنی !!{injection}s $f \colon A \to B$ اور $g \colon B \to A$ دیے ہوں، تو کوئی !!{bijection} $h
+\colon A \to B$ بھی ہوتا ہے۔
+
+اس باب میں ہم نے ڈیڈیکنڈ کے \emph{کلوژر} (closure) والے تصور سے کام لیا۔ اصل میں ڈیڈیکنڈ نے اسی تصور سے شروڈر--برنسٹین
+کا ایک بڑا پیارا ثبوت دیا تھا، اور وہی ہم یہاں رکھیں گے۔ یہ ثبوت \citet[pp.~157--8]{Potter2004} کے بہت قریب چلتا ہے؛ تھوڑا
+الگ، مگر اصل میں ملتا جلتا انداز دیکھنا ہو، تو وہاں دیکھیے۔ ذرا سا گوگل کریں گے، تو آپ کو بھی یقین ہو جائے گا کہ یہ ان تھیورموں میں سے ہے
+(کچھ کچھ $\sqrt{2}$ کے اِریشنل ہونے کی طرح) جن کے \emph{بہت سے} دلچسپ اور الگ الگ ثبوت موجود ہیں۔
+
+لکھنے کا انداز \olref[sfr][infinite][dedekind]{Closure} جیسا ہی رکھتے ہیں۔ مان لیجیے ہر سیٹ $B$ اور ہر فنکشن~$f$ کے لیے
+\[
+\Closureofunder{f}{B} = \bigcap \Setabs{X}{B \subseteq X 
+\text{ اور $f$ کے تحت $X$ بند ہے }}
+\]
+اس تعریف سے، جتنے سیٹ $f$ کے تحت بند ہیں اور جن میں~$B$ سمایا ہے، ان میں $\Closureofunder{f}{B}$ سب سے چھوٹا ہے۔ مطلب یہ:
+
+\begin{lem}\ollabel{Closureprops}
+	کوئی بھی فنکشن $f$ اور کوئی بھی $B$ لیں:
+	\begin{enumerate}
+		\item\ollabel{Closurehaselem} $B \subseteq \Closureofunder{f}{B}$؛ اور
+		\item\ollabel{Closureclosed} $\Closureofunder{f}{B}$ فنکشن $f$ کے تحت بند ہے؛ اور
+		\item\ollabel{Closuresmallest} اگر $X$ فنکشن $f$ کے تحت بند ہے اور $B \subseteq X$، تو
+		$\Closureofunder{f}{B} \subseteq X$۔
+	\end{enumerate}
+\end{lem}
+
+\begin{proof}
+ٹھیک ویسے ہی جیسے \olref[sfr][infinite][dedekind]{closureproperties} میں۔
+\end{proof}
+
+شروڈر--برنسٹین تک پہنچنے کے لیے ایک آخری بات اور چاہیے:
+
+\begin{prop}\ollabel{sbhelper}
+اگر $A \subseteq B \subseteq C$ اور $\cardeq{A}{C}$، تو $\cardeq{A}{B}$ اور~$\cardeq{}{C}$۔
+\end{prop}
+
+\begin{proof}
+کوئی !!{bijection}  $f \colon C \to A$ دیا ہے۔ مان لیجیے $F = \Closureofunder{f}{C \setminus B}$، اور ایک فنکشن $g$ کی تعریف، جس کا ڈومین $C$ ہو، ایسے دیجیے:
+\[
+	g(x) = 
+	\begin{cases}
+			f(x) &\text{اگر $x \in F$ ہو}\\
+			x & \text{ورنہ}
+		\end{cases}
+\]
+ہم دکھائیں گے کہ $g$ ایک !!{bijection} $C \to B$ ہے (یعنی $\cardeq{B}{C}$)۔ اس سے یہ مل جائے گا کہ $\comp{f^{-1}}{g}
+\colon A \to B$ بھی ایک !!{bijection} ہے، اور ثبوت پورا ہو جائے گا ($\cardeq{A}{B}$)۔
+
+پہلے ہمارا دعویٰ یہ ہے کہ اگر $x \in F$ ہو لیکن $y\notin F$، تو $g(x) \neq g(y)$ ہے۔ الٹا مان کر چلتے ہیں: مان لیجیے ایسا
+نہیں ہے، تو $y = g(y) = g(x) = f(x)$ ہوا۔ $x \in F$ ہے، اور \olref{Closureprops} سے $F$ فنکشن $f$ کے تحت بند ہے، اس لیے $y =
+f(x) \in F$، اور یہ تضاد ہے۔
+
+اب مان لیجیے $g(x) = g(y)$۔ تو اوپر والی بات سے، $x \in F$ تبھی اور صرف تبھی جب $y \in F$۔ اگر $x, y \in F$ ہوں، تو $f(x) =
+g (x) = g(y) = f(y)$، اور اس لیے $x = y$، کیونکہ $f$ ایک !!{bijection} ہے۔ اگر  $x, y \notin F$ ہوں، تو $x = g(x) =
+g(y) = y$۔ اس لیے $g$ ایک !!{injection} ہے۔
+
+اب یہ دکھانا بچا ہے کہ $\ran{g} = B$۔ تو کوئی بھی $x \in B \subseteq C$ لیجیے۔ اگر $x \notin F$، تو $g(x) = x$۔ اگر $x
+\in F$، تو کسی $y \in F$ کے لیے $x = f(y)$ ہے۔ ورنہ $F \setminus \{x\}$ بھی $f$ کے تحت بند ہوتا اور $C\setminus B$ اس میں
+سمایا رہتا، جو \olref{Closureprops} سے ہو نہیں سکتا۔ اور اب $g(y) = f(y) = x$۔
+\end{proof}
+
+آخر میں، ہمارے خاص نتیجے کا ثبوت۔ یاد کیجیے کہ فنکشن $h$ اور سیٹ $D$ دیے ہوں، تو $\funimage{h}{D} = \Setabs{h(x)}{x \in
+D}$ ہوتا ہے۔
+
+\begin{proof}[شروڈر--برنسٹین کا ثبوت] مان لیجیے $f \colon A \to B$ اور $g \colon B \to A$ !!{injection}s ہیں۔
+$\funimage{f}{A} \subseteq B$ ہے، اس لیے $\funimage{g}{\funimage{f}{A}} \subseteq g[B] \subseteq A$۔ ساتھ ہی،
+$\comp{f}{g} \colon A \to \funimage{g}{\funimage{f}{A}}$ ایک !!{injection} ہے، کیونکہ $g$ اور $f$ دونوں ہیں؛ اصل میں $\comp{f}{g}$ تو !!{bijection} ہے، کیونکہ اس کا کوڈومین ہم نے رکھا ہی ایسا ہے۔ تو
+$\cardeq{\funimage{g}{\funimage{f}{A}}}{A}$، اور اس لیے \olref{sbhelper} سے کوئی !!{bijection} $h \colon A \to
+\funimage{g}{B}$ ہے۔ اتنا ہی نہیں، $g^{-1}$ بھی ایک !!{bijection} $\funimage{g}{B} \to B$ ہے۔ اس لیے
+$\comp{h}{g^{-1}} \colon A \to B$ ایک !!{bijection} ہے۔
+\end{proof}
+
+\end{document}

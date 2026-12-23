@@ -1,0 +1,79 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: lindenbaums-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{com}{lin}}
+      {\olfileid[ur]{pl}{com}{lin}}
+
+\olsection{لنڈنباؤم کا لیما: سیٹ کو کمپلیٹ بنانا}
+
+\begin{explain}
+اب ہم ایک لیما ثابت کرتے ہیں۔ وہ دکھاتا ہے کہ !![obl]{sentence}s کا ہر تضاد سے پاک سیٹ جملوں کے کسی ایسے سیٹ کے اندر بیٹھتا ہے جو
+صرف تضاد سے پاک نہیں، !!{complete} بھی ہے۔ ثبوت ایسے چلتا ہے: ہم ایک ایک کر کے !!{sentence}s شامل کرتے ہیں، اور ہر بار یقینی بنا لیتے ہیں
+کہ سیٹ تضاد سے پاک رہے۔ ہم یہ اس طرح کرتے ہیں کہ ہر $!A$ کے لیے کسی نہ کسی مرحلے پر یا تو $!A$ جڑ جائے یا $\lnot !A$۔ تب
+ان سارے مرحلوں کے یونین میں یا تو $!A$ ہوتا ہے یا اس کی نفی~$\lnot !A$، اس لیے وہ کمپلیٹ ہے۔ اور وہ تضاد سے پاک بھی ہے، کیونکہ
+ہر مرحلے پر ہم دھیان رکھتے ہیں کہ کوئی تضاد نہ گھس آئے۔
+\end{explain}
+
+\begin{lem}[لنڈنباؤم کا لیما]
+\ollabel{lem:lindenbaum} زبان~$\Lang{L}$ کے ہر تضاد سے پاک سیٹ~$\Gamma$ کو بڑھا کر ایسا سیٹ~$\Gamma^*$ بنایا جا سکتا ہے جو
+!!{complete} بھی ہو اور تضاد سے پاک بھی۔
+\end{lem}
+
+\begin{proof}
+مان لیجیے $\Gamma$ تضاد سے پاک ہے۔ اور مان لیجیے $!A_0$، $!A_1$، \dots{} زبان~$\Lang L$ کے سارے !![obl]{sentence}s کی ایک لسٹ
+ہے۔ $\Gamma_0 = \Gamma$ رکھیے، اور
+\[
+\Gamma_{n+1} =
+\begin{cases}
+\Gamma_n \cup \{ !A_n \} & \textrm{اگر $\Gamma_n \cup \{!A_n\}$ تضاد سے پاک ہو؛} \\
+\Gamma_n \cup \{ \lnot !A_n \} & \textrm{ورنہ۔}
+\end{cases}
+\]
+اب $\Gamma^* = \bigcup_{n \geq 0} \Gamma_n$ لیجیے۔
+
+ہر $\Gamma_n$ تضاد سے پاک ہے۔ $\Gamma_0$ تو تعریف سے ہی تضاد سے پاک ہے۔ اگر $\Gamma_{n+1} = \Gamma_n \cup \{!A_n\}$ ہے، تو
+اسی لیے کہ یہ دوسرا سیٹ تضاد سے پاک ہے۔ اگر وہ تضاد سے پاک نہیں ہے، تو $\Gamma_{n+1} = \Gamma_n \cup \{\lnot !A_n\}$۔ ہمیں
+جانچنا ہے کہ تب $\Gamma_n \cup \{\lnot !A_n\}$ تضاد سے پاک ہے۔ مان لیجیے نہیں ہے۔ تب $\Gamma_n \cup \{!A_n\}$ اور $\Gamma_n \cup
+\{\lnot !A_n\}$، \emph{دونوں} تضاد والے ہیں۔ اس کا مطلب ہے کہ
+\iftag{FOL}{
+  \tagrefs{prfAX/{fol:axd:prv:prop:provability-exhaustive},
+    prfSC/{fol:seq:prv:prop:provability-exhaustive},
+    prfND/{fol:ntd:prv:prop:provability-exhaustive},
+    prfTab/{fol:tab:prv:prop:provability-exhaustive}}}{
+  \tagrefs{prfAX/{pl:axd:prv:prop:provability-exhaustive},
+    prfSC/{pl:seq:prv:prop:provability-exhaustive},
+    prfND/{pl:ntd:prv:prop:provability-exhaustive},
+    prfTab/{pl:tab:prv:prop:provability-exhaustive}}}
+سے $\Gamma_n$ تضاد والا ہوتا، اور یہ انڈکشن کے مفروضے کے خلاف ہے۔
+
+ہر~$n$ اور ہر $i < n$ کے لیے $\Gamma_i \subseteq \Gamma_n$ ہے۔ یہ~$n$ پر ایک سیدھی سادی انڈکشن سے نکلتا ہے۔ $n=0$ کے لیے کوئی $i <
+0$ ہے ہی نہیں، اس لیے دعویٰ اپنے آپ صحیح ہے۔ اگلے قدم کے لیے مان لیجیے کہ~$n$ کے لیے یہ سچ ہے۔ ہم دکھاتے ہیں کہ اگر $i < n+1$، تو
+$\Gamma_i \subseteq \Gamma_{n+1}$۔ ہم نے سیٹ بنائے ہی ایسے ہیں کہ $\Gamma_{n+1} = \Gamma_n \cup \{!A_n\}$ ہے یا $=
+\Gamma_n \cup \{\lnot !A_n\}$۔ تو $\Gamma_n \subseteq \Gamma_{n+1}$۔ اگر $i < n+1$ ہے، تو $\Gamma_i \subseteq \Gamma_n$:
+$i < n$ ہو، تو انڈکشن کے مفروضے سے، اور $i = n$ ہو، تو اس معمولی بات سے کہ $\Gamma_n \subseteq \Gamma_n$۔ اور~$\subseteq$
+ٹرانزیٹیو ہے، اس لیے ہمیں $\Gamma_i \subseteq \Gamma_{n+1}$ ملتا ہے۔
+
+اس سے یہ ملتا ہے کہ $\Gamma^*$ تضاد سے پاک ہے۔ وجہ یہ ہے: مان لیجیے $\Gamma' \subseteq \Gamma^*$ فائنائٹ ہے۔ ہر $!B \in
+\Gamma'$ کسی~$i$ کے لیے~$\Gamma_i$ میں بھی ہے۔ مان لیجیے ان $i$ میں سب سے بڑا $n$ ہے۔ جب $i \le n$ ہو، تب $\Gamma_i \subseteq
+\Gamma_n$ ہوتا ہے۔ اس لیے ہر $!B \in \Gamma'$ سیٹ~$\Gamma_n$ میں بھی ہے، یعنی $\Gamma' \subseteq \Gamma_n$، اور
+$\Gamma_n$~تضاد سے پاک ہے۔ تو ہر فائنائٹ ذیلی سیٹ $\Gamma' \subseteq \Gamma^*$ تضاد سے پاک ہے۔ \iftag{FOL}{
+  \tagrefs{prfAX/{fol:axd:ptn:prop:proves-compact},
+    prfSC/{fol:seq:ptn:prop:proves-compact},
+    prfND/{fol:ntd:ptn:prop:proves-compact},
+    prfTab/{fol:tab:ptn:prop:proves-compact}}}{
+  \tagrefs{prfAX/{pl:axd:ptn:prop:proves-compact},
+    prfSC/{pl:seq:ptn:prop:proves-compact},
+    prfND/{pl:ntd:ptn:prop:proves-compact},
+    prfTab/{pl:tab:ptn:prop:proves-compact}}} سے $\Gamma^*$ تضاد سے پاک ہے۔
+
+$\Frm[L]$ کا ہر !!{sentence} اس لسٹ میں آتا ہے جس سے ہم نے~$\Gamma^*$ بنایا۔ اگر $!A_n \notin \Gamma^*$ ہے، تو اسی لیے کہ
+$\Gamma_n \cup \{!A_n\}$ تضاد والا تھا۔ لیکن تب $\lnot !A_n \in \Gamma^*$ ہے، اس لیے $\Gamma^*$ !!{complete} ہے۔
+\end{proof}
+
+\end{document}

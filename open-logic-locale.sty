@@ -1,0 +1,365 @@
+% The fixed texts of the Urdu edition
+
+\setlocalecaption{urdu}{contents}{فہرست}
+\setlocalecaption{urdu}{chapter}{باب}
+\setlocalecaption{urdu}{part}{حصہ}
+\setlocalecaption{urdu}{figure}{تصویر}
+\setlocalecaption{urdu}{table}{ٹیبل}
+\setlocalecaption{urdu}{proof}{ثبوت}
+\setlocalecaption{urdu}{history}{تاریخ کی کچھ باتیں}
+\setlocalecaption{urdu}{reading}{آگے پڑھنے کے لیے}
+\setlocalecaption{urdu}{appendix}{ضمیمہ}
+\setlocalecaption{urdu}{appendices}{ضمیمے}
+\setlocalecaption{urdu}{theorem}{تھیورم}
+\setlocalecaption{urdu}{example}{مثال}
+\setlocalecaption{urdu}{definition}{تعریف}
+\setlocalecaption{urdu}{lemma}{لیما}
+\setlocalecaption{urdu}{proposition}{پروپوزیشن}
+\setlocalecaption{urdu}{corollary}{کورولری}
+\setlocalecaption{urdu}{problem}{سوال}
+\setlocalecaption{urdu}{problems}{سوال}
+\setlocalecaption{urdu}{remark}{تبصرہ}
+\setlocalecaption{urdu}{axiom}{ایکسیوم}
+\setlocalecaption{urdu}{note}{نوٹ}
+\setlocalecaption{urdu}{case}{کیس}
+\setlocalecaption{urdu}{convention}{طے شدہ طریقہ}
+\setlocalecaption{urdu}{OLP}{اوپن لاجک پروجیکٹ}
+\setlocalecaption{urdu}{OLT}{اوپن لاجک ٹیکسٹ}
+\setlocalecaption{urdu}{OLTlink}{https://github.com/OpenLogicProject/OpenLogic}
+\setlocalecaption{urdu}{license}{کریئیٹیو کامنز ایٹریبیوشن 4.0 انٹرنیشنل لائسنس}
+\setlocalecaption{urdu}{photocredits}{تصویروں کے ماخذ}
+
+% babel sets the fixed texts of a language that it loads from its locale files
+% inside a language switch. The address of the source has to stay without it.
+\babelensure[exclude=\OLTlinkname]{urdu}
+
+% Names for cross-references. The texts use \zcref and \zcpageref.
+\ifdefined\zcsetup
+% sty/open-logic.sty loads zref-clever.
+% Examples, lemmas, propositions, corollaries and definitions share the theorem
+% counter, and exercises restart in every chapter. Without this line, lists of
+% references to several chapters come out in the wrong order.
+\zcsetup{counterresetby={ex=chapter,lem=chapter,prop=chapter,cor=chapter,defn=chapter,probd=chapter}}
+% In an appendix, a section keeps the name of a section, and a paragraph that of a paragraph.
+\AddToHook{cmd/appendix/after}{\zcsetup{countertype={section=section,subsection=section,subsubsection=section,paragraph=paragraph,subparagraph=paragraph}}}
+\zcDeclareLanguage[gender={m,f},variants={direct,oblique,vocative,ablative,locative,instrumental}]{urdu}
+\zcsetup{cap=false,lang=urdu}
+% A range in the text (\zcref[range]) stays a range when it has only two members (Pedro Lima's settings, 20 Dec 2026).
+\zcsetup{rangetopair=false}
+\zcLanguageSetup{urdu}{
+  namesep={\nobreakspace},
+  pairsep={ اور },
+  listsep={، },
+  lastsep={ اور },
+  tpairsep={ اور },
+  tlistsep={، },
+  tlastsep={ اور },
+  rangesep={--},
+  type=appendix,
+    gender=m,
+    variant=direct,
+    name-sg={ضمیمہ},
+    name-pl={ضمیمے},
+    Name-sg={ضمیمہ},
+    Name-pl={ضمیمے},
+  type=axiom,
+    gender=m,
+    variant=direct,
+    name-sg={ایکسیوم},
+    name-pl={ایکسیوم},
+    Name-sg={ایکسیوم},
+    Name-pl={ایکسیوم},
+  type=case,
+    gender=m,
+    variant=direct,
+    name-sg={کیس},
+    name-pl={کیس},
+    Name-sg={کیس},
+    Name-pl={کیس},
+  type=chapter,
+    gender=m,
+    variant=direct,
+    name-sg={باب},
+    name-pl={باب},
+    Name-sg={باب},
+    Name-pl={باب},
+  type=conv,
+    gender=m,
+    variant=direct,
+    name-sg={طے شدہ طریقہ},
+    name-pl={طے شدہ طریقے},
+    Name-sg={طے شدہ طریقہ},
+    Name-pl={طے شدہ طریقے},
+  type=corollary,
+    gender=f,
+    variant=direct,
+    name-sg={کورولری},
+    name-pl={کورولری},
+    Name-sg={کورولری},
+    Name-pl={کورولری},
+  type=definition,
+    gender=f,
+    variant=direct,
+    name-sg={تعریف},
+    name-pl={تعریفیں},
+    Name-sg={تعریف},
+    Name-pl={تعریفیں},
+  type=equation,
+    gender=f,
+    variant=direct,
+    name-sg={مساوات},
+    name-pl={مساواتیں},
+    Name-sg={مساوات},
+    Name-pl={مساواتیں},
+    refbounds-first-sg={,(,),},
+    refbounds={(,,,)},
+  type=example,
+    gender=f,
+    variant=direct,
+    name-sg={مثال},
+    name-pl={مثالیں},
+    Name-sg={مثال},
+    Name-pl={مثالیں},
+  type=figure,
+    gender=f,
+    variant=direct,
+    name-sg={تصویر},
+    name-pl={تصویریں},
+    Name-sg={تصویر},
+    Name-pl={تصویریں},
+  type=lemma,
+    gender=m,
+    variant=direct,
+    name-sg={لیما},
+    name-pl={لیما},
+    Name-sg={لیما},
+    Name-pl={لیما},
+  type=note,
+    gender=m,
+    variant=direct,
+    name-sg={نوٹ},
+    name-pl={نوٹ},
+    Name-sg={نوٹ},
+    Name-pl={نوٹ},
+  type=page,
+    gender=m,
+    variant=direct,
+    name-sg={صفحہ},
+    name-pl={صفحے},
+    Name-sg={صفحہ},
+    Name-pl={صفحے},
+  type=part,
+    gender=m,
+    variant=direct,
+    name-sg={حصہ},
+    name-pl={حصے},
+    Name-sg={حصہ},
+    Name-pl={حصے},
+  type=problem,
+    gender=m,
+    variant=direct,
+    name-sg={سوال},
+    name-pl={سوال},
+    Name-sg={سوال},
+    Name-pl={سوال},
+  type=proposition,
+    gender=m,
+    variant=direct,
+    name-sg={پروپوزیشن},
+    name-pl={پروپوزیشن},
+    Name-sg={پروپوزیشن},
+    Name-pl={پروپوزیشن},
+  type=remark,
+    gender=m,
+    variant=direct,
+    name-sg={تبصرہ},
+    name-pl={تبصرے},
+    Name-sg={تبصرہ},
+    Name-pl={تبصرے},
+  type=section,
+    gender=m,
+    variant=direct,
+    name-sg={سیکشن},
+    name-pl={سیکشن},
+    Name-sg={سیکشن},
+    Name-pl={سیکشن},
+  type=table,
+    gender=f,
+    variant=direct,
+    name-sg={ٹیبل},
+    name-pl={ٹیبل},
+    Name-sg={ٹیبل},
+    Name-pl={ٹیبل},
+  type=theorem,
+    gender=f,
+    variant=direct,
+    name-sg={تھیورم},
+    name-pl={تھیورم},
+    Name-sg={تھیورم},
+    Name-pl={تھیورم},
+}
+% keep the names declared here for the types that the style files set up without a name
+\AddToHook{begindocument/end}[olp-locale-reference-names]{%
+ \zcRefTypeSetup{equation}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{axiom}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{case}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{conv}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{note}{name-sg,name-pl,Name-sg,Name-pl}%
+}
+\else
+% sty/open-logic.sty loads cleveref: pass \zcref on to it.
+\makeatletter
+\DeclareRobustCommand*\zcref[2][]{%
+  \def\olzcreftype{#1}\def\olzcrefS{S}\def\olzcrefrange{range}%
+  \ifx\olzcreftype\olzcrefS \Cref{#2}%
+  \else\ifx\olzcreftype\olzcrefrange \olzcrefranges#2\@nil
+  \else \cref{#2}\fi\fi}
+\def\olzcrefranges#1,#2\@nil{\crefrange{#1}{#2}}
+\DeclareRobustCommand*\zcpageref[1]{\cpageref{#1}}
+\makeatother
+\newcommand*\olreferencenames{%
+  \Crefname{axiom}{ایکسیوم}{ایکسیوم}%
+  \Crefname{case}{کیس}{کیس}%
+  \Crefname{chapter}{باب}{باب}%
+  \Crefname{conv}{طے شدہ طریقہ}{طے شدہ طریقے}%
+  \Crefname{cor}{کورولری}{کورولری}%
+  \Crefname{defn}{تعریف}{تعریفیں}%
+  \Crefname{equation}{مساوات}{مساواتیں}%
+  \Crefname{ex}{مثال}{مثالیں}%
+  \Crefname{figure}{تصویر}{تصویریں}%
+  \Crefname{lem}{لیما}{لیما}%
+  \Crefname{note}{نوٹ}{نوٹ}%
+  \Crefname{page}{صفحہ}{صفحے}%
+  \Crefname{part}{حصہ}{حصے}%
+  \Crefname{prob}{سوال}{سوال}%
+  \Crefname{probd}{سوال}{سوال}%
+  \Crefname{prop}{پروپوزیشن}{پروپوزیشن}%
+  \Crefname{rem}{تبصرہ}{تبصرے}%
+  \Crefname{section}{سیکشن}{سیکشن}%
+  \Crefname{subsection}{سیکشن}{سیکشن}%
+  \Crefname{table}{ٹیبل}{ٹیبل}%
+  \Crefname{thm}{تھیورم}{تھیورم}%
+  \crefname{axiom}{ایکسیوم}{ایکسیوم}%
+  \crefname{case}{کیس}{کیس}%
+  \crefname{chapter}{باب}{باب}%
+  \crefname{conv}{طے شدہ طریقہ}{طے شدہ طریقے}%
+  \crefname{cor}{کورولری}{کورولری}%
+  \crefname{defn}{تعریف}{تعریفیں}%
+  \crefname{equation}{مساوات}{مساواتیں}%
+  \crefname{ex}{مثال}{مثالیں}%
+  \crefname{figure}{تصویر}{تصویریں}%
+  \crefname{lem}{لیما}{لیما}%
+  \crefname{note}{نوٹ}{نوٹ}%
+  \crefname{page}{صفحہ}{صفحے}%
+  \crefname{part}{حصہ}{حصے}%
+  \crefname{prob}{سوال}{سوال}%
+  \crefname{probd}{سوال}{سوال}%
+  \crefname{prop}{پروپوزیشن}{پروپوزیشن}%
+  \crefname{rem}{تبصرہ}{تبصرے}%
+  \crefname{section}{سیکشن}{سیکشن}%
+  \crefname{subsection}{سیکشن}{سیکشن}%
+  \crefname{table}{ٹیبل}{ٹیبل}%
+  \crefname{thm}{تھیورم}{تھیورم}%
+  \def\crefpairconjunction{ اور }%
+  \def\crefmiddleconjunction{، }%
+  \def\creflastconjunction{ اور }%
+  \def\crefpairgroupconjunction{ اور }%
+  \def\crefmiddlegroupconjunction{، }%
+  \def\creflastgroupconjunction{ اور }%
+  \def\crefrangeconjunction{--}%
+  \crefname{appendix}{ضمیمہ}{ضمیمے}\Crefname{appendix}{ضمیمہ}{ضمیمے}%
+  \crefname{subappendix}{ضمیمہ}{ضمیمے}\Crefname{subappendix}{ضمیمہ}{ضمیمے}%
+}
+% here, so that cleveref prepares its formats for lists, and again after babel
+% has switched the language
+\olreferencenames
+\AddToHook{begindocument/end}{\olreferencenames}
+\fi
+
+% the line with the licence on the title page
+\renewcommand*{\ollicensetext}[3]
+  {\textit{#1}، مصنف: #2۔ #3 کے تحت اسے کوئی بھی لے سکتا ہے۔}
+% the line with the licence at the foot of the page is in English, from left to right
+\renewcommand*{\olshortlicensetext}[1]
+  {\babelsublr{\textit{\href{\OLTlinkname}{\jobname}}
+  \ifgitinfo\ by #1 /
+  \href{http://creativecommons.org/licenses/by/4.0/}{CC--BY}.}}
+
+% fixed texts of the title page and the imprint
+\setlocalecaption{urdu}{instigator}{شروع کرنے والے}
+\setlocalecaption{urdu}{editorialboard}{مجلسِ ادارت}
+\setlocalecaption{urdu}{contributors}{حصہ لینے والے}
+\renewcommand*{\olremixedby}{چن کر جوڑنے والے: \OLPauthor}
+\renewcommand*{\olacknowledgements}
+  {اوپن لاجک پروجیکٹ ان سب کا شکریہ ادا کرتا ہے جنہوں نے کھلے دل سے مدد کی:
+  کیلگری یونیورسٹی کا ٹیلر انسٹی ٹیوٹ فار ٹیچنگ اینڈ لرننگ؛ البرٹا اوپن ایجوکیشنل ریسورسز
+  (ABOER) انیشی ایٹو، جو البرٹا حکومت کے پیسے سے چل پایا؛ اور کینیڈا کی نیچرل سائنسز اینڈ
+  انجینئرنگ ریسرچ کونسل (NSERC)۔}
+\renewcommand*{\olillustrations}
+  {کور کی تصویریں \href{http://mattleadbeater.com}{میتھیو لیڈ بیٹر} نے بنائی ہیں۔
+  \href{https://creativecommons.org/licenses/by-nc/4.0/}{کریئیٹیو کامنز ایٹریبیوشن -- نان کمرشل 4.0 انٹرنیشنل لائسنس}
+  ان کے استعمال کی اجازت دیتا ہے۔}
+\renewcommand*{\olcolophon}
+  {یہ کتاب \LaTeX{} سے بنائی گئی ہے۔ اردو کے حرف \ifdefined\OLUrduNaskh Noto Naskh Arabic\else Noto Nastaliq Urdu\fi{} فونٹ میں ہیں، انگریزی کے TeX Gyre Pagella میں۔}
+\renewcommand*{\olbookrevision}
+  {\emph{\OLPbooktitle} کا یہ ورژن بول چال کی اردو والے ترجمے کے ریویژن \babelsublr{\gitAbbrevHash{} (\gitAuthorDate)}
+  سے بنا ہے۔ مفت ڈاؤن لوڈ:\\[.5ex]
+  \url{\OLPsourcelink}}
+\renewcommand*{\oluselicensetext}
+  {یہ کتاب \href{http://openlogicproject.org/}{\OLPname} کے
+  \textit{\href{\OLTlinkname}{\OLTname}} سے بنی ہے۔
+  \href{http://creativecommons.org/licenses/by/4.0/}{\licensename} اس کی اجازت دیتا ہے۔}
+% the short line at the foot of the page is in English too
+\renewcommand*{\olshortuselicensetext}[2]
+  {\babelsublr{\textit{#1}
+  by #2 based on
+  \href{http://openlogicproject.org/}{OLP} /
+  \href{http://creativecommons.org/licenses/by/4.0/}{CC--BY}.}}
+
+% The words of the bibliography, for biblatex (it has no file for this
+% language: British English is the base)
+\DeclareLanguageMapping{urdu}{british}
+% The list of works is in English, from left to right; these words are
+% for the citations in the text.
+\DefineBibliographyStrings{urdu}{%
+  bibliography = {جن کتابوں اور مضامین کا ذکر ہے},
+  and = {اور},
+  andothers = {اور دیگر},
+  nodate = {تاریخ ندارد},
+  page = {ص},
+  pages = {ص},
+  chapter = {\chaptername},}
+
+% The words of the notes in the list of works, which is in English (the
+% main open-logic-locale.sty has them since Richard Zach's master 8d13b509)
+\DefineBibliographyStrings{english}{%
+  interview = {interview},
+  videointerview = {video interview},
+  videolecture = {video lecture},
+  podcast = {podcast audio},
+  audiorecording = {audio recording},
+  audiobooks = {collection of public domain audiobooks},
+  motionpicture = {motion picture},
+  correctedreprint = {corrected reprint},
+  correctedreprintof = {corrected reprint of},
+  translationin = {translation in},
+  englishtranslationin = {English translation in},
+  reprintedtranslatedin = {reprinted and translated in}}
+
+% The right-to-left mark before the bracket keeps both brackets of a
+% citation such as Dawson (1997) at the year.
+\DeclareDelimFormat[textcite]{nameyeardelim}{\addspace\ifdefstring{\languagename}{urdu}{\char"200F }{}}
+
+% The imprint of the textbooks is longer here than in English, because it names
+% the models that made the translation. All of it is set in the size of the
+% licence at its foot, so that it stays on one page.
+
+\makeatletter
+\newcommand{\olp@imprint}[1]{{\fontsize{8.5pt}{11pt}\selectfont#1\par}}
+\AtBeginDocument{%
+  \@for\olp@part:=olacknowledgements,olillustrations,olcolophon,olbookrevision\do{%
+    \expandafter\let\csname olp@full@\olp@part\expandafter\endcsname
+      \csname\olp@part\endcsname
+    \expandafter\edef\csname\olp@part\endcsname{\noexpand\olp@imprint{%
+      \expandafter\noexpand\csname olp@full@\olp@part\endcsname}}}}
+\makeatother

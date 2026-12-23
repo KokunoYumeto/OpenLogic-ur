@@ -1,0 +1,49 @@
+% Part: first-order-logic
+% Chapter: models-theories
+% Section: expressing-props-of-structures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{mat}{exs}
+
+\olsection{سٹرکچروں کی خاصیتیں جملوں میں بیان کرنا}
+
+\begin{explain}
+فنکشنوں اور ریلیشنوں پر شرطیں لکھ پانا، یا یوں کہیں کہ یہ کہہ پانا کہ کسی سٹرکچر کے فنکشن اور ریلیشن یہ شرطیں پوری
+کرتے ہیں، اکثر کام کا بھی ہوتا ہے اور اہم بھی۔ مثلاً، زبان کے کچھ !!{structure}s ایسے ہیں جو اس ``مطلب'' کو ``پکڑتے'' ہیں
+جو ہم !![obl]{predicate}s کو دینا چاہتے ہیں، اور کچھ نہیں پکڑتے۔ ہم چاہیں گے کہ ان دونوں میں فرق کرنے کا کوئی طریقہ ہمارے
+پاس ہو۔ بے شک، ہمیں پوری آزادی ہے کہ ہم جن !![obl]{structure}s کو چاہیں، اپنے ``مطلوبہ'' ٹھہرا دیں۔ ہم کہہ سکتے ہیں کہ
+!!{predicate}~$\le$ کا مطلب کوئی آرڈر ہی ہو، یا یہ کہ ہمیں~$\Lang L$ کے صرف ان مطلبوں میں دلچسپی ہے جن میں ڈومین
+سیٹوں سے بنا ہو اور $\Obj \in$ کا مطلب ``کا !!{element} ہے'' والا ریلیشن ہو۔ لیکن کیا یہ کام ہم خود زبان کے
+!![obl]{sentence}s سے لے سکتے ہیں؟ دوسرے لفظوں میں، !!{structure}~$\Struct M$ پر کون سی شرطیں ہم~$\Struct M$ کی زبان
+کے ایک !![obl]{sentence} سے (یا شاید !![obl]{sentence}s کے ایک سیٹ سے) بیان کر سکتے ہیں؟ کچھ شرطیں ایسی ہیں جو ہم بیان نہیں کر پائیں گے۔ مثلاً،~$\Lang L_A$ میں ایسا کوئی جملہ نہیں ہے جو !!{structure}~$\Struct M$ میں صرف تبھی سچ ہو جب $\Domain M =
+\Nat$ ہو۔ ``ڈومین میں صرف نیچرل نمبر ہیں''، یہ ہم نہیں کہہ سکتے۔ لیکن !![obl]{structure}s کی ``بناوٹ کی کچھ خاصیتیں'' ایسی ہیں جو شاید ہم بیان کر سکیں۔ !![obl]{structure}s کی کون سی خاصیتیں ہم !![obl]{sentence}s سے بیان کر سکتے ہیں؟ یا اسی سوال کو
+یوں پوچھیے: !![obl]{structure}s کے کون سے مجموعے ایسے ہیں جنہیں ہم یہ کہہ کر بتا سکیں کہ ان میں فلاں !!{sentence} (یا
+!![obl]{sentence}s کا فلاں سیٹ) سچ ہے؟
+\end{explain}
+
+\begin{defn}[سیٹ کا ماڈل]
+مان لیجیے $\Gamma$ زبان~$\Lang L$ کے !![obl]{sentence}s کا ایک سیٹ ہے۔ ہم کہتے ہیں کہ !!{structure}~$\Struct M$
+\emph{سیٹ~$\Gamma$ کا ماڈل ہے}، اگر ہر $!A \in \Gamma$ کے لیے $\Sat{M}{!A}$ ہو۔
+\end{defn}
+
+\begin{ex}
+جملہ $\lforall[x][x \le x]$ سٹرکچر~$\Struct M$ میں تبھی اور صرف تبھی سچ ہے جب $\Assign{\le}{M}$ ریفلیکسیو
+ریلیشن ہو۔ جملہ $\lforall[x][\lforall[y][((x \le y \land y \le x) \lif x = y)]]$ سٹرکچر~$\Struct M$ میں تبھی اور
+صرف تبھی سچ ہے جب $\Assign{\le}{M}$ اینٹی سمیٹرک ہو۔ جملہ $\lforall[x][\lforall[y][\lforall[z][((x \le y \land
+y \le z) \lif x \le z)]]]$ سٹرکچر~$\Struct M$ میں تبھی اور صرف تبھی سچ ہے جب $\Assign{\le}{M}$ ٹرانزیٹیو ہو۔ تو
+ان تینوں کا سیٹ لیجیے:
+\begin{align*}
+\{\quad &\lforall[x][x \le x], \\
+   & \lforall[x][\lforall[y][((x \le y \land y \le
+    x) \lif x = y)]], \\
+   &\lforall[x][\lforall[y][\lforall[z][((x \le y
+      \land y \le z) \lif x \le z)]]] \quad \}
+\end{align*}
+اس کے ماڈل ٹھیک وہ سٹرکچر ہیں جن میں~$\Assign{\le}{M}$ ریفلیکسیو، اینٹی سمیٹرک اور ٹرانزیٹیو ہو، یعنی پارشل
+آرڈر ہو۔ اس لیے ان جملوں کو ہم \emph{پارشل آرڈروں کی فرسٹ آرڈر تھیوری} کے ایکسیوم مان سکتے ہیں۔
+\end{ex}
+
+\end{document}

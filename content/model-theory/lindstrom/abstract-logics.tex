@@ -1,0 +1,111 @@
+% Part: model-theory
+% Chapter: lindstrom
+% Section: abstract-logics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mod}{lin}{alg}
+\olsection{ایبسٹریکٹ لاجکیں}
+
+\begin{defn}
+\emph{ایبسٹریکٹ لاجک} (abstract logic) ایک جوڑی $\tuple{L, \models_L}$ ہے، جس میں $L$ ایک فنکشن ہے جو ہر
+!![obl]{language}~$\Lang{L}$ کو !![obl]{sentence}s کا ایک سیٹ $L(\Lang{L})$ دیتا ہے، اور $\models_L$ ایک ریلیشن ہے جو
+!![obl]{language}~$\Lang{L}$ کے !![obl]{structure}s اور $L(\Lang{L})$ کے !![obl]{element}s کے درمیان ہے۔ خاص طور پر،
+$\tuple{F, \models}$ ہماری جانی پہچانی فرسٹ آرڈر لاجک ہے: $F$ وہ فنکشن ہے جو !![obl]{language}~$\Lang{L}$ کو
+$\Lang{L}$ کے کانسٹنٹوں سے بنے فرسٹ آرڈر !![obl]{sentence}s کا سیٹ دیتا ہے، اور $\models$ فرسٹ آرڈر لاجک کا پورا اترنے
+والا ریلیشن ہے۔
+\end{defn}
+
+غور کیجیے کہ کسی !![obl]{language} کا !!{structure} ہم یہاں بھی وہی سمجھ رہے ہیں جو فرسٹ آرڈر لاجک میں۔ لیکن ہم یہ مان کر
+نہیں چل رہے کہ !!{sentence}s زبان $\Lang{L}$ کے بنیادی سمبلوں سے اسی جانے پہچانے انداز سے بنے ہیں، اور نہ یہ کہ ریلیشن
+$\models_L$ کی تعریف ویسی ہی ریکرسیو ہے جیسی فرسٹ آرڈر لاجک میں۔ تعریف پوری طرح وسیع ہے، اور اسی طرح رکھی گئی ہے کہ اس میں،
+مثلاً، وہ کیس بھی آ جائے جس میں
+$\tuple{L,\models_L}$ کے !![obl]{sentence}s میں ``اور'' یا ``یا'' کی لامتناہی لمبی لڑیاں ہوں، یا $\lexists$ اور $\lforall$ کے علاوہ
+دوسرے کوانٹیفائر ہوں (جیسے ``لامتناہی~$x$ ایسے ہیں کہ \dots'')، یا شاید شروع میں ہی کوانٹیفائروں کی لامتناہی لمبی قطار ہو۔ $L(\Lang{L})$
+کے ``!!{sentence}s'' فرسٹ آرڈر لاجک کے عام !!{sentence}s ہی ہوں، یہ ضروری نہیں۔ یہ بات یاد رہے، اس لیے اس باب میں ان کے لیے
+ہم !!{variable}s $!E$، $!F$،~\dots\ لیں گے، اور $!A$، $!B$،~\dots\ کو عام فرسٹ آرڈر !![obl]{formula}s کے لیے رکھیں گے۔
+
+\begin{defn}
+$\Mod(L){!E}$ کا مطلب ہے $\Setabs{\Struct{M}}{\Struct{M} \models_L !E}$، یعنی ایسے سارے سٹرکچروں کا گروہ۔ اگر !!{language}
+بھی صاف بتانی ہو، تو ہم $\Mod[L](L){!E}$ لکھتے ہیں۔ زبان $\Lang{L}$ کے دو !!{structure}s $\Struct{M}$ اور $\Struct{N}$ لاجک
+$\tuple{L, \models_L}$ \emph{میں ہوبہو وہی جملے سچ کرنے والے} ہیں، اور اسے $\Struct{M} \elemequiv[L] \Struct{N}$ لکھتے ہیں،
+اگر $L(\Lang{L})$ کے جو !!{sentence}s ایک میں سچ ہوں، ہوبہو وہی دوسرے میں بھی سچ ہوں۔
+\end{defn}
+
+\begin{defn}
+!![obl]{language} $\Lang{L}$ کی ایبسٹریکٹ لاجک $\tuple{L,\models_L}$ \emph{نارمل} (normal) ہے، اگر اس میں یہ خاصیتیں ہوں:
+\begin{enumerate}
+\item (\emph{$L$-مونوٹونیسیٹی}) !![obl]{language}s $\Lang{L}$ اور
+  $\Lang{L'}$ کے لیے، اگر $\Lang{L} \subseteq \Lang{L'}$، تو
+  $L(\Lang{L}) \subseteq L(\Lang{L'})$۔
+\item (\emph{ایکسپینشن والی خاصیت}) ہر $!E \in L(\Lang{L})$ کے لیے
+  $\Lang{L}$ کا ایک ایسا \emph{فائنائٹ} ذیلی سیٹ $\Lang{L'}$ ہے کہ
+  $\Struct{M} \models_L !E$ ہوگا یا نہیں، یہ صرف اس پر منحصر ہے کہ $\Lang{L'}$ کے لیے $\Struct{M}$ کا
+  ریڈکٹ کیا ہے۔ یعنی اگر $\Struct{M}$ اور $\Struct{N}$ کا $\Lang{L'}$ کے لیے ریڈکٹ ایک ہی ہے، تو
+  $\Struct{M} \models_L !E$ تبھی اور صرف تبھی جب $\Struct{N} \models_L !E$۔
+\item (\emph{آئسومورفزم والی خاصیت}) اگر $\Struct{M} \models_L !E$
+  اور $\Struct{M} \simeq \Struct{N}$ ہیں، تو $\Struct{N} \models_L
+  !E$ بھی ہے۔
+\item (\emph{نام بدلنے والی خاصیت}) نام بدلنے سے ریلیشن $\models_L$ پر کوئی اثر نہیں
+  پڑتا۔ مان لیجیے !!{language} $\Lang{L}'$ ایسے بنی ہے کہ $\Lang{L}$ کے
+  ہر سمبل $P$ کی جگہ اتنی ہی جگہوں والا ایک سمبل $P'$ رکھا گیا، اور ہر کانسٹنٹ $c$ کی جگہ ایک الگ
+  کانسٹنٹ $c'$۔ تب ہر !![obl]{structure}~$\Struct{M}$ اور ہر !![obl]{sentence}~$!E$ کے لیے
+  $\Struct{M} \models_L !E$ تبھی اور صرف تبھی جب $\Struct{M}' \models_L !E'$۔ یہاں $\Struct{M}'$ وہ
+  $\Lang{L}'$-!!{structure} ہے جو $\Lang{L}$ سے میل کھاتا ہے، اور $!E' \in L(\Lang{L}')$۔
+\item (\emph{بولین خاصیت}) ایبسٹریکٹ لاجک $\tuple{L,
+  \models_L}$ بولین آپریٹروں کے تحت بند ہے، اس معنی میں:
+  ہر $!E \in L(\Lang{L})$ کے لیے ایسا~$!F \in
+  L(\Lang{L})$ ہے کہ $\Struct{M} \models_L !F$ تبھی اور صرف تبھی ہوتا ہے جب
+  $\Struct{M} \not\models_L !E$ ہو، اور ہر $!E$ اور $!F$ کے لیے
+  ایسا $!G$ ہے کہ $\Mod(L){!G} = \Mod(L){!E} \cap
+  \Mod(L){!F}$۔ ایٹمک !![obl]{formula}s اور باقی
+  آپریٹروں کے لیے بھی یہی بات۔
+\item (\emph{کوانٹیفائر والی خاصیت}) $\Lang{L}$ کے ہر کانسٹنٹ $c$ اور
+  ہر $!E \in L(\Lang{L})$ کے لیے ایسا $!F \in L(\Lang{L})$ ہے
+  کہ
+  \[
+  \Mod[L'](L){!F} = \Setabs{\Struct{M}}{\text{کسی $a \in \Domain{M}$ کے لیے $\Expan{M}{a} \in \Mod[L](L){!E}$}},
+  \]
+  یہاں $\Lang{L'} = \Lang{L} \setminus \{c\}$ ہے، اور $\Expan{M}{a}$
+  زبان $\Lang{L}$ کے لیے $\Struct{M}$ کی وہ ایکسپینشن ہے جس میں~$c$ کا مطلب $a$
+  ہے۔
+\item (\emph{ایک حصے تک محدود کرنے والی خاصیت}) کوئی !!{sentence} $!E \in
+  L(\Lang{L})$ دیا ہو، اور ایسے سمبل $R$، $c_1$، \dots، $c_n$ جو $\Lang{L}$ میں نہ ہوں۔ تب
+  ایک ایسا !!{sentence} $!F \in L(\Lang{L} \cup \{R,c_1,\ldots,c_n\})$ ہے،
+  جسے $!E$ کی $\Atom{R}{x, c_1, \dots c_n}$ تک \emph{محدود صورت} (relativization) کہتے ہیں، کہ
+  ہر !![obl]{structure}~$\Struct{M}$ کے لیے:
+  \[
+  \Expan{M}{X, b_1, \ldots, b_n} \models_L !F \text{ تبھی اور صرف تبھی جب } \Struct{N} \models_L !E,
+  \]
+  یہاں $\Struct{N}$ سٹرکچر $\Struct{M}$ کا وہ ذیلی سٹرکچر ہے جس کا !!{domain}
+  $\Domain{N} = \Setabs{a\in \Domain{M}}{\Assign{R}{M}(a, b_1, \dots, b_n)}$ ہے
+  (\olref[bas][sub]{rem:substructure} دیکھیے)، اور $\Expan{M}{X, b_1, \ldots,
+    b_n}$ سٹرکچر $\Struct{M}$ کی وہ ایکسپینشن ہے جس میں $R$، $c_1$،
+  \dots، $c_n$ کے مطلب، اسی ترتیب میں، $X$، $b_1,$ \dots، $b_n$ ہیں ($X
+  \subseteq M^{n+1}$ کے ساتھ)۔
+\end{enumerate}
+\end{defn}
+ 
+\begin{defn}
+دو ایبسٹریکٹ لاجکیں $\tuple{L_1, \models_{L_1}}$ اور $\tuple{L_2, \models_{L_2}}$ دی گئی ہوں۔ ہم کہتے ہیں کہ دوسری \emph{کم سے
+کم اتنا کہہ سکتی ہے} (at least as expressive) جتنا پہلی، اور $\tuple{L_1, \models_{L_1}} \leq \tuple{L_2, \models_{L_2}}$
+لکھتے ہیں، اگر ہر !![obl]{language} $\Lang{L}$ اور ہر !![obl]{sentence} $!E \in L_1(\Lang{L})$ کے
+لیے ایک ایسا !!{sentence} $!F \in L_2(\Lang{L})$ ہو کہ $\Mod[L](L_1){!E} = \Mod[L](L_2){!F}$۔ لاجکیں $\tuple{L_1, \models_{L_1}}$ اور $\tuple{L_2, \models_{L_2}}$ \emph{ایکویولینٹ} ہیں، اگر $\tuple{L_1,
+\models_{L_1}} \leq \tuple{L_2, \models_{L_2}}$ اور $\tuple{L_2, \models_{L_2}} \leq \tuple{L_1, \models_{L_1}}$
+دونوں صحیح ہوں۔
+\end{defn}
+
+\begin{rem}
+  فرسٹ آرڈر لاجک، یعنی ایبسٹریکٹ لاجک $\tuple{F, \models}$، نارمل ہے۔ اصل میں، فرسٹ آرڈر لاجک کے لیے
+  اوپر کی زیادہ تر خاصیتیں سیدھی سیدھی مل جاتی ہیں۔ ہم بس دو باتیں کہہ دیں۔ ایکسپینشن والی خاصیت آخر میں ایکسٹینشنیلٹی
+  (extensionality) ہی ہے۔ اور !![obl]{sentence} $!E$ کی $\Atom{R}{x, c_1, \dots, c_n}$ تک محدود صورت ایسے ملتی ہے کہ
+  ہر !![obl]{subformula} $\lforall[x][!F]$ کی جگہ $\lforall[x][(\Atom{R}{x, c_1, \dots, c_n} \lif \ !F)]$
+  رکھ دیجیے۔ اس کے علاوہ، اگر $\tuple{L, \models_L}$ نارمل ہے، تو $\tuple{F, \models} \leq \tuple{L,
+  \models_{L}}$ ہے، اور یہ فرسٹ آرڈر !![obl]{formula}s پر انڈکشن سے دکھایا جا سکتا ہے۔ اس لیے ہم مان سکتے ہیں کہ ہر
+  فرسٹ آرڈر !!{sentence} ہر نارمل لاجک میں ہے، اور اس سے کچھ ہاتھ سے نہیں جاتا۔
+\end{rem}
+
+\end{document}
+

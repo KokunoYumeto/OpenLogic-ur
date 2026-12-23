@@ -1,0 +1,56 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: composition
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sfr}{fun}{cmp}
+\olsection{فنکشنوں کی کمپوزیشن}
+
+\begin{explain}
+\oliflabeldef{sfr:fun:inv:sec}{\olref[inv]{sec} میں ہم نے دیکھا تھا کہ کسی !![obl]{bijection}~$f$ کا الٹا
+فنکشن~$f^{-1}$ خود بھی ایک فنکشن ہے۔ فنکشنوں پر ایک اور آپریشن ہے، کمپوزیشن: }{}دو فنکشنوں $f$ اور~$g$ کو جوڑ کر ہم
+ایک نیا فنکشن بنا سکتے ہیں، یعنی پہلے $f$ لگائیں اور پھر~$g$۔ ظاہر ہے، یہ صرف تبھی ہو سکتا ہے جب رینج اور ڈومین میل
+کھاتے ہوں، یعنی~$f$ کی رینج کو~$g$ کے ڈومین کا ذیلی سیٹ ہونا چاہیے۔ \oliflabeldef{sfr:rel:ops:sec}{فنکشنوں پر یہ
+آپریشن وہی ہے جو \olref[rel][ops]{sec} میں ریلیشنوں کو آگے پیچھے جوڑنا تھا۔}{}
+
+کمپوزیشن کی بات تصویر سے شاید زیادہ صاف ہو۔ \olref{fig:composition} میں ہم نے دو فنکشن $f \colon A \to B$ اور
+$g \colon B \to C$ دکھائے ہیں، اور ان کی کمپوزیشن~$(\comp{f}{g})$ بھی۔ فنکشن $(\comp{f}{g}) \colon A \to C$
+سیٹ~$A$ کے ہر !![obl]{element} کی جوڑی سیٹ~$C$ کے ایک !![obl]{element} سے بناتا ہے۔ $A$ کے کس !![obl]{element}
+کی جوڑی~$C$ کے کس !![obl]{element} سے بنے گی، یہ ایسے طے ہوتا ہے: انپٹ $x \in A$ دیا ہو، تو پہلے~$x$ پر فنکشن
+$f$ لگائیے، جس سے کوئی $f(x) = y \in B$ ملے گا؛ پھر~$y$ پر فنکشن $g$ لگائیے، جس سے کوئی $g(f(x)) = g(y) = z \in C$
+ملے گا۔
+\begin{figure}
+  \olasset[2\olphotowidth]{assets/diagrams/composition.tikz}
+  \caption{دو فنکشنوں $f$ اور~$g$ کی کمپوزیشن $g \circ f$۔}
+  \ollabel{fig:composition}
+\end{figure}
+\end{explain}
+
+\begin{defn}[کمپوزیشن]
+مان لیجیے $f\colon A \to B$ اور $g\colon B \to C$ فنکشن ہیں۔ $f$ کی~$g$ کے ساتھ \emph{کمپوزیشن} (ترکیب،
+composition) فنکشن $\comp{f}{g} \colon A \to C$ ہے، جس میں $(\comp{f}{g})(x) = g(f(x))$ ہے۔
+\end{defn}
+
+\begin{ex}
+فنکشن $f(x) = x + 1$ اور $g(x) = 2x$ کو دیکھیے۔ $(\comp{f}{g})(x) = g(f(x))$ ہے، اس لیے ہر انپٹ~$x$ کا پہلے
+اگلا نمبر لینا ہے، پھر جو ملے اسے دو سے ضرب دینی ہے۔ تو ان کی کمپوزیشن $(\comp{f}{g})(x) = 2(x+1)$ ہے۔
+\end{ex}
+
+\begin{prob}
+دکھائیے کہ اگر $f \colon A \to B$ اور $g \colon B \to C$ دونوں !!{injective} ہیں، تو $\comp{f}{g}\colon A \to
+C$ بھی !!{injective} ہے۔
+\end{prob}
+
+\begin{prob}
+دکھائیے کہ اگر $f \colon A \to B$ اور $g \colon B \to C$ دونوں !!{surjective} ہیں، تو $\comp{f}{g}\colon A \to
+C$ بھی !!{surjective} ہے۔
+\end{prob}
+
+\begin{prob}
+مان لیجیے $f \colon A \to B$ اور $g \colon B \to C$۔ دکھائیے کہ $\comp{f}{g}$ کا گراف $R_f \mid R_g$ ہے۔
+\end{prob}
+
+\end{document}

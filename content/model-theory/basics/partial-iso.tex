@@ -1,0 +1,196 @@
+% Part: model-theory
+% Chapter: basics
+% Section: partial-iso
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mod}{bas}{pis}
+\section{پارشل آئسومورفزم}
+
+\begin{defn}
+  مان لیجیے $\Struct{M}$ اور $\Struct{N}$ دو !!{structure}s ہیں۔ $\Struct{M}$ سے $\Struct{N}$ کا
+  \emph{پارشل آئسومورفزم} (partial isomorphism) ایک فائنائٹ پارشل فنکشن $p$ ہے، جو انپٹ
+  $\Domain M$ سے لیتا ہے اور ویلیو $\Domain N$ میں دیتا ہے، اور جو اپنے ڈومین پر
+  \olref[iso]{defn:isomorphism} کی آئسومورفزم والی شرطیں پوری کرتا ہے:
+  \begin{enumerate}
+  \item $p$ !!{injective} ہے؛
+  \item ہر !![obl]{constant}~$c$ کے لیے: اگر $p(\Assign{c}{M})$ کی ویلیو ہے،
+    تو $p(\Assign{c}{M}) = \Assign{c}{N}$؛
+  \item ہر $n$ جگہوں والے !![obl]{predicate} $P$ کے لیے: اگر $a_1$، \dots، $a_n$
+    سب $p$ کے ڈومین میں ہیں، تو $\langle a_1, \dots, a_n\rangle \in
+    \Assign P M$ تبھی اور صرف تبھی جب $\langle p(a_1), \dots, p(a_n) \rangle
+    \in \Assign P N$؛
+  \item ہر $n$ جگہوں والے !![obl]{function} $f$ کے لیے: اگر $a_1$، \dots، $a_n$
+    سب $p$ کے ڈومین میں ہیں، تو $p(\Assign f M (a_1, \dots,a_n))
+    = \Assign f N (p(a_1), \dots, p(a_n))$۔
+  \end{enumerate}
+  $p$ کے فائنائٹ ہونے کا مطلب یہ ہے کہ $\dom{p}$ فائنائٹ ہے۔
+\end{defn}
+
+غور کیجیے کہ خالی فنکشن~$\emptyset$ ہمیشہ، کسی بھی دو !![obl]{structure}s کے درمیان، ایک پارشل آئسومورفزم ہے۔
+
+\begin{defn}\ollabel{defn:partialisom}
+  دو !!{structure}s $\Struct{M}$ اور $\Struct{N}$ تبھی اور صرف تبھی
+  \emph{پارشلی آئسومورفک} (partially isomorphic) ہیں، یعنی $\Struct{M} \iso[p]
+  \Struct{N}$، جب $\Struct{M}$ اور $\Struct{N}$ کے درمیان کے پارشل آئسومورفزموں کا ایسا کوئی سیٹ
+  $I$ ہو جو خالی نہ ہو اور جس میں یہ \emph{آنے جانے والی} (back-and-forth) خاصیت ہو:
+  \begin{enumerate}
+  \item (\emph{جانا}) ہر $p \in I$ اور ہر $a \in \Domain M$ کے لیے ایسا کوئی
+    $q \in I$ ہے کہ $p \subseteq q$ ہے اور فنکشن $q$ کے ڈومین میں $a$ ہے؛
+  \item (\emph{آنا}) ہر $p \in I$ اور ہر $b \in \Domain N$ کے لیے ایسا کوئی
+    $q \in I$ ہے کہ $p \subseteq q$ ہے اور فنکشن $q$ کی رینج میں $b$ ہے۔
+  \end{enumerate}
+\end{defn}
+
+\begin{thm}\ollabel{thm:p-isom1}
+  اگر $\Struct{M} \iso[p] \Struct{N}$ ہے، اور $\Struct{M}$ اور
+  $\Struct{N}$ دونوں !!{enumerable} ہیں، تو $\Struct{M} \iso
+  \Struct{N}$۔
+\end{thm}
+
+\begin{proof}
+  $\Struct{M}$ اور $\Struct{N}$ !!{enumerable} ہیں، اس لیے مان لیجیے $\Domain{M} =
+  \{a_0, a_1, \ldots \}$ اور $\Domain{N} = \{b_0, b_1, \ldots \}$۔ کوئی بھی ایک $p_0 \in I$
+  لے کر شروع کیجیے۔ پھر ہم پارشل آئسومورفزموں کا ایک بڑھتا ہوا سیکوئنس $p_0 \subseteq p_1 \subseteq
+  p_2 \subseteq \cdots$ اس طرح بناتے ہیں:
+  \begin{enumerate}
+  \item اگر $n+1$ طاق ہے، یعنی $n = 2r$ کی شکل کا ہے، تو ``جانا'' والی شرط سے ایسا
+    $p_{n+1} \in I$ ڈھونڈیے کہ $p_n \subseteq p_{n+1}$ ہو
+    اور فنکشن $p_{n+1}$ کے ڈومین میں $a_r$ ہو؛
+  \item اگر $n+1$ جفت ہے، یعنی $n+1 =2r$ کی شکل کا ہے، تو ``آنا'' والی شرط سے ایسا
+    $p_{n+1} \in I$ ڈھونڈیے کہ $p_n \subseteq p_{n+1}$ ہو
+    اور فنکشن $p_{n+1}$ کی رینج میں $b_r$ ہو۔
+  \end{enumerate}
+اب اگر ہم رکھیں:
+\[
+p = \bigcup_{n\ge 0} p_n,
+\]
+تو $p$ سٹرکچر $\Struct{M}$ اور $\Struct{N}$ کے درمیان ایک آئسومورفزم ہے۔
+\end{proof}
+
+\begin{prob}
+  پوری تفصیل کے ساتھ دکھائیے کہ \olref[mod][bas][pis]{thm:p-isom1} میں بنا ہوا $p$ سچ مچ ایک
+  آئسومورفزم ہے۔
+\end{prob}
+
+\begin{thm}\ollabel{thm:p-isom2}
+  مان لیجیے $\Struct{M}$ اور $\Struct{N}$ ایسی !![obl]{language} کے !!{structure}s ہیں جس میں صرف
+  ریلیشن ہیں (purely relational)، یعنی جس !![obl]{language} میں بس !!{predicate}s ہیں، اور نہ کوئی
+  !!{function} ہے، نہ کوئی کانسٹنٹ۔ تب اگر $\Struct{M} \iso[p] \Struct{N}$ ہے، تو $\Struct{M}
+  \elemequiv \Struct{N}$ بھی ہے۔
+\end{thm}
+
+\begin{proof}
+  !![obl]{formula}s پر انڈکشن سے یہ دکھایا جاتا ہے: اگر $a_1$، \dots، $a_n$ اور
+  $b_1$، \dots، $b_n$ ایسے ہیں کہ کوئی پارشل آئسومورفزم $p$ ہر $a_i$ کو $b_i$ پر لے جاتا
+  ہے، اور ($i =1$، \dots،~$n$ کے لیے) $s_1(x_i) =a_i$ اور $s_2(x_i) =b_i$ ہیں، تو
+  $\Sat{M}{!A}[s_1]$ تبھی اور صرف تبھی جب $\Sat{N}{!A}[s_2]$۔ کیس $n=0$ سے
+  $\Struct{M} \elemequiv \Struct{N}$ مل جاتا ہے۔
+\end{proof}
+
+\begin{rem}
+اگر !!{function}s بھی ہوں، تو بھی پچھلا نتیجہ سچ ہے۔ لیکن تب اس آئسومورفزم کو دیکھنا پڑتا ہے جو $p$ سے ان دو ذیلی سٹرکچروں کے درمیان
+بنتا ہے: $\Struct{M}$ کا وہ ذیلی سٹرکچر جو $a_1$، \dots، $a_n$ سے پیدا ہوتا ہے، اور $\Struct{N}$ کا وہ ذیلی سٹرکچر جو $b_1$،
+\dots، $b_n$ سے۔
+\end{rem}
+
+پچھلے نتیجے کو ``ٹکڑوں میں'' توڑ کر بھی دیکھا جا سکتا ہے۔ اس کے لیے ہم دو گنتیوں کو جوڑتے ہیں: !![obl]{formula} میں کتنے کوانٹیفائر
+ایک کے اندر ایک ہیں، اور کام کے پارشل آئسومورفزموں کو کتنی بار آگے بڑھایا جا سکتا ہے۔
+
+\begin{defn}
+  !!{formula}~$!A$ کوئی بھی ہو، $!A$ کی \emph{کوانٹیفائر رینک} (quantifier rank)، جسے
+  $\QuantRank{!A} \in \Nat$ لکھتے ہیں، ریکرسیو انداز سے اس طرح طے ہوتی ہے: وہ $!A$ میں ایک کے اندر ایک آنے
+  والے کوانٹیفائروں کی سب سے بڑی تعداد ہے۔ دو !!{structure}s $\Struct{M}$ اور $\Struct{N}$
+  \emph{$n$-ایکویولینٹ} ($n$-equivalent) ہیں، یعنی $\Struct{M} \elemequiv[n] \Struct{N}$، اگر وہ ان
+  سارے جملوں پر متفق ہوں جن کی کوانٹیفائر رینک $n$ یا اس سے کم ہے۔
+\end{defn}
+
+\begin{prop}\ollabel{prop:qr-finite}
+  مان لیجیے $\Lang{L}$ صرف ریلیشنوں والی ایک فائنائٹ !!{language} ہے، یعنی ایسی !!{language} جس میں
+  !!{predicate}s اور !!{constant}s تعداد میں فائنائٹ ہیں، اور !!{function} کوئی نہیں۔ تب ہر $n \in \Nat$ کے
+  لیے، !![obl]{language} $\Lang{L}$ میں جن فرسٹ آرڈر !![obl]{sentence}s کی کوانٹیفائر رینک $n$ سے زیادہ
+  نہیں ہے، ان کی تعداد فائنائٹ ہی ہے، بشرطیکہ لاجک میں ایکویولینٹ جملوں کو ایک ہی گنا جائے۔
+\end{prop}
+
+\begin{proof}
+  $n$ پر انڈکشن سے۔
+\end{proof}
+
+\begin{defn}
+  کوئی !!{structure}~$\Struct{M}$ دیا ہو، تو $\Domain M^{<\omega}$ کا مطلب ہے $\Domain{M}$ کے ممبروں کے
+  سارے فائنائٹ سیکوئنسوں کا سیٹ۔ ممبروں کے فائنائٹ سیکوئنسوں کو ہم $\mathbf{a},
+  \mathbf{b}, \mathbf{c}, \ldots$ لکھیں گے۔ اگر $\mathbf{a} \in \Domain{M}^{<\omega}$ اور $a \in
+  \Domain{M}$ ہے، تو $\mathbf{a}a$ وہ سیکوئنس ہے جو $\mathbf{a}$ کے آگے $a$ کو \emph{سرے سے سرا
+  جوڑنے} (concatenation) سے بنتا ہے۔
+\end{defn}
+
+\begin{defn}
+  مان لیجیے $\Struct{M}$ اور $\Struct{N}$ دو !!{structure}s ہیں۔ برابر لمبائی والے سیکوئنسوں کے درمیان ہم ریلیشن $I_n
+  \subseteq \Domain M^{<\omega} \times \Domain N^{<\omega}$ طے کرتے ہیں، $n$ پر ریکرژن سے، اس طرح:
+   \begin{enumerate}
+   \item $I_0(\mathbf{a},\mathbf{b})$ تبھی اور صرف تبھی جب $\mathbf{a}$ اور
+     $\mathbf{b}$ پر $\Struct{M}$ اور $\Struct{N}$ میں ہوبہو وہی ایٹمک !!{formula}s پورے اتریں۔
+     یعنی اگر $s_1(x_i) = a_i$ اور $s_2(x_i) =
+     b_i$ ہیں، اور $!A$ ایسا ایٹمک فارمولا ہے جس کے سارے !!{variable}s
+     $x_1$، \dots،~$x_n$ میں سے ہیں، تو $\Sat{M}{!A}[s_1]$ تبھی اور
+     صرف تبھی جب~$\Sat{N}{!A}[s_2]$۔
+   \item $I_{n+1} (\mathbf{a},\mathbf{b})$ تبھی اور صرف تبھی جب یہ دونوں باتیں ہوں: ہر
+     $a\in \Domain M$ کے لیے ایسا $b\in \Domain N$ ہو کہ $I_n
+     (\mathbf{a}a,\mathbf{b}b)$، اور ہر $b\in \Domain N$ کے لیے ایسا $a\in \Domain M$ ہو کہ
+     $I_n (\mathbf{a}a,\mathbf{b}b)$۔
+   \end{enumerate}
+\end{defn}
+
+
+\begin{defn}
+  ہم $\Struct{M} \approx_n \Struct{N}$ لکھتے ہیں، اگر $\Struct{M}$ اور $\Struct{N}$ کے لیے
+  $I_n(\emptyseq,\emptyseq)$ صحیح ہو (یہاں $\emptyseq$ خالی سیکوئنس ہے)۔
+\end{defn}
+
+\begin{thm}\ollabel{thm:b-n-f}
+  مان لیجیے $\Lang{L}$ صرف ریلیشنوں والی !!{language} ہے۔ تب اگر $I_n
+  (\mathbf{a},\mathbf{b})$ ہے، تو $\QuantRank{!A} \le n$ والے ہر $!A$ کے لیے
+  $\Sat{M}{!A}[\mathbf{a}]$ تبھی اور صرف تبھی ہوتا ہے جب $\Sat{N}{!A}[\mathbf{b}]$ ہو (یہاں بھی
+  $\mathbf{a}$ پر $!A$ کے پورا اترنے کا مطلب یہ ہے کہ جس بھی $s$ میں $s(x_i) = a_i$ ہو، اس پر $!A$ پورا
+  اترے)۔
+  اتنا ہی نہیں، اگر $\Lang{L}$ فائنائٹ ہے، تو یہ بات الٹی سمت میں بھی صحیح ہے۔
+\end{thm}
+
+\begin{proof}
+  اگر $I_n(\mathbf{a},\mathbf{b})$ ہے، تو $\mathbf{a}$ اور $\mathbf{b}$ پر ہوبہو وہی !!{formula}s پورے
+  اترتے ہیں، بشرطیکہ ان کی کوانٹیفائر رینک $n$ سے زیادہ نہ ہو: یہ $!A$ پر ایک آسان انڈکشن سے ثابت ہو جاتا ہے۔
+  الٹی سمت کے لیے ہم $n$ پر انڈکشن کرتے ہیں۔ اس میں \olref{prop:qr-finite} کام آتی ہے۔ وہ گارنٹی دیتی ہے کہ
+  ہر $n$ کے لیے، اتنی کوانٹیفائر رینک کے جو !!{formula}s آپس میں ایکویولینٹ نہ ہوں، ان کی تعداد زیادہ سے
+  زیادہ فائنائٹ ہی ہے۔
+
+  $n=0$ کے لیے مفروضہ یہ ہے کہ $\mathbf{a}$ اور $\mathbf{b}$ پر بغیر کوانٹیفائر والے ہوبہو وہی !!{formula}s
+  پورے اترتے ہیں۔ تو ان پر ایٹمک فارمولے بھی ہوبہو وہی پورے اترتے ہیں، اور اس طرح
+  $I_0(\mathbf{a},\mathbf{b})$ ہے۔
+
+  اب $n+1$ والا کیس۔ مان لیجیے کہ $\mathbf{a}$ اور $\mathbf{b}$ پر $n+1$ تک کی کوانٹیفائر رینک والے ہوبہو
+  وہی !!{formula}s پورے اترتے ہیں۔ $I_{n+1}(\mathbf{a},\mathbf{b})$ دکھانے کے لیے اتنا دکھانا کافی ہے کہ ہر
+  $a \in \Domain M$ کے لیے ایسا $b \in \Domain N$ ہے کہ $I_n(\mathbf{a}a,\mathbf{b}b)$۔ اور انڈکشن کے مفروضے
+  سے، اس کے لیے پھر اتنا دکھانا کافی ہے کہ ہر $a \in \Domain M$ کے لیے ایسا $b \in \Domain N$ ہے کہ
+  $\mathbf{a}a$ اور $\mathbf{b}b$ پر $n$ تک کی کوانٹیفائر رینک والے ہوبہو وہی !!{formula}s پورے اترتے ہیں۔
+
+  کوئی $a \in \Domain M$ دیا ہو، تو مان لیجیے $!T^a_n$ ان !![obl]{formula}s $!B(x,\mathbf{y})$ کا سیٹ ہے
+  جن کی رینک $n$ سے زیادہ نہیں اور جو $\Struct{M}$ میں $\mathbf{a}a$ پر پورے اترتے ہیں۔ $!T^a_n$ فائنائٹ ہے،
+  اس لیے ہم مان سکتے ہیں کہ وہ ایک اکیلا فرسٹ آرڈر !!{formula} ہے۔ اس سے پتا چلتا ہے کہ $\mathbf{a}$ پر
+  $\lexists[x][!T^a_n(x,\mathbf{y})]$ پورا اترتا ہے، اور اس کی کوانٹیفائر رینک $n+1$ سے زیادہ نہیں ہے۔ جیسا
+  ہم نے مانا ہے، $\Struct{N}$ میں $\mathbf{b}$ پر بھی یہی !!{formula} پورا اترتا ہے۔ اس لیے ایسا $b \in \Domain
+  N$ ہے کہ $\mathbf{b}b$ پر $!T^a_n$ پورا اترتا ہے۔ خاص طور پر، $n$ تک کی کوانٹیفائر رینک والے جو !!{formula}s
+  $\mathbf{a}a$ پر پورے اترتے ہیں، ہوبہو وہی $\mathbf{b}b$ پر بھی۔ اسی طرح یہ بھی دکھایا جاتا ہے کہ ہر $b \in
+  \Domain N$ کے لیے ایسا $a\in \Domain M$ ہے کہ $\mathbf{a}a$ اور $\mathbf{b}b$ پر $n$ تک کی کوانٹیفائر رینک
+  والے ہوبہو وہی !!{formula}s پورے اترتے ہیں، اور اس سے ثبوت پورا ہو جاتا ہے۔
+\end{proof}
+
+\begin{cor}\ollabel{cor:b-n-f}
+  اگر $\Struct{M}$ اور $\Struct{N}$ کسی فائنائٹ !![obl]{language} کے صرف ریلیشنوں والے !!{structure}s
+  ہیں، تو $\Struct{M} \approx_n\Struct{N}$ تبھی اور صرف تبھی جب $\Struct{M} \elemequiv[n]
+  \Struct{N}$۔ خاص طور پر، $\Struct{M} \elemequiv \Struct{N}$ تبھی اور صرف تبھی جب ہر $n$ کے لیے
+  $\Struct{M} \approx_n \Struct{N}$ ہو۔
+\end{cor}
+
+\end{document}

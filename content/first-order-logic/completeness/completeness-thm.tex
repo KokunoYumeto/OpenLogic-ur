@@ -1,0 +1,103 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: completeness-theorem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{com}{cth}}
+      {\olfileid[ur]{pl}{com}{cth}}
+
+\olsection{کمپلیٹنس تھیورم کا ثبوت}
+
+\begin{explain}
+چلیے، اب اپنے نتیجوں کو جوڑتے ہیں: ہم کمپلیٹنس تھیورم پر پہنچ گئے۔
+\end{explain}
+
+\begin{thm}[کمپلیٹنس تھیورم]
+\ollabel{thm:completeness}
+مان لیجیے $\Gamma$ !![obl]{sentence}s کا ایک سیٹ ہے۔ اگر $\Gamma$ تضاد سے پاک ہے، تو وہ پورا اتر سکتا ہے۔
+\end{thm}
+
+\begin{proof}
+مان لیجیے $\Gamma$ تضاد سے پاک ہے۔\iftag{FOL}{ \olref[hen]{lem:henkin} سے ایک ایسا سیٹ $\Gamma' \supseteq \Gamma$ ہے جو
+  گواہوں والا بھی ہے اور تضاد سے پاک بھی۔}{} \olref[lin]{lem:lindenbaum} سے ایک ایسا $\Gamma^* \supseteq
+\iftag{FOL}{\Gamma'}{\Gamma}$ ہے جو تضاد سے پاک اور !!{complete} ہے۔
+\iftag{FOL}{
+  $\Gamma' \subseteq \Gamma^*$ ہے، اس لیے ہر !![obl]{formula}~$!A(x)$ کے لیے $\Gamma^*$ میں اس شکل کا ایک
+  !!{sentence} ہے:
+  \iftag{prvEx}
+        {$\lexists[x][!A(x)] \lif !A(c)$}
+        {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$}۔
+  تو $\Gamma^*$ گواہوں والا ہے۔ اگر $\Gamma$ میں~$\eq$ نہیں ہے، تو}{اب}
+\olref[mod]{lem:truth} سے $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ تبھی اور صرف تبھی جب $!A \in
+\Gamma^*$۔ اس سے خاص طور پر یہ ملتا ہے کہ ہر $!A \in \Gamma$ کے لیے
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ ہے، یعنی $\Gamma$ پورا اتر سکتا ہے۔\iftag{FOL}{
+  اور اگر $\Gamma$ میں~$\eq$ ہے، تو \olref[ide]{lem:truth} سے ہر !![obl]{sentence}~$!A$ کے لیے
+  $\Sat{\equivclass{M}{\approx}}{!A}$ تبھی اور صرف تبھی جب $!A \in \Gamma^*$۔ خاص طور پر، ہر $!A \in
+  \Gamma$ کے لیے $\Sat{\equivclass{M}{\approx}}{!A}$ ہے، یعنی $\Gamma$ پورا اتر سکتا ہے۔}{}
+\end{proof}
+
+\begin{cor}[کمپلیٹنس تھیورم، دوسری صورت]
+\ollabel{cor:completeness}
+ہر $\Gamma$ اور ہر !![obl]{sentence}~$!A$ کے لیے: اگر $\Gamma \Entails !A$، تو $\Gamma \Proves !A$۔
+\end{cor}
+
+\begin{proof}
+غور کیجیے کہ \olref{cor:completeness} بھی ہر سیٹ~$\Gamma$ کے بارے میں ہے اور \olref{thm:completeness} بھی۔ کہیں ہم خود ہی
+الجھ نہ جائیں، اس لیے \olref{thm:completeness} کو ایک دوسرے ویری ایبل کے ساتھ پھر سے کہہ لیتے ہیں: !![obl]{sentence}s کے ہر
+سیٹ~$\Delta$ کے لیے، اگر $\Delta$ تضاد سے پاک ہے، تو وہ پورا اتر سکتا ہے۔ اس کا کانٹراپازیٹیو یہ ہے: اگر $\Delta$ پورا نہیں اتر
+سکتا، تو $\Delta$ تضاد والا ہے۔ دوسری صورت ہم اسی سے ثابت کریں گے۔
+
+مان لیجیے $\Gamma \Entails !A$۔ تب \olref[syn][sem]{prop:entails-unsat} سے $\Gamma \cup \{\lnot !A\}$ کہیں پورا نہیں اتر
+سکتا۔ $\Gamma \cup \{\lnot !A\}$ کو اپنا $\Delta$ مان لیں، تو \olref{thm:completeness} کی پہلی والی صورت سے ہمیں ملتا ہے کہ
+$\Gamma \cup \{\lnot !A\}$ تضاد والا ہے۔ اور
+\iftag{FOL}{
+  \tagrefs{prfAX/{fol:axd:prv:prop:prov-incons},
+    prfSC/{fol:seq:prv:prop:prov-incons},
+    prfND/{fol:ntd:prv:prop:prov-incons},
+    prfTab/{fol:tab:prv:prop:prov-incons}}}{
+  \tagrefs{prfAX/{pl:axd:prv:prop:prov-incons},
+    prfSC/{pl:seq:prv:prop:prov-incons},
+    prfND/{pl:ntd:prv:prop:prov-incons},
+    prfTab/{pl:tab:prv:prop:prov-incons}}}
+سے $\Gamma \Proves !A$۔
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][com][cth]{cor:completeness} کی مدد سے \olref[fol][com][cth]{thm:completeness} ثابت کیجیے، اور اس طرح دکھائیے کہ
+کمپلیٹنس تھیورم کی دونوں صورتیں ایکویولینٹ ہیں۔
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][com][cth]{cor:completeness} کی مدد سے \olref[pl][com][cth]{thm:completeness} ثابت کیجیے، اور اس طرح دکھائیے کہ
+کمپلیٹنس تھیورم کی دونوں صورتیں ایکویولینٹ ہیں۔
+\end{prob}
+\tagendprob
+
+\tagprob{FOL}
+\begin{prob}
+کوئی !!{derivation} سسٹم کوئی نتیجہ نہ چھوڑے، اس کے لیے اس کے اصول اتنے طاقتور ہونے چاہییں کہ جو بھی سیٹ کہیں پورا نہیں اتر سکتا، اسے وہ
+تضاد والا ثابت کر دیں۔ کمپلیٹنس ثابت کرنے کے لیے !![obl]{derivation} کے کون سے اصول ضروری تھے؟ کیا ان میں سے کوئی اصول ایسا ہے جو
+ثبوت میں کہیں کام نہیں آیا؟ ان سوالوں کا جواب دینے کے لیے ایک لسٹ یا تصویر بنائیے۔ اس میں دکھائیے کہ
+\olref[fol][com][cth]{thm:completeness} کے ثبوت تک لے جانے والے نتیجوں میں سے کس میں !![obl]{derivation} کے کون سے اصول کام آئے۔
+اور ان ثبوتوں میں جہاں کسی اصول کا استعمال بغیر بتائے ہوا ہے، اسے بھی ضرور نوٹ کیجیے۔
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+کوئی !!{derivation} سسٹم کوئی نتیجہ نہ چھوڑے، اس کے لیے اس کے اصول اتنے طاقتور ہونے چاہییں کہ جو بھی سیٹ کہیں پورا نہیں اتر سکتا، اسے وہ
+تضاد والا ثابت کر دیں۔ کمپلیٹنس ثابت کرنے کے لیے !![obl]{derivation} کے کون سے اصول ضروری تھے؟ کیا ان میں سے کوئی اصول ایسا ہے جو
+ثبوت میں کہیں کام نہیں آیا؟ ان سوالوں کا جواب دینے کے لیے ایک لسٹ یا تصویر بنائیے۔ اس میں دکھائیے کہ
+\olref[pl][com][cth]{thm:completeness} کے ثبوت تک لے جانے والے نتیجوں میں سے کس میں !![obl]{derivation} کے کون سے اصول کام آئے۔
+اور ان ثبوتوں میں جہاں کسی اصول کا استعمال بغیر بتائے ہوا ہے، اسے بھی ضرور نوٹ کیجیے۔
+\end{prob}
+\tagendprob
+
+\end{document}

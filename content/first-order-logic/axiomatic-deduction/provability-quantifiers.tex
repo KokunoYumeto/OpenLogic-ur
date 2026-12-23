@@ -1,0 +1,47 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: provability-quantifiers
+
+% verification of properties of provability needed for maximally
+% consistent sets in the completeness chapter.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{axd}{qpr}
+
+\olsection{نکالا جا سکنا اور کوانٹیفائر}
+
+\begin{explain}
+  کمپلیٹنس تھیورم کے لیے یہ بھی ضروری ہے کہ ایکسیوموں والی !![obl]{derivation}s سے~$\Proves$ کے
+  بارے میں وہ باتیں نکلیں جو ہم اس سیکشن میں ثابت کر رہے ہیں۔
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:strong-generalization} اگر $c$ ایسا !!{constant} ہے جو نہ $\Gamma$ میں آتا ہے، نہ $!A(x)$ میں، اور $\Gamma \Proves
+!A(c)$، تو $\Gamma \Proves \lforall[x][!A(x)]$۔
+\end{thm}
+
+\begin{proof}
+ڈیڈکشن تھیورم سے $\Gamma \Proves \ltrue \lif !A(c)$۔ $c$ نہ $\Gamma$ میں آتا ہے، نہ~$\top$ میں، اس لیے ہمیں $\Gamma \Proves
+\ltrue \lif \lforall[x][!A(x)]$ ملتا ہے۔ ایک بار پھر ڈیڈکشن تھیورم سے $\Gamma \Proves \lforall[x][!A(x)]$۔
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$۔}{}
+
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$۔}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{\olref[qua]{ax:q2} اور ڈیڈکشن تھیورم سے۔}{}
+\tagitem{prvAll}{\olref[qua]{ax:q1} اور ڈیڈکشن تھیورم سے۔}{}
+\end{tagenumerate}
+\end{proof}
+
+\end{document}

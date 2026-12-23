@@ -1,0 +1,89 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pl}{syn}{sem}
+
+\olsection{ٹاٹولوجی، لاجیکل نتیجہ اور پورا اتر سکنا}
+
+مطلب سے جڑی یہ باتیں ہم اس طرح طے کرتے ہیں:
+
+\begin{defn}
+\begin{enumerate}
+\item !!{formula}~$!A$ \emph{پورا اتر سکتا ہے} اگر کم سے کم ایک~$\pAssign{v}$ کے لیے $\pSat{v}{!A}$ ہو؛ وہ
+  \emph{کہیں پورا نہیں اتر سکتا} (unsatisfiable) اگر ایسا ایک بھی $\pAssign{v}$ نہ ہو جس کے لیے $\pSat{v}{!A}$ ہو؛
+\item !!{formula}~$!A$ \emph{ٹاٹولوجی} ہے اگر ہر !![obl]{valuation}~$\pAssign{v}$ کے لیے $\pSat{v}{!A}$ ہو؛
+\item !!{formula}~$!A$ \emph{کبھی سچ، کبھی جھوٹ} (contingent) ہے اگر وہ پورا اتر سکتا ہے، لیکن ٹاٹولوجی نہیں ہے؛
+\item اگر $\Gamma$ !![obl]{formula}s کا سیٹ ہے، تو $\Gamma \Entails !A$ (پڑھیے: ``$\Gamma$ کا لاجیکل نتیجہ $!A$
+  ہے'') تبھی اور صرف تبھی جب ہر اس !![obl]{valuation}~$\pAssign{v}$ کے لیے $\pSat{v}{!A}$ ہو جس کے لیے
+  $\pSat{v}{\Gamma}$ ہے۔
+\item اگر $\Gamma$ !![obl]{formula}s کا سیٹ ہے، تو $\Gamma$ \emph{پورا اتر سکتا ہے} اگر ایسی کوئی
+  !!{valuation}~$\pAssign{v}$ ہے جس کے لیے $\pSat{v}{\Gamma}$ ہو۔ ورنہ $\Gamma$ \emph{کہیں پورا نہیں اتر سکتا}۔
+\end{enumerate}
+\end{defn}
+
+\begin{prob}
+ نیچے کے چاروں !![obl]{formula}s میں سے ہر ایک کے لیے پتا کیجیے کہ وہ (a)~پورا اتر سکتا ہے یا نہیں، (b)~ٹاٹولوجی ہے یا
+ نہیں، اور (c)~کبھی سچ، کبھی جھوٹ ہے یا نہیں۔
+\begin{enumerate}
+  \item \( ( \Obj p_0 \lif ( \lnot \Obj p_1 \lif \lnot \Obj p_0 ) ) \)۔
+  \item \( ( ( \Obj p_0 \land \lnot \Obj p_1 ) \lif ( \lnot \Obj p_0 \land \Obj p_2 )) \liff ( ( \Obj p_2 \lif \Obj p_0 ) \lif ( \Obj p_0 \lif \Obj p_1 )) \)۔
+  \item \( ( \Obj p_0 \liff \Obj p_1 ) \lif ( \Obj p_2 \liff \lnot \Obj p_1 ) \)۔
+  \item \( (( \Obj p_0 \liff ( \lnot \Obj p_1 \land \Obj p_2 )) \lor ( \Obj p_2 \lif ( \Obj p_0 \liff \Obj p_1 ))) \)۔
+\end{enumerate}
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:semanticalfacts}
+\begin{enumerate}
+\item $!A$ تبھی اور صرف تبھی ٹاٹولوجی ہے جب $\emptyset \Entails !A$؛
+\item اگر $\Gamma \Entails !A$ اور $\Gamma \Entails !A \lif !B$، تو
+  $\Gamma \Entails !B$؛
+\item اگر $\Gamma$ پورا اتر سکتا ہے، تو $\Gamma$ کا ہر فائنائٹ ذیلی سیٹ بھی پورا اتر سکتا ہے؛
+\item \ollabel{def:monotonicity} مونوٹونیسیٹی (monotonicity): اگر $\Gamma \subseteq \Delta$
+  اور $\Gamma \Entails !A$، تو $\Delta \Entails !A$ بھی؛
+\item \ollabel{def:Cut} ٹرانزیٹیو ہونا: اگر $\Gamma \Entails !A$ اور
+  $\Delta \cup \{ !A\} \Entails !B$، تو $\Gamma \cup \Delta \Entails
+  !B$۔
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+\begin{prob}
+\olref[pl][syn][sem]{prop:semanticalfacts} ثابت کیجیے۔
+\end{prob}
+
+\begin{prop}\ollabel{prop:entails-unsat}
+  $\Gamma \Entails !A$ تبھی اور صرف تبھی جب $\Gamma \cup \{\lnot !A\}$
+  کہیں پورا نہیں اتر سکتا۔
+\end{prop}
+
+\begin{proof}
+یہ سوال بھی آپ کے لیے ہے۔
+\end{proof}
+
+\begin{prob}
+\olref[pl][syn][sem]{prop:entails-unsat} ثابت کیجیے۔
+\end{prob}
+
+\begin{thm}[سیمینٹک ڈیڈکشن تھیورم]
+  \ollabel{thm:sem-deduction} $\Gamma \Entails !A \lif !B$ تبھی اور صرف
+  تبھی جب $\Gamma \cup \{!A\} \Entails !B$۔
+\end{thm}
+
+\begin{proof}
+یہ سوال بھی آپ کے لیے ہے۔
+\end{proof}
+
+\begin{prob}
+\olref[pl][syn][sem]{thm:sem-deduction} ثابت کیجیے۔
+\end{prob}
+
+\end{document}

@@ -1,0 +1,86 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: composition-representable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{inc}{req}{cmp}
+\olsection{کمپوزیشن $\Th{Q}$ میں ظاہر کی جا سکتی ہے}
+
+مان لیجیے $h$ کی تعریف یہ ہے:
+\[
+h(x_0,\dots,x_{l-1}) = f(g_0(x_0,\dots,x_{l-1}), \dots,
+g_{k-1}(x_0,\dots,x_{l-1})).
+\]
+اور ہم !!{formula}s $!A_f, !A_{g_0}, \dots, !A_{g_{k-1}}$ پہلے ہی ڈھونڈ چکے ہیں، جو اسی ترتیب میں فنکشنوں $f$ اور $g_0$، \dots،~$g_{k-1}$ کو ظاہر کرتے ہیں۔ ہمیں ایسا !!a{formula}~$!A_h$ ڈھونڈنا ہے جو $h$ کو ظاہر کرے۔
+
+ایک سیدھے سادے کیس سے شروع کرتے ہیں، جس میں سارے فنکشن $1$ جگہ والے ہوں، یعنی $h(x) = f(g(x))$ کو دیکھتے ہیں۔ اگر $!A_f(y, z)$ فنکشن~$f$ کو ظاہر کرتا ہے، اور $!A_g(x, y)$ فنکشن~$g$ کو، تو ہمیں ایک ایسا !!{formula}~$!A_h(x, z)$ چاہیے جو~$h$ کو ظاہر کرے۔ غور کیجیے کہ $h(x) = z$ تبھی اور صرف تبھی ہوتا ہے جب ایسا کوئی~$y$ ہو کہ $z = f(y)$ اور $y = g(x)$، دونوں
+صحیح ہوں۔ (اگر $h(x) = z$، تو $g(x)$ ایسا ہی ایک~$y$ ہے؛ اور اگر ایسا کوئی $y$ ہے، تو $y = g(x)$ اور $z = f(y)$ سے $z = f(g(x))$ نکلتا ہے۔) اس سے خیال آتا ہے کہ~$!A_h(x, z)$ کے لیے $\lexists[y][(!A_g(x, y) \land !A_f(y,
+  z))]$ ٹھیک رہے گا۔ اب بس یہ جانچنا ہے کہ اس سے جڑے !!{formula}s $\Th{Q}$ سے نکلتے ہیں۔
+
+\begin{prop}
+\ollabel{prop:rep1}
+اگر $h(n) = m$، تو $\Th{Q} \Proves !A_h(\num{n}, \num{m})$۔
+\end{prop}
+
+\begin{proof}
+مان لیجیے $h(n) = m$، یعنی $f(g(n)) = m$۔ مان لیجیے $k = g(n)$۔ تب
+\begin{align*}
+  \Th{Q} & \Proves !A_g(\num{n}, \num{k})
+  \intertext{کیونکہ $!A_g$ فنکشن~$g$ کو ظاہر کرتا ہے، اور}
+  \Th{Q} & \Proves !A_f(\num{k}, \num{m})
+  \intertext{کیونکہ $!A_f$ فنکشن~$f$ کو ظاہر کرتا ہے۔ اس طرح}
+  \Th{Q} & \Proves !A_g(\num{n}, \num{k}) \land !A_f(\num{k}, \num{m})
+  \intertext{اور اس لیے یہ بھی:}
+  \Th{Q} & \Proves \lexists[y][(!A_g(\num{n}, y) \land !A_f(y, \num{m}))],
+\end{align*}
+یعنی $\Th{Q} \Proves !A_h(\num{n}, \num{m})$۔
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:rep2}
+اگر $h(n) = m$، تو $\Th{Q} \Proves \lforall[z][(!A_h(\num{n}, z) \lif
+  z = \num{m})]$۔
+\end{prop}
+
+\begin{proof}
+مان لیجیے $h(n) = m$، یعنی $f(g(n)) = m$۔ مان لیجیے $k = g(n)$۔ تب
+\begin{align*}
+  \Th{Q} & \Proves \lforall[y][(!A_g(\num{n}, y) \lif \eq[y][\num{k}])]
+  \intertext{کیونکہ $!A_g$ فنکشن~$g$ کو ظاہر کرتا ہے، اور}
+  \Th{Q} & \Proves \lforall[z][(!A_f(\num{k}, z) \lif \eq[z][\num{m}])]
+  \intertext{کیونکہ $!A_f$ فنکشن~$f$ کو ظاہر کرتا ہے۔ اب تھوڑا سا لاجک لگا کر ہم یہ بھی دکھا سکتے ہیں:}
+  \Th{Q} & \Proves \lforall[z][(\lexists[y][(!A_g(\num{n}, y) \land
+      !A_f(y, z))] \lif \eq[z][\num{m}])].
+\end{align*}
+یعنی $\Th{Q} \Proves \lforall[y][(!A_h(\num n, y) \lif \eq[y][\num m])]$۔
+\end{proof}
+
+یہی سوچ اس زیادہ پیچیدہ کیس میں بھی چلتی ہے جس میں $f$ اور~$g_i$ کی جگہوں کی تعداد~$1$ سے زیادہ ہو۔
+
+\begin{prop}
+\ollabel{prop:rep-composition}
+اگر $!A_f(y_0, \dots, y_{k-1}, z)$ تھیوری~$\Th{Q}$ میں فنکشن $f(y_0, \dots, y_{k-1})$ کو ظاہر کرتا ہے، اور $!A_{g_i}(x_0, \dots, x_{l-1}, y)$ تھیوری~$\Th{Q}$ میں فنکشن $g_i(x_0, \dots, x_{l-1})$ کو، تو فارمولا
+\begin{multline*}
+  \lexists[y_0\dots][\lexists[y_{k-1}][(!A_{g_0}(x_0,\dots,x_{l-1},y_0) \land
+      \dots \land {}]]\\
+  !A_{g_{k-1}}(x_0,\dots,x_{l-1},y_{k-1}) \land !A_f(y_0,\dots,y_{k-1},z))
+\end{multline*}
+اس فنکشن کو ظاہر کرتا ہے:
+\[
+h(x_0, \dots, x_{l-1}) = f(g_0(x_0, \dots, x_{l-1}), \dots, g_{k-1}(x_0,
+\dots, x_{l-1})).
+\]
+\end{prop}
+
+\begin{proof}
+اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+\begin{prob}
+\olref[inc][req][cmp]{prop:rep1} اور \olref[inc][req][cmp]{prop:rep2} کے ثبوتوں کو نمونہ مان کر \olref[inc][req][cmp]{prop:rep-composition} کا پورا ثبوت تفصیل سے دیجیے۔
+\end{prob}
+
+\end{document}

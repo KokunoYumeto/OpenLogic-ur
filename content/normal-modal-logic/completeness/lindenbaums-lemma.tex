@@ -1,0 +1,85 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: lindenbaums-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{com}{lin}
+
+\olsection{لنڈنباؤم کا لیما}
+
+لنڈنباؤم کا لیما یہ دکھاتا ہے کہ !![obl]{formula}s کا ہر $\Sigma$-تضاد سے پاک سیٹ کم سے کم ایک \emph{کمپلیٹ}
+$\Sigma$-تضاد سے پاک سیٹ کے اندر آ جاتا ہے۔ ہم کینونیکل ماڈل جس طرح بنائیں گے، اس سے نظر آئے گا کہ ہر کمپلیٹ
+$\Sigma$-تضاد سے پاک سیٹ~$\Delta$ کے لیے کینونیکل ماڈل میں ایک ایسی دنیا ہے جس میں~$\Delta$ کے سارے !!{formula}s سچ
+ہیں، اور ان کے سوا کوئی نہیں۔ اس لیے لنڈنباؤم کے لیما سے یہ یقینی ہو جاتا ہے کہ ہر $\Sigma$-تضاد سے پاک سیٹ کینونیکل
+ماڈل کی کسی نہ کسی دنیا میں سچ ہے۔
+
+\begin{thm}[لنڈنباؤم کا لیما]\ollabel{thm:lindenbaum}
+  اگر $\Gamma$ ایک $\Sigma$-تضاد سے پاک سیٹ ہے، تو~$\Gamma$ کو بڑھا کر ایسا سیٹ $\Delta$ بنایا جا سکتا ہے جو کمپلیٹ
+  $\Sigma$-تضاد سے پاک ہو۔
+\end{thm}
+
+\begin{proof}
+مان لیجیے $!A_0$، $!A_1$، \dots{} زبان کے سارے فارمولوں کی ایسی لسٹ ہے جس میں کوئی چھُوٹا نہ ہو (کوئی فارمولا ایک سے زیادہ
+بار آئے، تو چلے گا)۔ مثلاً، شروع میں $\Obj p_0$ لکھیے، اور ہر مرحلے $n \ge 1$ پر لمبائی~$n$ کے وہ سارے فارمولے لکھ دیجیے
+جن میں $\Obj p_0$، \dots،~$\Obj p_n$ کے سوا کوئی ویری ایبل نہ آتا ہو؛ ایسے فارمولوں کی تعداد فائنائٹ ہی ہے۔ ہم~$n$ پر انڈکشن سے
+!![obl]{formula}s کے سیٹ $\Delta_n$ بناتے ہیں، اور پھر $\Delta = \bigcup_n \Delta_n$ لیتے ہیں۔ پہلے
+$\Delta_0 = \Gamma$ رکھیے۔ مان لیجیے $\Delta_n$ بن چکا ہے؛ تب $\Delta_{n+1}$ یہ ہے:
+\[
+\Delta_{n+1} =
+\begin{cases}
+  \Delta_n \cup \{!A_n\}, & \text{اگر $\Delta_n \cup \{ !A_n\}$ ایک $\Sigma$-تضاد سے پاک سیٹ ہو؛} \\
+  \Delta_n \cup \{ \lnot !A_n\}, & \text{ورنہ۔}
+\end{cases}
+\]
+اب $\Delta = \bigcup_{n=0}^\infty \Delta_n$ لیجیے۔
+
+ہمیں دکھانا ہے کہ اس تعریف سے سچ مچ ایسا سیٹ $\Delta$ ملتا ہے جس میں وہ خاصیتیں ہیں جو ہمیں چاہییں، یعنی
+$\Gamma \subseteq \Delta$ ہے اور $\Delta$ کمپلیٹ $\Sigma$-تضاد سے پاک ہے۔
+
+$\Gamma \subseteq \Delta$ تو صاف ہی ہے، کیونکہ ہم نے $\Delta$ بنایا ہی ایسے ہے کہ $\Delta_0 \subseteq \Delta$، اور
+$\Delta_0 = \Gamma$۔ اصل میں ہر~$n$ کے لیے $\Delta_n \subseteq \Delta$، کیونکہ $\Delta$ سارے~$\Delta_n$ کا یونین ہے۔
+(بناتے وقت ہر قدم پر ہم پہلے سے بنے سیٹ میں ایک !!{formula} شامل کرتے ہیں، اس لیے $\Delta_n \subseteq \Delta_{n+1}$۔ اور
+$\subseteq$ ٹرانزیٹیو ہے، اس لیے جب بھی $n \le m$ ہو، تب $\Delta_n \subseteq \Delta_{m}$۔) ہر مرحلے پر ہم یا تو
+$!A_n$ شامل کرتے ہیں یا $\lnot !A_n$، اور ہر !!{formula} سارے~$!A_n$ کی لسٹ میں (کم سے کم ایک بار) آتا ہے۔ اس لیے ہر
+$!A$ کے لیے یا تو $!A \in \Delta$، یا $\lnot !A \in \Delta$، اور اس طرح تعریف سے $\Delta$ کمپلیٹ ہے۔
+
+آخر میں ہمیں دکھانا ہے کہ $\Delta$ ایک $\Sigma$-تضاد سے پاک سیٹ ہے۔ اس کے لیے ہم دو باتیں دکھاتے ہیں: (a) اگر $\Delta$ ایک
+$\Sigma$-تضاد سے پاک سیٹ نہ ہوتا، تو کوئی نہ کوئی $\Delta_n$ بھی $\Sigma$-تضاد سے پاک نہ ہوتا؛ اور (b) ہر $\Delta_n$ ایک
+$\Sigma$-تضاد سے پاک سیٹ ہے۔
+
+تو مان لیجیے $\Delta$ ایک $\Sigma$-تضاد سے پاک سیٹ نہیں ہے۔ تب $\Delta \Proves[\Sigma] \lfalse$، یعنی ایسے $!A_1$،
+\dots،~$!A_k \in \Delta$ ہیں کہ $\Sigma \Proves !A_1 \lif (!A_2 \lif \cdots (!A_k
+\lif \lfalse)\dots)$۔ $\Delta = \bigcup_{n=0}^\infty \Delta_n$ ہے، اس لیے ہر $!A_i$ کے لیے کوئی~$n_i$ ایسا ہے کہ
+$!A_i \in \Delta_{n_i}$۔ مان لیجیے $n$ ان میں سب سے بڑا ہے۔ $n_i \le n$ ہے، اس لیے $\Delta_{n_i} \subseteq \Delta_n$۔
+تو سارے $!A_i$ ایک ہی~$\Delta_n$ میں ہیں۔ اس کا مطلب ہوا کہ $\Delta_n \Proves[\Sigma] \lfalse$، یعنی $\Delta_n$ ایک
+$\Sigma$-تضاد سے پاک سیٹ نہیں ہے۔
+
+ہر $\Delta_n$ ایک $\Sigma$-تضاد سے پاک سیٹ ہے، یہ ہم~$n$ پر ایک سیدھی سادی انڈکشن سے دکھاتے ہیں۔ $\Delta_0 = \Gamma$ ہے، اور ہم نے
+مانا تھا کہ $\Gamma$ ایک $\Sigma$-تضاد سے پاک سیٹ ہے۔ تو $n = 0$ کے لیے دعویٰ صحیح ہے۔ اب مان لیجیے کہ وہ $n$ کے لیے صحیح ہے،
+یعنی $\Delta_n$ ایک $\Sigma$-تضاد سے پاک سیٹ ہے۔ $\Delta_{n+1}$ یا تو $\Delta_n \cup \{!A_n\}$ ہے، اگر یہ سیٹ
+$\Sigma$-تضاد سے پاک ہو؛ ورنہ وہ $\Delta_n \cup \{\lnot!A_n\}$ ہے۔ پہلے کیس میں صاف ہے کہ $\Delta_{n+1}$ ایک
+$\Sigma$-تضاد سے پاک سیٹ ہے۔ اور
+\olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-c} سے $\Delta_n \cup \{!A_n\}$ اور
+$\Delta_n \cup \{\lnot!A_n\}$ میں سے کم سے کم ایک تضاد سے پاک ہوتا ہی ہے، اس لیے دوسرے کیس میں بھی $\Delta_{n+1}$
+تضاد سے پاک ہے۔
+\end{proof}
+
+\begin{cor}\ollabel{cor:provability-characterization}
+  $\Gamma \Proves[\Sigma] !A$ تبھی اور صرف تبھی جب~$\Gamma$ کو بڑھا کر ملنے والے ہر کمپلیٹ $\Sigma$-تضاد سے پاک سیٹ
+  $\Delta$ کے لیے $!A \in \Delta$ ہو (یہ تب بھی صحیح ہے جب $\Gamma = \emptyset$ ہو، اور تب ہمیں موڈل سسٹم $\Sigma$ کی
+  ایک اور پوری پہچان مل جاتی ہے)۔
+\end{cor}
+
+\begin{proof}
+  مان لیجیے $\Gamma \Proves[\Sigma] !A$، اور $\Delta$ ایسا کوئی بھی کمپلیٹ $\Sigma$-تضاد سے پاک سیٹ ہے
+  جو~$\Gamma$ کو بڑھا کر ملا ہو۔ اگر $!A \notin \Delta$، تو میکسیمل ہونے سے $\lnot!A \in \Delta$۔ تب (مونوٹونیسیٹی سے)
+  $\Delta \Proves[\Sigma] !A$ اور (ریفلیکسیو ہونے سے) $\Delta \Proves[\Sigma] \lnot!A$، اور اس طرح $\Delta$ تضاد
+  والا ہو جاتا ہے۔ اب دوسری سمت: اگر $\Gamma \Proves/[\Sigma] !A$، تو $\Gamma \cup \{ \lnot!A\}$ ایک
+  $\Sigma$-تضاد سے پاک سیٹ ہے، اور لنڈنباؤم کے لیما سے $\Gamma \cup \{ \lnot!A \}$ کو بڑھا کر ایک کمپلیٹ تضاد سے پاک سیٹ
+  $\Delta$ مل جاتا ہے۔ وہ تضاد سے پاک ہے، اس لیے $!A \notin \Delta$۔
+\end{proof}
+
+\end{document}

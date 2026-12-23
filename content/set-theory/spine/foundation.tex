@@ -1,0 +1,90 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{spine}{foundation}
+
+\olsection{بنیاد کا ایکسیوم}
+
+ہمارا کام صرف \emph{لگ بھگ} پورا ہوا ہے، \emph{پورا پورا} نہیں۔ وجہ یہ ہے کہ $\ZFminus$ میں ایسا کچھ نہیں ہے جو اس کی گارنٹی دے
+کہ \emph{ہر} سیٹ کسی نہ کسی $V_\alpha$ میں ہے، یعنی ہر سیٹ کسی نہ کسی مرحلے پر بنتا ہے۔
+
+اب، ایک کافی سیدھے (ریاضیاتی) معنی میں تو ہمیں اس کی \emph{پروا} ہی نہیں کہ سیڑھی کے باہر سیٹ ہیں یا نہیں۔ (وہاں کوئی ہوں بھی، تو ہم
+انہیں بس نظر انداز کر سکتے ہیں۔) لیکن سیٹ کا اپنا \emph{کانسیپٹ} ہم نے اسی خیال سے سمجھایا ہے کہ ہر سیٹ کسی نہ کسی مرحلے پر بنتا ہے
+(\olref[z][story]{sec} میں \stageshier{} دیکھیے)۔ تو ہم چاہیں گے کہ ایسے سیٹوں کی گنجائش ہی نہ رہے جو سیڑھی کے باہر پڑیں۔
+اس لیے ہمیں ایک نیا ایکسیوم شامل کرنا ہوگا، جو یہ یقینی بنائے کہ ہر سیٹ سیڑھی پر کہیں نہ کہیں آتا ہے۔
+
+ہمارے مرحلے یہ $V_\alpha$ ہی ہیں، تو ہم سیدھے سیدھے اسے ایکسیوم بنا لینے کی سوچ سکتے ہیں:
+
+\begin{defish}
+\emph{قاعدہ} (regularity)۔ $\forall A \exists \alpha\, A \subseteq V_\alpha$
+\end{defish}
+
+یہ راستہ بھی بالکل ٹھیک رہتا۔ لیکن، کچھ ایسی وجہوں سے جو اگلے حصے میں بتائی جائیں گی، ہم اس کی جگہ ایک دوسرا ایکسیوم لیں گے:
+
+\begin{axiom}[بنیاد]
+$(\forall A \neq \emptyset)(\exists B \in A)A \cap B = \emptyset$۔
+\end{axiom}
+
+تھوڑی محنت کر کے ہم ($\ZFminus$ میں) دکھا سکتے ہیں کہ بنیاد کے ایکسیوم (axiom of foundation) سے قاعدے کا ایکسیوم نکل آتا ہے:
+\begin{defn}
+ہر سیٹ $A$ کے لیے مان لیجیے:
+\begin{align*}
+	\text{cl}_0(A) &= A,\\
+	\text{cl}_{n+1}(A) &= \bigcup \text{cl}_n(A),\\
+	\text{trcl}(A) &= \bigcup_{n < \omega} \text{cl}_{n}(A).
+\end{align*}
+$\text{trcl}(A)$ کو ہم $A$ کا \emph{ٹرانزیٹیو کلوژر} (transitive closure) کہتے ہیں۔
+\end{defn}
+\noindent
+``ٹرانزیٹیو کلوژر'' نام اس پر ٹھیک بیٹھتا ہے:
+\begin{prop}\ollabel{subsetoftrcl}
+$A \subseteq \trcl{A}$، اور $\trcl{A}$ ایک ٹرانزیٹیو سیٹ ہے۔
+\end{prop}
+
+\begin{proof}
+صاف ہے کہ $A = \text{cl}_0(A) \subseteq \text{trcl}(A)$۔ اور اگر $x \in b \in \trcl{A}$،  تو کسی $n$ کے
+لیے $b \in \text{cl}_n(A)$، اس لیے $x \in \text{cl}_{n+1}(A) \subseteq \text{trcl}(A)$۔
+\end{proof}
+
+\begin{lem}\ollabel{lem:TransitiveWellFounded}
+اگر $A$ ٹرانزیٹیو سیٹ ہے، تو ایسا کوئی $\alpha$ ہے کہ $A \subseteq V_\alpha$۔
+\end{lem}
+
+\begin{proof}
+\olref[ordinals][opps]{defsupstrict} سے ``$\supstrict(X)$'' کی تعریف یاد کیجیے، اور ان دو سیٹوں کو دیکھیے:
+\begin{align*}
+	D  &= \Setabs{x \in A}{\forall \delta\ x \nsubseteq V_\delta}\\
+	\alpha &= \supstrict\Setabs{\delta}{(\exists x \in A)
+	(x \subseteq V_\delta \land (\forall \gamma \in \delta)x \nsubseteq V_\gamma)}
+\end{align*}
+مان لیجیے $D = \emptyset$۔ تو اگر $x \in A$، تو ایسا کوئی $\delta$ ہے کہ $x \subseteq V_\delta$، اور، کیونکہ آرڈینل
+ویل آرڈرڈ ہیں، $(\forall \gamma \in \delta)x \nsubseteq V_\gamma$؛ اس لیے $\delta \in \alpha$، اور اس طرح
+\olref[spine][Valphabasic]{Valphabasicprops} سے $x \in V_\alpha$۔ اس لیے $A \subseteq V_{\alpha}$، اور یہی
+چاہیے۔
+
+تو اتنا دکھانا کافی ہے کہ $D = \emptyset$۔ الٹا مان کر چلتے ہیں: مان لیجیے ایسا نہیں ہے۔ بنیاد کے ایکسیوم سے ایسا کوئی $B \in D
+\subseteq A$ ہے کہ $D \cap B = \emptyset$۔ اگر $x \in B$، تو $x \in A$، کیونکہ $A$ ٹرانزیٹیو ہے؛ اور $x \notin
+D$ ہے، اس لیے $\exists \delta\ x \subseteq V_\delta$۔ تو اب مان لیجیے
+\[
+	\beta = \supstrict\Setabs{\delta}{(\exists x \in b)(x \subseteq V_\delta \land (\forall \gamma < \delta)x \nsubseteq V_\gamma)}.
+\]
+پہلے کی طرح $B \subseteq V_\beta$، اور یہ اس دعوے سے ٹکراتا ہے کہ $B \in D$۔
+\end{proof}
+
+\begin{thm}\ollabel{zfentailsregularity}
+قاعدے کا ایکسیوم سچ ہے۔
+\end{thm}
+
+\begin{proof}
+کوئی بھی $A$ لیجیے؛ \olref{subsetoftrcl} سے $A \subseteq \trcl{A}$، اور $\trcl{A}$ ٹرانزیٹیو ہے۔ اس لیے
+\olref{lem:TransitiveWellFounded} سے ایسا کوئی $\alpha$ ہے کہ $A \subseteq \trcl{A} \subseteq V_\alpha$۔
+\end{proof}
+
+یہ نتیجے دکھاتے ہیں کہ $\ZFminus$ میں کنڈیشنل $\emph{بنیاد}\Rightarrow\emph{قاعدہ}$ ثابت ہوتا ہے۔
+\olref[spine][rank]{zfminusregularityfoundation} میں ہم دکھائیں گے کہ $\ZFminus$ میں $\emph{قاعدہ}\Rightarrow\emph{بنیاد}$
+بھی ثابت ہوتا ہے۔ تو بنیاد اور قاعدے کے ایکسیوم ($\ZFminus$ کو مان کر) \emph{ایک ہی بات} کہتے ہیں۔ لیکن اس کا مطلب یہ ہے کہ
+$\ZFminus$ ہاتھ میں ہو، تو ہم بنیاد کے ایکسیوم کو بس یہ کہہ کر صحیح ٹھہرا سکتے ہیں کہ وہ قاعدے کے ایکسیوم کے برابر ہے۔ اور قاعدے کا ایکسیوم
+\stageshier{} کے بل پر فوراً صحیح ٹھہرتا ہے۔ 
+
+\end{document}

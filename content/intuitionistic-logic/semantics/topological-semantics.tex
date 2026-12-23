@@ -1,0 +1,77 @@
+% part: intuitionistic-logic
+% chapter: semantics
+% section: topological-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{int}{sem}{top}
+
+\olsection{ٹوپولوجی والی سیمینٹکس}
+
+انٹیوشنسٹک لاجک کی سیمینٹکس دینے کا ایک اور راستہ ریاضی کی ایک چیز سے ہو کر جاتا ہے، جسے ٹوپولوجی کہتے ہیں۔
+
+\begin{defn}
+  مان لیجیے $X$ ایک سیٹ ہے۔ \emph{$X$ پر ٹوپولوجی} (topology) ایک سیٹ $\Top{O}
+  \subseteq \Pow{X}$ ہے جس میں نیچے کی خاصیتیں ہوں۔ $\Top{O}$ کے !!{element}s ٹوپولوجی کے \emph{اوپن سیٹ} (open set) کہلاتے
+  ہیں۔ سیٹ $X$ اور ساتھ میں $\Top{O}$، دونوں مل کر \emph{ٹوپولوجیکل سپیس} (topological space) کہلاتے ہیں۔
+  \begin{enumerate}
+  \item خالی سیٹ اور پورا سپیس، دونوں اوپن ہیں: $\emptyset$، $X \in
+    \Top{O}$۔
+  \item تعداد میں فائنائٹ اوپن سیٹوں کا انٹرسیکشن بھی اوپن ہوتا ہے: اگر $U$، $V \in
+    \Top{O}$، تو $U \cap V \in \Top{O}$
+  \item اوپن سیٹوں کا یونین بھی ہمیشہ اوپن ہوتا ہے، چاہے سیٹ جتنے بھی ہوں: اگر ہر $i \in I$ کے لیے
+    $U_i \in \Top{O}$، تو $\bigcup \Setabs{U_i}{i \in
+      I} \in \Top{O}$۔
+  \end{enumerate}
+\end{defn}
+
+اگر آگے پیچھے کی باتوں سے صاف ہو کہ اوپن سیٹ کون سے ہیں، تو ہم ٹوپولوجی کو بس $X$ لکھ سکتے ہیں۔ پھر بھی دھیان رکھیے کہ $X$ کو
+ٹوپولوجی تبھی کہا جا سکتا ہے جب اس کے اوپن سیٹ طے کر دیے گئے ہوں۔
+
+\begin{defn}
+  انٹیوشنسٹک پروپوزیشنل لاجک کا \emph{ٹوپولوجی والا ماڈل} (topological model) ایک تِکڑی
+  $\mModel{X} = \tuple{X, \Top{O}, V}$ ہے، جہاں $\Top{O}$ سیٹ~$X$ پر ایک ٹوپولوجی ہے، اور $V$ ایک فنکشن جو ہر پروپوزیشنل
+  ویری ایبل کو $\Top{O}$ کا ایک اوپن سیٹ دیتا ہے۔
+
+  ٹوپولوجی والا ماڈل~$\mModel{X}$ دیا ہو، تو $\Prop{X}{!A}$ کو ہم انڈکشن سے اس طرح طے کر سکتے ہیں:
+  \begin{enumerate}
+  \item $\Prop{X}{\lfalse} = \emptyset$
+  \item $\Prop{X}{p} = V(p)$
+  \item $\Prop{X}{!A \land !B} = \Prop{X}{!A} \cap \Prop{X}{!B}$
+  \item $\Prop{X}{!A \lor !B} = \Prop{X}{!A} \cup \Prop{X}{!B}$
+  \item $\Prop{X}{!A \lif !B} = \Interior{(X \setminus \Prop{X}{!A}) \cup
+    \Prop{X}{!B}}$
+  \end{enumerate}
+  یہاں $\Interior{V}$ وہ فنکشن ہے جو سیٹ $V \subseteq X$ کو اس کے \emph{اندرونی حصے} (interior) پر لے جاتا ہے، یعنی ان
+  سارے اوپن سیٹوں کے یونین پر جو $V$ کے اندر ہیں۔ دوسرے لفظوں میں،
+  \[
+  \Interior{V} = \bigcup \Setabs{U}{U \subseteq V \text{ اور } U \in \Top{O}}.
+  \]
+\end{defn}
+
+غور کیجیے کہ کسی بھی سیٹ کا اندرونی حصہ ہمیشہ اوپن ہوتا ہے، کیونکہ وہ اوپن سیٹوں کا یونین ہے۔ اس لیے $\Prop{X}{!A}$ ہمیشہ
+ایک اوپن سیٹ ہے۔
+
+ٹوپولوجی والی سیمینٹکس بہت ایبسٹریکٹ ہے۔ پھر بھی اسے کچھ اس طرح سوچا جا سکتا ہے کہ اس کا مقصد سمجھ میں آئے۔ مان لیجیے کہ $X$ کے
+!!{element}s، یعنی اس کے ``نقطے''، ایسے نقطے ہیں جن پر باتوں کا سچ جھوٹ دیکھا جا سکتا ہے۔ جن جن نقطوں پر $!A$ سچ ہے، ان سب کا
+سیٹ وہ پروپوزیشن ہے جسے~$!A$ بتاتا ہے۔ نقطوں کا ہر سیٹ پروپوزیشن نہیں بن سکتا؛ صرف $\Top{O}$ کے !!{element}s بن سکتے
+ہیں۔ $!A \Entails !B$ تبھی اور صرف تبھی جب $!B$ ہر اس نقطے پر سچ ہو جس پر~$!A$ سچ ہے، یعنی ہر~$X$ کے لیے $\Prop{X}{!A}
+\subseteq \Prop{X}{!B}$ ہو۔ سراسر جھوٹی بات~$\lfalse$ کبھی سچ نہیں ہوتی، اس لیے $\Prop{X}{\lfalse} = \emptyset$۔
+
+اب سوال یہ ہے: $!B \land !C$، $!B \lor !C$ اور $!B \lif !C$ جو پروپوزیشن بتاتے ہیں، ان کا $!B$ اور~$!C$ کی پروپوزیشنوں سے
+کیا رشتہ ہونا چاہیے، تاکہ انٹیوشنسٹک لاجک میں ویلیڈ اصول صحیح رہیں، یعنی تاکہ $!A \Proves !B$ تبھی اور صرف تبھی ہو جب
+$\Prop{X}{!A} \subset \Prop{X}{!B}$ ہو؟ ہر $!A$ کے لیے ہمیں $\lfalse \Proves !A$ چاہیے، اور یہ شرط پوری ہوتی ہے، کیونکہ ہر
+$U$ کے لیے $\emptyset \subseteq U$ ہے۔ $!B \land !C \Proves !B$ ہے، اس لیے ہمیں چاہیے کہ $\Prop{X}{!B \land !C} \subseteq
+\Prop{X}{!B}$ ہو، اور اسی طرح $\Prop{X}{!B \land !C} \subseteq \Prop{X}{!C}$ بھی۔ $W \subseteq U$ اور $W \subseteq V$، ان
+دونوں کو پورا کرنے والا سب سے بڑا سیٹ $U \cap V$ ہے۔ اب دوسری طرف سے دیکھیں، تو $!B \Proves !B \lor !C$ اور $!C \Proves !B
+\lor !C$ ہیں، اس لیے ہمیں چاہیے کہ $\Prop{X}{!B} \subseteq \Prop{X}{!B \lor !C}$ اور $\Prop{X}{!C} \subseteq \Prop{X}{!B
+\lor !C}$ ہوں۔ سب سے چھوٹا سیٹ~$W$، جس کے لیے $U \subseteq W$ اور $V \subseteq W$ دونوں ہوں، $U \cup V$ ہے۔
+
+$\lif$ کی تعریف تھوڑی ٹیڑھی ہے: $!A \lif !B$ وہ سب سے کمزور پروپوزیشن بتاتا ہے جسے $!A$ کے ساتھ ملائیں، تو $!B$ لاجیکل نتیجہ
+ہو۔ $!A \lif !B$ کو $!A$ کے ساتھ ملانے پر~$!B$ لاجیکل نتیجہ ہوتا ہے، یہ تو $(!A \lif !B) \land !A \Proves !B $ سے صاف ہے۔
+اس لیے $\Prop{X}{!A \lif !B}$ کو وہ سب سے بڑا اوپن سیٹ ہونا چاہیے جس کے لیے $\Prop{X}{!A \lif !B} \cap \Prop{X}{!A} \subset
+\Prop{X}{!B}$ ہو، اور اسی سے ہماری تعریف ملتی ہے۔
+
+\end{document}

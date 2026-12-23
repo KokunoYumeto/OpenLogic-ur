@@ -1,0 +1,62 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: grafting
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pt}{nat}{gra}
+
+\olsection{ایک ڈیریویشن پر دوسری کی قلم لگانا}
+
+\Log{N1c} اور~\Log{N1i} کی !!^{proof}s مفروضوں~$!B$ سے !![obl]{formula}s~$!A$ کی !!{proof}s ہیں۔ مان لیجیے $!B$ کی بھی اپنی !!a{proof} ہے۔ تب~$!B$ کی !![obl]{proof} کو~$!B$ سے $!A$ کی !![obl]{proof} کے ساتھ کیسے جوڑیں کہ~$!A$ کی ایسی !!a{proof} مل جائے
+جس میں مفروضہ~$!B$ کام میں نہ آئے؟
+
+ایک طریقہ یہ ہے کہ~\Intro{\lif} لگا کر~$!A$ کی !![obl]{proof} سے مفروضہ~$!B$ ہٹا دیں۔ اس سے~$!B \lif !A$ کی جو !!{proof} ملے، اسے~$!B$ کی !![obl]{proof} کے ساتھ جوڑ دیں، اور ہمیں یہ ملتا ہے:
+\[
+\AxiomC{$\Discharge{!B}{x}$}
+\DeduceC{$!A$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!A$}
+\DisplayProof
+\]
+یہ سیدھا تو ہے، لیکن کچھ بھدا بھی: $\lif$ کو لایا ہی کیوں جائے، اگر اسے فوراً ہٹا ہی دینا ہے؟ $!B \lif !A$ سے ہو کر جانے والے اس طرح کے ``چکر'' (detour) سے بچنے کا کوئی راستہ ہونا چاہیے۔ (ایسے چکروں سے ہمیشہ بچا جا سکتا ہے: اصل میں نارمل فارم تک لانے کی
+تھیورم یہی کہتی ہے۔)
+
+یہاں \Log{N1c} اور~\Log{N1i} میں ہم اس سے سچ مچ کافی آسانی سے بچ سکتے ہیں: مفروضوں~$!B^x$ کی جگہ ہم بس~$!B$ کی پوری کی پوری !!{proof} رکھ سکتے ہیں۔ کچھ !![obl]{proof}s کے مفروضوں پر دوسری !![obl]{proof}s کی یہ ``قلم لگانا'' (grafting) بڑے کام کی چیز
+ہے، اس لیے اسے ہم ایک تعریف میں درج کر لیتے ہیں۔
+
+\begin{defn}
+مان لیجیے $\delta_1$ چالو مفروضے~$!B^x$ سے~$!A$ کی \Log{N1c}-!!{proof} (یا \Log{N1i}-!!{proof}) ہے، اور !![obl]{formula}~$!B$ کی ایک \Log{N1c}-!!{proof} (\Log{N1i}-!!{proof}) $\delta_2$ ہے۔ تب~$\delta_1$ میں~$!B^x$ جہاں جہاں !!{undischarged} ہے، وہاں~$\delta_2$ رکھ دینے سے جو بنتا ہے، وہ
+$\Subst{\delta_1}{\delta_2}{!B^x}$ ہے۔
+\end{defn}
+
+اگر $\delta_1$ اور $\delta_2$ کے مفروضوں میں دو الگ الگ !![obl]{formula}s پر ایک ہی لیبل نہ لگا ہو، اور~$\delta_2$ کے کسی چالو مفروضے میں~$\delta_1$ کا کوئی آئیگن ویری ایبل نہ ہو، تو $\Subst{\delta_1}{\delta_2}{!B^x}$ ایک صحیح !!{proof} ہوتی ہے، اور
+اس کے چالو مفروضے $\delta_1$ اور~$\delta_2$ کے چالو مفروضوں کو ملا کر بنتے ہیں۔ !![obl]{proof}s کی قلم لگاتے وقت یہ شرطیں عام طور پر پوری ہوں گی۔ پہلی تب پوری ہوتی ہے جب $\delta_1$ اور
+$\delta_2$ کسی بڑی !![obl]{proof} کی ذیلی ڈیریویشنیں ہوں۔ اور اگر دوسری پوری نہ ہو، تو ہم~$\delta_1$ کے آئیگن ویری ایبلوں کے نام بدل سکتے ہیں، تاکہ وہ پوری ہو جائے۔
+
+\Log{N2c} اور~\Log{N2i} کے لیے بھی ایسی ہی ایک تعریف ہے۔
+
+\begin{defn}
+مان لیجیے سیکوئنٹ~$x:!B, \Gamma_1 \Sequent !A$ کی ایک \Log{N2c}-!!{proof} (یا \Log{N2i}-!!{proof}) $\delta_1$ ہے، اور سیکوئنٹ~$\Gamma_2 \Sequent !B$ کی ایک \Log{N1c}-!!{proof} (\Log{N1i}-!!{proof}) $\delta_2$ ہے۔ تب $\Subst{\delta_1}{\delta_2}{x:!B}$ وہ ہے جو اس طرح بنتا ہے:~$\delta_1$ میں ہر ایکسیوم $x:!B \Sequent !B$ کی جگہ~$\delta_2$ رکھ دیجیے، اور ایسے ایکسیوموں کے نیچے کے ہر سیکوئنٹ کے کانٹیکسٹ میں
+$\Gamma_2$ شامل کر دیجیے۔
+\end{defn}
+
+\begin{prop}
+اگر $\delta_1 \Proves x:!B, \Gamma_1 \Sequent
+!A$ اور $\delta_2 \Proves \Gamma_2 \Sequent !B$، تو
+$\Subst{\delta_1}{\delta_2}{x:!B} \Proves \Gamma_1, \Gamma_2 \Sequent
+!A$، بشرطیکہ~$\delta_1$ کا کوئی بھی آئیگن ویری ایبل~$\Gamma_2$ میں نہ آتا ہو۔
+\end{prop}
+
+
+\begin{proof}
+  $\pheight{\delta}$ پر انڈکشن سے۔
+\end{proof}
+
+\end{document}

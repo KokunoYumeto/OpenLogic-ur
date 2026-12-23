@@ -1,0 +1,114 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: enumerations-alt
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sfr}{siz}{enm-alt}
+
+\olsection{لسٹ اور \usetoken{S}{enumerable} سیٹ}
+
+\begin{editorial}
+  اس حصے میں لسٹ کی تعریف $\Nat$ (یا اس کے شروع کے حصوں) کے ساتھ بائجیکشن ہے، جیسا سیٹ تھیوری میں ہوتا ہے۔
+  اس لیے یہ \olref[enm]{sec} کی تعریفوں سے تھوڑا ٹکراتا ہے، اور وہاں کی ساری مثالیں یہاں دہرائی گئی ہیں۔ یہ اس حصے سے
+  تھوڑا زیادہ کسا ہوا بھی ہے۔
+\end{editorial}
+
+فائنائٹ سیٹ کو ہم بس اس کے !![obl]{element}s کی لسٹ دے کر بتا سکتے ہیں۔ جب ہم کسی سیٹ کی تعریف ایسے دیتے ہیں، تو یہی
+کرتے ہیں:
+\[
+  A = \{a_1, a_2, \ldots, a_n\}.
+\]
+مان لیں کہ !!{element}s $a_1$، \dots، $a_n$ سب الگ الگ ہیں، تو اس سے ہمیں $A$ اور پہلے $n$ نیچرل نمبروں $0$،
+\dots، $n-1$ کے درمیان ایک !!{bijection} مل جاتا ہے۔ دوسری طرف، ہر فائنائٹ سیٹ کے !![obl]{element}s کی تعداد فائنائٹ ہوتی ہے،
+اس لیے ہر فائنائٹ سیٹ کی ایسی جوڑی بنائی جا سکتی ہے۔ دوسرے لفظوں میں، اگر $A$ فائنائٹ ہے، تو $A$ اور $\{0, \dots,
+n-1\}$ کے درمیان ایک !!{bijection} ہے، جس میں $n$ سیٹ~$A$ کے !![obl]{element}s کی تعداد ہے۔
+
+اگر ہم کچھ قسم کے لامتناہی سیٹوں کو بھی آنے دیں، تو کچھ لامتناہی سیٹوں کی بھی لسٹ بننے دیں گے۔ اسے ٹھیک ٹھیک ایسے کہہ سکتے ہیں:
+کسی لامتناہی سیٹ کی لسٹ کا مطلب ہے اس سیٹ اور پورے~$\Nat$ کے درمیان ایک !!{bijection}۔
+
+\begin{defn}[لسٹ، سیٹ تھیوری والی]
+سیٹ $A$ کی \emph{لسٹ} ایسا !!{bijection} ہے جس کی رینج $A$ ہو، اور جس کا ڈومین یا تو نیچرل نمبروں
+کا شروع کا کوئی سیٹ $\{0, 1, \ldots, n\}$ ہو {یا} نیچرل نمبروں کا پورا سیٹ~$\Nat$۔
+\end{defn}
+
+\begin{explain}
+\emph{لسٹ} لفظ کے اس استعمال کے پیچھے ایک فطری سی سوچ ہے۔ یہ کہنا کہ ہم نے سیٹ $A$ کی لسٹ بنا لی، اصل میں یہ
+کہنا ہے کہ ایک ایسا !!{bijection} $f$ ہے جس کی مدد سے ہم سیٹ $A$ کے ممبروں کو ایک ایک کر کے گن سکتے ہیں۔ $0$واں ممبر
+$f(0)$ ہے، 1واں $f(1)$ ہے، \ldots\ $n$واں $f(n)$ ہے، \ldots۔\footnote{جی ہاں، ہم $0$ سے گنتے ہیں۔ ظاہر ہے،
+ہم~$1$ سے بھی شروع کر سکتے تھے۔ اس سے کوئی بڑا فرق نہ پڑتا۔ بس~$\Nat$ کی جگہ~$\PosInt$ رکھنا پڑتا۔} اس کے پیچھے کی سوچ
+شاید اس اگلی تعریف سے اور بھی صاف ہو جائے:
+\end{explain}
+
+\begin{defn}
+  \ollabel{defn:enumerable}
+  سیٹ~$A$ تبھی اور صرف تبھی !!{enumerable} ہے جب یا تو $A = \emptyset$ ہو یا~$A$ کی کوئی لسٹ ہو۔ ہم $A$ کو تبھی اور
+  صرف تبھی !!{nonenumerable} کہتے ہیں جب $A$ !!{enumerable} نہ ہو۔
+\end{defn}
+
+\begin{explain}
+تو سیٹ تبھی اور صرف تبھی !!{enumerable} ہے جب وہ خالی ہو، یا اس کے !![obl]{element}s کو کسی لسٹ کی مدد سے ایک ایک کر کے گنا
+جا سکے۔
+\end{explain}
+
+\begin{ex}
+نیچرل نمبروں کی لسٹ بنانے والا ایک فنکشن تو وہی ہے جو انپٹ کو جوں کا توں لوٹا دیتا ہے: $\Id{\Nat} \colon
+\Nat \to \Nat$، جس میں $\Id{\Nat}(n) = n$ ہے۔ \emph{پازیٹیو} نیچرل نمبروں $\Nat^+ = \Nat \setminus \{0\}$
+کی لسٹ بنانے والا ایک فنکشن $g(n) = n + 1$ ہے، یعنی ``اگلا'' فنکشن۔
+\end{ex}
+
+\begin{prob}
+دکھائیے کہ سیٹ $A$ تبھی اور صرف تبھی !!{enumerable} ہے جب یا تو $A = \emptyset$ ہو یا کوئی !!{surjection} $f\colon
+\Nat \to A$ ہو۔ دکھائیے کہ $A$ تبھی اور صرف تبھی !!{enumerable} ہے جب کوئی !!{injection} $g\colon A \to \Nat$ ہو۔
+\end{prob}
+
+\begin{ex}
+فنکشن $f\colon \Nat \to \Nat$ اور $g \colon \Nat \to \Nat$ یہ ہیں:
+\begin{align*}
+  f(n) & = 2n \text{ اور }\\
+  g(n) & = 2n+1
+\end{align*}
+پہلے سے جفت نیچرل نمبروں کی لسٹ بنتی ہے، اور دوسرے سے طاق نیچرل نمبروں کی۔ لیکن ان دونوں میں سے کوئی بھی
+!!{surjective} نہیں ہے، اس لیے کوئی بھی $\Nat$ کی لسٹ نہیں ہے۔
+\end{ex}
+
+\begin{prob}
+مربعوں $1$، $4$، $9$، $16$، \dots\ کی لسٹ کی تعریف دیجیے۔
+\end{prob}
+
+\begin{ex}
+مان لیجیے $\lceil x \rceil$ \emph{سیلنگ} فنکشن (ceiling) ہے، جو $x$ کو اوپر کی طرف سب سے قریب کے صحیح عدد تک لے
+جاتا ہے۔ تب فنکشن $f \colon \Nat \to \Int$، جس میں
+\[
+  f(n) = (-1)^{n} \left\lceil\tfrac{n}{2}\right\rceil
+\]
+ہے، صحیح عددوں کے سیٹ~$\Int$ کی لسٹ ایسے بناتا ہے:
+\[
+\begin{array}{c c c c c c c c}
+f(0) & f(1) & f(2) & f(3) & f(4) & f(5) & f(6) & \dots \\ \\
+\big\lceil \tfrac{0}{2} \big\rceil & -\big\lceil \tfrac{1}{2}\big\rceil &  \big\lceil \tfrac{2}{2} \big\rceil & -\big\lceil \tfrac{3}{2} \big\rceil & \big\lceil \tfrac{4}{2} \big\rceil  & -\big\lceil \tfrac{5}{2}\big\rceil & \big\lceil \tfrac{6}{2} \big\rceil & \dots \\ \\
+0 & -1 & 1 & -2 & 2 & -3 & 3& \dots
+\end{array}
+\]
+دیکھیے کہ $f$ پازیٹیو اور نیگیٹیو صحیح عددوں کے درمیان ادھر ادھر ``پھدکتے'' ہوئے $\Int$ کے ممبر کیسے دیتا جاتا ہے۔ $f$ کی
+تعریف ٹکڑوں میں بھی دی جا سکتی ہے:
+\[
+f(n) = \begin{cases}
+  \frac{n}{2} & \text{اگر $n$ جفت ہو}\\
+  -\frac{n+1}{2} & \text{اگر $n$ طاق ہو}
+  \end{cases}
+\]
+\end{ex}
+
+\begin{prob}
+دکھائیے کہ اگر $A$ اور $B$ !!{enumerable} ہیں، تو $A \cup B$ بھی ہے۔
+\end{prob}
+
+\begin{prob}
+$n$ پر انڈکشن سے دکھائیے کہ اگر $A_1$، $A_2$، \dots، $A_n$ سب !!{enumerable} ہیں، تو $A_1 \cup \dots \cup
+A_n$ بھی ہے۔
+\end{prob}
+
+\end{document}

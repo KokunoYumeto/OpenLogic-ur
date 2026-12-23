@@ -1,0 +1,121 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: formation-sequences
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pl}{syn}{fseq}
+
+\olsection{فارمولے کے بننے کا سیکوئنس}
+
+!![obl]{formula}s کو انڈکشن والی تعریف سے طے کرنا، اور اسی سے میل کھاتا یہ طریقہ کہ !![obl]{formula}s کی خاصیتیں بھی انڈکشن سے ثابت کی جائیں: یہ خوبصورت بھی ہے اور اس میں محنت بھی کم لگتی ہے۔ لیکن کبھی کبھی !![obl]{formula}s کا بننا نیچے
+سے اوپر کی طرف، قدم بہ قدم دیکھنا بھی کام آتا ہے۔ یہاں ہم یہی کریں گے، اور اس کے لیے \emph{بننے کا سیکوئنس} (formation
+sequence) لیں گے۔
+
+\begin{defn}[فارمولوں کے بننے کا سیکوئنس]
+\ollabel{defn:fseq-frm}
+زبان~$\Lang L_0$ کے سمبلوں سے بنی سٹرنگوں کا ایک فائنائٹ سیکوئنس $\tuple{!A_0,\dotsc,!A_n}$ لیجیے۔ یہ $!A$ کے
+\emph{بننے کا سیکوئنس} ہے، اگر $!A \ident !A_n$ ہو، اور ہر $i \leq n$ کے لیے یا تو $!A_i$ ایٹمک فارمولا ہو، یا
+ایسے $j,k < i$ ہوں جن کے لیے ان میں سے کوئی ایک بات صحیح ہو:
+\begin{enumerate}
+    \tagitem{prvNot}{$!A_i \ident \lnot !A_j$۔}{}
+    \tagitem{prvAnd}{$!A_i \ident (!A_j \land !A_k)$۔}{}
+    \tagitem{prvOr}{$!A_i \ident (!A_j \lor !A_k)$۔}{}
+    \tagitem{prvIf}{$!A_i \ident (!A_j \lif !A_k)$۔}{}
+    \tagitem{prvIff}{$!A_i \ident (!A_j \liff !A_k)$۔}{}
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+یہ سیکوئنس
+\[
+\tuple{
+    \Obj p_0,
+    \Obj p_1,
+    (\Obj p_1 \land \Obj p_0),
+    \lnot (\Obj p_1 \land \Obj p_0)
+}
+\]
+فارمولے $\lnot (\Obj p_1 \land \Obj p_0)$ کے بننے کا سیکوئنس ہے، اور یہ بھی:
+\[
+\tuple{
+    \Obj p_0,
+    \Obj p_1,
+    \Obj p_0,
+    (\Obj p_1 \land \Obj p_0),
+    (\Obj p_0 \lif \Obj p_1),
+    \lnot (\Obj p_1 \land \Obj p_0)
+}.
+\]
+دوسری مثال سے نظر آتا ہے کہ بننے کے سیکوئنس میں `کچرا' بھی ہو سکتا ہے: ایسے فارمولے جو فالتو ہیں یا جن کی بنانے میں کوئی ضرورت نہیں پڑتی۔
+\end{ex}
+
+\begin{prop}
+\ollabel{prop:formed}
+$\Frm[L_0]$ کے ہر !![obl]{formula}~$!A$ کے بننے کا کوئی سیکوئنس ہوتا ہے۔
+\end{prop}
+
+\begin{proof}
+مان لیجیے $!A$ ایٹمک ہے۔ تب سیکوئنس~$\tuple{!A}$ ہی~$!A$ کے بننے کا سیکوئنس ہے۔
+اب مان لیجیے کہ $!B$ کے بننے کا سیکوئنس $\tuple{!B_0,\dotsc,!B_n}$ ہے، اور~$!C$ کے بننے کا سیکوئنس
+$\tuple{!C_0,\dotsc,!C_m}$۔
+\begin{enumerate}
+  \tagitem{prvNot}{اگر $!A \ident \lnot !B$،
+      تو~$!A$ کے بننے کا سیکوئنس یہ ہے: $\tuple{!B_0,\dotsc,!B_n,\lnot !B_n}$۔}{}
+  \tagitem{prvAnd}{اگر $!A \ident (!B \land !C)$،
+      تو~$!A$ کے بننے کا سیکوئنس یہ ہے: $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \land !C_m)}$۔}{}
+  \tagitem{prvOr}{اگر $!A \ident (!B \lor !C)$،
+      تو~$!A$ کے بننے کا سیکوئنس یہ ہے: $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lor !C_m)}$۔}{}
+  \tagitem{prvIf}{اگر $!A \ident (!B \lif !C)$،
+      تو~$!A$ کے بننے کا سیکوئنس یہ ہے: $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lif !C_m)}$۔}{}
+  \tagitem{prvIff}{اگر $!A \ident (!B \liff !C)$،
+      تو~$!A$ کے بننے کا سیکوئنس یہ ہے: $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \liff !C_m)}$۔}{}
+\end{enumerate}
+اس لیے !![obl]{formula}s پر انڈکشن کے اصول سے ہر !![obl]{formula} کے بننے کا کوئی سیکوئنس ہوتا ہے۔
+\end{proof}
+
+یہی بات ہم الٹی سمت میں بھی ثابت کر سکتے ہیں۔ یہ ضروری ہے، کیونکہ اس سے پتا چلتا ہے کہ فارمولوں کو طے کرنے کے ہمارے دونوں
+طریقے برابر کے ہیں: دونوں سے بالکل ایک ہی فارمولے ملتے ہیں۔ اس کا یہ مطلب بھی ہے کہ فارمولوں کے بارے میں تھیورم ہم بننے کے
+سیکوئنس کی لمبائی پر سیدھی سادی انڈکشن سے ثابت کر سکتے ہیں۔
+
+\begin{lem}
+\ollabel{lem:fseq-init}
+مان لیجیے کہ $\tuple{!A_0,\dotsc,!A_n}$ فارمولے~$!A_n$ کے بننے کا سیکوئنس ہے، اور $k \leq n$۔ تب
+$\tuple{!A_0,\dotsc,!A_k}$ فارمولے~$!A_k$ کے بننے کا سیکوئنس ہے۔
+\end{lem}
+
+\begin{proof}
+یہ سوال آپ کے لیے ہے۔
+\end{proof}
+
+\begin{thm}
+\ollabel{thm:fseq-frm-equiv}
+$\Frm[L_0]$ ان ساری سٹرنگوں کا سیٹ ہے جو زبان~$\Lang L_0$ کے سمبلوں سے بنی ہوں اور جن کے بننے کا کوئی سیکوئنس ہو۔
+\end{thm}
+
+\begin{proof}
+مان لیجیے $F$ ان ساری سٹرنگوں کا سیٹ ہے جو زبان~$\Lang L_0$ کے سمبلوں سے بنی ہوں اور جن کے بننے کا کوئی سیکوئنس
+ہو۔ \olref[pl][syn][fseq]{prop:formed} میں ہم دیکھ چکے ہیں کہ $\Frm[L_0] \subseteq F$۔ تو اب دوسری سمت ثابت کرتے ہیں۔
+
+مان لیجیے $!A$ کے بننے کا سیکوئنس $\tuple{!A_0,\dotsc,!A_n}$ ہے۔ ہم~$n$ پر سٹرانگ انڈکشن (strong induction) سے
+ثابت کریں گے کہ $!A \in \Frm[L_0]$۔ ہماری انڈکشن کا مفروضہ یہ ہے: سمبلوں کی جس سٹرنگ کے بننے کا کوئی
+سیکوئنس ہو اور اس کی لمبائی $m < n$ ہو، وہ سٹرنگ~$\Frm[L_0]$ میں ہے۔ بننے کے سیکوئنس کی تعریف سے، یا تو $!A_n$
+ایٹمک ہے، یا ایسے $j,k < n$ ضرور ہوں گے جن کے لیے ان میں سے کوئی ایک بات صحیح ہو:
+\begin{enumerate}
+    \tagitem{prvNot}{$!A_n \ident \lnot !A_j$۔}{}
+    \tagitem{prvAnd}{$!A_n \ident (!A_j \land !A_k)$۔}{}
+    \tagitem{prvOr}{$!A_n \ident (!A_j \lor !A_k)$۔}{}
+    \tagitem{prvIf}{$!A_n \ident (!A_j \lif !A_k)$۔}{}
+    \tagitem{prvIff}{$!A_n \ident (!A_j \liff !A_k)$۔}{}
+\end{enumerate}
+اب ایک ایک کیس دیکھتے ہیں۔ اگر $!A_n$ ایٹمک ہے، تو $!A_n \in \Frm[L_0]$۔ اب اس کی جگہ مان لیجیے کہ $!A \equiv
+(!A_j \land !A_k)$۔ \olref[pl][syn][fseq]{lem:fseq-init} سے، $!A_j$ کے بننے کا سیکوئنس
+$\tuple{!A_0,\dotsc,!A_j}$ ہے اور~$!A_k$ کے بننے کا سیکوئنس $\tuple{!A_0,\dotsc,!A_k}$۔ یہ دونوں~$!A$ کے بننے کے
+سیکوئنس کے شروع کے پراپر حصے ہیں، اس لیے دونوں کی لمبائی~$n$ سے چھوٹی ہے۔ اس لیے انڈکشن کے مفروضے سے $!A_j$
+اور~$!A_k$ دونوں~$\Frm[L_0]$ میں ہیں، اور تب !![obl]{formula} کی تعریف سے $(!A_j \land !A_k)$ بھی اس میں ہے۔ باقی
+کیسوں میں بھی یہی دلیل چلتی ہے۔
+\end{proof}
+
+\end{document}

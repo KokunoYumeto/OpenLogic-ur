@@ -1,0 +1,74 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: equality
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{seq}{ide}
+
+\olsection{برابری والی ڈیریویشنیں}
+
+!!{identity} والی !![obl]{derivation}s کے لیے کچھ اور ابتدائی سیکوئنٹ اور نتیجہ نکالنے کے کچھ اور اصول چاہییں۔
+
+\begin{defn}[$\eq$ کے ابتدائی سیکوئنٹ]
+اگر $t$ ایک بند ٹرم ہے، تو ${} \Sequent \eq[t][t]$ ایک ابتدائی سیکوئنٹ ہے۔
+\end{defn}
+
+$\eq$ کے اصول یہ ہیں ($t_1$ اور $t_2$ بند ٹرمیں ہیں):
+
+\begin{defish}
+\Axiom$ \eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_1) $
+\RightLabel{$\eq$}
+\UnaryInf$\eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_2)$
+\DisplayProof
+\hfill
+\Axiom$\eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_2) $
+\RightLabel{$\eq$}
+\UnaryInf$\eq[t_1][t_2], \Gamma  \fCenter \Delta, !A(t_1)$
+\DisplayProof
+\end{defish}
+
+\begin{ex}
+اگر $s$ اور $t$ بند ٹرمیں ہیں، تو $\eq[s][t], !A(s) \Proves !A(t)$:
+\begin{prooftree}
+\Axiom$ !A(s) \fCenter !A(s)$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$\eq[s][t], !A(s)  \fCenter !A(s)$
+\RightLabel{$\eq$}
+\UnaryInf$\eq[s][t], !A(s)  \fCenter !A(t)$
+\end{prooftree}
+ہو سکتا ہے آپ اسے اس نام سے جانتے ہوں: برابر چیزوں کو ایک دوسرے کی جگہ رکھ سکنے کا اصول، یا لائبنز کا اصول (Leibniz'
+Law)۔
+
+$\eq$ سمیٹرک بھی ہے اور ٹرانزیٹیو بھی، یہ $\Log{LK}$ میں نکلتا ہے:
+\begin{prooftree}
+\Axiom$ \fCenter \eq[t_1][t_1] $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ \eq[t_1][t_2] \fCenter \eq[t_1][t_1] $
+\RightLabel{$\eq$}
+\UnaryInf$ \eq[t_1][t_2] \fCenter \eq[t_2][t_1]$
+\DisplayProof\qquad\bottomAlignProof
+\Axiom$ \eq[t_1][t_2] \fCenter \eq[t_1][t_2] $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$\eq[t_2][t_3], \eq[t_1][t_2]  \fCenter \eq[t_1][t_2] $
+\RightLabel{$\eq$}
+\UnaryInf$\eq[t_2][t_3], \eq[t_1][t_2]  \fCenter \eq[t_1][t_3]$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\eq[t_1][t_2], \eq[t_2][t_3]  \fCenter \eq[t_1][t_3]$
+\end{prooftree}
+بائیں طرف کی !![obl]{derivation} میں ہمارا $!A(x)$ فارمولا~$\eq[x][t_1]$ ہے۔ دائیں طرف ہم $!A(x)$ کی جگہ~$\eq[t_1][x]$ لیتے ہیں۔
+\end{ex}
+
+\begin{prob}
+ان سیکوئنٹوں کی !!{derivation}s دیجیے:
+\begin{enumerate}
+\item $\Sequent \lforall[x][\lforall[y][((x = y \land !A(x)) \lif !A(y))]]$
+\item $\lexists[x][!A(x)] \land \lforall[y][\lforall[z][((!A(y) \land
+    !A(z)) \lif y = z)]] \Sequent 
+\lexists[x][(!A(x) \land \lforall[y][(!A(y) \lif y = x)])]$
+\end{enumerate}
+\end{prob}
+
+\end{document}

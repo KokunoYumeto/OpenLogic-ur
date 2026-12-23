@@ -1,0 +1,82 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: translations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pt}{seq}{tr}
+
+\olsection{\Log{G1c} اور \Log{G3c}: ایک سے دوسرے میں ترجمہ}
+
+ہم نے بتایا تھا کہ \Log{G1c} اور \Log{G3c}، دونوں کلاسیکل لاجک کے لیے بھروسہ مند ہیں اور دونوں کوئی نتیجہ نہیں چھوڑتے۔ یعنی دونوں میں سے ہر ایک سے وہ سارے سیکوئنٹ نکلتے ہیں
+جو ہر !![obl]{structure} میں سچ ہیں، اور صرف وہی۔ خاص طور پر، دونوں سے ایک ہی سیکوئنٹ نکلتے ہیں۔ اب ہم یہ بات ساؤنڈنس اور کمپلیٹنس تھیورموں کا
+چکر لگائے بغیر، صرف پروف تھیوری کی مدد سے ثابت کر سکتے ہیں۔ ایسا ثبوت ہمیں \emph{بدلنے کے طریقے} (transformation) بھی دیتا ہے: \Log{G1c} کی !![obl]{proof}s کو \Log{G3c} کی
+!![obl]{proof}s میں، اور \Log{G3c} کی !![obl]{proof}s کو \Log{G1c} کی !![obl]{proof}s میں۔
+
+\begin{prop}
+اگر $\Log{G1c} \Proves S$، تو $\Log{G3c} \Proves S$۔
+\end{prop}
+
+\begin{proof}
+  ہم دکھاتے ہیں کہ اگر !!{proof}~$\pi$ سسٹم \Log{G1c} کی ہے، تو \Log{G3c} میں~$S$ کی !!a{proof}~$\pi'$ ہے۔ یہ ہم $n = \pheight{\pi}$ پر انڈکشن سے کرتے ہیں۔
+
+  اگر $n = 0$ ہے، تو $\pi$ ایک ایکسیوم ہے۔ ایکسیوم $\lfalse \Sequent \quad$ سسٹم~\Log{G3c} میں بھی ایکسیوم ہے (کانٹیکسٹ $\Gamma, \Delta$ کو خالی لے لیجیے)۔ \Log{G3c}
+  میں $!A \Sequent !A$ جیسے ایکسیوموں میں کوئی بھی~$!A$ ہو سکتا ہے، صرف ایٹمک نہیں۔ لیکن \olref[ex]{prop:G3c-axioms} میں ہم ثابت کر چکے ہیں کہ ایسے سارے
+  سیکوئنٹ~\Log{G3c} میں !!{provable}s ہیں۔
+
+  اگر $n>0$ ہے، تو $\pi$ کسی اصول~$R$ پر ختم ہوتی ہے۔ انڈکشن کا مفروضہ یقینی بناتا ہے کہ اس اصول کی بنیادوں کی !!{proof}s~\Log{G3c} میں ہیں، یعنی ٹھیک اوپر کی
+  ذیلی !![obl]{proof}s کا~\Log{G3c} میں ترجمہ ہے۔ اگر اصول~$R$ سسٹم \Log{G3c} کا بھی اصول ہے، تو ہم اسے بنیادوں کی ترجمہ کی ہوئی !![obl]{proof}s پر لگا دیتے ہیں۔ اور جو
+  اصول~\Log{G3c} کے نہیں ہیں، ان کے بارے میں ہم پہلے ہی دکھا چکے ہیں کہ وہ کم سے کم جائز تو ہیں۔ تو اگر~$R$ اصول $\LeftR{\land}$ یا $\RightR{\lor}$ تھا،
+  تو \olref[adm]{prop:lor-G3-adm} لگائیے۔ اگر وہ ویکننگ کا اصول تھا، تو \olref[adm]{prop:weak-G3c-adm} لگائیے۔ اور اگر وہ کانٹریکشن کا اصول تھا، تو
+  \olref[inv]{prop:G3c-cont-adm} لگائیے۔
+\end{proof}
+
+\begin{prop}
+اگر $\Log{G3c} \Proves S$، تو $\Log{G1c} \Proves S$۔
+\end{prop}
+
+\begin{proof}
+  یہاں بھی ہم $S$ کی !!a{proof}~$\pi$ کی !!{height} پر انڈکشن سے چلتے ہیں۔ \Log{G3c} کا ہر ایکسیوم~\Log{G1c} میں ایک ایکسیوم سے نکالا جا سکتا ہے، بس اس کے بعد
+  \LeftR{\Weakening} اور \RightR{\Weakening} اصول کئی بار لگانے پڑتے ہیں:
+  \[
+  \Axiom$!C \fCenter !C$
+  \RightLabel{\LeftR{\Weakening}}
+  \Deduce$!C, \Gamma \fCenter !C$
+  \RightLabel{\RightR{\Weakening}}
+  \Deduce$!C, \Gamma \fCenter \Delta, !C$
+  \DisplayProof
+\qquad
+  \Axiom$\lfalse \fCenter$
+  \RightLabel{\LeftR{\Weakening}}
+  \Deduce$\lfalse, \Gamma \fCenter$
+  \RightLabel{\RightR{\Weakening}}
+  \Deduce$\lfalse, \Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  اگر $\pi$ کسی اصول~$R$ پر ختم ہوتی ہے، تو انڈکشن کے مفروضے سے ہمیں \Log{G1c} میں بنیادوں کی !!{proof}s ملتی ہیں، اور ان !![obl]{proof}s پر ہم وہی
+  اصول~$R$ لگا سکتے ہیں۔ صرف \LeftR{\land} اور \RightR{\lor} اصولوں میں یہ نہیں چلتا، کیونکہ یہ \Log{G1c} اور~\Log{G3c} میں الگ الگ ہیں۔ \Log{G3c} والی ان کی صورتیں
+  \Log{G1c} میں اس طرح نکالی جا سکتی ہیں:
+  \[
+  \Axiom$!A, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!A \land !B, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!A \land !B, !A \land !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+\qquad
+  \Axiom$\Gamma \fCenter \Delta, !A, !B$
+  \RightLabel{\RightR{\lor}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B, !B$
+  \RightLabel{\RightR{\lor}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B, !A \lor !B$
+  \RightLabel{\RightR{\Contraction}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B$
+    \DisplayProof
+  \]
+\end{proof}
+
+\end{document}

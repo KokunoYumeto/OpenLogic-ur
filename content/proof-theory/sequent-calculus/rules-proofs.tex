@@ -1,0 +1,157 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: rules-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pt}{seq}{rp}
+
+\olsection{اصول اور \usetoken{P}{proof}}
+
+شروعات ہم کچھ تعریفوں سے کرتے ہیں، اور کچھ لفظ طے کر لیتے ہیں۔
+
+مثال کے طور پر \Log{G3c} کے یہ دو اصول دیکھیے۔ ان سے ہم ان سیکوئنٹوں سے، جن میں $!A$ اور~$!B$ ہیں، ایسے سیکوئنٹ نکال سکتے
+ہیں جن میں $!A \land !B$ ہے:
+\[
+\Axiom$ !A, !B, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\qquad
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$ \Gamma \fCenter \Delta, !B$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ \Gamma \fCenter \Delta, !A \land !B $
+\DisplayProof
+\]
+لائن کے اوپر والے سیکوئنٹ اصول کی \emph{بنیادیں} (premise) کہلاتے ہیں۔ لائن کے نیچے والا سیکوئنٹ اس کا \emph{نتیجہ}
+(conclusion) ہے۔ ہر اصول میں $\Gamma$ اور $\Delta$ کے !![obl]{formula}s کو \emph{کانٹیکسٹ} (context) یا \emph{ساتھ والے
+!!{formula}s} کہتے ہیں۔ نتیجے کا جو !!{formula} کانٹیکسٹ کا حصہ نہیں ہے، وہ \emph{مرکزی} !!{formula} (principal
+formula) ہے۔ اور بنیادوں کے جو !!{formula}s کانٹیکسٹ میں نہیں ہیں، وہ \emph{ایکٹیو} (یا \emph{مددگار}) !!{formula}s (active
+formula) ہیں۔
+
+کوانٹیفائروں کے اصول تھوڑے زیادہ پیچیدہ ہیں۔ مثلاً، $\lforall$ کے لیے \Log{G1c} کے اصول یہ ہیں:
+\[\Axiom$ !A(t), \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$ \lforall[x][!A(x)],\Gamma \fCenter \Delta$
+\DisplayProof
+\qquad
+\Axiom$ \Gamma \fCenter \Delta, !A(a) $
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$ \Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+\DisplayProof
+\]
+\LeftR{\lforall} اصول میں ایکٹیو !!{formula}~$!A(t)$ ہے، اور یہاں $t$~ایک بند ٹرم ہے، یعنی ایسی ٹرم جس میں کوئی ویری ایبل نہ ہو۔
+ایسا قدم (inference) صحیح ہے، یعنی وہ \LeftR{\lforall} اصول کے سانچے پر ٹھیک بیٹھتا ہے، اگر کوئی ایسا !!{formula}~$!A$، کوئی ایسا
+ویری ایبل~$x$ اور کوئی ایسی بند ٹرم~$t$ ہو کہ نتیجے کا مرکزی !!{formula} $\lforall[x][!A]$ ہو اور بنیاد کا ایکٹیو
+!!{formula}~$\Subst{!A}{t}{x}$۔ \RightR{\lforall} اصول بھی ایسے ہی چلتا ہے۔ فرق بس یہ ہے کہ وہاں کوئی بھی ٹرم~$t$ نہیں چلے گی:
+بنیاد کا ایکٹیو !!{formula}~$\Subst{!A}{a}{x}$ ہونا چاہیے، اور یہاں $a$ ایک !!{constant} ہے۔ اس !![obl]{constant} کو اس \RightR{\lforall}
+قدم کا \emph{آئیگن ویری ایبل} (eigenvariable) کہتے ہیں۔ یہ قدم صرف تبھی صحیح ہے جب نیچے والے سیکوئنٹ میں~$a$ کہیں نہ ہو، یعنی جب
+$a$ نہ $\Gamma$ میں آئے، نہ $\Delta$ میں، نہ~$!A$ میں۔ اسے \emph{آئیگن ویری ایبل کی شرط} (eigenvariable condition) کہتے ہیں۔
+
+\Log{G1c} اور \Log{G3c} جیسے سیکوئنٹ سسٹموں میں دو چیزیں ہوتی ہیں: سانچے کی صورت میں دیے گئے ایسے اصول، اور کچھ سیکوئنٹ (وہ
+بھی سانچے کی صورت میں دیے گئے) جو ایکسیوم گنے جاتے ہیں۔ ایسے سسٹم کی !!^{proof}s سیکوئنٹوں کے فائنائٹ درخت ہیں، جو ایکسیوموں
+سے شروع کر کے، نتیجہ نکالنے کے اصول لگاتے ہوئے، انڈکشن سے بنتے ہیں۔ ہر پتّا ایک ایکسیوم ہے، اور باقی ہر سیکوئنٹ سسٹم کا کوئی اصول لگا کر ٹھیک اپنے اوپر والے
+سیکوئنٹوں سے نکلتا ہے۔
+
+\begin{defn}\ollabel{defn:proof}
+سیکوئنٹ سسٹم کی \emph{!!^{proof}s} سیکوئنٹوں کے فائنائٹ درخت ہیں، جو انڈکشن سے اس طرح بنتے ہیں:
+\begin{enumerate}
+  \item\ollabel{defn:prf:axiom} ہر ایکسیوم !!a{proof} ہے۔
+  \item\ollabel{defn:prf:one-prem} اگر $\pi_1$ ایسی !!{proof} ہے جو سیکوئنٹ~$S_1$ پر ختم ہوتی ہے، اور $S$ ایسا سیکوئنٹ ہے
+  جو ایک بنیاد والا کوئی اصول~$R$ لگا کر~$S_1$ سے نکلتا ہے، تو
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \DeduceC{$S_1$}
+  \RightLabel{$R$}
+  \UnaryInfC{$S$}
+  \DisplayProof
+  \]
+  بھی !!a{proof} ہے۔
+  \item\ollabel{defn:prf:two-prem} اگر $\pi_1$ اور $\pi_2$ ایسی !!{proof}s ہیں جو سیکوئنٹ~$S_1$ اور~$S_2$ پر ختم ہوتی ہیں، اور
+  $S$ ایسا سیکوئنٹ ہے جو دو بنیادوں والا کوئی اصول~$R$ لگا کر~$S_1$ اور $S_2$ سے نکلتا ہے، تو
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \DeduceC{$S_1$}
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \DeduceC{$S_2$}
+  \RightLabel{$R$}
+  \BinaryInfC{$S$}
+  \DisplayProof
+  \]
+  بھی !!a{proof} ہے۔
+\end{enumerate}
+\end{defn}
+
+\Olref{defn:proof} کے حساب سے !!{proof}s سیکوئنٹوں کے درخت ہیں۔ ہم سوچتے ہیں کہ یہ درخت ``اوپر کی طرف'' بڑھتے ہیں۔ درخت کے
+سب سے اوپر والے نوڈ (یعنی پتے) ایکسیوم ہیں، اور انہیں \emph{ابتدائی سیکوئنٹ} (initial sequent) کہتے ہیں۔ سب سے نیچے والا
+سیکوئنٹ \emph{آخری سیکوئنٹ} (end-sequent) کہلاتا ہے۔ اگر $\pi$ ایسی !!{proof} ہے جس کا آخری سیکوئنٹ~$S$ ہے، تو ہم $\pi
+\Proves S$ بھی لکھتے ہیں۔ اگر سیکوئنٹ~$S$ کی !!a{proof} موجود ہے، تو ہم $\Proves S$ لکھتے ہیں۔ اور کبھی کبھی $\Proves$~سمبل کی
+بائیں طرف وہ سسٹم بھی لکھ دیتے ہیں جس میں یہ !!{proof} ہے، جیسے $\Log{G1c} \Proves !A, !B \Sequent !A \land !B$۔
+ابتدائی سیکوئنٹوں کو چھوڑ کر !![obl]{proof} کا ہر سیکوئنٹ کسی ایسے قدم کا \emph{نتیجہ} ہے جس میں کوئی اصول~$R$ لگا ہے۔
+!!a{proof} میں کسی سیکوئنٹ کے ٹھیک اوپر جو ایک یا دو سیکوئنٹ ہوتے ہیں (یعنی اس نوڈ کے پیرنٹ)، وہ اس قدم کی \emph{بنیادیں} کہلاتے
+ہیں۔
+
+!![obl]{proof} کو انڈکشن سے بناتے ہوئے جو جو !!{proof}s کام میں آتی ہیں، وہ اس کی \emph{ذیلی !!{proof}s} (subproof) کہلاتی ہیں۔
+جو ذیلی !!{proof}s کسی قدم کی بنیادوں پر ختم ہوتی ہیں، وہ اس قدم کی \emph{ٹھیک اوپر کی ذیلی !!{proof}s} (immediate subproof) کہلاتی ہیں۔
+
+اکثر !![obl]{proof}s کی پیچیدگی کو کسی نیچرل نمبر سے ناپنا پڑتا ہے۔ ہم بس یہ گن سکتے تھے کہ !![obl]{proof} میں کتنے
+سیکوئنٹ ہیں، لیکن اکثر اس سے زیادہ کام کی ناپ !![obl]{proof} کی !!{height} (height) ہے: آخری سیکوئنٹ اور کسی ابتدائی
+سیکوئنٹ کے درمیان زیادہ سے زیادہ جتنے سیکوئنٹ ہوں، وہی اس کی !!{height} ہے۔ اس کی تعریف انڈکشن سے بھی دی جا سکتی ہے۔
+
+\begin{defn}
+!![obl]{proof}~$\pi$ کی \emph{!!{height}}~$\pheight{\pi}$ انڈکشن سے اس طرح طے ہوتی ہے۔
+\begin{enumerate}
+  \item اگر $\pi$ میں بس ایک ایکسیوم ہے، تو $\pheight{\pi} = 0$۔
+  \item اگر $\pi$ ایک بنیاد والے قدم پر ختم ہوتی ہے، اور اس کے ٹھیک اوپر کی ذیلی !!{proof}~$\pi_1$ ہے، تو $\pheight{\pi} =
+  \pheight{\pi_1} + 1$۔
+  \item اگر $\pi$ دو بنیادوں والے قدم پر ختم ہوتی ہے، اور اس کے ٹھیک اوپر کی ذیلی !!{proof}s~$\pi_1$ اور~$\pi_2$ ہیں، تو
+  $\pheight{\pi} = \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1$۔
+\end{enumerate}
+اگر سیکوئنٹ~$S$ کی ایسی !!a{proof} ہے جس کی اونچائی $\le n$ ہے، تو ہم $\Proves[n] S$ لکھتے ہیں۔
+\end{defn}
+
+\begin{ex}
+\Log{G3c} میں $!C, \Gamma \Sequent \Delta, !C$ کی شکل کا ہر سیکوئنٹ ایکسیوم ہے، بشرطیکہ $!C$ ایٹمک ہو۔ مان لیجیے $!D$ اور
+$!E$ ایٹمک جملے ہیں۔ تب $!D, !E \Sequent !D$ اور $!D, !E \Sequent !E$، دونوں ایکسیوم $!C, \Gamma \Sequent \Delta, !C$ کے
+نمونے ہیں۔ مثلاً، اگر $!C, \Gamma \Sequent \Delta, !C$ میں ہم $!C \ident !E$، $\Gamma = \{!D\}$ اور $\Delta = \emptyset$ لیں،
+تو ہمیں ٹھیک سیکوئنٹ $!D, !E \Sequent !E$ ملتا ہے۔ (یاد رکھیے کہ یہاں بات ملٹی\emph{سیٹوں} کی ہے، اس لیے $!D, !E
+\Sequent !E$ اور $!E, !D \Sequent !D$ ایک ہی سیکوئنٹ ہیں۔)
+
+سیکوئنٹ $!D, !E \Sequent !D$ سسٹم \Log{G3c} کے ایک ایکسیوم کا نمونہ ہے، اس لیے وہ اپنے آپ میں~\Log{G3c} کی !!a{proof} گنا جاتا ہے۔ اور
+\olref{defn:proof}\olref{defn:prf:axiom} سے $!D, !E \Sequent !E$ بھی۔ چلیے، انہیں $\pi_1$ اور~$\pi_2$ کہتے ہیں۔
+\olref{defn:prf:two-prem} کے حساب سے ہم یہ دونوں !!{proof}s لے کر دو بنیادوں والے اصول~$\RightR{\land}$ سے ایک نئی !!{proof}
+($\pi_3$) بنا سکتے ہیں:
+\[
+\Axiom$!D, !E \fCenter !D$
+\Axiom$!D, !E \fCenter !E$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!D, !E  \fCenter !D \land !E $
+\DisplayProof
+\]
+اب $\pi_3$ سے ہمیں !!{proof}~$\pi_4$ ملتی ہے:
+\[
+\Axiom$!D, !E \fCenter !D$
+\Axiom$!D, !E \fCenter !E$
+\RightLabel{\RightR{\land}}
+\insertBetweenHyps{\hspace{5ex}}
+\BinaryInf$!D, !E  \fCenter !D \land !E $
+\LeftSubproofLabel{$\pi_3$}
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!D \land !E  \fCenter !D \land !E$
+\RightSubproofLabel{$\pi_4$}
+\DisplayProof
+\]
+اس میں ایک بنیاد والا اصول~$\LeftR{\land}$ لگا ہے (اور \olref{defn:proof}\olref{defn:prf:one-prem} کام میں آیا ہے)۔~$\pi_4$ کے
+آخری قدم کے ٹھیک اوپر کی ذیلی !!{proof}~$\pi_3$ ہے۔ $\RightR{\land}$ والے قدم کے ٹھیک اوپر کی ذیلی !!{proof}s $\pi_1$ اور~$\pi_2$
+ہیں۔ $\pi_4$ کی ساری ذیلی !!{proof}s یہ ہیں: $\pi_1$، $\pi_2$، $\pi_3$ اور خود $\pi_4$ بھی۔ اونچائیاں یہ ہیں: $\pheight{\pi_1} =
+\pheight{\pi_2} = 0$، $\pheight{\pi_3} = 1$ اور $\pheight{\pi_4} = 2$۔ اس طرح ہم نے دکھا دیا کہ ایٹمک $!D$ اور~$!E$ کوئی بھی
+ہوں، $\Log{G3c} \Proves[4] !D \land !E  \fCenter !D \land !E$ ہوتا ہے۔
+\end{ex}
+
+\end{document}

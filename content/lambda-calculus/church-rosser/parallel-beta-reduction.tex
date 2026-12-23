@@ -1,0 +1,130 @@
+% Part: lambda-calculus
+% Chapter: church-rosser
+% Section: parallel-beta-reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{lam}{cr}{pb}
+
+\olsection{پیرالل $\beta$-ریڈکشن}
+
+اب ہم \emph{پیرالل $\beta$-ریڈکشن} (parallel reduction) کی تعریف دیتے ہیں، اور ثابت کرتے ہیں کہ اس میں چرچ--روسر خاصیت
+ہے۔
+
+\begin{defn}[پیرالل $\beta$-ریڈکشن، $\bredpar$] \ollabel{defn:bredpar}
+  ٹرموں کی پیرالل ریڈکشن ($\bredpar$) قدم بہ قدم اس طرح طے ہوتی ہے:
+  \begin{enumerate}
+    \item \ollabel{defn:bredpar1} $x \bredpar x$۔
+    \item \ollabel{defn:bredpar2} اگر $N \xrightarrow{\beta} N'$، تو $\lambd[x][N] \bredpar
+      \lambd[x][N']$۔
+    \item \ollabel{defn:bredpar3} اگر $P \bredpar P'$ اور $Q \bredpar Q'$، تو $PQ \bredpar
+      P'Q'$۔
+    \item \ollabel{defn:bredpar4} اگر $N \bredpar N'$ اور $Q \bredpar Q'$، تو
+      $(\lambd[x][N])Q \bredpar \Subst{N'}{Q'}{x}$۔
+  \end{enumerate}
+\end{defn}
+
+پیرالل $\beta$-ریڈکشن میں ہم کسی ٹرم کے جتنے چاہیں ریڈیکس ایک ہی قدم میں نمٹا سکتے ہیں۔ $\beta$-ریڈکشن سے یہ
+اس بات میں الگ ہے کہ اس میں صرف وہ ریڈیکس کانٹریکٹ کیے جا سکتے ہیں جو شروع والی ٹرم میں موجود ہوں، وہ نہیں جو
+پیرالل $\beta$-ریڈکشن کے دوران پیدا ہوئے ہوں۔ مثلاً، ٹرم $(\lambd[f][fx])(\lambd[y][y])$ پیرالل $\beta$-ریڈیوس ہو کر
+یا تو خود وہی رہ سکتی ہے یا $(\lambd[y][y])x$ بن سکتی ہے، لیکن اس سے آگے~$x$ تک نہیں جا سکتی، حالانکہ $\beta$-ریڈیوس ہو کر وہ~$x$ بن جاتی ہے۔ وجہ یہ ہے کہ یہ ریڈیکس پیرالل $\beta$-ریڈکشن کے ایک قدم کے بعد ہی پیدا ہوتا
+ہے۔ ہاں، پیرالل $\beta$-ریڈکشن کا دوسرا قدم چلیں، تو~$x$ مل جاتا ہے۔
+
+\begin{thm}\ollabel{thm:refl}
+  $M \bredpar M$۔
+\end{thm}
+
+\begin{proof}
+  اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+\begin{prob}
+  \olref[lam][cr][pb]{thm:refl} ثابت کیجیے۔
+\end{prob}
+
+\begin{defn}[پورا $\beta$-ڈیولپمنٹ]\ollabel{defn:bcd}
+  $M$ کا \emph{پورا $\beta$-ڈیولپمنٹ} (complete development)~$\bcd{M}$ قدم بہ قدم اس طرح بنتا ہے:
+  \begin{align}
+    \bcd{x} &= x \ollabel{defn:bcd1} \\
+    \bcd{(\lambd[x][N])} &= \lambd[x][\bcd{N}] \ollabel{defn:bcd2}\\
+    \bcd{(PQ)} &= \bcd{P}\bcd{Q} && \text{اگر $P$ کوئی $\lambd$-ایبسٹریکشن نہ ہو} 
+    \ollabel{defn:bcd3} \\
+    \bcd{((\lambd[x][N])Q)} &= \Subst{\bcd{N}}{\bcd{Q}}{x} \ollabel{defn:bcd4}
+  \end{align}
+\end{defn}
+
+کسی ٹرم کا پورا $\beta$-ڈیولپمنٹ، جیسا کہ نام سے ہی پتا چلتا ہے، ``پوری پیرالل ریڈکشن'' ہے۔ پیرالل $\beta$-ریڈکشن
+میں تو ہم چاہیں تو کسی ریڈیکس کو چھوڑ بھی سکتے ہیں، لیکن پورے ڈیولپمنٹ میں کوئی چارہ نہیں، سارے کے سارے ریڈیکس
+کانٹریکٹ کرنے ہی ہوں گے۔ اس طرح $(\lambd[f][fx])(\lambd[y][y])$ کا پورا ڈیولپمنٹ $(\lambd[y][y])x$ ہے، وہ خود
+نہیں۔
+
+\begin{editorial}
+  اس تعریف میں ایک دقت ہے: ہم نے ابھی یہ نہیں بتایا کہ ($\lambd$-)ٹرموں پر ریکرسیو طریقے سے فنکشن کیسے بنائے جاتے
+  ہیں۔ یہ آگے ٹھیک کیا جائے گا۔
+\end{editorial}
+
+\begin{lem}\ollabel{lem:comp}
+  اگر $M \bredpar M'$ اور $R \bredpar R'$، تو $\Subst{M}{R}{y}
+  \bredpar \Subst{M'}{R'}{y}$۔
+\end{lem}
+
+\begin{proof}
+  $M \bredpar M'$ کی !![obl]{derivation} پر انڈکشن سے۔
+  \begin{enumerate}
+    \item آخری قدم \olref{defn:bredpar1} ہے: یہ آپ خود کیجیے۔
+    \item آخری قدم \olref{defn:bredpar2} ہے: تب $M$ ٹرم $\lambd[x][N]$ ہے اور $M'$ ٹرم $\lambd[x][N']$، اور $N
+      \bredpar N'$۔ ہمیں ثابت کرنا ہے کہ $\Subst{(\lambd[x][N])}{R}{y} \bredpar \Subst{(\lambd[x][N'])}{R'}{y}$،
+      یعنی $\lambd[x][\Subst{N}{R}{y}] \bredpar \lambd[x][\Subst{N'}{R}{y}]$۔ یہ \olref{defn:bredpar2} اور انڈکشن کے مفروضے سے فوراً نکلتا ہے۔
+    \item آخری قدم \olref{defn:bredpar3} ہے: یہ بھی آپ کے لیے ہے۔
+    \item آخری قدم \olref{defn:bredpar4} ہے: $M$ ٹرم $(\lambd[x][N])Q$ ہے اور $M'$ ٹرم $\Subst{N'}{Q'}{x}$۔ ہمیں
+      ثابت کرنا ہے کہ $\Subst{((\lambd[x][N])Q)}{R}{y} \bredpar \Subst{\Subst{N'}{Q'}{x}}{R'}{y}$، یعنی
+      $(\lambd[x][\Subst{N}{R}{y}])\Subst{Q}{R}{y} \bredpar \Subst{\Subst{N'}{R'}{y}}{\Subst{Q'}{R'}{y}}{x}$۔ یہ \olref{defn:bredpar4} اور انڈکشن کے مفروضے سے نکلتا ہے۔
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][cr][pb]{lem:comp} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+\begin{lem}\ollabel{lem:cont}
+  اگر $M \bredpar M'$، تو $M' \bredpar \bcd{M}$۔
+\end{lem}
+\begin{proof}
+  $M \bredpar M'$ کی !![obl]{derivation} پر انڈکشن سے۔
+  \begin{enumerate}
+    \item آخری اصول \olref{defn:bredpar1} ہے: یہ آپ خود کیجیے۔
+    \item آخری اصول \olref{defn:bredpar2} ہے: $M$ ٹرم $\lambd[x][N]$ ہے اور $M'$ ٹرم $\lambd[x][N']$، اور $N \bredpar
+      N'$۔ ہمیں دکھانا ہے کہ $\lambd[x][N'] \bredpar \bcd{(\lambd[x][N])}$۔ \olref{defn:bcd2} کے حساب سے اس کا مطلب ہے: $\lambd[x][N'] \bredpar \lambd[x][\bcd{N}]$۔ یہ \olref{defn:bredpar2} اور انڈکشن کے مفروضے سے نکلتا ہے۔
+    \item آخری اصول \olref{defn:bredpar3} ہے: $M$ ٹرم $PQ$ ہے اور $M'$ ٹرم $P'Q'$، جہاں $P$، $Q$، $P'$ اور $Q'$ ایسی
+      ٹرمیں ہیں کہ $P \bredpar P'$ اور $Q \bredpar Q'$۔ انڈکشن کے مفروضے سے $P' \bredpar \bcd{P}$ اور $Q' \bredpar
+      \bcd{Q}$۔
+      \begin{enumerate}
+        \item اگر $P$ کسی $x$ اور $N$ کے لیے $\lambd[x][N]$ ہے، تو $P'$ کسی ایسے $N'$ کے لیے $\lambd[x][N']$ ہی ہوگا
+          جس کے لیے $N \bredpar N'$۔ انڈکشن کے مفروضے سے $N' \bredpar \bcd{N}$ اور $Q' \bredpar \bcd{Q}$۔ تب
+          \olref{defn:bredpar4} سے $(\lambd[x][N'])Q' \bredpar \Subst{\bcd{N}}{\bcd{Q}}{x}$۔
+        \item اگر $P$ کوئی $\lambd$-ایبسٹریکشن نہیں ہے، تو \olref{defn:bredpar3} سے $P'Q' \bredpar \bcd{P}\bcd{Q}$، اور
+          \olref{defn:bcd3} سے دائیں طرف کی ٹرم $\bcd{PQ}$ ہے۔
+      \end{enumerate}
+    \item آخری اصول \olref{defn:bredpar4} ہے: $M$ ٹرم $(\lambd[x][N])Q$ ہے اور $M'$ ٹرم $\Subst{N'}{Q'}{x}$، جہاں
+      $x$، $N$، $Q$، $N'$ اور~$Q'$ ایسے ہیں کہ $N \bredpar N'$ اور $Q \bredpar Q'$۔ انڈکشن کے مفروضے سے ہم جانتے ہیں کہ
+      $N' \bredpar \bcd{N}$ اور $Q' \bredpar \bcd{Q}$۔ \olref{lem:comp} سے ہمیں $\Subst{N'}{Q'}{x} \bredpar
+      \Subst{\bcd{N}}{\bcd{Q}}{x}$ ملتا ہے، اور اس کی دائیں طرف ٹھیک $\bcd{((\lambd[x][N])Q)}$ ہی ہے۔
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][cr][pb]{lem:cont} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+\begin{thm}\ollabel{thm:cr}
+  $\bredpar$ میں چرچ--روسر خاصیت ہے۔
+\end{thm}
+
+\begin{proof}
+  یہ \olref{lem:cont} سے فوراً نکلتا ہے۔
+\end{proof}
+
+\end{document}
+

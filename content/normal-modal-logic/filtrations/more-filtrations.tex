@@ -1,0 +1,125 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: more-filtrations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{fil}{acc}
+
+\olsection{فلٹریشنیں اور پہنچ کی خاصیتیں}
+
+جیسا ہم نے کہا، سب کو جوڑنے والے، سیریل اور ریفلیکسیو ماڈلوں کی فلٹریشنیں بھی ہمیشہ ویسی ہی ہوتی ہیں: سب کو جوڑنے والی، سیریل یا ریفلیکسیو۔ لیکن سمیٹرک ماڈل کی ہر فلٹریشن سمیٹرک نہیں ہوتی، اور ٹرانزیٹیو ماڈل کی ہر فلٹریشن
+ٹرانزیٹیو نہیں ہوتی۔ پھر بھی کچھ معاملوں میں فلٹریشنیں ایسے طے کی جا سکتی ہیں کہ یہ بات صحیح ہو جائے۔ اس کے لیے ہم ویسے ہی چلتے
+ہیں جیسے سب سے موٹی فلٹریشن کی تعریف میں، لیکن~$R^*$ کی تعریف میں کچھ شرطیں اور شامل کر دیتے ہیں۔ مان لیجیے $\Gamma$
+ذیلی !![obl]{formula}s کے تحت بند ہے۔ ماڈل $\mModel{M} =\tuple{W, R, V}$ کی دنیاؤں $u$، $v$ کے درمیان کے وہ ریلیشن~$C_i(u,v)$
+دیکھیے جو \olref{tab:Cn-filtrations} میں دیے گئے ہیں۔ ان شرطوں کو الگ الگ طرح سے ملا کر ہم $R^*[u][v]$ طے کر سکتے ہیں۔ مثلاً، اگر
+ہم کہیں کہ $R^*[u][v]$ تبھی اور صرف تبھی جب شرط $C_1(u,v)$ پوری ہو، تو ہمیں ٹھیک سب سے موٹی فلٹریشن ملتی ہے۔ اگر ہم کہیں کہ
+$R^*[u][v]$ تبھی اور صرف تبھی جب $C_1(u,v)$ اور $C_2(u, v)$ دونوں پوری ہوں، تو ہمیں ایک اور فلٹریشن ملتی ہے۔ وہ سب سے موٹی والی سے ``مہین'' ہے، کیونکہ اکیلے $C_1(u,v)$ کو دنیاؤں کے جتنے جوڑے پورا کرتے ہیں، $C_1(u,v)$ اور $C_2(u,v)$ دونوں کو اس سے کم
+جوڑے پورا کرتے ہیں۔
+
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{|ll|}
+    \hline
+    \multirow{2}{*}{$C_1(u,v)$:}
+    \iftag{prvBox}{&
+      اگر $\Box!A \in \Gamma$ اور $\mSat{M}{\Box!A}[u]$،
+      تو $\mSat{M}{!A}[v]$؛\iftag{prvDiamond}{ اور}{}\\}{}
+    \iftag{prvDiamond}{&
+      اگر $\Diamond!A \in \Gamma$ اور $\mSat{M}{!A}[v]$،
+      تو $\mSat{M}{\Diamond!A}[u]$؛ \\}{}
+    \hline
+    \multirow{2}{*}{$C_2(u,v)$:}
+    \iftag{prvBox}{&
+      اگر $\Box!A \in \Gamma$ اور $\mSat{M}{\Box!A}[v]$،
+      تو $\mSat{M}{!A}[u]$؛\iftag{prvDiamond}{ اور}{}\\}{}
+    \iftag{prvDiamond}{&
+      اگر $\Diamond!A \in \Gamma$ اور $\mSat{M}{!A}[u]$،
+      تو $\mSat{M}{\Diamond!A}[v]$؛ \\}{}
+    \hline
+    \multirow{2}{*}{$C_3(u,v)$:}
+    \iftag{prvBox}{&
+      اگر $\Box!A \in \Gamma$ اور $\mSat{M}{\Box!A}[u]$،
+      تو $\mSat{M}{\Box!A}[v]$؛\iftag{prvDiamond}{ اور}{}\\}{}
+    \iftag{prvDiamond}{&
+      اگر $\Diamond!A \in \Gamma$ اور $\mSat{M}{\Diamond!A}[v]$،
+      تو $\mSat{M}{\Diamond!A}[u]$؛ \\}{}
+    \hline
+    \multirow{2}{*}{$C_4(u,v)$:}
+    \iftag{prvBox}{&
+      اگر $\Box!A \in \Gamma$ اور $\mSat{M}{\Box!A}[v]$،
+      تو $\mSat{M}{\Box!A}[u]$؛\iftag{prvDiamond}{ اور}{}\\}{}
+    \iftag{prvDiamond}{&
+      اگر $\Diamond!A \in \Gamma$ اور $\mSat{M}{\Diamond!A}[u]$،
+      تو $\mSat{M}{\Diamond!A}[v]$؛ \\}{}
+    \hline
+    \end{tabular}
+  \caption{فلٹریشن طے کرنے کے لیے ممکن دنیاؤں پر شرطیں۔}
+  \ollabel{tab:Cn-filtrations}
+\end{table}
+
+\begin{thm}\ollabel{thm:more-filtrations}
+  مان لیجیے $\mModel{M} =\tuple{W,R,V}$ ایک ماڈل ہے، اور $\Gamma$ ذیلی !![obl]{formula}s کے تحت بند ہے۔ $W^*$ اور $V^*$ ویسے ہی
+  لیجیے جیسے \olref[fil]{defn:filtration} میں۔ تب:
+  \begin{enumerate}
+  \item مان لیجیے $R^*[u][v]$ تبھی اور صرف تبھی جب $C_1(u, v) \land
+    C_2(u,v)$۔ تب $R^*$ سمیٹرک ہے، اور اگر $\mModel{M}$ سمیٹرک ہے، تو $\mModel{M^*} =
+    \tuple{W^*,R^*,V^*}$ فلٹریشن ہے۔
+  \item مان لیجیے $R^*[u][v]$ تبھی اور صرف تبھی جب $C_1(u, v)
+    \land C_3(u,v)$۔ تب $R^*$ ٹرانزیٹیو ہے، اور
+    اگر $\mModel{M}$ ٹرانزیٹیو ہے، تو $\mModel{M^*}=\tuple{W^*,R^*,V^*}$
+    فلٹریشن ہے۔
+  \item مان لیجیے $R^*[u][v]$ تبھی اور صرف تبھی جب $C_1(u, v) \land C_2(u,v)
+    \land C_3(u,v) \land C_4(u,v)$۔ تب $R^*$ سمیٹرک اور
+    ٹرانزیٹیو ہے، اور اگر $\mModel{M}$ سمیٹرک اور ٹرانزیٹیو ہے، تو $\mModel{M^*}=\tuple{W^*,R^*,V^*}$
+    فلٹریشن ہے۔
+  \item مان لیجیے $R^*$ ایسے طے کیا گیا ہے کہ $R^*[u][v]$ تبھی اور صرف تبھی جب $C_1(u,
+    v) \land C_3(u,v) \land C_4(u,v)$۔ تب $R^*$ ٹرانزیٹیو اور
+    اقلیدسی ہے، اور اگر $\mModel{M}$ ٹرانزیٹیو اور اقلیدسی ہے، تو $\mModel{M^*}=\tuple{W^*,R^*,V^*}$
+    فلٹریشن ہے۔
+  \end{enumerate}
+\end{thm}
+
+\begin{proof}
+  \begin{enumerate}
+    \item $R^*$ سمیٹرک ہے، یہ تو فوراً نظر آ جاتا ہے، کیونکہ $C_1(u,v)
+      \Leftrightarrow C_2(v,u)$ اور $C_2(u,v) \Leftrightarrow
+      C_1(v,u)$۔ تو بس یہ دکھانا بچتا ہے کہ اگر $\mModel{M}$
+      سمیٹرک ہے، تو $\mModel{M^*}$ سیٹ~$\Gamma$ کے ذریعے بنی فلٹریشن
+      ہے۔ شرط $C_1(u,v)$ سے یہ یقینی ہے کہ
+      \iftag{prvBox}{
+        \iftag{prvDiamond}{
+          \olref[fil]{defn:filtration-R2} اور
+          \olref[fil]{defn:filtration-R3}، جو
+          \olref[fil]{defn:filtration} میں ہیں، پوری ہوتی ہیں}{
+          \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R2} پوری ہوتی ہے}}{
+        \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R3} پوری ہوتی ہے}۔
+      اس لیے ہمیں صرف
+      \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R1} جانچنی ہے،
+      یعنی یہ کہ اگر $Ruv$، تو $R^*[u][v]$۔
+
+      تو مان لیجیے $Ruv$ ہے۔ $R^*[u][v]$ دکھانے کے لیے ہمیں
+      $C_1(u,v)$ اور $C_2(u,v)$ پکی کرنی ہیں۔ پہلے $C_1$: \iftag{prvBox}{اگر $\Box!A
+        \in\Gamma$ اور $\mSat{M}{\Box!A}[u]$، تو
+        $\mSat{M}{!A}[v]$ بھی (کیونکہ $Ruv$)۔\iftag{prvDiamond}{ اسی طرح،
+        }{}}{}\iftag{prvDiamond}{اگر $\Diamond!A \in \Gamma$ اور
+        $\mSat{M}{!A}[v]$، تو $\mSat{M}{\Diamond!A}[u]$، کیونکہ
+        $Ruv$۔}{} اب $C_2$: \iftag{prvBox}{مان لیجیے $\Box!A \in \Gamma$ اور
+        $\mSat{M}{\Box!A}[v]$۔ $Ruv$ ہے، اس لیے سمیٹرک ہونے کی وجہ سے $Rvu$ بھی ہے،
+        اور اس سے $\mSat{M}{!A}[u]$ ملتا ہے۔\iftag{prvDiamond}{ اسی طرح،
+        }{}}{}\iftag{prvDiamond}{اگر $\Diamond!A \in\Gamma$ اور
+        $\mSat{M}{!A}[u]$، تو $\mSat{M}{\Diamond!A}[v]$ (کیونکہ سمیٹرک ہونے سے
+        $Rvu$ ہے)۔}{}
+    \item یہ سوال آپ کے لیے ہے۔
+    \item یہ بھی۔
+    \item اور یہ بھی۔
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[nml][fil][acc]{thm:more-filtrations} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+\end{document}

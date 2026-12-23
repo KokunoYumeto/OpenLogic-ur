@@ -1,0 +1,163 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: unions-and-intersections
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sfr}{set}{uni}
+\olsection{یونین اور انٹرسیکشن}
+
+\begin{explain}
+\olref[sfr][set][bas]{sec} میں ہم نے کسی خاصیت کو شرط بنا کر اس سے سیٹ بنانا (abstraction) دیکھا تھا، یعنی ایسی تعریفیں جن کی
+شکل $\Setabs{x}{\phi(x)}$ ہے۔ ان میں ہم کوئی خاصیت~$\phi$ لیتے ہیں، اور اس خاصیت میں ایسے سیٹوں کا
+ذکر بھی آ سکتا ہے جنہیں ہم پہلے ہی طے کر چکے ہیں۔ مثلاً، دو سیٹ $A$ اور~$B$ ہوں، تو سیٹ
+$\Setabs{x}{x \in A \lor x \in B}$ میں وہ ساری چیزیں ہیں جو $A$ اور~$B$ میں سے کم سے کم ایک کی
+!!{element} ہوں۔ یعنی یہ وہ سیٹ ہے جو $A$ اور~$B$ کے !![obl]{element}s کو ملا دیتا ہے۔
+\olref{fig:union} میں یہی دکھایا گیا ہے: رنگا ہوا حصہ دونوں سیٹوں $A$ اور~$B$ کے سارے
+!![obl]{element}s کو ایک ساتھ دکھاتا ہے۔
+
+\begin{figure}
+  \olasset{assets/diagrams/union.tikz}
+  \caption{دو سیٹوں کا یونین، یعنی $A \cup B$، سیٹ $A$ کے !![obl]{element}s اور سیٹ~$B$ کے !![obl]{element}s کو ملا کر بنا ہوا سیٹ ہے۔}
+  \ollabel{fig:union}
+\end{figure}
+
+سیٹوں کو اس طرح ملانا بہت کام آتا ہے اور بار بار کرنا پڑتا ہے۔ اس لیے ہم اسے ایک پکا نام اور ایک
+سمبل دے دیتے ہیں۔
+\end{explain}
+
+\begin{defn}[یونین]
+دو سیٹوں $A$ اور $B$ کا \emph{یونین} (اتحاد، union)، جسے $A \cup B$ لکھتے ہیں، ان ساری چیزوں
+کا سیٹ ہے جو سیٹ $A$ میں ہیں، سیٹ $B$ میں ہیں، یا دونوں میں۔
+\[
+A \cup B = \Setabs{x}{x \in A \lor x \in B}
+\]
+\end{defn}
+
+\begin{ex}
+کوئی !!{element} کتنی بار آیا، اس سے فرق نہیں پڑتا۔ اس لیے دو سیٹوں کا کوئی مشترک !!{element} ہو، تو
+ان کے یونین میں وہ !!{element} ایک ہی بار آتا ہے۔ مثلاً، $\{ a, b, c\} \cup \{ a, 0, 1\} = \{a, b, c,
+0, 1\}$۔
+
+کسی سیٹ اور اس کے کسی ذیلی سیٹ کا یونین بس وہی بڑا سیٹ ہے: $\{a, b, c \} \cup \{a \} = \{a, b,
+c\}$۔
+
+کسی سیٹ اور خالی سیٹ کا یونین وہی سیٹ ہے: $\{a, b, c \} \cup \emptyset = \{a, b, c \}$۔
+\end{ex}
+
+\begin{prob}
+ثابت کیجیے کہ اگر $A \subseteq B$، تو $A \cup B = B$۔
+\end{prob}
+
+\begin{explain}
+یونین کا ایک جوڑی دار (dual) بھی ہے، یعنی دو سیٹوں سے نیا سیٹ بنانے کا ایک اور طریقہ (آپریشن،
+operation)۔ اس میں ان ساری چیزوں کا سیٹ بنتا ہے جو سیٹ $A$
+کی بھی !!{element} ہیں اور سیٹ~$B$ کی بھی۔ اس آپریشن کو \emph{انٹرسیکشن} (تقاطع، intersection) کہتے ہیں،
+اور \olref{fig:intersection} میں اس کی تصویر ہے۔
+\begin{figure}
+  \olasset{assets/diagrams/intersection.tikz}
+  \caption{دو سیٹوں کا انٹرسیکشن $A \cap B$ ان کے مشترک !![obl]{element}s کا سیٹ ہے۔}
+  \ollabel{fig:intersection}
+\end{figure}
+\end{explain}
+
+\begin{defn}[انٹرسیکشن]
+دو سیٹوں $A$ اور $B$ کا \emph{انٹرسیکشن}، جسے $A \cap B$ لکھتے ہیں، ان ساری چیزوں کا سیٹ ہے جو
+$A$ اور~$B$ دونوں میں ہیں۔
+\[
+A \cap B = \Setabs{x}{x \in A \land x \in B}
+\]
+اگر دو سیٹوں کا انٹرسیکشن خالی ہو، تو انہیں \emph{ڈسجوائنٹ} (غیر مشترک، disjoint) کہتے ہیں۔ یعنی ان کا ایک بھی
+مشترک !!{element} نہیں ہوتا۔
+\end{defn}
+
+\begin{ex}
+دو سیٹوں کا کوئی مشترک !!{element} نہ ہو، تو ان کا انٹرسیکشن خالی ہوتا ہے: $\{ a, b, c\} \cap \{ 0,
+1\} = \emptyset$۔
+
+دو سیٹوں کے مشترک !!{element}s ہوں، تو ان کا انٹرسیکشن انہی سب کا سیٹ ہے: $\{a, b, c \} \cap \{a,
+b, d \} = \{a, b\}$۔
+
+کسی سیٹ اور اس کے کسی ذیلی سیٹ کا انٹرسیکشن بس وہی چھوٹا سیٹ ہے: $\{a, b, c\} \cap \{a, b\} = \{a,
+b\}$۔
+
+کسی بھی سیٹ اور خالی سیٹ کا انٹرسیکشن خالی ہوتا ہے: $\{a, b, c \} \cap \emptyset = \emptyset$۔
+\end{ex}
+
+\begin{prob}
+اس کا پختہ ثبوت دیجیے: اگر $A \subseteq B$، تو $A \cap B = A$۔
+\end{prob}
+
+\begin{explain}
+دو سے زیادہ سیٹوں کا یونین یا انٹرسیکشن بھی بنایا جا سکتا ہے۔ اس کا ایک خوبصورت طریقہ ہے، جو ہر بار
+کام آتا ہے: مان لیجیے، جن سیٹوں کا یونین (یا انٹرسیکشن) بنانا ہے، ان سب کو آپ ایک ہی سیٹ میں
+اکٹھا کر لیتے ہیں۔ اب ہم کہہ سکتے ہیں کہ شروع کے سارے سیٹوں کا یونین ان ساری چیزوں کا سیٹ ہے جو اس
+سیٹ کے کم سے کم ایک !!{element} میں ہوں، اور ان کا انٹرسیکشن ان ساری چیزوں کا سیٹ ہے جو اس سیٹ کے ہر
+!!{element} میں ہوں۔
+\end{explain}
+
+\begin{defn}
+اگر $A$ سیٹوں کا سیٹ ہے، تو اس کا یونین، یعنی $\bigcup A$، ان ساری چیزوں کا سیٹ ہے جو $A$ کے کسی
+نہ کسی !![obl]{element} میں ہوں:
+\begin{align*}
+\bigcup A & = \Setabs{x}{\text{$x$ سیٹ $A$ کے کسی !!{element} میں ہے}},
+\text{ یعنی }\\
+& = \Setabs{x}{\text{ایسا کوئی $B \in A$ ہے کہ $x \in B$}}
+\end{align*}
+\end{defn}
+
+\begin{defn}
+اگر $A$ سیٹوں کا سیٹ ہے، تو اس کا انٹرسیکشن، یعنی $\bigcap A$، ان چیزوں کا سیٹ ہے جو~$A$ کے سارے !![obl]{element}s میں مشترک ہوں:
+\begin{align*}
+\bigcap A & = \Setabs{x}{\text{$x$ سیٹ $A$ کے ہر !!{element} میں ہے}},
+\text{ یعنی }\\
+ & = \Setabs{x}{\text{ہر $B \in A$ کے لیے $x \in B$}}
+\end{align*}
+\end{defn}
+
+\begin{ex}
+مان لیجیے $A = \{ \{ a, b \}, \{ a, d, e \}, \{ a, d \} \}$۔ تب $\bigcup A = \{ a, b, d, e \}$ اور
+$\bigcap A = \{ a \}$۔
+\end{ex}
+\begin{prob}
+	دکھائیے کہ اگر $A$ سیٹ ہے اور $A \in B$، تو $A \subseteq \bigcup B$۔
+\end{prob}
+
+سیٹوں کے کسی سیکوئنس $A_1$، $A_2$، \dots\ کے ساتھ بھی ہم یہی کر سکتے ہیں:
+\begin{align*}
+\bigcup_i A_i & = \Setabs{x}{\text{$x$ ان $A_i$ میں سے کم سے کم ایک میں ہے}}\\
+\bigcap_i A_i & = \Setabs{x}{\text{$x$ ہر $A_i$ میں ہے}}.
+\end{align*}
+
+کبھی کبھی ہمارے پاس سیٹوں کا \emph{انڈیکس} (index) ہوتا ہے، یعنی کوئی ایسا سیٹ $I$ کہ ہر $i \in I$ کے
+لیے ہم ایک سیٹ $A_i$ لیتے ہیں۔ تب ہم مختصر طور پر یہ بھی لکھ سکتے ہیں:
+\begin{align*}
+	\bigcup_{i \in I} A_i & = \bigcup \Setabs{A_i }{i \in I}\\
+	\bigcap_{i \in I} A_i & = \bigcap\Setabs{A_i}{i \in I}
+\end{align*}
+
+ایک آخری بات: کبھی کبھی ہمیں سیٹ $A$ کے ان سارے !![obl]{element}s کا سیٹ چاہیے ہوگا جو سیٹ~$B$ میں نہیں ہیں۔
+\olref{difference} میں اس کی تصویر ہے۔
+
+\begin{figure}
+  \olasset{assets/diagrams/difference.tikz}
+  \caption{دو سیٹوں کا فرق، یعنی $A \setminus B$، سیٹ $A$ کے ان !![obl]{element}s کا سیٹ ہے جو سیٹ~$B$ کے
+    !!{element}s نہیں ہیں۔}
+  \ollabel{difference}
+\end{figure}
+
+\begin{defn}[سیٹوں کا فرق]
+دو سیٹوں کا \emph{فرق} (set difference)، یعنی $A \setminus B$، سیٹ $A$ کے ان سارے !![obl]{element}s
+کا سیٹ ہے جو سیٹ~$B$ کے !!{element}s نہیں ہیں، یعنی
+\[
+A\setminus B = \Setabs{x}{x\in A \text{ اور } x \notin B}.
+\]
+\end{defn}
+
+\begin{prob}
+	ثابت کیجیے کہ اگر $A \subsetneq B$، تو $B \setminus A \neq \emptyset$۔
+\end{prob}
+
+\end{document}

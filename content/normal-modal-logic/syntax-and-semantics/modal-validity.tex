@@ -1,0 +1,63 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: modal-validity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{syn}{val}
+
+\olsection{ویلیڈ ہونا}
+
+\begin{explain}
+  جو !!{formula}s سارے ماڈلوں میں سچ ہوں، یعنی ہر ماڈل کی ہر دنیا میں سچ ہوں، وہ خاص طور پر دلچسپ ہیں۔ وہ ان موڈل
+  باتوں کو دکھاتے ہیں جو سچ ہی رہتی ہیں، چاہے $\Box$ اور $\Diamond$ کو کوئی بھی مطلب دیا جائے۔ شرط بس اتنی ہے کہ
+  وہ مطلب ``نارمل'' ہو، یعنی ممکن دنیاؤں کے درمیان پہنچ کے کسی ریلیشن سے بنا ہو۔ ایسے !![obl]{formula}s کو ہم
+  \emph{ویلیڈ} (valid) کہتے ہیں۔ مثلاً، $\Box(p \land q) \lif \Box p$ ویلیڈ ہے۔ لیکن کچھ !!{formula}s ایسے بھی
+  ہیں جن کے ویلیڈ ہونے کی امید $\Box$ کے ایلیتھک مطلب کو دیکھ کر ہو سکتی ہے، جیسے $\Box p \lif p$، پھر بھی وہ ویلیڈ
+  نہیں ہیں۔ ریلیشنل ماڈلوں میں دلچسپی کی ایک وجہ یہ بھی ہے کہ $\Box$ اور $\Diamond$ کے الگ الگ مطلب پہنچ کے
+  الگ الگ طرح کے ریلیشنوں سے دکھائے جا سکتے ہیں۔ اس سے یہ خیال آتا ہے کہ ویلیڈ ہونے کی تعریف صرف \emph{سارے} ماڈلوں
+  کے حساب سے نہ دی جائے، \emph{کسی ایک طرح کے} سارے ماڈلوں کے حساب سے بھی دی جائے۔ آگے پتا چلے گا کہ، مثلاً،
+  $\Box p \lif p$ ان سارے ماڈلوں میں سچ ہے جن میں ہر دنیا سے خود اسی تک پہنچ ہو، یعنی جن میں $R$ ریفلیکسیو
+  ہو۔ ویلیڈ ہونے کی تعریف ماڈلوں کی کلاسوں کے حساب سے دیں، تو یہ بات مختصر طور پر کہی جا سکتی ہے: $\Box p \lif p$
+  ریفلیکسیو ماڈلوں کی کلاس میں ویلیڈ ہے۔
+\end{explain}
+
+\begin{defn}
+  !!{formula}~$!A$ ماڈلوں کی کلاس $\mClass{C}$ میں \emph{ویلیڈ} ہے اگر وہ~$\mClass{C}$ کے ہر ماڈل میں سچ ہو
+  (یعنی~$\mClass{C}$ کے ہر ماڈل کی ہر دنیا میں سچ ہو)۔ $!A$ کلاس~$\mClass{C}$ میں ویلیڈ ہو، تو ہم
+  $\mClass{C} \Entails !A$ لکھتے ہیں۔ اور $!A$ \emph{سارے} ماڈلوں کی کلاس میں ویلیڈ ہو، تو ہم $\Entails !A$
+  لکھتے ہیں۔
+\end{defn}
+
+\begin{prop}\ollabel{prop:subset-class}
+  اگر $!A$ کلاس $\mClass{C}$ میں ویلیڈ ہے، تو وہ ہر کلاس $\mClass{C}' \subseteq \mClass{C}$ میں بھی ویلیڈ ہے۔
+\end{prop}
+
+\begin{prop}\ollabel{prop:Nec-rule}
+  اگر $!A$ ویلیڈ ہے، تو $\Box!A$ بھی ویلیڈ ہے۔
+\end{prop}
+
+\begin{proof}
+  مان لیجیے $\Entails !A$۔ $\Entails \Box!A$ دکھانے کے لیے کوئی ماڈل $\mModel{M} = \tuple{W, R, V}$ اور کوئی
+  $w \in W$ لیجیے۔ اگر $Rww'$، تو $\mSat{M}{!A}[w']$، کیونکہ $!A$ ویلیڈ ہے، اور اس لیے $\mSat{M}{\Box!A}[w]$ بھی۔
+  $\mModel{M}$ اور $w$ کوئی بھی ہو سکتے تھے، اس لیے $\Entails \Box!A$۔
+\end{proof}
+
+\begin{prob}
+  دکھائیے کہ یہ !!{formula}s ویلیڈ ہیں:
+  \begin{enumerate}
+  \item $\Box p \lif \Box (q \lif p)$؛
+  \item $\Box \lnot \lfalse$؛
+  \item $\Box p \lif (\Box q \lif \Box p)$۔
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+  دکھائیے کہ $!A \lif \Box!A$ ان ماڈلوں $\mModel{M} = \tuple{W, R, V}$ کی کلاس $\mClass{C}$ میں ویلیڈ ہے جن میں
+  $W = \{w\}$ ہو۔ اسی طرح دکھائیے کہ $!B \lif \Box !A$ اور $\Diamond !A \lif !B$ ان ماڈلوں
+  $\mModel{M} = \tuple{W, R, V}$ کی کلاس میں ویلیڈ ہیں جن میں $R = \emptyset$ ہو۔
+\end{prob}
+
+\end{document}

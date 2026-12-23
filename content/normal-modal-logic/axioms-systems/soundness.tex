@@ -1,0 +1,42 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{prf}{snd}
+
+\olsection{ساؤنڈنس: سسٹم بھروسہ مند ہے}
+
+!!{derivation} سسٹم کو بھروسہ مند (sound) کہتے ہیں اگر اس سے جو کچھ نکالا جا سکے، وہ سب ویلیڈ ہو۔ موڈل سسٹموں میں، یعنی جب
+!![obl]{derivation}s میں \Ax{K} کے علاوہ کچھ !![obl]{formula}s $!A_1$، \dots،~$!A_n$ کے نمونے بھی کام میں لائے جا سکیں، ہم یہ چاہتے ہیں: جو بھی فارمولا !!{derivable} ہو، وہ ہر اس ماڈل میں سچ ہو جس میں $!A_1$، \dots، $!A_n$ سچ ہیں۔
+
+\begin{thm}[ساؤنڈنس تھیورم]\ollabel{thm:soundness}
+  مان لیجیے $!A_1$، \dots، $!A_n$ کے سارے نمونے اسی ترتیب میں ماڈلوں کی کلاسوں $\mClass{C}_1$، \dots،
+  $\mClass{C}_n$ میں ویلیڈ ہیں۔ تب اگر $\Log{K}!A_1\dots !A_n \Proves !B$، تو $!B$ ماڈلوں کی کلاس
+  $\mClass{C}_1 \cap \dots \cap \mClass{C}_n$ میں ویلیڈ ہے۔
+\end{thm}
+
+\begin{proof}
+  ڈیریویشنوں کی لمبائی پر انڈکشن سے۔ مختصر طور پر لکھنے کے لیے مان لیجیے $\mClass{C} = \mClass{C}_1 \cap \dots \cap
+  \mClass{C}_n$۔
+  \begin{enumerate}
+  \item پہلا قدم: اگر $!B$ کی کوئی ڈیریویشن لمبائی~$1$ کی ہے، تو وہ یا تو ٹاٹولوجی کا نمونہ ہے، یا~\Ax{K}
+    کا نمونہ،\iftag{prvDiamond}{ یا~\Dual{} کا،}{} یا $!A_1$، \dots،~$!A_n$ میں سے کسی ایک کا نمونہ۔ پہلے کیس میں $!B$
+    کلاس $\mClass{C}$ میں ویلیڈ ہے، کیونکہ \olref[syn][tau]{prop:valid-taut} سے ٹاٹولوجی کے نمونے ماڈلوں کی
+    \emph{کسی بھی} کلاس میں ویلیڈ ہیں۔ اسی طرح دوسرے کیس میں بھی، \olref[syn][sch]{prop:Kvalid}\iftag{prvDiamond}{
+      اور \olref[syn][sch]{prop:Dual-valid}}{} سے۔ آخر میں تیسرے کیس میں، $!B$ کلاس $\mClass{C}_i$ میں ویلیڈ ہے اور
+    $\mClass{C} \subseteq \mClass{C}_i$ ہے، اس لیے \olref[syn][val]{prop:subset-class} سے $!B$ کلاس $\mClass{C}$
+    میں بھی ویلیڈ ہے۔
+  \item اگلا قدم: مان لیجیے $!B$ کی ایک ڈیریویشن لمبائی $k>1$ کی ہے۔ اگر $!B$ ٹاٹولوجی کا نمونہ ہے، یا $!A_1$، \dots،
+    $!A_n$ میں سے کسی ایک کا، تو ہم ویسے ہی چلتے ہیں جیسے پچھلے قدم میں۔ تو مان لیجیے $!B$ \MP{} کے ذریعے پہلے آئے
+    !![obl]{formula}s $!C \lif !B$ اور $!C$ سے ملتا ہے۔ تب $!C \lif !B$ اور $!C$ کی ڈیریویشنوں کی لمبائی $<k$ ہے، اور
+    انڈکشن کے مفروضے سے وہ~$\mClass{C}$ میں ویلیڈ ہیں۔ \olref[syn][sch]{prop:soundMP} سے $!B$ بھی $\mClass{C}$ میں
+    ویلیڈ ہے۔ آخر میں مان لیجیے $!B$ \Nec{} کے ذریعے $!C$ سے ملتا ہے (یعنی $!B = \Box!C$ ہے)۔ انڈکشن کے مفروضے سے
+    $!C$ کلاس $\mClass{C}$ میں ویلیڈ ہے، اور \olref[syn][val]{prop:Nec-rule} سے~$!B$ بھی۔
+  \end{enumerate}
+\end{proof}
+
+\end{document}

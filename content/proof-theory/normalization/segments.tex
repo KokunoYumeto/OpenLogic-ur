@@ -1,0 +1,96 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: segments
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pt}{nor}{seg}
+
+\olsection{سلسلے اور کٹ}
+
+!![obl]{introduction}s اصول کے بعد !!a{elimination} اصول آئے، تو یہ !![obl]{proof} میں ایک چکر ہے، اور کسی !![obl]{proof} کو
+نارمل فارم تک لانے کا مطلب ہے ایسے چکر ہٹانا۔ لیکن \Elim{\lor} اور \Elim{\lexists} کی وجہ سے یہ بتانا بھی تھوڑا پیچیدہ
+ہو جاتا ہے کہ ``جو چکر ہمیں ہٹانا ہے''، وہ ہے کیا۔ مشکل یہ ہے: ان اصولوں کے ہوتے یہ یقینی نہیں ہے کہ چکر میں
+!!{elimination} اصول !![obl]{introduction}s اصول کے \emph{ٹھیک} بعد ہی آئے۔ بیچ میں کوئی \Elim{\lor} یا \Elim{\lexists} بھی آ
+سکتا ہے، جیسے:
+\[
+\AxiomC{}
+\DeduceC{$\lexists[x][!C(x)]$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lexists}}{y}
+\BinaryInfC{$!A \lif !B$}
+\AxiomC{}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+اصل میں \Intro{\lif} اور \Elim{\lif} کے درمیان چاہے جتنے \Elim{\lor} یا \Elim{\lexists} آ سکتے ہیں، جیسے:
+\[
+\AxiomC{}
+\DeduceC{$\lexists[x][!C(x)]$}
+\AxiomC{}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\RightLabel{\Elim{\lor}}
+\TrinaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lexists}}{y}
+\BinaryInfC{$!A \lif !B$}
+\AxiomC{}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+اس مثال سے یہ بھی نظر آتا ہے کہ ایک ہی \Elim{\lif} ایک ساتھ کئی چکروں میں شامل ہو سکتا ہے، کیونکہ یہاں وہ ایک سے زیادہ
+\Intro{\lif} کے بعد آتا ہے۔ تعریف میں یہ ساری صورتیں آ جائیں، اس کے لیے ہم چکروں کی تعریف ایک خاص طرح کے سیکوئنسوں سے
+دیتے ہیں۔ ایسا سیکوئنس \Log{N1i} کی کسی !![obl]{proof} میں ان جگہوں کا ہوتا ہے جہاں کوئی !!{formula} آتا ہے، اور اسے ہم
+\emph{سلسلہ} (segment) کہتے ہیں۔ ہماری مثال میں یہ ان جگہوں کا سیکوئنس ہے جہاں~$!A \lif !B$ آتا ہے، اور اس میں
+$\Elim{\lor}$ یا $\Elim{\lexists}$ کی کوئی مددگار بنیاد اور اس کا نتیجہ آگے پیچھے آتے ہیں۔ مثال میں ایسے دو سلسلے ہیں، اور
+ہر ایک میں $!A \lif !B$ تین بار آتا ہے۔ ٹھیک ٹھیک تعریف یہ ہے۔
+
+\begin{defn}
+\Log{N1i} کی کسی !![obl]{proof}~$\delta$ کا \emph{سلسلہ} ایسی جگہوں $!A_1$، \dots، $!A_n$ کا سیکوئنس ہے جہاں~$\delta$
+میں ایک ہی !!{formula}~$!A$ آتا ہو، اور جن کے لیے یہ باتیں صحیح ہوں:
+\begin{enumerate}
+  \item $!A_1$ نہ \Elim{\lor} کا نتیجہ ہے، نہ \Elim{\lexists} کا؛
+  \item $!A_n$ نہ \Elim{\lor} کی مددگار بنیاد (minor premise) ہے، نہ \Elim{\lexists} کی؛
+  \item $i = 1$، \dots،~$n-1$ کے لیے $!A_i$ کسی \Elim{\lor} یا \Elim{\lexists} کی مددگار بنیاد ہے، اور $!A_{i+1}$ اسی قدم
+  (inference) کا نتیجہ ہے۔
+\end{enumerate}
+اس سلسلے کی \emph{لمبائی}~$n$ ہے۔
+\end{defn}
+
+ہر سلسلہ ہمارے نشانے پر نہیں ہوتا، یعنی ہر سلسلہ ایسا چکر نہیں ہوتا جسے ہٹانا ہو۔ جو نشانے پر ہیں، انہیں \emph{کٹ}
+(cut) کہتے ہیں۔
+
+\begin{defn}
+\emph{کٹ} ایسا سلسلہ ہے جس میں $!A_n$ کسی !![obl]{elimination}s قدم کی مرکزی بنیاد (major premise) ہو، اور ان دونوں میں
+سے ایک بات بھی صحیح ہو: یا تو $n=1$ ہو اور $!A_1 = !A_n$ کسی !![obl]{introduction}s قدم کا یا~\FalseInt{} کا نتیجہ ہو، یا
+پھر~$n>1$ ہو۔
+\end{defn}
+
+غور کیجیے، یہ ضروری نہیں کہ کٹ والا سلسلہ کسی !![obl]{introduction}s اصول کے نتیجے سے شروع ہو۔ شرط بس اتنی ہے
+کہ وہ کسی !![obl]{elimination}s اصول کی مرکزی بنیاد پر ختم ہو۔ لیکن جس سلسلے کی لمبائی~$1$ ہے، وہ کٹ تبھی گنا جائے گا
+جب وہ !![obl]{introduction}s اصول کا نتیجہ ہو۔
+
+\begin{defn}
+کٹ کی \emph{رینک} (rank)~$\depth{!A}$ ہے۔ کسی !![obl]{proof}~$\delta$ کی \emph{کٹ رینک}~$\cutrank{\delta}$ وہ رینک ہے جو
+$\delta$ کے کٹوں کی رینکوں میں سب سے بڑی ہو۔ $\delta$ میں کوئی کٹ \emph{سب سے بڑا} (maximal) ہے اگر اس کی
+رینک~$\cutrank{\delta}$ ہو، یعنی کسی اور کٹ کی رینک اس سے بڑی نہ ہو۔ $\delta$ کی \emph{کٹ لمبائی} (cut length) اس کے سارے سب سے
+بڑے کٹوں کی لمبائیوں کا مجموعہ ہے۔
+\end{defn}
+
+\end{document}

@@ -1,0 +1,469 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: interpolation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pt}{cut}{itp}
+
+\olsection{مائیہارا کا لیما، اور بیچ کے جملے پر کریگ کی تھیورم}
+
+بیچ کے جملے کی تھیورم (interpolation theorem) ولیم کریگ کی ہے۔ وہ کہتی ہے کہ اگر $!A \Entails !B$، تو ایک ایسا !!{sentence}~$!C$ ہے کہ $!A \Entails !C$ اور $!C \Entails !B$۔ ایسے !![obl]{sentence} کو \emph{بیچ
+کا جملہ} (interpolant) کہتے ہیں۔ اہم بات یہ ہے کہ بیچ کا جملہ~$!C$ اس طرح چنا جا سکتا ہے کہ~$!C$ میں جتنے !!{constant}s اور !!{predicate}s آتے ہیں، وہ سب~$!A$ میں بھی آتے ہوں اور~$!B$ میں بھی۔ (ہم مان کر چلتے
+ہیں کہ کوئی !!{function} نہیں ہے۔) یہ پابندی نہ ہوتی، تو $!A$~اور $!B$ خود ہی بغیر کچھ کیے بیچ کے جملے بن جاتے۔
+
+بیچ کے جملے کی تھیورم کلاسیکل فرسٹ آرڈر لاجک کے لیے صحیح ہے، اور اسے ``فرسٹ آرڈر لاجک کی آخری اہم خاصیت'' کہا گیا ہے، یعنی وہ خاصیت جو سب سے آخر میں دریافت کی گئی۔ ماڈل تھیوری میں اور کمپیوٹر سے دلیلیں کروانے (automated reasoning)
+میں یہ بڑے کام آتی ہے۔ شروع میں اس کی تحریک اور اس کا استعمال، دونوں سائنس کے فلسفے سے جڑے تھے، کیونکہ اس سے یہ پڑھا جا سکتا ہے کہ کسی تھیوری کو کن بنیادی چیزوں کی مدد سے ایکسیوموں سے بنایا جا سکتا ہے اور کن کے سہارے نہیں۔ اس سے تعریف پر بیتھ
+کی تھیورم بھی نکلتی ہے۔ وہ کہتی ہے کہ اگر کوئی تھیوری کسی چیز کی چھپی تعریف دے سکتی ہے، تو وہ اس کی سیدھی تعریف بھی دے سکتی ہے۔
+
+ریاضیاتی لاجک کے بہت سے نتیجوں کی طرح بیچ کے جملے کی تھیورم بھی ماڈل تھیوری کے طریقوں سے ثابت کی جا سکتی ہے اور پروف تھیوری کے طریقوں سے بھی۔ پروف تھیوری کے طریقوں کا فائدہ یہ ہے کہ وہ صرف اتنا نہیں دکھاتے کہ بیچ کا جملہ ہوتا ہے،
+بلکہ ایک الگورتھم بھی دیتے ہیں: اسے اس بات کی !!a{proof} دیجیے کہ $!A \Entails !B$، جیسے~\Log{G3c} میں $!A \Sequent !B$ کی !!a{proof}، اور وہ حساب لگا کر بیچ کا جملہ بتا دیتا ہے۔
+
+مان لیجیے $\Lang L(!A)$ ان !![obl]{constant}s اور !![obl]{predicate}s کا سیٹ ہے جو~$!A$ میں آتے ہیں، اور $\Lang L(\Gamma) = \bigcup \Setabs{\Lang L(!A)}{!A \in
+\Gamma}$۔ اس پورے سیکشن میں ہم مان کر چلتے ہیں کہ ہمارے !![obl]{formula}s میں کوئی !!{function} نہیں ہے۔
+
+\begin{thm}[بیچ کے جملے پر کریگ کی تھیورم]\ollabel{thm:interpolation}
+مان لیجیے~$!A$ کی !!{language} $\Lang L(!A)$ ہے اور $!B$ کی $\Lang L(!B)$۔ اگر $\Log{G3c} \Proves !A \Sequent !B$، تو !!{language}~$\Lang L(!C) \subseteq \Lang
+L(!A) \cap \Lang L(!B)$ میں ایک ایسا !!{formula}~$!C$ ہے کہ $\Log{G3c} \Proves !A \Sequent !C$ اور $\Log{G3c} \Proves !C \Sequent !B$۔
+\end{thm}
+
+ہم بیچ کے جملے کی تھیورم کی ایک زیادہ وسیع صورت ثابت کرتے ہیں، تاکہ~\Log{G3c} کی !![obl]{proof}s کی بناوٹ ہمارے کام آ سکے۔ اس کے لیے سوچیے کہ ہر سیکوئنٹ کا بایاں حصہ دو حصوں میں بٹا ہے، اور دایاں حصہ بھی دو حصوں میں۔ ہم
+$\maeh{\Gamma_1}{\Gamma_2} \Sequent \maeh{\Delta_1}{\Delta_2}$ لکھتے ہیں، اور اس کا مطلب یہ ہے کہ $\Gamma_1$ اور $\Delta_1$ پہلے حصے میں ہیں، اور $\Gamma_2$ اور $\Delta_2$ دوسرے حصے میں۔ تب بیچ کے جملے کی
+تھیورم اس لیما سے فوراً نکل آتی ہے۔
+
+\begin{lem}[مائیہارا کا لیما]\ollabel{lem:maehara} اگر $\Log{G3c}
+\Proves \maeh{\Gamma_1}{\Gamma_2} \Sequent \maeh{\Delta_1}{\Delta_2}$، تو !!{language}~$\Lang L(!C)
+\subseteq \Lang L(\Gamma_1,
+\Delta_1) \cap \Lang L(\Gamma_2, \Delta_2)$ میں ایک ایسا !!{formula}~$!C$ ہے کہ $\Log{G3c}
+\Proves \Gamma_1 \Sequent \Delta_1, !C$ اور $\Log{G3c} \Proves !C,
+\Gamma_2 \Sequent \Delta_2$۔
+\end{lem}
+
+\begin{proof}
+  مان لیجیے $\pi \Proves \maeh{\Gamma_1}{\Gamma_2} \Sequent
+  \maeh{\Delta_1}{\Delta_2}$۔ ہم اپنا دعویٰ $n=\pheight{\pi}$ پر انڈکشن سے ثابت کرتے ہیں۔
+
+  اگر $n=0$ ہے، تو $\maeh{\Gamma_1}{\Gamma_2} \Sequent
+  \maeh{\Delta_1}{\Delta_2}$ ایکسیوم ہے، اور کوئی ایٹمک !!{formula}~$!A$ ایسا ہے جو $\Gamma_1, \Gamma_2$ میں بھی آتا ہے اور $\Delta_1,
+  \Delta_2$ میں بھی۔ بائیں طرف $!A$~پہلے حصے میں ہو سکتا ہے یا دوسرے میں، اور دائیں طرف بھی پہلے حصے میں ہو سکتا ہے یا دوسرے میں۔ اس حساب سے چار کیس ہیں۔
+  \begin{enumerate}
+    \item $!A \in \Gamma_1$ اور $!A \in \Delta_1$۔ ہمیں ایسا~$!C$ چاہیے جس کے لیے $\Gamma_1 \Sequent \Delta_1, !C$ اور $!C, \Gamma_2
+    \Sequent \Delta_2$، دونوں !!{provable}s ہوں۔ پہلا تو پہلے سے ایکسیوم ہے، ہم~$!C$ کوئی بھی چنیں، کیونکہ $!A$ بائیں طرف بھی آتا ہے اور دائیں طرف بھی۔ $!C, \Gamma_2
+    \Sequent \Delta_2$ بھی !!{provable} ہو، اسے یقینی بنانے کا ہمارے پاس ایک ہی راستہ ہے: $!C \ident \lfalse$ لے لیں۔
+    \item $!A \in \Gamma_1$ اور $!A \in \Delta_2$۔ تب $\Gamma_1
+    \Sequent \Delta_1, !A$ اور $!A, \Gamma_2 \Sequent \Delta_2$، دونوں ایکسیوم ہیں، اس لیے ہم $!C \ident !A$ چن سکتے ہیں۔
+    \item $!A \in \Gamma_2$ اور $!A \in \Delta_1$۔ تب $!A, \Gamma_1
+    \Sequent \Delta_1$ اور $\Gamma_2 \Sequent \Delta_2, !A$ ایکسیوم ہوتے، لیکن ان میں~$!A$ غلط طرف ہے۔ اس لیے بیچ کا جملہ $!A$ نہیں ہے۔ لیکن $\RightR{\lnot}$ اور $\LeftR{\lnot}$ کی مدد سے
+    ہم $\Gamma_1
+    \Sequent \Delta_1, \lnot!A$ اور $\lnot !A, \Gamma_2 \Sequent
+    \Delta_2$ نکال سکتے ہیں۔
+    \item $!A \in \Gamma_2$ اور $!A \in \Delta_2$۔ یہ کیس آپ کے لیے ہے۔
+  \end{enumerate}
+  جن کیسوں میں $\maeh{\Gamma_1}{\Gamma_2} \Sequent
+  \maeh{\Delta_1}{\Delta_2}$ اس لیے ایکسیوم ہے کہ $\lfalse \in
+  \Gamma_1$ یا $\lfalse \in \Gamma_2$، وہ بھی آپ کے لیے ہیں۔
+
+  اگر $n>0$ ہے، تو $\pi$ لاجک والے کسی قدم پر ختم ہوتی ہے۔ ہمیں اس حساب سے کیس بانٹنے ہوں گے کہ کون سا اصول لگا ہے، اور مرکزی فارمولا کس حصے میں ہے۔ ہر کیس میں انڈکشن کا مفروضہ ہمارے کام آ سکتا ہے: یہ لیما ان ساری !![obl]{proof}s~$\pi_1$ کے
+  لیے صحیح ہے جن کے لیے $\pheight{\pi_1} < n$، اور~$\pi_1$ کا آخری سیکوئنٹ دو حصوں میں چاہے جیسے بانٹا گیا ہو۔ چلیے، کچھ کیس دیکھتے ہیں۔
+  \begin{enumerate}
+    \item $\pi$ کا آخری اصول $\RightR{\lnot}$ ہے، اور مرکزی فارمولا~$\lnot
+    !A$۔ دو کیس ہیں: $\lnot !A$ پہلے حصے میں ہے یا دوسرے میں۔ اس حساب سے $\pi$ یا تو اس طرح ختم ہوتی ہے،
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{!A, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lnot !A}{\Delta_2}$
+    \DisplayProof
+    \]
+    یا اس طرح:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{!A, \Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, \lnot !A}$
+    \DisplayProof
+    \]
+    غور کیجیے: جب مرکزی !!{formula}~$\lnot !A$ پہلے حصے میں تھا، تو بنیاد میں ہم نے ایکٹیو !![obl]{formula}~$!A$ کو بھی پہلے حصے میں رکھا۔ یہ انتخاب ہمارے ہاتھ میں ہے۔ ایکٹیو فارمولے کو دوسرے حصے میں رکھتے، تو بھی انڈکشن کا مفروضہ لاگو ہوتا، لیکن تب ہمیں
+    بیچ کا جملہ نہ مل پاتا (سوال: کر کے دیکھیے)۔
+
+    پہلے والی صورت کو پہلے لیجیے، جس میں $\lnot !A$~پہلے حصے میں ہے۔ انڈکشن کے مفروضے سے~$\pi_1$ کے آخری سیکوئنٹ کا ایک بیچ کا جملہ ہے، یعنی ایسا !!a{formula}~$!C_1$ جس کے لیے
+    \begin{align*}
+    !A, \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{اور} &
+    !C_1, \Gamma_2 & \Sequent \Delta_2
+    \intertext{دونوں !!{provable}s ہیں۔ ہمیں ایسا !!a{formula}~$!C$ چاہیے جس کے لیے یہ دونوں بھی !!{provable}s ہوں:}
+    \Gamma_1 & \Sequent \Delta_1, \lnot !A, !C &&\text{اور} &
+    !C, \Gamma_2 & \Sequent \Delta_2
+    \end{align*}
+    ظاہر ہے کہ ہم بس $!C \ident !C_1$ لے سکتے ہیں۔ دائیں طرف والا سیکوئنٹ !!{provable} ہے، یہ تو انڈکشن کا مفروضہ ہمیں پہلے ہی بتا چکا ہے۔ اور بائیں طرف والا سیکوئنٹ اس سیکوئنٹ سے، جو انڈکشن کے مفروضے سے ملا تھا،~$\RightR{\lnot}$ لگا کر مل جاتا
+    ہے۔ انڈکشن کا مفروضہ ہمیں یہ بھی بتاتا ہے کہ $\Lang L(!C_1) \subseteq \Lang L(!A, \Gamma_1,
+    \Delta_1) \cap \Lang L(\Gamma_2, \Delta_2)$۔ اب $\Lang L(\lnot
+    !A) = \Lang L(!A)$ ہے اور $\Lang L(!C) = \Lang L(!C_1)$، اس لیے
+    $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1, \lnot !A) \cap \Lang
+    L(\Gamma_2, \Delta_2)$۔
+
+    دوسری صورت میں بات تھوڑی الگ ہے، کیونکہ $\lnot !A$~دوسرے حصے میں ہے۔ ہم بنیاد میں ایکٹیو !![obl]{formula} کو بھی دوسرے حصے میں رکھتے ہیں، اور انڈکشن کا مفروضہ لگاتے ہیں:
+    \begin{align*}
+    \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{اور} &
+    !C_1, !A, \Gamma_2 & \Sequent \Delta_2
+    \intertext{دونوں !!{provable}s ہیں۔ اب ان میں سے دوسرے پر پھر سے \RightR{\lnot} اصول لگائیں، تو ہمیں ان کی !!{proof}s ملتی ہیں:}
+    \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{اور} &
+    !C_1, \Gamma_2 & \Sequent \Delta_2, \lnot !A
+    \end{align*}
+    $!C_1$ بیچ کا جملہ ہو، اس کے لیے ٹھیک یہی چاہیے کہ یہ سیکوئنٹ !!{provable}s ہوں۔ اس لیے یہاں بھی ہم $!C \ident !C_1$ لیتے ہیں۔ اور پہلے کی طرح $\Lang
+    L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1) \cap \Lang L(\Gamma_2,
+    \Delta_2, \lnot !A)$۔
+    \item $\pi$ کا آخری اصول $\RightR{\lif}$ ہے، اور مرکزی !!{formula}~$!A
+    \lif !B$۔ یہاں بھی دو کیس ہیں: $!A \lif !B$ پہلے حصے میں ہے یا دوسرے میں۔ !!{proof}~$\pi$ یا تو اس طرح ختم ہوتی ہے،
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{!A, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, !B}{\Delta_2}$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, !A \lif !B}{\Delta_2}$
+    \DisplayProof
+    \]
+    یا اس طرح:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{!A, \Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, !B}$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, !A \lif !B}$
+    \DisplayProof
+    \]
+    یہاں بھی ہم نے بنیاد میں ایکٹیو !![obl]{formula}s کو اسی حصے میں رکھا ہے جس میں نتیجے کا مرکزی !!{formula} ہے۔ پہلی صورت میں ہم انڈکشن کا مفروضہ لگاتے ہیں، اور ہمیں ان کی !!{proof}s ملتی ہیں:
+    \begin{align*}
+    !A, \Gamma_1 & \Sequent \Delta_1, !B, !C_1 &&\text{اور} & !C_1, \Gamma_2 & \Sequent \Delta_2
+    \intertext{بائیں طرف والا سیکوئنٹ \RightR{\lif} کی بنیاد کا کام کر سکتا ہے۔ اس لیے یہ سیکوئنٹ !!{provable}s ہیں:}
+    \Gamma_1 & \Sequent \Delta_1, !A \lif !B, !C_1 &&\text{اور} & !C_1, \Gamma_2 & \Sequent \Delta_2
+    \end{align*}
+    اس کا مطلب ہے کہ $!C_1$ ہمارے~$\pi$ کے آخری سیکوئنٹ کا بھی بیچ کا جملہ ہے، اور ہم پھر سے $!C \ident !C_1$ لے سکتے ہیں۔
+
+    دوسری صورت میں بھی اسی طرح کام ہوتا ہے۔
+    \item $\pi$ کا آخری اصول $\LeftR{\lif}$ ہے، اور مرکزی !!{formula}~$!A
+    \lif !B$۔ اگر $!A \lif !B$ پہلے حصے میں ہے، تو !!{proof}~$\pi$ اس طرح ختم ہوتی ہے:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, !A}{\Delta_2}$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\maeh{!B, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \BinaryInf$\maeh{!A \lif !B, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \DisplayProof
+    \]
+    اب انڈکشن کے مفروضے سے ہمیں ایسے چار سیکوئنٹ ملتے ہیں جو !!{provable}s ہیں: دو بائیں بنیاد والے بیچ کے جملے $!C_1$ کے، اور دو دوسری بنیاد والے بیچ کے جملے $!C_2$ کے:
+    \begin{align*}
+    \Gamma_1 & \Sequent \Delta_1, !A, !C_1 &&\text{(1)} &
+    !C_1, \Gamma_2 & \Sequent \Delta_2 && \text{(2)}\\
+    !B, \Gamma_1 & \Sequent \Delta_1, !C_2 &&\text{(3)} &
+    !C_2, \Gamma_2 & \Sequent \Delta_2 && \text{(4)}
+    \end{align*}
+    سیکوئنٹ (1) اور (3)~\LeftR{\lif} کی بنیادیں بن سکتے ہیں، بشرطیکہ ہم ویکننگ لگائیں اور~(1) میں دائیں طرف $!C_2$ شامل کر دیں، اور~(3) میں دائیں طرف $!C_1$:
+    \[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter \Delta_1, !A, !C_1, !C_2$
+    \AxiomC{}
+    \Deduce$!B, \Gamma_1 \fCenter \Delta_1, !C_1, !C_2$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, \Gamma_1 \fCenter \Delta_1, !C_1, !C_2$
+    \DisplayProof
+    \]
+    $\RightR{\lor}$ لگا کر ہمیں یہ سیکوئنٹ ملتا ہے:
+    \[
+    !A \lif !B, \Gamma_1 \fCenter \Delta_1, !C_1 \lor !C_2
+    \]
+    اس سے لگتا ہے کہ اس کیس میں ہمارا بیچ کا جملہ شاید $!C_1 \lor !C_2$ ہو۔ اور واقعی، جو دوسرا سیکوئنٹ چاہیے، اسے ہم باقی سیکوئنٹوں (2) اور~(4) سے نکال سکتے ہیں:
+    \[
+    \AxiomC{}
+    \Deduce$!C_1, \Gamma_2 \fCenter \Delta_2$
+    \AxiomC{}
+    \Deduce$!C_2, \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lor}}
+    \BinaryInf$!C_1 \lor !C_2, \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    اب یہ جانچنا باقی ہے کہ $!C_1 \lor !C_2$ صحیح زبان میں ہے۔ انڈکشن کے مفروضے سے ہمیں ملتا ہے کہ
+    \begin{align*}
+    \Lang L(!C_1) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A) \cap \Lang L(\Gamma_2, \Delta_2) &\text{اور}\\
+    \Lang L(!C_2) & \subseteq
+    \Lang L(!B, \Gamma_1, \Delta_1) \cap \Lang L(\Gamma_2, \Delta_2)
+    \intertext{اب}
+    \Lang L(!A) & \subseteq \Lang L(!A \lif !B) &\text{اور}\\
+    \Lang L(!B) & \subseteq \Lang L(!A \lif !B)
+    \intertext{اس لیے یہ دونوں صحیح ہیں:}
+    \Lang L(!C_1) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A \lif !B) \cap \Lang L(\Gamma_2, \Delta_2) &\text{اور}\\
+    \Lang L(!C_2) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A \lif !B) \cap \Lang L(\Gamma_2, \Delta_2)
+    \intertext{اور اس لیے $\Lang L (!C_1 \lor !C_2) = {}$}
+    \Lang L(!C_1) \cup \Lang L(!C_2) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A \lif !B) \cap \Lang L(\Gamma_2, \Delta_2),
+    \end{align*}
+    اور یہی ہمیں چاہیے تھا۔
+
+    جس کیس میں $!A \lif !B$ دوسرے حصے میں ہے، وہاں بات الگ ہے، لیکن کام اسی طرح چلتا ہے۔ انڈکشن کے مفروضے سے ہمیں یہاں بھی ایسے چار سیکوئنٹ ملتے ہیں جو !!{provable}s ہیں:
+    \begin{align*}
+    \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{(1)} &
+    !C_1, \Gamma_2 & \Sequent \Delta_2, !A && \text{(2)}\\
+    \Gamma_1 & \Sequent \Delta_1, !C_2 &&\text{(3)} &
+    !C_2, !B, \Gamma_2 & \Sequent \Delta_2 && \text{(4)}
+    \end{align*}
+    اب سیکوئنٹ (2) اور (4)، ویکننگ سے جوڑے کچھ !![obl]{formula}s کے ساتھ،~\LeftR{\lif} کی بنیادیں بنتے ہیں:
+    \[
+    \AxiomC{}
+    \Deduce$!C_1, !C_2, \Gamma_2 \fCenter \Delta_2, !A$
+    \AxiomC{}
+    \Deduce$!B, !C_1, !C_2, \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, !C_1, !C_2, \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    یہاں بھی ہم اسے ایسے سیکوئنٹ میں بدلنا چاہتے ہیں جس میں $!C_1$ اور $!C_2$ سے بنا ہوا ایک ہی !!{formula} ہو، لیکن اس بار وہ ہمیں بائیں حصے میں چاہیے (کیونکہ اب بات دوسرے حصے کی ہے)۔ $\LeftR{\land}$ لگانے سے کام بن جاتا ہے؛ بیچ کا جملہ
+    ہمیں $!C \ident
+    (!C_1 \land !C_2)$ لینا چاہیے۔ اور قسمت اچھی ہے: باقی سیکوئنٹوں (1) اور (3) سے ہم پہلے حصے کا ویسا ہی سیکوئنٹ نکال سکتے ہیں:
+    \[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter \Delta_1, !C_1$
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter \Delta_1, !C_2$
+    \RightLabel{\RightR{\land}}
+    \BinaryInf$\Gamma_1 \fCenter \Delta_1, !C_1 \land !C_2$
+    \DisplayProof
+    \]
+    پہلے کی طرح $\Lang L(!C_1 \land !C_2) \subseteq \Lang
+    L(\Gamma_1, \Delta_1) \cap \Lang L(\Gamma_2, \Delta_2, !A \lif
+    !B)$ ہے۔
+
+    \item $\pi$ کا آخری اصول $\RightR{\lforall}$ ہے، اور مرکزی !!{formula}~$\lforall[x][!A(x)]$:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+    \maeh{\Delta_1, !A(c)}{\Delta_2}$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lforall[x][!A(x)]}{\Delta_2}$
+    \DisplayProof
+    \]
+    یا
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, !A(c)}$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, \lforall[x][!A(x)]}$
+    \DisplayProof
+    \]
+    پہلی صورت میں انڈکشن کے مفروضے سے ہمیں $\Gamma_1 \Sequent \Delta_1, !A(c), !C_1$ اور $!C_1, \Gamma_2
+    \Sequent \Delta_2$ کی !!{proof}s ملتی ہیں۔ پہلی والی پر $\RightR{\lforall}$ لگا کر ہمیں $\Gamma_1 \Sequent \Delta_1, \lforall[x][!A(x)], !C_1$ مل سکتا ہے۔
+    (آئیگن ویری ایبل کی شرط پوری ہے، کیونکہ~$\pi$ کے آخر والے \RightR{\lforall} اصول میں وہ پہلے سے پوری تھی۔) تو $!C_1$ بیچ کا جملہ ہوگا، بشرطیکہ یہ شرط پوری ہو: $\Lang
+    L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1, \lforall[x][!A(x)])
+    \cap \Lang L(\Gamma_2, \Delta_2)$۔ انڈکشن کے مفروضے سے ہمارے ہاتھ میں $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1,
+    \Delta_1, !A(c)) \cap \Lang L(\Gamma_2, \Delta_2)$ ہے۔ یعنی فکر ہمیں~$c$ کی کرنی ہے: کیا بیچ کے جملے~$!C_1$ میں $c$ آ سکتا ہے؟ نہیں آ سکتا۔ اگر $!C_1$ میں $c$
+    آتا، تو $c \in \Lang L(\Gamma_1, \Delta_1,
+    !A(c))$ بھی ہوتا (جو سچ ہے)، اور $c \in \Lang L(\Gamma_2,
+    \Delta_2)$ بھی۔ لیکن تب $c$ ہمارے~$\pi$ کے $\RightR{\lforall}$ قدم کے نتیجے میں آتا، اور آئیگن ویری ایبل کی شرط ٹوٹ جاتی۔
+
+    دوسری صورت ایسی ہی ہے۔
+
+    \item $\pi$ کا آخری اصول $\RightR{\lexists}$ ہے، اور مرکزی
+    !!{formula}~$\lexists[x][!A(x)]$۔ یہاں بھی دو صورتیں ہیں۔ ہم وہ دیکھتے ہیں جس میں $\lexists[x][!A(x)]$ پہلے حصے میں ہے؛ دوسری آپ کے لیے ہے۔
+
+    پہلی صورت میں $\pi$ اس طرح ختم ہوتی ہے:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lexists[x][!A(x)], !A(t)}{\Delta_2}$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lexists[x][!A(x)]}{\Delta_2}$
+    \DisplayProof
+    \]
+    انڈکشن کے مفروضے سے ہمیں $\Gamma_1 \Sequent
+    \Delta_1, \lexists[x][!A(x)], !A(t), !C_1$ اور $!C_1, \Gamma_2
+    \Sequent \Delta_2$ کی !!{proof}s ملتی ہیں۔ پہلی والی پر $\RightR{\lexists}$ لگا کر ہمیں $\Gamma_1 \Sequent \Delta_1, \lexists[x][!A(x)], !C_1$ مل سکتا ہے۔
+    تو $!C_1$ یہاں بھی بیچ کا جملہ ہوگا، بشرطیکہ یہ شرط پوری ہو:
+    $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1,
+    \lexists[x][!A(x)]) \cap \Lang L(\Gamma_2, \Delta_2)$۔ اس بار انڈکشن کے مفروضے سے ہمیں $\Lang L(!C_1)
+    \subseteq \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)], !A(t))
+    \cap \Lang L(\Gamma_2, \Delta_2)$ ملتا ہے۔ اب یاد کیجیے: ہم مان کر چلے تھے کہ کوئی !!{function} نہیں ہے۔ اس کا مطلب ہے کہ ٹرم~$t$ صرف کوئی !!{constant} ہو سکتی ہے، یعنی $t \ident b$۔ اگر $b \notin \Lang L(!C_1)$ ہو،
+    یا $b \in \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)]) \cap
+    \Lang L(\Gamma_2, \Delta_2)$ ہو، تو فکر کی کوئی بات نہیں: ہم $!C_1$ کو ہی بیچ کا جملہ مان سکتے ہیں۔ لیکن اگر $b \in \Lang
+    L(!C_1)$ اور $b \notin \Lang L(\Gamma_1, \Delta_1,
+    \lexists[x][!A(x)]) \cap \Lang L(\Gamma_2, \Delta_2)$، دونوں ہوں، تو؟ پہلی بات تو یہ کہ~$!C_1$ میں~$b$ جہاں جہاں آتا ہے، وہاں
+    ایک !!{variable}~$y$ رکھ دیں، تو ہم $!C_1 \ident \Subst{!C_1'}{b}{y}$
+    لکھ سکتے ہیں، اور یہاں $!C_1'$~میں~$b$ نہیں آتا۔ دوسری بات، یا تو $b \notin
+    \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)])$ ہے، یا $b \notin
+    \Lang L(\Gamma_2, \Delta_2)$۔ پہلے کیس میں ہم $!C \ident
+    \lforall[y][!C_1'(y)]$ لے سکتے ہیں، اور دوسرے میں $!C \ident \lexists[y][!C_1'(y)]$۔ پہلے کیس میں ہمیں ملتا ہے:
+    \[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], !A(b), !C_1'(b)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\Gamma_1 \fCenter \Delta_1, \lexists[x][!A(x)], !C_1'(b)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], \lforall[y][!C_1'(y)]$
+    \DisplayProof
+    \]
+    اور
+    \[
+    \AxiomC{}
+    \Deduce$!C_1'(b), \lforall[y][!C_1'(y)], \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[y][!C_1'(y)], \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    سب سے اوپر والے سیکوئنٹوں کی !!{proof}s انڈکشن کے مفروضے سے آتی ہیں (دوسری والی میں ہم اس کا بھی سہارا لیتے ہیں کہ ویکننگ جائز ہے، اور بائیں حصے میں $\lforall[y][!C_1'(y)]$ شامل کرتے ہیں)۔ پہلی !![obl]{proof} میں \RightR{\lforall} پر لگی آئیگن ویری ایبل کی
+    شرط پوری ہے، کیونکہ $b \notin \Lang L(\Gamma_1, \Delta_1,
+    \lexists[x][!A(x)])$ ہے، اور $!C_1'$~کو ہم نے طے ہی اس طرح کیا تھا کہ اس میں~$b$ نہ آئے۔
+
+    دوسرے کیس میں (انڈکشن کے مفروضے سے، اور اس بات سے کہ ویکننگ جائز ہے، جس سے~$\lexists[y][!C_1'(y)]$ جڑتا ہے) ہمیں ملتا ہے:
+    \[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], !A(b), \lexists[y][!C_1'(y)], !C_1'(b)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], \lexists[y][!C_1'(y)], !C_1'(b)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], \lexists[y][!C_1'(y)]$
+    \DisplayProof
+    \]
+    اور
+    \[
+    \AxiomC{}
+    \Deduce$!C_1'(b), \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lexists}}
+    \UnaryInf$\lexists[y][!C_1'(y)], \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    دوسری !![obl]{proof} میں \LeftR{\lexists} پر لگی آئیگن ویری ایبل کی شرط پوری ہے، کیونکہ $b \notin \Lang L(\Gamma_2,
+    \Delta_2)$ ہے، اور $!C_1'$ کو ہم نے طے ہی اس طرح کیا تھا کہ اس میں~$b$ نہ آئے۔
+  \end{enumerate}
+  باقی کیس اسی طرح کے ہیں؛ انہیں ہم آپ پر چھوڑتے ہیں۔
+\end{proof}
+
+\begin{prob}
+مان لیجیے ہمارے پاس ایک آپریٹر $\lnand$ ہے، جس کے اصول یہ ہیں:
+\[
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$\Gamma \fCenter \Delta, !B$
+\RightLabel{\LeftR{\lnand}}
+\BinaryInf$!A \lnand !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\quad
+\Axiom$!A, !B, \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\lnand}}
+\UnaryInf$\Gamma \fCenter \Delta, !A \lnand !B$
+\DisplayProof
+\]
+دکھائیے کہ مائیہارا کا لیما تب بھی صحیح ہے۔ اس کے لیے \olref{lem:maehara} کے ثبوت کے وہ کیس دیکھیے جن میں $\pi$ ان میں سے کسی اصول پر ختم ہوتی ہے۔
+\end{prob}
+
+مائیہارا کا لیما ثابت ہو گیا، تو اب اس سے ہم بیچ کے جملے پر کریگ کی تھیورم ثابت کر سکتے ہیں۔
+
+\begin{proof}[\olref{thm:interpolation} کا ثبوت]
+  مان لیجیے $!A \Sequent !B$ !!{provable} ہے۔ $\maeh{!A}{\ } \Sequent \maeh{\ }{!B}$ پر \olref{lem:maehara} لگائیے، اور بیچ کا جملہ~$!C$ مل جاتا ہے۔ اس کے لیے $\Proves !A \Sequent !C$ اور $\Proves !C
+  \Sequent !B$، دونوں صحیح ہیں۔
+\end{proof}
+
+مان لیجیے $\Gamma$ کسی !!{language}~$\Lang L$ کی تھیوری (یعنی !![obl]{sentence}s کا سیٹ) ہے، اور اس زبان میں $n$ جگہوں والا ایک پریڈیکیٹ سمبل~$R$ ہے۔ ہم کہتے ہیں کہ $\Gamma$ \emph{سمبل~$R$ کی چھپی تعریف دیتی ہے} (implicitly defines) تبھی اور
+صرف تبھی جب یہ صحیح ہو:
+\begin{align*}
+\Gamma, \Gamma'
+& \Entails \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff
+R'(x_1, \dots, x_n))]],
+\intertext{یہاں $\Gamma'$ وہ ہے جو $\Gamma$ میں ہر جگہ~$R$ کے بدلے~$R' \notin \Lang L$ رکھنے سے ملتا ہے۔ اور $\Gamma$ \emph{سمبل~$R$ کی سیدھی تعریف دیتی ہے} (explicitly defines) تبھی اور صرف تبھی جب کوئی ایسا~$!A(x_1, \dots, x_n)$ ہو جس میں~$R$ نہ آتا ہو، اور جس کے لیے یہ صحیح ہو:}
+\Gamma &\Entails
+\lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff !A(x_1,
+\dots, x_n))]].
+\end{align*}
+ظاہر ہے کہ اگر تھیوری $\Gamma$ سمبل $R$ کی سیدھی تعریف دیتی ہے، تو وہ~$R$ کی چھپی تعریف بھی دیتی ہے۔ الٹی سمت میں یہ بات اتنی ظاہر نہیں ہے، پھر بھی صحیح ہے:
+
+\begin{lem}[تعریف پر بیتھ کی تھیورم]
+  اگر تھیوری $\Gamma$ سمبل~$R$ کی چھپی تعریف دیتی ہے، تو وہ اس کی سیدھی تعریف بھی دیتی ہے۔
+\end{lem}
+
+\begin{proof}
+  مان لیجیے تھیوری $\Gamma$ سمبل~$R$ کی چھپی تعریف دیتی ہے۔ $R'$ اور $\Gamma'$ کو اوپر جیسا ہی لیجیے، اور مان لیجیے $\Lang L' = \Lang L(\Gamma') = \Lang L \setminus \{R\}
+  \cup \{R'\}$۔ جو ہم نے مانا، اس سے ہمیں ملتا ہے:
+  \begin{align*}
+    \Gamma, \Gamma' & 
+    \Sequent \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) 
+    \liff R'(x_1, \dots, x_n))]]
+  \intertext{مان لیجیے $c_1$، \dots،~$c_n$ ایسے !!{constant}s ہیں جو~$\Gamma$ میں نہیں آتے۔ پلٹنے والے لیما سے ہمیں ملتا ہے:}
+    \Gamma, \Gamma', R(c_1,\dots,c_n) & \Sequent  R'(c_1, \dots, c_n)
+  \intertext{اب مائیہارا کا لیما اس پر لگائیے:}
+    \maeh{\Gamma, R(c_1,\dots,c_n)}{\Gamma'} & \Sequent
+      \maeh{\ }{R'(c_1, \dots, c_n)}
+  \intertext{اس سے ہمیں ایک ایسا~$!A \ident !A(x_1, \dots, x_n)$ ملتا ہے کہ}
+    \Gamma, R(c_1,\dots,c_n) & \Sequent !A(c_1, \dots, c_n) \\
+    !A(c_1, \dots, c_n), \Gamma' & \Sequent R'(c_1, \dots, c_n)
+  \intertext{دونوں کی !!{proof}s ہیں۔ $\Lang L(!A) = \Lang L_1 \cap \Lang L_2 = \Lang L(\Gamma) \setminus \{R\}$ ہے، اس لیے $!A$~میں~$R$ نہیں آتا۔ اب دوسرے سیکوئنٹ کی !![obl]{proof} میں ہر جگہ $R'$ کے بدلے~$R$ رکھ دیجیے، اور اس کی !!a{proof} مل جاتی ہے:}
+    !A(c_1, \dots, c_n), \Gamma & \Sequent R(c_1, \dots, c_n)
+  \end{align*}
+  \RightR{\lif} اور \RightR{\lforall} لگائیے، اور اس کی !!a{proof} مل جاتی ہے:
+  \[
+    \Gamma \Sequent \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff !A(x_1, \dots, x_n))]].
+  \]
+  اس سے پتا چلتا ہے کہ تھیوری~$\Gamma$ میں $R$ کی سیدھی تعریف $!A(x_1, \dots, x_n)$ دیتا ہے۔
+\end{proof}
+
+ایک تیسرا نتیجہ بھی ہے، جو بیچ کے جملے کی تھیورم کے برابر ہی بات کہتا ہے (اور اسی کی طرح مائیہارا کے لیما سے ثابت کیا جا سکتا ہے)۔ وہ یہ تھیورم ہے: اگر تضاد سے پاک دو تھیوریاں~$\Gamma_1$، $\Gamma_2$ ہوں، اور دونوں میں ایک کمپلیٹ تھیوری $\Gamma$ شامل
+ہو، جس کی زبان~$\Lang L(\Gamma) \subseteq \Lang L(\Gamma_1)
+\cap \Lang L(\Gamma_2)$ ہے، تو یونین $\Gamma_1 \cup \Gamma_2$ تضاد سے پاک ہے۔
+
+یاد کیجیے کہ کمپلیٹ تھیوری وہ ہے جس میں اس کی زبان کے ہر !![obl]{sentence}~$!A$ کے لیے یا تو $\Gamma \Proves !A$ ہو یا $\Gamma \Proves \lnot !A$۔ $\Gamma_1$ اور~$\Gamma_2$ دونوں~$\Gamma$ کو بڑھا کر بنی ہوئی تضاد سے پاک تھیوریاں ہیں، اس لیے
+$\Gamma$ کو بھی تضاد سے پاک ہونا ہی ہے۔ اس سے پتا چلتا ہے کہ اگر !!{sentence}~$!A$ زبان $\Lang L(\Gamma_1) \cap \Lang
+L(\Gamma_2)$ کا ہے، تو یہ نہیں ہو سکتا کہ $\Gamma_1 \Entails !A$ بھی ہو اور $\Gamma_2
+\Entails \lnot !A$ بھی۔ کیوں، یہ دیکھنے کے لیے مان لیجیے کہ ایسا کوئی~$!A$ ہوتا۔ اگر
+$\Gamma_1 \Entails !A$ ہے، تو $\Gamma \Entails !A$ ہے۔ ورنہ، چونکہ~$\Gamma$ کمپلیٹ ہے، $\Gamma \Entails \lnot !A$ ہوتا، اور
+$\Gamma \subseteq \Gamma_1$ کی وجہ سے $\Gamma_1 \Entails \lnot !A$ بھی، اور تب
+$\Gamma_1$ میں تضاد ہوتا۔ تو $\Gamma \Entails !A$ ہے، اور $\Gamma
+\subseteq \Gamma_2$ کی وجہ سے $\Gamma_2 \Entails !A$ بھی۔ اس لیے $\Gamma \Entails/
+\lnot !A$، ورنہ $\Gamma_2$ میں تضاد ہوتا۔
+
+ثبوت کے لیے بس اتنا ہی چاہیے کہ مشترک !!{language}~$\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$ میں ایسا کوئی !!{sentence}~$!A$ نہ ہو جس کے لیے $\Gamma_1
+\Entails !A$ اور $\Gamma_2 \Entails \lnot !A$، دونوں ہوں۔ یہ ثبوت ہم یہاں پروف تھیوری کے طریقے سے، مائیہارا کے لیما کی مدد سے دیتے ہیں۔
+
+\begin{thm}[تضاد سے پاک تھیوریوں کے میل پر رابنسن کی تھیورم]
+مان لیجیے $\Gamma_1$، $\Gamma_2$ تضاد سے پاک تھیوریاں ہیں، اور !!{language} $\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$ میں ایسا کوئی~$!A$ نہیں ہے جس کے لیے $\Gamma_1 \Entails !A$ اور $\Gamma_2 \Entails \lnot !A$، دونوں ہوں۔ تب
+$\Gamma_1 \cup \Gamma_2$ تضاد سے پاک ہے۔
+\end{thm}
+
+\begin{proof}
+  الٹی بات مان کر چلتے ہیں: مان لیجیے $\Gamma_1 \cup \Gamma_2$ میں تضاد ہے۔ تب سیکوئنٹ $\Gamma_1, \Gamma_2 \Sequent \ $ کی
+  !!a{proof} ہے۔ $\maeh{\Gamma_1}{\Gamma_2}
+  \Sequent \maeh{\ }{\ }$ پر مائیہارا کا لیما لگائیے۔ اس سے !!{language}~$\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$ میں ایک ایسا !!{sentence}~$!A$ ملتا ہے کہ
+  $\Proves \Gamma_1 \Sequent !A$ اور $\Proves !A, \Gamma_2 \Sequent
+  \quad$۔ دوسری بات سے ہمیں $\Proves \Gamma_2 \Sequent \lnot !A$ ملتا ہے۔
+  لیکن ہم نے تو مانا تھا کہ ایسا کوئی !!{sentence} ہے ہی نہیں۔
+\end{proof}
+
+اوپر ہم نے بغیر کہے مان لیا تھا کہ تھیوریاں $\Gamma$، $\Gamma_1$،
+$\Gamma_2$ فائنائٹ ہیں۔ کمپیکٹنس سے یہ نتیجے لامتناہی تھیوریوں کے لیے بھی صحیح ہیں۔
+
+\end{document}

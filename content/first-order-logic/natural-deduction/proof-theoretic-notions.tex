@@ -1,0 +1,138 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{ntd}{ptn}}
+      {\olfileid[ur]{pl}{ntd}{ptn}}
+
+\olsection{تھیورم، نکالا جا سکنا، اور تضاد سے پاک ہونا}
+
+\begin{editorial}
+اس سیکشن میں نیچرل ڈیڈکشن کے لیے دو تعریفیں اکٹھی ہیں: کیا کس سے
+نکالا جا سکتا ہے، اور تضاد سے پاک ہونا کیا ہے۔
+\end{editorial}
+
+\begin{explain}
+سیمینٹکس کی کئی اہم باتوں کی تعریف ہم دے چکے ہیں (ویلیڈ ہونا، لاجیکل نتیجہ، پورا اتر سکنا)۔ اب انہی سے میل کھاتی ایسی باتیں طے کرتے ہیں جو \emph{ڈیریویشنوں سے طے ہوتی ہیں} (proof-theoretic notions)۔ ان کی تعریف میں یہ نہیں دیکھا جاتا کہ
+!!{sentence}s !![obl]{structure}s میں پورے اترتے ہیں یا نہیں۔ دیکھا یہ جاتا ہے کہ کچھ خاص !!{sentence}s دوسرے
+!![obl]{sentence}s سے نکالے جا سکتے ہیں یا نہیں۔ یہ ایک اہم دریافت تھی کہ دونوں طرف کی یہ باتیں ایک ہی جگہ پہنچتی ہیں۔
+\emph{ساؤنڈنس تھیورم} اور \emph{کمپلیٹنس تھیورم} یہی کہتی ہیں۔
+\end{explain}
+
+
+\begin{defn}[تھیورم]
+!!{sentence}~$!A$ \emph{تھیورم} ہے، اگر نیچرل ڈیڈکشن میں~$!A$ کی کوئی ایسی !!{derivation} ہو جس میں سارے مفروضے نمٹ چکے ہوں۔
+اگر $!A$ تھیورم ہے، تو ہم $\Proves !A$ لکھتے ہیں، اور اگر نہیں ہے، تو $\Proves/ !A$۔
+\end{defn}
+
+\begin{defn}[نکالا جا سکنا]
+!!{sentence} $!A$ !![obl]{sentence}s کے سیٹ~$\Gamma$ \emph{سے !!{derivable} ہے}، $\Gamma \Proves !A$، اگر ایسی کوئی
+!!{derivation} ہو جس کا نتیجہ~$!A$ ہے اور جس میں ہر مفروضہ یا تو نمٹ چکا ہے یا~$\Gamma$ میں ہے۔ اگر $!A$ سیٹ $\Gamma$ سے
+نہیں نکالا جا سکتا، تو ہم $\Gamma \Proves/ !A$ لکھتے ہیں۔
+\end{defn}
+
+\begin{defn}[تضاد سے پاک ہونا]
+!![obl]{sentence}s کا سیٹ~$\Gamma$ تبھی اور صرف تبھی \emph{تضاد والا} ہے جب $\Gamma \Proves \lfalse$ ہو۔ اگر $\Gamma$ تضاد
+والا نہیں ہے، یعنی اگر $\Gamma \Proves/ \lfalse$، تو ہم اسے \emph{تضاد سے پاک} کہتے ہیں۔
+\end{defn}
+
+\begin{prop}[ریفلیکسیو ہونا]
+\ollabel{prop:reflexivity}
+اگر $!A \in \Gamma$، تو $\Gamma \Proves !A$۔
+\end{prop}
+
+\begin{proof}
+اکیلا مفروضہ $!A$ اپنے آپ میں~$!A$ کی ایسی !!{derivation} ہے جس کا ہر !!{undischarged} مفروضہ (یعنی $!A$) سیٹ~$\Gamma$ میں ہے۔
+\end{proof}
+  
+
+\begin{prop}[مونوٹونیسیٹی]
+\ollabel{prop:monotonicity}
+اگر $\Gamma \subseteq \Delta$ اور $\Gamma \Proves !A$، تو $\Delta \Proves !A$۔
+\end{prop}
+
+\begin{proof}
+$\Gamma$ سے $!A$ کی کوئی بھی !!{derivation}~$\Delta$ سے $!A$ کی بھی !!{derivation} ہے۔
+\end{proof}
+
+\begin{prop}[ٹرانزیٹیو ہونا]
+\ollabel{prop:transitivity}
+اگر $\Gamma \Proves !A$ اور $\{!A\} \cup \Delta \Proves !B$، تو $\Gamma \cup \Delta \Proves !B$۔
+\end{prop}
+
+\begin{proof}
+اگر $\Gamma \Proves !A$ ہے، تو~$!A$ کی ایک ایسی !!{derivation}~$\delta_0$ ہے جس کے سارے !!{undischarged} مفروضے~$\Gamma$ میں ہیں۔
+اگر $\{!A\} \cup \Delta \Proves !B$ ہے، تو~$!B$ کی ایک ایسی !!{derivation}~$\delta_1$ ہے جس کے سارے !!{undischarged}
+مفروضے~$\{!A\} \cup \Delta$ میں ہیں۔ اب اسے دیکھیے:
+\begin{prooftree}
+  \AxiomC{$\Delta, \Discharge{!A}{1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!B$}
+  \DischargeRule{\Intro{\lif}}{1}
+  \UnaryInfC{$!A \lif !B$}
+  \AxiomC{$\Gamma$}
+  \RightLabel{$\delta_0$}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim{\lif}}
+  \BinaryInfC{$!B$}
+\end{prooftree}
+اب سارے !!{undischarged} مفروضے $\Gamma \cup \Delta$ میں سے ہیں، اس لیے یہ دکھاتا ہے کہ $\Gamma \cup \Delta \Proves !B$۔
+\end{proof}
+
+جب $\Gamma = \{!A_1, !A_2, \ldots, !A_k\}$ ایک فائنائٹ سیٹ ہو، تو $\Gamma \Proves !B$ کو ہم مختصر طور پر $!A_1,!A_2,\ldots,!A_k \Proves !B$ بھی لکھ سکتے ہیں۔ خاص طور پر، $!A \Proves !B$ کا مطلب ہے کہ $\{!A\} \Proves !B$۔
+
+غور کیجیے کہ اگر $\Gamma \Proves !A$ اور $!A \Proves !B$، تو $\Gamma \Proves !B$۔ اس سے یہ بھی نکلتا ہے کہ اگر $!A_1, \dots,
+!A_n \Proves !B$ ہے، اور ہر~$i$ کے لیے $\Gamma \Proves !A_i$ ہے، تو $\Gamma \Proves !B$ ہے۔
+
+\begin{prop}
+\ollabel{prop:incons}
+یہ تینوں باتیں ایکویولینٹ ہیں۔
+    \begin{enumerate}
+      \item \( \Gamma \) تضاد والا ہے۔
+      \item ہر !![obl]{sentence}~\( {!A} \) کے لیے \( \Gamma \Proves {!A} \) ہے۔
+      \item کم سے کم ایک !![obl]{sentence}~\( {!A} \) کے لیے \( \Gamma \Proves {!A} \) اور \( \Gamma \Proves \lnot {!A} \) دونوں ہیں۔
+    \end{enumerate}
+\end{prop}
+
+\begin{proof}
+یہ سوال آپ کے لیے ہے۔
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][ntd][ptn]{prop:incons} ثابت کیجیے۔
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][ntd][ptn]{prop:incons} ثابت کیجیے۔
+\end{prob}
+\tagendprob
+
+\begin{prop}[کمپیکٹنس]
+  \ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item اگر $\Gamma \Proves !A$، تو ایسا کوئی فائنائٹ ذیلی سیٹ $\Gamma_0
+    \subseteq \Gamma$ ہے کہ $\Gamma_0 \Proves !A$۔
+  \item اگر~$\Gamma$ کا ہر فائنائٹ ذیلی سیٹ تضاد سے پاک ہے، تو $\Gamma$ تضاد سے پاک ہے۔
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item اگر $\Gamma \Proves !A$ ہے، تو~$\Gamma$ سے~$!A$ کی ایک
+      !!{derivation}~$\delta$ ہے۔ مان لیجیے $\Gamma_0$ ان مفروضوں کا سیٹ ہے
+      جو~$\delta$ میں !!{undischarged} ہیں۔ ہر !!{derivation} فائنائٹ ہوتی ہے، اس لیے
+      $\Gamma_0$ کے !![obl]{sentence}s کی تعداد بھی فائنائٹ ہی ہو سکتی ہے۔ تو $\delta$ ایک
+      فائنائٹ سیٹ~$\Gamma_0 \subseteq \Gamma$ سے~$!A$ کی !!{derivation} ہے۔
+    \item یہ $!A \ident \lfalse$ والے خاص کیس میں (1) کا کانٹراپازیٹیو (contrapositive) ہے۔
+  \end{enumerate}
+\end{proof}
+
+\end{document}

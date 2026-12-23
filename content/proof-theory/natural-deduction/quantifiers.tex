@@ -1,0 +1,137 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pt}{nat}{qua}
+
+\olsection{ریگولر \usetoken{P}{proof}، اور کانسٹنٹ کی جگہ ٹرم رکھنا}
+
+کوانٹیفائروں کے اصولوں سے کچھ پیچیدگیاں آ جاتی ہیں۔ ان کی وجہ وہ ``آئیگن ویری ایبل کی شرطیں'' ہیں جو \Elim{\lexists}
+اور~\Intro{\lforall} اصولوں پر لگتی ہیں۔ اگر ہم یقینی بنا لیں کہ ان قدموں کا !!{constant}~$c$ کبھی دوبارہ استعمال نہ ہو، تو ان میں سے زیادہ تر پیچیدگیاں سلجھ جاتی ہیں۔ اس کے لیے یہ تعریف لے آتے ہیں۔
+
+\begin{defn}
+نیچرل ڈیڈکشن کی !!{proof}~$\delta$ \emph{ریگولر} (regular) ہے، اگر
+\begin{enumerate}
+  \item کوئی بھی آئیگن ویری ایبل~$a$ ایک سے زیادہ \Elim{\lexists} یا~\Intro{\lforall} قدموں کا آئیگن ویری ایبل نہ ہو، اور
+  \item جب بھی $a$ کسی \Elim{\lexists} یا~\Intro{\lforall} قدم کا آئیگن ویری ایبل ہو، تب وہ صرف ٹھیک اوپر کی اس ذیلی !!{proof} میں آئے جو مددگار بنیاد تک (یا \Intro{\lforall} ہو، تو بنیاد تک) پہنچاتی ہے۔
+\end{enumerate}
+\end{defn}
+
+\begin{lem}\ollabel{lem:subst-regular} مان لیجیے $\delta$ ریگولر ہے اور~$!C$ پر ختم ہوتی ہے، $c$ ایسا !!{constant} ہے جو~$\delta$ میں آئیگن ویری ایبل کا کام نہیں کرتا، اور $t$~ایسی ٹرم ہے جس میں~$\delta$ کا کوئی آئیگن ویری ایبل نہیں ہے۔~$\delta$ میں
+جہاں جہاں~$c$ آتا ہے، وہاں~$t$ رکھ دیجیے۔ اس سے جو $\Subst{\delta}{t}{c}$ بنتی ہے، وہ بھی ایک ریگولر !!{proof} ہے۔ $\Subst{\delta}{t}{c}$ کا آخری !!{formula} $\Subst{!C}{t}{c}$ ہے۔ اور اگر~$\delta$ کا ایک چالو مفروضہ $!A^x$ ہے، تو~$\Subst{\delta}{t}{c}$ کا ایک چالو مفروضہ
+$\Subst{!A}{t}{c}^x$ ہے۔
+\end{lem}
+
+\begin{proof}
+  $\pheight{\delta}$ پر انڈکشن سے۔ اگر $\pheight{\delta} = 0$ ہے، تو $\delta$ میں بس ایک مفروضہ~$!A^x$ ہے۔ تب $\Subst{\delta}{t}{c}$ یہ ہے:~$\Subst{!A}{t}{c}^x$۔
+
+  اگر $\pheight{\delta} > 0$ ہے، تو ہم~$\delta$ کے آخری قدم کے حساب سے کیس بانٹتے ہیں۔ پروپوزیشنل آپریٹروں کے اصولوں والے کیس آسان ہیں، اور انہیں ہم آپ کے لیے چھوڑ دیتے ہیں۔ ہم وہ کیس دیکھتے ہیں جن میں $\delta$ کسی کوانٹیفائر والے قدم پر ختم ہوتی ہے۔
+  \begin{enumerate}
+    \item اگر آخری قدم $\Intro{\lforall}$ ہے، تو $\delta$ کی شکل یہ ہے:
+    \[
+    \AxiomC{}
+    \RightLabel{$\delta'$}
+    \DeduceC{$!A(a,c)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x,c)]$}
+    \DisplayProof
+    \]
+    انڈکشن کے مفروضے سے !!{proof}~$\Subst{\delta'}{t}{c}$ ریگولر ہے، اور وہ فارمولے $!A(a,t)$ کی ہے۔ $a$ تو~$\delta$ کا ایک آئیگن ویری ایبل ہے، اس لیے ٹرم~$t$ میں $a$ نہیں آتا۔ اس لیے $\Subst{\delta}{t}{c}$ کا آخری قدم، یعنی
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta'}{t}{c}$}
+    \DeduceC{$!A(a,t)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x,t)]$}
+    \DisplayProof
+    \]
+    صحیح ہے: $t$ میں~$a$ نہیں ہے، اس لیے~$a$ نہ نتیجے میں آتا ہے، نہ کسی چالو مفروضے میں۔
+    \item اگر آخری قدم $\Elim{\lforall}$ ہے، تو $\delta$ کی شکل یہ ہے:
+    \[
+    \AxiomC{}
+    \RightLabel{$\delta'$}
+    \DeduceC{$\lforall[x][!A(x,c)]$}
+    \RightLabel{\Elim{\lforall}}
+    \UnaryInfC{$!A(s(c),c)$}
+    \DisplayProof
+    \]
+    انڈکشن کے مفروضے سے !!{proof}~$\Subst{\delta'}{t}{c}$ ریگولر ہے، اور وہ فارمولے $\lforall[x][!A(x,t)]$ کی ہے۔ (نتیجے کی ٹرم~$s(c)$ میں~$c$ آ سکتا ہے، لیکن ضروری نہیں کہ آئے۔) $\Subst{\delta}{t}{c}$ کا آخری قدم، یعنی
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta'}{t}{c}$}
+    \DeduceC{$\lforall[x][!A(x,t)]$}
+    \RightLabel{\Elim{\lforall}}
+    \UnaryInfC{$!A(s(t),t)$}
+    \DisplayProof
+    \]
+    صحیح ہے، اور $!A(s(t),t) \ident \Subst{!A(s(c),c)}{t}{c}$۔ \Intro{\lexists} والا کیس ایسا ہی ہے۔
+  \item اگر آخری قدم $\Elim{\lexists}$ ہے، تو $\delta$ کی شکل یہ ہے:
+    \[
+    \AxiomC{}
+    \RightLabel{$\delta_1'$}
+    \DeduceC{$\lexists[x][!A(x,c)]$}
+    \AxiomC{$\Discharge{!A(a,c)}{x}$}
+    \RightLabel{$\delta_2'$}
+    \DeduceC{$!C$}
+    \DischargeRule{\Elim{\lexists}}{x}
+    \BinaryInfC{$!C$}
+    \DisplayProof
+    \]
+    انڈکشن کے مفروضے سے $\Subst{\delta_1'}{t}{c}$ اور $\Subst{\delta_2'}{t}{c}$ ریگولر !!{proof}s ہیں: پہلی $\lexists[x][!A(x,c)]$ کی، اور دوسری چالو مفروضے~$!A(a,t)$ سے $!C$ کی۔ $a$ تو~$\delta$ کا ایک آئیگن ویری ایبل ہے، اس لیے ٹرم~$t$ میں $a$ نہیں
+    آتا۔ اس لیے $\Subst{\delta}{t}{c}$ کا آخری قدم، یعنی
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta'}{t}{c}$}
+    \DeduceC{$!A(a,t)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x,t)]$}
+    \DisplayProof
+    \]
+    صحیح ہے: $\Subst{!A(x,t)}{a}{x} \ident \Subst{!A(a,c)}{t}{c}$، اور~$a$ نہ نتیجے~$!C$ میں آتا ہے، نہ کسی چالو مفروضے میں۔
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:regular}
+اگر !!{proof}~$\delta$ سسٹم \Log{N1c} یا \Log{N1i} کی ہے، تو ایک ایسی ریگولر !!{proof}~$\delta'$ ہے جس کی بناوٹ وہی ہے (اور اس لیے خاص طور پر !!{height} بھی وہی)، اور جو $\delta$ سے صرف اس بات میں الگ ہے کہ اس کے آئیگن ویری ایبل بدل دیے گئے ہیں۔
+\end{prop}
+
+\begin{proof}
+صرف اسی ثبوت کے لیے ایک نام رکھ لیتے ہیں۔~$\delta$ کے آئیگن ویری ایبل والے کسی قدم کو ہم \emph{صاف} کہیں گے اگر اس کا آئیگن ویری ایبل نہ کسی اور قدم کا آئیگن ویری ایبل ہو، اور نہ~$\delta$ میں اس قدم کے ٹھیک اوپر کی ذیلی !!{proof} کو چھوڑ کر کہیں اور آتا ہو۔ ورنہ
+اسے \emph{میلا} کہیں گے۔ مان لیجیے~$\delta$ میں آئیگن ویری ایبل والے میلے قدموں کی تعداد $n$ ہے۔ ہم~$n$ پر انڈکشن سے دکھاتے ہیں کہ $\delta$~کو ویسی ریگولر !![obl]{proof}~$\delta'$ میں بدلا جا سکتا ہے جیسی ہمیں چاہیے۔ اگر $n=0$ ہے، تو~$\delta$ میں
+آئیگن ویری ایبل والے سارے قدم صاف ہیں، اس لیے $\delta$ ریگولر ہے، اور ثابت کرنے کو کچھ بچتا نہیں۔ ورنہ آئیگن ویری ایبل والا کوئی ایسا قدم چنیے جس سے اوپر ویسا اور کوئی قدم نہ ہو، جیسے کوئی \Intro{\lforall}۔ اس پر ختم ہونے والی~$\delta$ کی
+ذیلی !!{proof}~$\delta_1$ اس شکل کی ہے:
+    \[
+    \AxiomC{}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!A(c)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x)]$}
+    \DisplayProof
+    \]
+غور کیجیے کہ $c$ آئیگن ویری ایبل ہے، اس لیے وہ نہ~$\lforall[x][!A(x)]$ میں آتا ہے، نہ کسی چالو مفروضے میں۔ !!{proof} $\delta_2$ ریگولر ہے، کیونکہ اس میں آئیگن ویری ایبل والا ایک بھی قدم نہیں ہے۔ مان لیجیے $a$ ایسا !!{constant} ہے جو~$\delta$ میں نہیں آتا۔
+\olref{lem:subst-regular} سے !!{proof}~$\Subst{\delta_2}{a}{c}$ ریگولر ہے اور فارمولے $!A(a)$ کی ہے۔ آئیگن ویری ایبل کی شرط کی وجہ سے~$\delta_2$ کے کسی چالو مفروضے میں~$c$ نہیں ہے، اس لیے~$\Subst{\delta_2}{a}{c}$ کے کسی چالو مفروضے میں~$a$ نہیں ہے۔ اس طرح
+ہم~$\Intro{\lforall}$ لگا سکتے ہیں۔ اگر ہم~$\delta$ میں $\delta_1$ کی جگہ یہ !!{proof} $\delta_1'$ رکھ دیں،
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta_2}{a}{c}$}
+    \DeduceC{$!A(a)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x)]$}
+    \DisplayProof
+    \]
+تو ہم نے آئیگن ویری ایبل والے ایک میلے قدم کی جگہ صاف قدم رکھ دیا، اور فرق بس اتنا ہے کہ آئیگن ویری ایبل $c$ کی جگہ~$a$ آ گیا۔ اب جو !!{proof} بنی، اس میں آئیگن ویری ایبل والے میلے قدم $n$ سے کم ہیں، اور باقی بات انڈکشن کے مفروضے سے نکل آتی ہے۔
+\end{proof}
+
+\begin{prob}
+\olref{prop:regular} کے ثبوت کا وہ کیس بتائیے جس میں آئیگن ویری ایبل والا سب سے اوپر کا قدم~\Elim{\lexists} ہے۔
+\end{prob}
+
+ابھی ابھی ثابت کی گئی اس پروپوزیشن کا ہم الگ سے نام نہیں لیں گے، لیکن یہ مان کر چلیں گے کہ جن !![obl]{proof}s کی بات ہو، وہ سب ریگولر ہیں: اگر نہ ہوں، تو آئیگن ویری ایبل بدل کر ہم انہیں ہمیشہ ریگولر بنا سکتے ہیں۔
+
+\Olref{lem:subst-regular} اور \olref{prop:regular} \Log{N2c} اور~\Log{N2i} کے لیے بھی صحیح ہیں۔ ان کے ثبوت آپ خود دیجیے۔
+
+\end{document}

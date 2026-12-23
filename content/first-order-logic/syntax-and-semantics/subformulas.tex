@@ -1,0 +1,94 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: subformulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{syn}{sbf}
+
+\olsection{ذیلی فارمولے}
+
+\begin{explain}
+یہ دیکھنا اکثر کام آتا ہے کہ کوئی !!{formula} کن !![obl]{formula}s سے ``مل کر بنا ہے''۔ انہیں ہم اس کے
+\emph{!!{subformula}s} (subformula) کہتے ہیں۔ ہر !!{formula} خود اپنا !!{subformula} بھی گنا جاتا ہے۔ $!A$ کا جو
+ذیلی فارمولا خود $!A$ نہ ہو، وہ اس کا \emph{پراپر !!{subformula}} (proper subformula) ہے۔
+\end{explain}
+
+\begin{defn}[سیدھے ذیلی فارمولے]
+اگر $!A$ !!{formula} ہے، تو $!A$ کے \emph{سیدھے !!{subformula}s} (immediate subformula) انڈکشن سے اس طرح طے ہوتے
+ہیں:
+\begin{enumerate}
+\item ایٹمک !![obl]{formula}s کے کوئی سیدھے !!{subformula}s نہیں ہوتے۔
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\indfrm$ کا سیدھا !!{subformula}
+    صرف~$!B$ ہے۔}}{}
+
+\item \indcase{!A}{(!B \ast !C)}{$\indfrm$ کے سیدھے !!{subformula}s
+  $!B$ اور $!C$ ہیں ($\ast$ دو جگہوں والے آپریٹروں میں سے کوئی بھی
+  ایک ہے)۔}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{$\indfrm$ کا سیدھا !!{subformula}
+    صرف~$!B$ ہے۔}}{}
+
+\tagitem{prvEx}{\indcase{!A}{\lexists[x][!B]}{$\indfrm$ کا سیدھا !!{subformula}
+    صرف~$!B$ ہے۔}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[پراپر ذیلی فارمولے]
+اگر $!A$ !!{formula} ہے، تو $!A$ کے \emph{پراپر !!{subformula}s} کی ریکرسیو تعریف یہ ہے:
+\begin{enumerate}
+\item ایٹمک !![obl]{formula}s کے کوئی پراپر !!{subformula}s نہیں ہوتے۔
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\indfrm$ کے پراپر !!{subformula}s
+    یہ ہیں:~$!B$، اور ساتھ میں~$!B$ کے سارے پراپر !!{subformula}s۔}}{}
+
+\item \indcase{!A}{(!B \ast !C)}{$\indfrm$ کے پراپر !!{subformula}s
+  یہ ہیں: $!B$، $!C$، اور ساتھ میں $!B$ کے اور~$!C$ کے سارے پراپر !!{subformula}s۔}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{$\indfrm$ کے پراپر !!{subformula}s
+    یہ ہیں:~$!B$، اور ساتھ میں~$!B$ کے سارے پراپر !!{subformula}s۔}}{}
+
+\tagitem{prvEx}{\indcase{!A}{\lexists[x][!B]}{$\indfrm$ کے پراپر !!{subformula}s
+    یہ ہیں:~$!B$، اور ساتھ میں~$!B$ کے سارے پراپر !!{subformula}s۔}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[ذیلی فارمولے]
+$!A$ کے !!{subformula}s یہ ہیں: خود $!A$، اور ساتھ میں اس کے سارے پراپر !!{subformula}s۔
+\end{defn}
+
+\begin{explain}
+سیدھے !![obl]{subformula}s اور پراپر !![obl]{subformula}s کی تعریف ہم نے جس طرح دی، اس میں ایک باریک فرق ہے؛ اس پر
+غور کیجیے۔ پہلی بار ہم نے~$!A$ کی ہر ممکن شکل کے لیے سیدھے سیدھے بتا دیا کہ فارمولے~$!A$ کے سیدھے !!{subformula}s
+کون سے ہیں۔ یہ کیس در کیس دی گئی سیدھی تعریف ہے، اور اس کے کیس !![obl]{formula}s کے سیٹ کی انڈکشن والی تعریف کی راہ پر چلتے ہیں۔ دوسری بار بھی ہم اسی راہ پر چلے جس سے سارے !![obl]{formula}s کا سیٹ طے ہوتا ہے۔ لیکن اس بار ہر کیس میں ہم نے چھوٹے
+!!{formula}s $!B$، $!C$ کے ساتھ ساتھ ان کے پراپر !!{subformula}s بھی لے لیے۔ اسی سے یہ تعریف \emph{ریکرسیو} ہو جاتی
+ہے۔ جس سیٹ کی تعریف انڈکشن سے دی گئی ہو (ہمارے یہاں !![obl]{formula}s کا سیٹ)، اس پر کسی فنکشن کی تعریف ریکرسیو تب کہلاتی ہے جب اس تعریف
+کے کیسوں میں خود وہی فنکشن استعمال ہوا ہو۔ لیکن فنکشن صاف صاف طے ہو، اس کے لیے ہمیں یقینی بنانا ہوگا کہ ہم اس کی
+ویلیو صرف انہی انپٹ پر لیں جو اس انپٹ سے ``پہلے'' آتے ہیں جس کے لیے ہم ابھی تعریف دے رہے ہیں۔ ہمارے یہاں، $(!B
+\ast !C)$ کے لیے ``پراپر !!{subformula}'' طے کرتے وقت ہم صرف ``پہلے والے'' !![obl]{formula}s $!B$ اور $!C$ کے پراپر !![obl]{subformula}s سے کام لیتے ہیں۔
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:subfrm-trans}
+مان لیجیے $!B$ فارمولے $!A$ کا ذیلی فارمولا ہے، اور $!C$ فارمولے $!B$ کا۔ تب $!C$ فارمولے $!A$ کا بھی ذیلی فارمولا ہے۔
+دوسرے لفظوں میں، ذیلی فارمولا ہونے کا ریلیشن ٹرانزیٹیو ہے۔
+\end{prop}
+
+\begin{prob}
+\olref[fol][syn][sbf]{prop:subfrm-trans} ثابت کیجیے۔
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:count-subfrms}
+مان لیجیے $!A$ ایسا فارمولا ہے جس میں آپریٹر اور کوانٹیفائر ملا کر $n$ ہیں۔ تب $!A$ کے زیادہ سے زیادہ $2n+1$
+ذیلی فارمولے ہیں۔
+\end{prop}
+
+\begin{prob}
+\olref[fol][syn][sbf]{prop:count-subfrms} ثابت کیجیے۔
+\end{prob}
+
+\end{document}

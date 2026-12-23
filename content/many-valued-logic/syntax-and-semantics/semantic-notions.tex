@@ -1,0 +1,59 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mvl}{syn}{sem}
+
+\olsection{ٹاٹولوجی، لاجیکل نتیجہ اور پورا اتر سکنا}
+
+مان لیجیے کئی ویلیوز والی لاجک $\Log L$ کسی میٹرکس سے دی گئی ہے۔ تب سیمینٹکس کی جانی پہچانی باتیں ہم~$\Log L$
+کے لیے بھی طے کر سکتے ہیں۔
+
+\begin{defn}
+\begin{enumerate}
+\item !!^a{formula}~$!A$ \emph{پورا اتر سکتا ہے} (satisfiable) اگر کسی~$\pAssign{v}$ کے لیے $\pSat{v}{!A}$؛ اور وہ
+  \emph{کہیں پورا نہیں اتر سکتا} اگر ایسا کوئی $\pAssign{v}$ نہ ہو جس کے لیے $\pSat{v}{!A}$؛
+\item !!^a{formula}~$!A$ \emph{ٹاٹولوجی} (tautology) ہے اگر ہر !![obl]{valuation}~$v$ کے لیے $\pSat{v}{!A}$؛
+\item اگر $\Gamma$ !![obl]{formula}s کا سیٹ ہے، تو $\Gamma \Entails !A$ (``$!A$ سیٹ $\Gamma$ کا لاجیکل نتیجہ ہے'')
+  تبھی اور صرف تبھی جب ہر !![obl]{valuation}~$\pAssign{v}$ کے لیے یہ صحیح ہو: اگر $\pSat{v}{\Gamma}$، تو $\pSat{v}{!A}$ بھی۔
+\item اگر $\Gamma$ !![obl]{formula}s کا سیٹ ہے، تو $\Gamma$ \emph{پورا اتر سکتا ہے} اگر ایسی !!a{valuation}~$\pAssign{v}$
+  ہو جس کے لیے $\pSat{v}{\Gamma}$؛ ورنہ $\Gamma$ \emph{کہیں پورا نہیں اتر سکتا}۔
+\end{enumerate}
+\end{defn}
+
+ان کے بارے میں کچھ باتیں یہاں بھی ویسے ہی صحیح ہیں جیسے کلاسیکل لاجک میں:
+
+\begin{prop}
+\ollabel{prop:semanticalfacts}
+\begin{enumerate}
+\item $!A$ ٹاٹولوجی تبھی اور صرف تبھی ہے جب
+  $\emptyset \Entails !A$؛
+\item اگر $\Gamma$ پورا اتر سکتا ہے، تو $\Gamma$ کا ہر فائنائٹ ذیلی سیٹ بھی پورا اتر سکتا ہے؛
+\item\ollabel{def:monotonicity}
+مونوٹونیسیٹی: اگر $\Gamma \subseteq \Delta$
+  اور $\Gamma \Entails !A$، تو $\Delta \Entails !A$ بھی؛
+\item\ollabel{def:Cut}
+ٹرانزیٹیو ہونا: اگر $\Gamma \Entails !A$ اور
+  $\Delta \cup \{ !A\} \Entails !B$، تو $\Gamma \cup \Delta \Entails
+  !B$؛
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+\begin{prob}
+\olref[mvl][syn][sem]{prop:semanticalfacts} ثابت کیجیے۔
+\end{prob}
+
+کلاسیکل لاجک میں ہم لاجیکل نتیجے اور کنڈیشنل کو آپس میں جوڑ سکتے ہیں۔ مثلاً، \emph{موڈس پونینس} ویلیڈ ہے: اگر $\Gamma
+\Entails !A$ اور $\Gamma \Entails !A \lif !B$، تو $\Gamma \Entails !B$۔ کلاسیکل لاجک میں $\Entails$ اور $\lif$ کے درمیان
+ایک اور اہم رشتہ ہے، جسے ڈیڈکشن تھیورم کی سیمینٹکس والی صورت (semantic deduction theorem) کہتے ہیں: $\Gamma \Entails !A
+\lif !B$ تبھی اور صرف تبھی جب $\Gamma \cup \{!A\} \Entails !B$۔ کئی ویلیوز والی لاجکوں میں یہ نتیجے ہمیشہ صحیح \emph{نہیں} ہوتے۔ ہوتے ہیں یا نہیں، یہ سچ جھوٹ کے فنکشن~$\tf{\lif}$ پر منحصر ہے۔
+
+\end{document}

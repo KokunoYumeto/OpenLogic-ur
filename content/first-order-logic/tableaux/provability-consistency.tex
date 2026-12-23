@@ -1,0 +1,124 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{tab}{prv}}
+      {\olfileid[ur]{pl}{tab}{prv}}
+
+\olsection{نکالا جا سکنا اور تضاد سے پاک ہونا}
+
+``کس سے کیا نکالا جا سکتا ہے'' والے ریلیشن کی کچھ خاصیتیں اب ہم ثابت کریں گے۔ وہ اپنے آپ میں بھی دلچسپ ہیں، لیکن کمپلیٹنس تھیورم کے
+ثبوت میں ان میں سے ہر ایک کا اپنا کام ہوگا۔
+
+\begin{prop}\ollabel{prop:provability-contr}
+  اگر $\Gamma \Proves !A$ اور $\Gamma \cup \{!A\}$ تضاد والا ہے، تو
+  $\Gamma$ تضاد والا ہے۔
+\end{prop}
+
+\begin{proof}
+ایسے فائنائٹ $\Gamma_0 = \{!B_1, \dots, !B_n\}$ اور $\Gamma_1
+  =\{!C_1, \dots, !C_n\} \subseteq \Gamma$ ہیں کہ ان دونوں سیٹوں کے بند !!{tableau}s ہیں:
+  \begin{align*}
+    \{\sFmla{\False}{!A}, &
+    \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} \\
+    \{\sFmla{\True}{!A}, &
+    \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_m}\}
+  \end{align*}
+  $!A$ کو لے کر \Cut{} اصول لگائیں، تو ان دونوں کو جوڑ کر ہم ایک ہی بند !!{tableau} بنا سکتے ہیں،
+  جو دکھاتا ہے کہ $\Gamma_0 \cup \Gamma_1$ تضاد والا ہے۔ $\Gamma_0 \subseteq \Gamma$ اور
+  $\Gamma_1 \subseteq \Gamma$ ہیں، اس لیے $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$ ہے، اور اس
+  طرح $\Gamma$~تضاد والا ہے۔
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ تبھی اور صرف تبھی جب $\Gamma \cup \{\lnot !A\}$ تضاد والا ہو۔
+\end{prop}
+
+\begin{proof}
+پہلے مان لیجیے $\Gamma \Proves !A$، یعنی اس سیٹ کا ایک بند !!{tableau} ہے:
+\[
+\{\sFmla{\False}{!A},
+\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+\]
+$\TRule{\True}{\lnot}$ اصول کی مدد سے اسے ہم اس سیٹ کے بند !![obl]{tableau} میں بدل سکتے ہیں:
+\[
+\{\sFmla{\True}{\lnot !A},
+\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}.
+\]
+
+دوسری طرف، اگر اس بعد والے سیٹ کا کوئی بند !!{tableau} ہے، تو اسے ہم پہلے والے سیٹ کے بند !![obl]{tableau} میں بدل سکتے ہیں۔ پہلے
+مفروضے~$\sFmla{\True}{\lnot !A}$ پر \TRule{\True}{\lnot} لگانے سے جو بھی فارمولا ملا ہو، اسے ہٹا دیجیے؛ اس مفروضے کو بھی ہٹا
+دیجیے؛ اور مفروضہ $\sFmla{\False}{!A}$ شامل کر دیجیے۔ ایسا کیوں چلے گا؟ اگر کوئی شاخ پہلے اس لیے بند تھی کہ اس میں
+$\sFmla{\True}{\lnot !A}$ پر \TRule{\True}{\lnot} لگانے کا نتیجہ تھا، یعنی $\sFmla{\False}{!A}$، تو نئے !![obl]{tableau}
+میں اس سے میل کھانے والی شاخ بھی بند ہے۔ اور اگر پرانے ٹیبلو کی کوئی شاخ اس لیے بند تھی کہ اس میں مفروضہ $\sFmla{\True}{\lnot !A}$ بھی تھا اور
+$\sFmla{\False}{\lnot !A}$ بھی، تو $\sFmla{\False}{\lnot !A}$ پر $\TRule{\False}{\lnot}$ لگا کر ہم اسے بھی بند شاخ میں بدل
+سکتے ہیں: اس سے $\sFmla{\True}{!A}$ ملتا ہے۔ اور شاخ بند ہو جاتی ہے، کیونکہ $\sFmla{\False}{!A}$ کو ہم نے مفروضے کے طور پر جوڑ
+رکھا ہے۔
+\end{proof}
+
+\begin{prob}
+ثابت کیجیے کہ $\Gamma \Proves \lnot !A$ تبھی اور صرف تبھی جب $\Gamma \cup \{!A\}$ تضاد والا ہو۔
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  اگر $\Gamma \Proves !A$ اور $\lnot !A \in \Gamma$، تو $\Gamma$ تضاد والا ہے۔
+\end{prop}
+
+\begin{proof}
+  مان لیجیے $\Gamma \Proves !A$ اور $\lnot !A \in \Gamma$۔ تب ایسے $!B_1$، \dots، $!B_n
+  \in \Gamma$ ہیں کہ اس سیٹ کا ایک بند ٹیبلو ہے:
+  \[
+  \{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+  \]
+  مفروضے \sFmla{\False}{!A} کی جگہ \sFmla{\True}{\lnot !A} رکھ دیجیے، اور مفروضوں کے ٹھیک بعد
+  \sFmla{\False}{!A} پر \TRule{\True}{\lnot} لگانے کا نتیجہ لکھ دیجیے۔ !![obl]{tableau} کا
+  جو بھی !!{sentence} پرانے !![obl]{tableau} کی لائن~$1$ کی مدد سے جائز تھا، وہ اب لائن~$n+1$ کی مدد سے جائز ہے۔ تو اگر پرانا !!{tableau} بند تھا، تو نیا بھی بند ہے۔ سارے مفروضے~$\Gamma$ میں ہیں،
+  اس لیے یہ دکھاتا ہے کہ $\Gamma$ تضاد والا ہے۔
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  اگر $\Gamma \cup \{!A\}$ اور $\Gamma \cup \{\lnot !A\}$ دونوں
+  تضاد والے ہیں، تو $\Gamma$ تضاد والا ہے۔
+\end{prop}
+
+\begin{proof}
+  مان لیجیے ایسے $!B_1$، \dots، $!B_n \in \Gamma$ اور $!C_1$، \dots،
+  $!C_m \in \Gamma$ ہیں کہ ان دونوں سیٹوں کے بند !!{tableau}s ہیں:
+  \begin{align*}
+    \{\sFmla{\True}{!A}, &
+    \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} \text{ اور }\\
+    \{\sFmla{\True}{\lnot !A}, &
+    \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_m}\}
+  \end{align*}
+  تب ہم دونوں کو جوڑ کر ایک ہی !!{tableau} بنا سکتے ہیں، جو دکھاتا ہے کہ $\Gamma$ تضاد والا ہے۔
+  مفروضوں کے طور پر $\sFmla{\True}{!B_1}$، \dots، $\sFmla{\True}{!B_n}$ لیجیے، اور ساتھ میں
+  $\sFmla{\True}{!C_1}$، \dots، $\sFmla{\True}{!C_m}$، اور اس کے بعد \Cut{} اصول لگائیے۔ اس سے دو
+  شاخیں بنتی ہیں: ایک $\sFmla{\True}{!A}$ سے شروع ہوتی ہے، دوسری $\sFmla{\False}{!A}$ سے۔
+  
+  بائیں طرف پہلے !![obl]{tableau} کا وہ حصہ لگا دیجیے جو اس کے مفروضوں کے نیچے ہے۔ یہاں ہر اصول اب بھی صحیح
+  لگا ہے، کیونکہ پہلے !![obl]{tableau} کا ہر مفروضہ، $\sFmla{\True}{!A}$ بھی، یہاں موجود ہے۔ اس لیے
+  $\sFmla{\True}{!A}$ کے نیچے کی ہر شاخ بند ہو جاتی ہے۔
+  
+  دائیں طرف دوسرے !![obl]{tableau} کا وہ حصہ لگا دیجیے جو اس کے مفروضوں کے نیچے ہے، لیکن $\sFmla{\True}{\lnot
+  !A}$ پر~$\TRule{\True}{\lnot}$ لگانے سے جہاں جہاں جو ملا ہو، اسے ہٹا کر۔ $\sFmla{\True}{\lnot
+  !A}$ پر $\TRule{\True}{\lnot}$ کا نتیجہ $\sFmla{\False}{!A}$ ہے، اور وہ پھر بھی یہاں موجود ہے،
+  کیونکہ جوڑے ہوئے !![obl]{tableau} کی دائیں طرف \Cut{} اصول کا نتیجہ وہی ہے۔
+
+  ہو سکتا ہے دوسرے ٹیبلو کی کوئی شاخ اس لیے بند رہی ہو کہ اس میں مفروضہ $\sFmla{\True}{\lnot !A}$ تھا (جو جوڑے
+  ہوئے !![obl]{tableau} میں اب مفروضے کے طور پر نہیں آتا) اور ساتھ میں $\sFmla{\False}{\lnot !A}$ بھی۔ تب ہم
+  $\sFmla{\False}{\lnot !A}$ پر $\TRule{\False}{\lnot}$ لگا کر $\sFmla{\True}{!A}$ پا سکتے ہیں۔
+  اب جوڑے ہوئے !![obl]{tableau} میں اس سے میل کھانے والی شاخ بھی بند ہو جاتی ہے، کیونکہ اس میں \Cut{} اصول کا دائیں
+  طرف والا نتیجہ ہے، $\sFmla{\False}{!A}$۔ اور اگر دوسرے !![obl]{tableau} کی کوئی شاخ کسی اور وجہ سے
+  بند تھی، تو جوڑے ہوئے !![obl]{tableau} میں اس سے میل کھانے والی شاخ بھی بند ہوتی ہے۔ وجہ یہ کہ
+  $\sFmla{\True}{\lnot !A}$ کو چھوڑ کر جو بھی !!{signed formula}s پرانے، یعنی دوسرے
+  !![obl]{tableau} کی اس شاخ پر آتے ہیں، وہ جوڑے ہوئے !![obl]{tableau} میں اس سے میل کھانے والی شاخ پر بھی
+  آتے ہیں۔
+  \end{proof}
+
+\end{document}

@@ -1,0 +1,162 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: midsequent
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pt}{cut}{mid}
+
+\olsection{بیچ کے سیکوئنٹ کی تھیورم اور ہیربرانڈ کی تھیورم}
+
+کٹ ہٹانے کی تھیورم سے نکلنے والا ایک اہم نتیجہ بیچ کے سیکوئنٹ کی تھیورم (midsequent theorem) ہے۔ وہ کہتی ہے: مان لیجیے~$\Gamma \Sequent \Delta$ کی ایسی !!a{proof}~$\pi$ ہے جس کا ہر !!{formula} پرینیکس ہے۔
+تب ایک !!a{proof}~$\pi'$ ہے جس میں ایک ایسا سیکوئنٹ $S \ident \Pi \Sequent \Lambda$ ہے (اسے \emph{بیچ کا سیکوئنٹ} (midsequent) کہتے ہیں) کہ~$\pi'$ میں $S$ کے اوپر کے سارے قدم پروپوزیشنل ہیں، اور~$S$ کے نیچے
+کے سارے قدم کوانٹیفائر والے۔ (!!^a{formula}~$!A$ \emph{پرینیکس} (prenex) ہے، یا \emph{پرینیکس فارم میں} ہے، اگر وہ اس شکل کا ہو:
+\[\mathsf{Q}_1x_1\dots\mathsf{Q}_nx_n\,!B(x_1,\dots,x_n)\]
+یہاں ہر $\mathsf{Q}_i$ یا تو $\lforall$ ہے یا~$\lexists$۔) اور بیچ کے سیکوئنٹ کی تھیورم سے نکلنے والا ایک اہم نتیجہ ہیربرانڈ کی تھیورم ہے۔ اس کی عام صورت بتانا تھوڑا مشکل ہے، لیکن بہت موٹے طور پر وہ
+کچھ ایسی ہے: فرسٹ آرڈر لاجک کا جو بھی !!{sentence}~$!A$ !!{provable} ہے، اس کے لیے ایک ایسی پروپوزیشنل ٹاٹولوجی~$!A'$ ہوتی ہے جس سے $!A$ نکالا جا سکے۔ یہ رہی اس کی وہ صورت جو~$\lexists[x][!B(x)]$
+کی شکل کے !![obl]{sentence}s کے لیے ہے، جہاں $!B$ میں کوئی کوانٹیفائر نہیں ہے:
+
+\begin{thm}[ہیربرانڈ کی تھیورم]
+مان لیجیے $!B(x)$ میں کوئی کوانٹیفائر نہیں ہے، اور $\Proves
+\lexists[x][!B(x)]$۔ تب ایسی ٹرمیں~$t_1$، \dots، $t_n$ ہیں کہ $\Proves !B(t_1) \lor \dots \lor !B(t_n)$۔
+\end{thm}
+
+!![obl]{formula}~$!B(t_1) \lor \dots \lor !B(t_n)$ کو~$\lexists[x][!B(x)]$ کا \emph{ہیربرانڈ والا ``یا''} (Herbrand disjunction) کہتے ہیں۔ $!B$ میں کوئی کوانٹیفائر نہیں ہے، اس لیے اس ``یا'' والے
+!![obl]{formula} میں بھی نہیں ہے۔ تو اگر وہ !!{provable} ہے، تو وہ بغیر کٹ والی !![obl]{proof} سے !!{provable} ہے، اور اس لیے ایسی !![obl]{proof} سے بھی جس میں صرف پروپوزیشنل قدم ہوں۔ اس لیے وہ ایک
+ٹاٹولوجی ہے۔
+
+ہیربرانڈ کی تھیورم کا مشکل حصہ یہ دکھانا ہے کہ جو بھی !!{formula}~$\lexists[x][!B(x)]$ !!{provable} ہے، اس کے لیے ہیربرانڈ والا ``یا'' ہوتا ہی ہے۔ الٹی سمت آسان ہے، یعنی یہ کہ اگر
+$\lexists[x][!B(x)]$ کا کوئی ہیربرانڈ والا ``یا'' ہے، تو وہ نکالا جا سکتا ہے۔ اصل میں $\lexists[x][!B(x)]$ ہیربرانڈ والے ``یا'' کا نتیجہ ہے۔ مثلاً، یہ رہا $n=2$ والے کیس کے لیے~$\Log{G3c}$ کی
+!!a{proof}:
+\[
+\Axiom$!B(t_1) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\Axiom$!B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!B(t_1) \lor !B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$!B(t_1) \lor !B(t_2) \fCenter \lexists[x][!B(x)], !B(t_2)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$!B(t_1) \lor !B(t_2) \fCenter \lexists[x][!B(x)]$
+\DisplayProof
+\]
+
+سیکوئنٹ~$\Sequent \lexists[x][!B(x)]$ کی !!a{proof}~$\pi$ سے ہیربرانڈ والا ``یا'' کیسے ملے؟ پہلے وہ کیس دیکھیے جس میں بغیر کٹ والی !!{proof}~$\pi$ کے سارے $\RightR{\lexists}$ قدم آخر میں ہوں:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$ \fCenter \lexists[x][!B(x)], !B(t_1), \dots, !B(t_n)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$ \fCenter \lexists[x][!B(x)], !B(t_2), \dots, !B(t_n)$
+\RightLabel{$(n-1) \times \RightR{\lexists}$}
+\Deduce$ \fCenter \lexists[x][!B(x)]$
+\DisplayProof
+\]
+مان لیجیے~$\pi$ میں ایسے سارے $\RightR{\lexists}$ قدم، جن میں $\lexists[x][!B(x)]$ ایکٹیو ہے، یہی ہیں۔ تب~$\pi_1'$ میں کوانٹیفائر والا اور کوئی قدم نہیں ہے۔ وجہ یہ ہے کہ $!B(x)$ میں اور کوئی
+کوانٹیفائر نہیں ہے، اور آخری سیکوئنٹ کی بائیں طرف ایک بھی !!{formula} نہیں ہے۔ دوسرے لفظوں میں، $ \fCenter \lexists[x][!B(x)], !B(t_1), \dots, !B(t_n)$ ہی~$\pi$ کا بیچ کا سیکوئنٹ ہے۔ اس کے علاوہ، بیچ کے
+سیکوئنٹ کے اوپر کوانٹیفائر والا کوئی قدم نہیں ہے، اس لیے اس کے اوپر کے سارے سیکوئنٹوں میں $\lexists[x][!B(x)]$ ہے، اور وہ کہیں نہ ایکٹیو ہے، نہ مرکزی۔ تو اسے !!{proof}~$\pi_1$ سے مٹایا جا سکتا ہے۔ اس سے ہمیں~$\fCenter
+!B(t_1), \dots, !B(t_n)$ کی !!a{proof} ملتی ہے، اور پھر $\RightR{\lor}$ کو $n-1$ بار لگا کر ہیربرانڈ والے ``یا'' کی، یعنی~$\Sequent !B(t_1) \lor \dots \lor !B(t_n)$ کی !!a{proof}۔
+
+مشکل یہ ہے کہ $\Sequent \lexists[x][!B(x)]$ کی !!{proof} بغیر کٹ والی ہو، تب بھی ہم یہ نہیں مان سکتے کہ اس کے سارے \RightR{\lexists} قدم آخر میں ایک ساتھ لگے ہیں۔ ہو سکتا ہے کہ ان \RightR{\lexists} قدموں کے
+بیچ بیچ میں ایسے قدم بھی ہوں جن میں کوئی $!B(t_i)$ مرکزی ہے۔ اسی لیے بیچ کے سیکوئنٹ کی تھیورم چاہیے۔
+
+\begin{thm}[بیچ کے سیکوئنٹ کی تھیورم]\ollabel{thm:midsequent} اگر $\Gamma \Sequent \Delta$ کی کوئی \Log{G3c}-!!{proof}~$\pi$ ہے، اور $\Gamma$ اور $\Delta$ کے سارے
+  !!{formula}s پرینیکس ہیں، تو ایک !!a{proof}~$\pi'$ ہے جس میں ایک ایسا سیکوئنٹ $\Pi \Sequent \Lambda$ ہے کہ اس کے نیچے کے سارے قدم کوانٹیفائر والے ہیں، اور اس کے اوپر کے سارے قدم پروپوزیشنل۔
+\end{thm}
+
+\begin{proof}
+  $\pi$ کے کوانٹیفائر والے کسی قدم کے نیچے جتنے پروپوزیشنل قدم ہوں، اس تعداد کو ہم اس قدم کا \emph{درجہ} (order) کہیں گے۔ اور $\pi$ کا درجہ~$o(\pi)$ اس کے سارے کوانٹیفائر والے قدموں کے درجوں کا مجموعہ ہے۔ اگر $o(\pi) = 0$
+  ہے، تو کوانٹیفائر والے کسی بھی قدم کے نیچے کوئی پروپوزیشنل قدم نہیں ہے، اور کام ہو گیا: کوانٹیفائر والے ہر قدم کی ایک ہی بنیاد ہوتی ہے، اس لیے سب سے اوپر والا ایسا قدم ایک ہی ہے۔ اس کی بنیاد ہی بیچ کا سیکوئنٹ ہے۔
+
+  اگر $o(\pi) > 0$ ہے، تو کوانٹیفائر والے جن قدموں کا درجہ $>0$ ہے، ان میں سے کوئی ایسا چنیے جو سب سے نیچے ہو۔ اس کا درجہ $>0$ ہے، اس لیے اس کے نیچے کوئی پروپوزیشنل قدم ضرور ہوگا۔ اور وہ سب سے نیچے والا ہے، اس لیے اس کا نتیجہ
+  کوانٹیفائر والے کسی قدم کی بنیاد نہیں ہو سکتا: ورنہ کوانٹیفائر والے اس دوسرے، اور نیچے والے قدم کے نیچے بھی کوئی پروپوزیشنل قدم ہوتا۔ اب ہم (بہت سارے!) کیس بانٹتے ہیں، اس حساب سے کہ کوانٹیفائر والا قدم کون سا ہے اور اس کے نیچے
+  والا پروپوزیشنل قدم کون سا۔ آخری سیکوئنٹ میں صرف پرینیکس فارمولے ہیں، اس لیے کوانٹیفائر والے قدم کا مرکزی فارمولا اس کے بعد والے پروپوزیشنل قدم میں ایکٹیو نہیں ہو سکتا۔ ورنہ اس قدم کے مرکزی فارمولے میں کسی
+  پروپوزیشنل آپریٹر کے دائرے میں ایک کوانٹیفائر ہوتا۔ اور ذیلی !![obl]{formula}s والی خاصیت سے، اسے آخری سیکوئنٹ کے کسی !![obl]{formula} کا ذیلی !!{formula} ہونا پڑتا۔ اس لیے کوانٹیفائر والے قدم کا مرکزی !!{formula} نیچے والے
+  پروپوزیشنل قدم کے کانٹیکسٹ کا !!{element} ہے۔
+
+  یہ رہیں دو مثالیں:
+
+پہلے مان لیجیے ہمارے پاس ایک $\RightR{\lforall}$ ہے، جو $\LeftR{\lif}$ کی دائیں بنیاد پر ختم ہوتا ہے۔ تب~$\pi$ کی جو ذیلی !!{proof} ہمارے کام کی ہے، وہ ذیلی !!{proof}~$\pi_1$ ہے، جو اس طرح ختم ہوتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma' \fCenter \Delta', \lforall[x][!A(x)], !B$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!C, \Gamma' \fCenter \Delta', !A(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$!C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)]$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)]$
+\DisplayProof
+\]
+ہم مان سکتے ہیں کہ $\pi$ ریگولر ہے، اس لیے ذیلی !!{proof}~$\pi_3$ کے باہر آئیگن ویری ایبل~$c$ کہیں نہیں آتا۔ خاص طور پر، وہ نہ $!B \lif !C$ میں آتا ہے، نہ~$\pi_2$ میں۔ اب !!{proof}~$\pi_1'$ کو دیکھیے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c), !B$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c)$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)], \lforall[x][!A(x)]$
+\DisplayProof
+\]
+اس میں $\pi_2'$ ہمیں~$\pi_2$ سے ملی ہے، دائیں طرف ویکننگ سے~$!A(c)$ لا کر۔ (اس سے کوئی قدم نہیں جڑتا۔ خاص طور پر، کوانٹیفائر والا ایسا کوئی قدم نہیں جڑتا جو درجے کو بدل سکے۔ اس سے~$\pi_2$ میں آئیگن ویری ایبل کی کوئی
+شرط بھی نہیں ٹوٹتی، کیونکہ~$!A(c)$ کا کوئی بھی کانسٹنٹ سمبل~$\pi_2$ میں آئیگن ویری ایبل کا کام نہیں کرتا۔) \RightR{\lforall} پر لگی آئیگن ویری ایبل کی شرط اب بھی پوری ہے، کیونکہ !![obl]{formula}~$!B \lif !C$ میں $c$ نہیں آتا۔
+
+کانٹریکشن جائز ہے؛ اسی کی مدد سے ہمیں $!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)]$ کی !!a{proof}~$\pi_1''$ مل جاتی ہے۔ $\lforall[x][!A(x)]$ کے لیے $\RightR{\Contraction}$ جائز ہے، اس کے ثبوت نے کسی
+قدم کا درجہ نہیں بدلا۔ اس میں ہم نے ایک اور ثبوت کا سہارا لیا تھا، یعنی اس کے ثبوت کا کہ $\RightR{\lforall}$ پلٹنے کے لائق ہے، اور درجہ اس نے بھی نہیں بدلا: زیادہ سے زیادہ کچھ قدم ہٹے۔ اس لیے~$\pi_1''$ میں کوانٹیفائر والے قدم~$\pi_1$ سے زیادہ نہیں ہیں۔ اور~$\pi_1''$ کے
+کوانٹیفائر والے ہر قدم کے نیچے اتنے ہی پروپوزیشنل قدم ہیں جتنے~$\pi_1$ میں اس سے میل کھانے والے قدم کے نیچے تھے۔ صرف آخری \RightR{\lforall} اس سے الگ ہے:~$\pi$ میں اس کے نیچے ایک \LeftR{\lif} تھا، جسے ہم نے~$\pi_1''$ میں اس کے اوپر
+پہنچا دیا ہے۔ $\pi$ میں $\pi_1$ کی جگہ $\pi_1''$ رکھ دیجیے۔ اس سے جو !!{proof} بنتی ہے، اس کا درجہ کم ہے، کیونکہ کم سے کم $\RightR{\lforall}$ قدم کا درجہ (کم سے کم)~$1$ گھٹ گیا ہے۔ اب انڈکشن کا مفروضہ لگائیے۔
+
+جن کیسوں میں کوانٹیفائر والا قدم \RightR{\lexists} ہے، وہ اور بھی آسان ہیں، کیونکہ وہاں نہ کانٹریکشن کی ضرورت ہے، نہ آئیگن ویری ایبل کی کسی شرط کی فکر۔ مثلاً، مان لیجیے $\RightR{\lexists}$ کے بعد $\RightR{\land}$ آتا ہے (اور اس بار
+$\RightR{\lexists}$ بائیں بنیاد پر ختم ہوتا ہے)۔ کام کی ذیلی !!{proof} $\pi_1$ یہ ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !B$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !B$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !B \land !C$
+\DisplayProof
+\]
+$\pi$ میں $\pi_1$ کی جگہ یہ $\pi_1'$ رکھ دیجیے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !B$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !B \land !C$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !B \land !C$
+\DisplayProof
+\]
+اس میں $\pi_3'$ ہمیں $\pi_3$ سے ملی ہے، دائیں طرف ویکننگ سے~$!A(t)$ لا کر۔ اس ویکننگ میں بس~$\pi_3$ کے ہر سیکوئنٹ کی دائیں طرف $!A(t)$ شامل کر دیا جاتا ہے، اس لیے کوانٹیفائر والے کسی قدم کا درجہ نہیں بدلتا۔ کوانٹیفائر والے
+قدموں کا درجہ~$\pi'$ میں وہی ہے جو~$\pi$ میں؛ بس اس \RightR{\lexists} قدم کا درجہ~$1$ گھٹ گیا ہے جس کی ہم نے~\RightR{\land} سے ادلا بدلی کی۔ انڈکشن کا مفروضہ لاگو ہوتا ہے۔
+\end{proof}
+
+\begin{prob}
+\olref{thm:midsequent} کے ثبوت کے وہ کیس بتائیے جن میں اصول~\RightR{\lif} کی بنیاد پر \LeftR{\lexists} والا قدم ختم ہوتا ہے، اور جن میں اصول~\LeftR{\lor} کی بائیں بنیاد پر \LeftR{\lforall} والا۔
+\end{prob}
+
+\begin{proof}[ہیربرانڈ کی تھیورم کا ثبوت]
+مان لیجیے !!{proof}~$\pi$ سیکوئنٹ $\Sequent \lexists[x][!A(x)]$ پر ختم ہوتی ہے۔ \olref{thm:midsequent} سے ہم $\pi$ کو ایسی !![obl]{proof}~$\pi'$ میں بدل سکتے ہیں جس میں بیچ کا ایک سیکوئنٹ~$S$ ہے، اور اس کی شکل لازماً یہی ہوگی:
+\[\Sequent
+\lexists[x][!A(x)], !A(t_1), \dots, !A(t_n).\]
+$S$ کے اوپر کے سارے قدم پروپوزیشنل ہیں، اس لیے~$S$ کے اوپر کے کسی قدم میں $\lexists[x][!A(x)]$ مرکزی نہیں ہو سکتا۔ وہ ایٹمک نہیں ہے، اس لیے کسی ایکسیوم میں بھی مرکزی نہیں ہو سکتا۔ اور $\lexists[x][!A(x)]$ خود $!A(t_1)$ کے اندر نہیں آ سکتا، یعنی اس کا
+پراپر ذیلی فارمولا نہیں ہو سکتا (یاد رکھیے کہ $!A(x)$ میں کوئی کوانٹیفائر نہیں ہے)، اس لیے وہ~$S$ کے اوپر ایکٹیو بھی نہیں ہو سکتا۔ تو~$S$ پر ختم ہونے والی ذیلی !!{proof} سے $\lexists[x][!A(x)]$ کو مٹا دیں، تو بھی $\Sequent !A(t_1),
+\dots, !A(t_n)$ کی ایک صحیح !!{proof} بچتی ہے۔ اور اس سے $n-1$ بار $\RightR{\lor}$ لگا کر $\Sequent !A(t_1) \lor \dots \lor !A(t_n)$ کی !!a{proof} مل جاتی ہے۔
+\end{proof}
+
+\end{document}

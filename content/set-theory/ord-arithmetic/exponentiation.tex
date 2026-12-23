@@ -1,0 +1,45 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{ord-arithmetic}{expo}
+\olsection{آرڈینلوں کی پاور}
+
+اب ہم آرڈینلوں کی پاور پر آتے ہیں۔ افسوس، آرڈینلوں کی پاور کے لیے ایسی کوئی \emph{خوبصورت} تعریف نہیں ہے جو براہ راست ایک سیٹ
+بنا کر سامنے رکھ دے۔
+
+ہاں، سیٹ بنا کر سامنے رکھنے والی صاف صاف تعریفیں \emph{ہیں} تو سہی۔ ایک یہ رہی۔ مان لیجیے $\text{finfun}(\alpha,\beta)$ ان سارے فنکشنوں
+$f \colon \alpha \to \beta$ کا سیٹ ہے جن کے لیے $\Setabs{\gamma \in \alpha}{f(\gamma) \neq 0}$ کسی نیچرل نمبر
+جتنا ہی بڑا ہو۔ $\text{finfun}(\alpha,\beta)$ پر ایک ویل آرڈرنگ کی تعریف ایسے دیجیے: $f \sqsubset g$ تبھی اور صرف تبھی
+جب $f \neq g$ اور $f(\gamma_0) < g(\gamma_0)$ ہو، جہاں $\gamma_0 = \text{max}\Setabs{\gamma \in
+\alpha}{f(\gamma) \neq g(\gamma)}$ ہے۔ تب ہم $\ordexpo{\alpha}{\beta}$ کی تعریف
+$\ordtype{\text{finfun}(\alpha, \beta), \sqsubset}$ رکھ سکتے ہیں۔ پوٹر اسی تعریف سے کام لیتے ہیں، اور اس کے فوراً بعد
+سمجھاتے ہیں:
+\begin{quote}
+	یہ آرڈر صرف اس لیے چنا گیا ہے کہ ہم آرڈینلوں کی پاور کی ایسی تعریف چاہتے ہیں جو ریکرژن کی صحیح شرط پوری کرے\ldots، اور اس کی
+	تصویر ذہن میں بنانا آرڈر والی جمع اور آرڈر والے حاصل ضرب، دونوں سے کہیں زیادہ مشکل ہے۔
+	\citep[p.~199]{Potter2004}
+\end{quote}
+بالکل۔ جمع کو ہم نے ``$\alpha$ کی ایک نقل، اور اس کے پیچھے $\beta$ کی ایک نقل'' کہہ کر سمجھایا تھا، اور ضرب کو ``$\alpha$ کی نقلوں کا
+ایک $\beta$-سیکوئنس'' کہہ کر۔ لیکن $\text{finfun}(\alpha, \gamma)$ کے بارے میں ہمارے پاس کہنے کو ایسی کوئی چھوٹی، نپی تلی بات نہیں ہے۔ تو
+اس کی جگہ ہم آرڈینلوں کی پاور کی تعریف براہ راست لامتناہی کے پار ریکرژن \emph{سے} دیں گے، یعنی:
+
+\begin{defn}\ollabel{ordexporecursion}
+\begin{align*}
+	\ordexpo{\alpha}{0} &= 1\\
+	\ordexpo{\alpha}{\beta\ordplus 1} &=\ordexpo{\alpha}{\beta} \ordtimes \alpha\\
+	\ordexpo{\alpha}{\beta} &= \bigcup_{\delta < \beta}\ordexpo{\alpha}{\delta}& & \text{جب $\beta$ لمٹ آرڈینل ہو}
+\end{align*}
+\end{defn}
+
+اگر ہم سیٹ تھیوری والوں \emph{کی طرح} کام کر رہے ہوتے، تو شاید آرڈینلوں کی پاور کی کچھ خاصیتوں کی چھان بین کرنا چاہتے۔ لیکن ہمارے پاس مزید کہنے کو کچھ خاص نہیں ہے، سوا اس بات کے، جس پر حیرت نہیں ہونی چاہیے، کہ آرڈینلوں کی پاور کمیوٹیٹیو نہیں ہے۔ یعنی $\ordexpo{2}{\omega} =
+\bigcup_{\delta < \omega}\ordexpo{2}{\delta} = \omega$، جبکہ $\ordexpo{\omega}{2} = \omega \ordtimes
+\omega$۔ ویسے پاور کے کمیوٹیٹیو ہونے کی \emph{امید} ہمیں کرنی بھی نہیں چاہیے، کیونکہ نیچرل نمبروں میں ہی وہ کمیوٹیٹیو نہیں
+ہے: $\ordexpo{2}{3} = 8 < 9 = \ordexpo{3}{2}$۔
+
+\begin{prob}
+لامتناہی کے پار انڈکشن سے ثابت کیجیے کہ اگر ہم تعریف $\ordexpo{\alpha}{\beta} = \ordtype{\text{finfun}(\alpha,
+\beta), \sqsubset}$ رکھیں، تو \olref[sth][ord-arithmetic][expo]{ordexporecursion} والے ریکرژن کی مساواتیں مل جاتی ہیں۔
+\end{prob}
+
+\end{document}

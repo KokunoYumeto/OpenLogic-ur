@@ -1,0 +1,164 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{ordinals}{basic}
+\olsection{آرڈینلوں کی بنیادی خاصیتیں}
+
+ہم نے دیکھا کہ پہلے کچھ آرڈینل نیچرل نمبر ہی ہیں۔ آرڈینلوں کی تھیوری بنانے کی سب سے بڑی وجہ یہ ہے کہ انڈکشن کا جو اصول نیچرل
+نمبروں پر چلتا ہے، اسے آگے تک لے جایا جائے۔ ہم ابتدائی نتیجوں کی ایک لڑی سے ہوتے ہوئے وہاں تک پہنچیں گے۔
+
+\begin{lem}\ollabel{ordmemberord}
+آرڈینل کا ہر !!{element} بھی آرڈینل ہوتا ہے۔
+\end{lem}
+
+\begin{proof}
+مان لیجیے $\alpha$ ایک آرڈینل ہے اور $b \in \alpha$۔ $\alpha$ ٹرانزیٹیو ہے، اس لیے $b \subseteq \alpha$۔ تو $\in$ سیٹ $b$
+کو ویل آرڈر کرتا ہے، کیونکہ $\in$ آرڈینل $\alpha$ کو ویل آرڈر کرتا ہے۔
+
+$b$ ٹرانزیٹیو ہے، یہ دیکھنے کے لیے مان لیجیے $x \in c \in b$۔ تو $c \in \alpha$، کیونکہ $b \subseteq \alpha$۔ پھر سے،
+$\alpha$ ٹرانزیٹیو ہے، اس لیے $c \subseteq \alpha$، اور اس طرح $x \in \alpha$۔ تو $x, c, b \in \alpha$۔ لیکن $\in$
+آرڈینل $\alpha$ کو ویل آرڈر کرتا ہے، اس لیے \olref[sth][ordinals][wo]{wo:strictorder} سے $\in$ آرڈینل $\alpha$ پر
+ٹرانزیٹیو ریلیشن ہے۔ تو $x \in c \in b$ سے $x \in b$ نکلتا ہے۔ یہ بات ایسے ہر ممبر کے لیے سچ ہے، اس لیے $c \subseteq b$۔
+\end{proof}
+
+\begin{cor}\ollabel{ordissetofsmallerord}
+آرڈینل~$\alpha$ کوئی بھی ہو، $\alpha = \Setabs{\beta \in \alpha}{\beta \text{ ایک آرڈینل ہے }}$۔
+\end{cor}
+
+\begin{proof}
+\olref{ordmemberord} سے فوراً۔
+\end{proof}
+
+اگلے دو خاص نتیجوں، \olref{ordinductionschema} اور \olref{ordtrichotomy}، کا موٹا موٹا مطلب یہ ہے کہ ممبر ہونے کا ریلیشن خود
+آرڈینلوں کو ویل آرڈر کرتا ہے:
+
+\begin{thm}[لامتناہی کے پار انڈکشن]\ollabel{ordinductionschema}
+فارمولا $\phi(x)$ کوئی بھی ہو:
+\[
+	\text{اگر $\exists \alpha \phi(\alpha)$، تو $\exists \alpha(\phi(\alpha)
+	\land (\forall \beta \in \alpha) \lnot \phi(\beta))$}
+\]
+یہاں جو کوانٹیفائر نظر آ رہے ہیں، وہ بغیر کہے آرڈینلوں تک محدود ہیں۔
+\end{thm}
+
+\begin{proof}
+مان لیجیے کسی آرڈینل $\alpha$ کے لیے $\phi(\alpha)$ سچ ہے۔ اگر $ (\forall \beta \in \alpha) \lnot \phi(\beta)$، تو
+کام ہو گیا۔ ورنہ، $\alpha$ آرڈینل ہے، اس لیے اس کے جن !![obl]{element}s پر $\phi$ سچ ہے، ان میں $\in$ کے حساب سے ایک سب سے
+چھوٹا ہے، اور \olref{ordmemberord} سے وہ بھی آرڈینل ہے۔
+\end{proof}
+\noindent
+غور کیجیے کہ \olref{ordinductionschema} (transfinite induction) کو ہم اتنی ہی اچھی طرح اس سانچے کی شکل میں بھی بیان کر سکتے ہیں:
+\[
+\text{اگر $\forall \alpha((\forall \beta \in \alpha)\phi(\beta) \lif 
+\phi(\alpha))$، تو $\forall \alpha\phi(\alpha)$}
+\]
+بس \olref{ordinductionschema} میں $\lnot\phi(\alpha)$ لے لیجیے، اور پھر تھوڑی سی ابتدائی لاجک لگا دیجیے۔
+
+\begin{thm}[ٹرائیکوٹومی]\ollabel{ordtrichotomy}
+آرڈینل $\alpha$ اور $\beta$ کوئی بھی ہوں، $\alpha \in \beta \lor \alpha = \beta \lor \beta \in \alpha$۔
+\end{thm}
+
+\begin{proof}
+یہ ثبوت دوہری انڈکشن سے ہے، یعنی اس میں \olref{ordinductionschema} دو بار لگتا ہے۔ ہم کہیں گے کہ $x$ اور $y$ آپس میں \emph{موازنے کے لائق} ہیں تبھی اور صرف تبھی جب $x \in y \lor x = y \lor y \in x$۔
+
+انڈکشن کے لیے مان لیجیے کہ~$\alpha$ کا ہر آرڈینل \emph{ہر} آرڈینل سے موازنے کے لائق ہے۔ اندر والی انڈکشن کے لیے مان لیجیے کہ
+$\alpha$ خود~$\beta$ کے ہر آرڈینل سے موازنے کے لائق ہے۔ ہم دکھائیں گے کہ $\alpha$ اور~$\beta$ آپس میں موازنے کے لائق ہیں۔ تب~$\beta$ پر
+انڈکشن سے مل جائے گا کہ $\alpha$ ہر آرڈینل سے موازنے کے لائق ہے؛ اور پھر~$\alpha$ پر انڈکشن سے مل جائے گا کہ \emph{ہر} آرڈینل
+\emph{ہر} آرڈینل سے موازنے کے لائق ہے، اور یہی چاہیے۔ اس کے لیے یہ مان لینا کافی ہے کہ $\alpha \notin \beta$ اور $\beta \notin
+\alpha$، اور پھر دکھانا ہے کہ $\alpha = \beta$۔
+
+$\alpha \subseteq \beta$ دکھانے کے لیے کوئی بھی $\gamma \in \alpha$ لیجیے؛ \olref{ordmemberord} سے یہ بھی آرڈینل ہے۔ تو پہلی
+انڈکشن کے مفروضے سے $\gamma$ اور $\beta$ آپس میں موازنے کے لائق ہیں۔ لیکن اگر $\gamma = \beta$ یا $\beta \in \gamma$ ہو، تو
+$\beta \in \alpha$ ہوگا (ضرورت پڑے، تو یہاں اس بات سے کام لیجیے کہ $\alpha$ ٹرانزیٹیو ہے)، اور یہ اس کے خلاف ہے جو ہم نے مانا تھا؛
+اس لیے $\gamma \in \beta$۔ یہ بات ایسے ہر ممبر کے لیے سچ ہے، تو $\alpha \subseteq \beta$۔
+
+ہوبہو ایسی ہی دلیل، اس بار دوسری انڈکشن کے مفروضے سے، دکھاتی ہے کہ $\beta \subseteq \alpha$۔ اس لیے $\alpha = \beta$۔
+\end{proof}\noindent تو ہم کبھی کبھی $\alpha \in \beta$ کی جگہ $\alpha <\beta$ لکھیں گے، کیونکہ $\in$ یہاں آرڈر والے ریلیشن کی
+طرح چل رہا ہے۔ اس کے پیچھے کوئی گہری وجہ نہیں ہے۔ بس یہ جانا پہچانا ہے، اور $\alpha \in \beta \lor \alpha = \beta$ لکھنے سے
+$\alpha \leq \beta$ لکھنا آسان ہے۔\footnote{ہم $\alpha \mathrel{\underline{\in}} \beta$ بھی لکھ سکتے تھے؛ لیکن ایسا کوئی
+نہیں لکھتا۔}
+
+پچھلے نتیجوں سے دو باتیں جھٹ سے مل جاتی ہیں، اور پہلی میں تو لکھنے کا یہ نیا انداز کام بھی آ جاتا ہے:
+
+\begin{cor}\ollabel{ordordered}
+اگر $\exists \alpha\phi(\alpha)$، تو $\exists \alpha(\phi(\alpha) \land \forall \beta(\phi(\beta) \lif \alpha
+\leq \beta))$۔ اتنا ہی نہیں، آرڈینل $\alpha, \beta, \gamma$ کوئی بھی ہوں، $\alpha \notin \alpha$ اور $\alpha \in
+\beta \in \gamma \lif \alpha \in \gamma$، دونوں سچ ہیں۔
+\end{cor}
+
+\begin{proof}
+ٹھیک \olref[wo]{wo:strictorder} کی طرح۔
+\end{proof}
+
+\begin{prob}
+\olref[sth][ordinals][basic]{ordtrichotomy} کے ثبوت میں جو ``ہوبہو ایسی ہی دلیل'' ہے، اسے پورا کیجیے۔
+\end{prob}
+
+\begin{cor}\ollabel{corordtransitiveord}
+$A$ تبھی اور صرف تبھی آرڈینل ہے جب $A$ آرڈینلوں کا ایک ٹرانزیٹیو سیٹ ہو۔
+\end{cor}
+
+\begin{proof}
+\emph{دائیں سے بائیں۔} \olref{ordmemberord} سے۔ \emph{بائیں سے دائیں۔} اگر $A$ آرڈینلوں کا ٹرانزیٹیو سیٹ ہے، تو
+\olref{ordinductionschema} اور \olref{ordtrichotomy} سے $\in$ سیٹ $A$ کو ویل آرڈر کرتا ہے۔
+\end{proof}
+
+اب، ہم نے \olref{ordinductionschema} اور \olref{ordtrichotomy} کا مطلب یہ بتایا تھا کہ $\in$ آرڈینلوں کو ویل آرڈر کرتا ہے۔
+لیکن ایسے دعوے میں ہمیں \emph{بہت سنبھل کر} چلنا ہوگا، اور اس کی وجہ یہ نتیجہ ہے:
+
+\begin{thm}[بورالی فورتی کا پیراڈوکس]\ollabel{buraliforti}
+سارے آرڈینلوں کا کوئی سیٹ ہوتا ہی نہیں۔
+\end{thm}
+
+\begin{proof}
+الٹا مان کر چلتے ہیں: مان لیجیے $O$ سارے آرڈینلوں کا سیٹ ہے۔ اگر $\alpha \in \beta \in O$، تو \olref{ordmemberord} سے
+$\alpha$ ایک آرڈینل ہے، اس لیے $\alpha \in O$۔ تو $O$ ٹرانزیٹیو ہے، اور اس لیے \olref{corordtransitiveord} سے $O$ آرڈینل
+ہے۔ اس لیے $O \in O$، اور یہ \olref{ordordered} سے ٹکراتا ہے۔
+\end{proof}
+\noindent
+اس نتیجے کا نام \citeauthor{Burali-Forti1897} پر رکھا گیا ہے۔ لیکن یہ مان لینے میں \emph{تضاد} ہے کہ سارے آرڈینلوں کا ایک سیٹ
+ہوتا ہے، یہ بات سب سے پہلے کانٹور نے صاف دیکھی، 1899 میں، ڈیڈیکنڈ کے نام ایک خط میں۔ وان ہائینورٹ اسے یوں سمجھاتے ہیں:
+\begin{quote}
+  بورالی فورتی خود یہ مانتے تھے کہ اس تضاد سے، یعنی الٹا مان کر چلنے سے (\emph{reductio ad absurdum})، یہ نتیجہ ثابت ہوتا ہے کہ آرڈینلوں کا جو
+  اپنا آرڈر ہے، وہ بس ایک پارشل آرڈر ہے۔
+  \citep[p.~105]{Heijenoort1967}
+\end{quote}
+بورالی فورتی کی غلطی کو ایک طرف رکھ دیں، تو اب تک کی بات کا نچوڑ یہ ہے۔ آرڈینل ایسے سیٹ ہیں جن میں سے ہر ایک کو ممبر ہونے کا
+ریلیشن ویل آرڈر کرتا ہے، اور وہی ریلیشن سارے آرڈینلوں کو ملا کر بھی ویل آرڈر کرتا ہے (بس مل کر ان کا کوئی سیٹ نہیں بنتا)۔
+
+بات پوری کرنے کے لیے، آرڈینلوں کی کچھ اور بنیادی خاصیتیں یہ رہیں، جو \olref{ordinductionschema} اور \olref{ordtrichotomy} سے ملتی ہیں۔
+
+\begin{prop}
+آرڈینلوں کا ہر ایسا سیکوئنس فائنائٹ ہے جو ہر قدم پر نیچے اترتا جائے۔
+\end{prop}
+
+\begin{proof}
+آرڈینلوں کے ایسے کسی بھی لامتناہی سیکوئنس $\alpha_0 > \alpha_1 > \alpha_2 > \ldots$ میں، جو ہر قدم پر نیچے اترتا ہو، کوئی
+$<$-مِنیمل ممبر نہیں ہے، اور یہ \olref{ordinductionschema} سے ٹکراتا ہے۔
+\end{proof}
+
+\begin{prop}\ollabel{ordinalsaresubsets}
+آرڈینل $\alpha, \beta$ کوئی بھی ہوں، $\alpha \subseteq \beta \lor \beta \subseteq \alpha$۔
+\end{prop}
+
+\begin{proof}
+اگر $\alpha \in \beta$، تو $\alpha \subseteq \beta$، کیونکہ $\beta$ ٹرانزیٹیو ہے۔ اسی طرح، اگر $\beta \in \alpha$، تو
+$\beta \subseteq \alpha$۔ اور اگر $\alpha = \beta$، تو $\alpha \subseteq \beta$ بھی ہے اور $\beta \subseteq \alpha$
+بھی۔ تو \olref{ordtrichotomy} سے کام ہو گیا۔
+\end{proof}
+
+\begin{prop}\ollabel{ordisoidentity}
+آرڈینل $\alpha, \beta$ کوئی بھی ہوں، $\alpha = \beta$ تبھی اور صرف تبھی جب $\ordeq{\alpha}{\beta}$۔
+\end{prop}
+
+\begin{proof}
+آرڈینل ویل آرڈرنگ ہیں؛ اس لیے یہ ٹرائیکوٹومی (\olref[basic]{ordtrichotomy}) اور \olref[iso]{wellordnotinitial} سے فوراً
+مل جاتا ہے۔
+\end{proof}
+
+\begin{prob}\ollabel{probunionordinalsordinal}
+ثابت کیجیے کہ اگر $X$ کا ہر ممبر آرڈینل ہے، تو $\bigcup X$ بھی آرڈینل ہے۔
+\end{prob}
+
+\end{document}

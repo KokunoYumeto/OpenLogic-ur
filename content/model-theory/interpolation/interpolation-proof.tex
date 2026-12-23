@@ -1,0 +1,149 @@
+% Part: model-theory
+% Chapter: interpolation
+% Section: interpolation-proof
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mod}{int}{prf}
+
+\olsection{کریگ کی تھیورم کا ثبوت}
+
+\begin{thm}[بیچ کے جملے پر کریگ کی تھیورم]
+\ollabel{thm:interpol} 
+اگر $\Entails !A \lif !B$، تو ایک ایسا !!{sentence} $!C$ ہے کہ $\Entails !A \lif !C$ ہے اور $\Entails !C \lif !B$ بھی، اور
+$!C$ میں جو بھی !!{constant}، !!{function} یا !!{predicate} ($\eq$ کو چھوڑ کر) آتا ہے، وہ $!A$ میں بھی آتا ہے اور~$!B$ میں بھی۔
+!![obl]{sentence} $!C$ کو $!A$ اور~$!B$ کے \emph{بیچ کا جملہ} (interpolant) کہتے ہیں۔
+\end{thm}
+
+\begin{proof}
+مان لیجیے جملے $!A$ کی زبان $\Lang{L}_1$ ہے اور جملے $!B$ کی زبان $\Lang{L}_2$، اور دونوں کا مشترک حصہ
+$\Lang{L}_0 = \Lang{L}_1 \cap \Lang{L}_2$ ہے۔ اور ہر $i \in \{0, 1, 2 \}$ کے لیے $\Lang{L}'_i$ وہ زبان ہے جو $\Lang{L}_i$
+میں لامتناہی نئے !!{constant}s $\Obj c_0, \Obj c_1, \Obj c_2, \dots$ شامل کرنے سے بنتی ہے۔
+
+اگر $!A$ کہیں پورا نہیں اتر سکتا، تو بیچ کا جملہ $\lexists[x][\eq/[x][x]]$ ہے۔ اگر $\lnot !B$ کہیں پورا نہیں اتر سکتا (اور اس لیے
+$!B$ ویلیڈ ہے)، تو بیچ کا جملہ $\lexists[x][\eq[x][x]]$ ہے۔ اس لیے ہم یہ بھی مان سکتے ہیں کہ $!A$ اور $\lnot !B$ دونوں پورے اتر
+سکتے ہیں۔
+
+ہم تھیورم کا کانٹراپازیٹیو ثابت کریں گے۔ اس کے لیے مان لیجیے کہ $!A$ اور $!B$ کے درمیان کا کوئی جملہ ہے ہی نہیں۔ دوسرے لفظوں میں،
+مان لیجیے کہ سیٹ $\{!A\}$ اور $\{\lnot !B\}$ زبان $\Lang{L}_0$ میں الگ نہیں کیے جا سکتے۔
+
+ہم چاہتے ہیں کہ جوڑی $(\{ !A \}, \{\lnot!B\})$ کو بڑھاتے بڑھاتے ایسی جوڑی $(\Gamma^*, \Delta^*)$ تک پہنچیں جو الگ نہ کی جا سکے اور
+میکسیمل بھی ہو (maximally inseparable)، یعنی جس میں کچھ بھی اور شامل کریں تو وہ الگ کی جا سکے۔ مان لیجیے $!A_0$، $!A_1$، $!A_2$،
+\dots\ زبان $\Lang{L}_1$ کے !![obl]{sentence}s کی لسٹ ہے، اور $!B_0$، $!B_1$، $!B_2$، \dots\ زبان~$\Lang{L}_2$ کے
+!![obl]{sentence}s کی۔ ہم $n \ge 0$ کے لیے !![obl]{sentence}s کے سیٹوں کے دو بڑھتے ہوئے سیکوئنس $(\Gamma_n, \Delta_n)$ اس
+طرح بناتے ہیں۔ شروعات میں $\Gamma_0 = \{ !A\}$ اور $\Delta_0 = \{\lnot !B \}$ رکھیے۔ اب مان لیجیے جوڑی $(\Gamma_n, \Delta_n)$
+بن چکی ہے۔ تب اگلے سیٹ $\Gamma_{n+1}$ اور $\Delta_{n+1}$ ایسے بنتے ہیں:
+\begin{enumerate}
+\item اگر $\Gamma_n \cup \{!A_n \}$ اور $\Delta_n$ زبان
+  $\Lang{L}'_0$ میں الگ نہیں کیے جا سکتے، تو $!A_n$ کو $\Gamma_{n+1}$ میں ڈال دیجیے۔ اور اگر $!A_n$
+  ``کوئی'' والا !!{formula} $\lexists[x][!S]$ ہے، تو ایک ایسا نیا
+  !!{constant} $c$ چنیے جو $\Gamma_n$، $\Delta_n$، $!A_n$ یا
+  $!B_n$ میں نہ آتا ہو، اور $\Subst{!S}{c}{x}$ کو بھی $\Gamma_{n+1}$ میں ڈال دیجیے۔
+\item اگر $\Gamma_{n+1}$ اور $\Delta_n \cup \{!B_n \}$ زبان
+  $\Lang{L}'_0$ میں الگ نہیں کیے جا سکتے، تو $!B_n$ کو $\Delta_{n+1}$ میں ڈال دیجیے۔ اور اگر $!B_n$
+  ``کوئی'' والا !!{formula} $\lexists[x][!S]$ ہے، تو ایک ایسا نیا
+  !!{constant} $c$ چنیے جو $\Gamma_{n+1}$، $\Delta_n$، $!A_n$
+  یا $!B_n$ میں نہ آتا ہو، اور $\Subst{!S}{c}{x}$ کو بھی $\Delta_{n+1}$ میں ڈال دیجیے۔
+\end{enumerate}
+آخر میں یہ رکھیے:
+\begin{align*}
+  \Gamma^* & = \bigcup_{n\ge 0} \Gamma_n, & 
+  \Delta^* & = \bigcup_{n\ge 0} \Delta_n.
+\end{align*}
+اب $n$ پر ایک ہی انڈکشن سے، ساتھ ساتھ، ہم یہ دونوں باتیں ثابت کر سکتے ہیں:
+\begin{enumerate}
+\item\ollabel{part-a} $\Gamma_n$ اور $\Delta_n$ زبان
+  $\Lang{L}'_0$ میں الگ نہیں کیے جا سکتے؛
+\item\ollabel{part-b} $\Gamma_{n+1}$ اور $\Delta_n$ زبان
+    $\Lang{L}'_0$ میں الگ نہیں کیے جا سکتے۔
+\end{enumerate}
+حصے \olref{part-a} کا پہلا قدم \olref[sep]{lem:sep1} سے مل جاتا ہے۔ حصے \olref{part-b} کے لیے تین کیس الگ الگ دیکھنے ہوں گے:
+\begin{enumerate}
+\item اگر $\Gamma_0 \cup \{!A_0 \}$ اور $\Delta_0$ الگ کیے جا سکتے ہیں، تو
+  $\Gamma_1 = \Gamma_0$ ہے، اور تب \olref{part-b} میں وہی بات ہے جو \olref{part-a} میں؛
+\item اگر $\Gamma_1 = \Gamma_0 \cup\{ !A_0\}$ ہے، تو $\Gamma_1$ اور
+  $\Delta_0$ اس لیے الگ نہیں کیے جا سکتے کہ وہ بنے ہی ایسے ہیں۔
+\item باقی بچا وہ کیس جس میں $!A_0$ ``کوئی'' والا جملہ ہے، یعنی
+  $\Gamma_1 = \Gamma_0 \cup \{ \lexists[x][!S], \Subst{!S}{c}{x}
+  \}$۔ جس طرح سیٹ بنے ہیں، اس سے $\Gamma_0 \cup \{ \lexists[x][!S]\}$ اور
+  $\Delta_0$ الگ نہیں کیے جا سکتے۔ تو \olref[sep]{lem:sep2} سے
+  $\Gamma_0 \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ اور
+  $\Delta_0$ بھی الگ نہیں کیے جا سکتے۔
+\end{enumerate}
+اس کے ساتھ اوپر کی دونوں باتوں، \olref{part-a} اور \olref{part-b}، کے لیے انڈکشن کا پہلا قدم پورا ہوا۔ اب اگلا قدم، اور اس میں پہلے حصہ
+\olref{part-a}۔ اگر $\Delta_{n+1} = \Delta_n \cup \{ !B_n \}$ ہے، تو $\Gamma_{n+1}$ اور $\Delta_{n+1}$ بنے ہی ایسے ہیں کہ
+الگ نہیں کیے جا سکتے (اور $!B_n$ ``کوئی'' والا ہو، تب بھی، \olref[sep]{lem:sep2} سے)۔ اگر $\Delta_{n+1} = \Delta_n$ ہے (کیونکہ
+$\Gamma_{n+1}$ اور $\Delta_n \cup \{!B_n\}$ الگ کیے جا سکتے ہیں)، تو ہم انڈکشن کے مفروضے سے کام لیتے ہیں، یعنی
+\olref{part-b} سے۔ اب حصے \olref{part-b} کا اگلا قدم۔ اگر $\Gamma_{n+2} = \Gamma_{n+1} \cup \{!A_{n+1} \}$ ہے، تو $\Gamma_{n+2}$ اور
+$\Delta_{n+1}$ بنے ہی ایسے ہیں کہ الگ نہیں کیے جا سکتے (اور $!A_{n+1}$ ``کوئی'' والا ہو، تب بھی، \olref[sep]{lem:sep2} سے)۔ اور
+اگر $\Gamma_{n+2} = \Gamma_{n+1}$ ہے، تو حصے \olref{part-a} کا جو اگلا قدم ہم نے ابھی ثابت کیا، وہی کام آ جاتا ہے۔ اس طرح
+\olref{part-a} اور \olref{part-b}، دونوں کی انڈکشن پوری ہوئی۔
+
+اس سے یہ ملتا ہے کہ $\Gamma^*$ اور $\Delta^*$ الگ نہیں کیے جا سکتے۔ اگر کیے جا سکتے، تو کمپیکٹنس سے ایسا $n \ge 0$ ہوتا جس پر
+$\Gamma_n$ اور $\Delta_n$ الگ ہو جاتے، اور یہ \olref{part-a} سے ٹکراتا ہے۔ خاص طور پر، $\Gamma^*$ اور $\Delta^*$ تضاد سے پاک ہیں:
+اگر پہلے میں تضاد ہو، تو جملہ $\lexists[x][\eq/[x][x]]$ انہیں الگ کر دیتا ہے، اور اگر دوسرے میں ہو، تو جملہ
+$\lforall[x][\eq[x][x]]$۔
+
+اب ہم دکھاتے ہیں کہ $\Gamma^*$ زبان $\Lang{L}'_1$ کا میکسیمل اور تضاد سے پاک سیٹ ہے (maximally consistent)، یعنی اس میں کوئی اور
+جملہ شامل کرتے ہی تضاد آ جاتا ہے، اور اسی طرح $\Delta^*$ زبان $\Lang{L}'_2$ کا۔ پہلے والے کے لیے مان لیجیے کہ کسی $n \ge 0$ کے لیے
+$!A_n \notin \Gamma^*$ اور $\lnot !A_n \notin \Gamma^*$ ہیں۔ اگر $!A_n \notin \Gamma^*$ ہے، تو $\Gamma_n \cup \{!A_n
+\}$ کو $\Delta_n$ سے الگ کیا جا سکتا ہے۔ اس لیے ایک ایسا جملہ $!C \in \Lang{L}'_0$ ہے جس کے لیے یہ دونوں باتیں صحیح ہیں:
+\begin{align*}
+  \Gamma^* & \Entails !A_n \lif !C, & 
+  \Delta^* & \Entails \lnot !C.
+\end{align*}
+اسی طرح، اگر $\lnot !A_n \notin \Gamma^*$ ہے، تو ایک ایسا جملہ $!C' \in \Lang{L}'_0$ ہے جس کے لیے یہ دونوں باتیں صحیح ہیں:
+\begin{align*}
+  \Gamma^* & \Entails \lnot !A_n \lif !C', & 
+  \Delta^* & \Entails \lnot !C'.
+\end{align*}
+پروپوزیشنل لاجک سے $\Gamma^* \Entails !C \lor !C'$ اور $\Delta^* \Entails \lnot (!C \lor !C')$ ملتے ہیں۔ تو جملہ $!C
+\lor !C'$ سیٹ $\Gamma^*$ اور $\Delta^*$ کو الگ کر دیتا ہے۔ ایسی ہی دلیل سے یہ بھی یقینی ہو جاتا ہے کہ $\Delta^*$ میکسیمل ہے۔
+
+آخر میں ہم دکھاتے ہیں کہ $\Gamma^* \cap \Delta^*$ زبان $\Lang{L}'_0$ کا میکسیمل اور تضاد سے پاک سیٹ ہے۔ ظاہر ہے، وہ
+تضاد سے پاک ہے، کیونکہ وہ تضاد سے پاک سیٹوں کا انٹرسیکشن ہے۔ وہ میکسیمل بھی ہے، یہ دکھانے کے لیے کوئی جملہ $!S \in \Lang{L}'_0$
+لیجیے۔ اب، سیٹ $\Gamma^*$ زبان $\Lang{L'_1} \supseteq \Lang{L'_0}$ میں میکسیمل ہے، اور اسی طرح $\Delta^*$ زبان $\Lang{L'_2}
+\supseteq \Lang{L'_0}$ میں۔ اس سے یہ ملتا ہے کہ یا تو $!S \in \Gamma^*$ ہے یا $\lnot !S \in \Gamma^*$، اور یا تو $!S \in
+\Delta^*$ ہے یا $\lnot !S \in \Delta^*$۔ اگر $!S \in \Gamma^*$ اور $\lnot !S \in \Delta^*$ ہوتے، تو جملہ $!S$ سیٹ $\Gamma^*$
+اور $\Delta^*$ کو الگ کر دیتا۔ اور اگر $\lnot !S \in \Gamma^*$ اور $!S \in \Delta^*$ ہوتے، تو جملہ $\lnot !S$ سیٹ $\Gamma^*$
+اور $\Delta^*$ کو الگ کر دیتا۔ اس لیے یا تو $!S \in \Gamma^* \cap \Delta^*$ ہے یا $\lnot !S \in \Gamma^* \cap \Delta^*$، اور
+$\Gamma^* \cap \Delta^*$ میکسیمل ہے۔
+
+$\Gamma^*$ میکسیمل اور تضاد سے پاک سیٹ ہے، اس لیے اس کا ایسا ماڈل $\Struct{M}'_1$ ہے جس کے !![obl]{domain} $\Domain{M'_1}$ میں وہ
+سارے ممبر $\Assign{c}{M'_1}$ ہیں جو !![obl]{constant}s کے مطلب ہیں، اور ان کے سوا کوئی نہیں، ٹھیک ویسے ہی جیسے کمپلیٹنس تھیورم
+کے ثبوت میں (\olref[fol][com][cth]{thm:completeness})۔ اسی طرح $\Delta^*$ کا ایک ماڈل $\Struct{M}'_2$ ہے جس کا !!{domain}
+$\Domain{M'_2}$ !![obl]{constant}s کے مطلبوں $\Assign{c}{M'_2}$ سے بنا ہے۔
+
+مان لیجیے $\Struct{M'_1}$ میں سے $\Lang{L'_1} \setminus \Lang{L'_0}$ کے !![obl]{constant}s، !![obl]{function}s اور
+!![obl]{predicate}s کے مطلب ہٹا دینے پر $\Struct{M_1}$ ملتا ہے، اور $\Struct{M_2}$ بھی اسی طرح۔ تب وہ فنکشن $h \colon M_1
+\to M_2$، جس میں $h(\Assign{c}{M'_1}) = \Assign{c}{M'_2}$ ہے، $\Lang{L}'_0$ میں ایک آئسومورفزم ہے، کیونکہ جیسا ہم نے
+دکھایا، $\Gamma^* \cap \Delta^*$ زبان $\Lang{L}'_0$ کا میکسیمل اور تضاد سے پاک سیٹ ہے۔ وجہ یہ ہے کہ $\Lang{L}'_0$ کا ہر
+!!{sentence} یا تو $\Gamma^*$ اور $\Delta^*$ دونوں میں ہے، یا دونوں میں سے کسی میں نہیں۔ اس لیے یہ چاروں باتیں یا تو ایک ساتھ صحیح ہیں
+یا ایک ساتھ غلط: $\Assign{c}{M'_1} \in \Assign{P}{M'_1}$، $\Atom{P}{c} \in \Gamma^*$، $\Atom{P}{c} \in \Delta^*$،
+اور $\Assign{c}{M'_2} \in \Assign{P}{M'_2}$۔ آئسومورفزم کی باقی شرطیں بھی اسی طرح دکھائی جا سکتی ہیں۔
+
+اب ہم !![obl]{language} $\Lang{L_1} \cup \Lang{L_2}$ کے لیے ایک ماڈل $\Struct{M}$ اس طرح طے کرتے ہیں:
+\begin{enumerate}
+\item !!^{domain} $\Domain{M}$ بس $\Domain{M_2}$ ہی ہے، یعنی
+  سارے ممبروں $\Assign{c}{M'_2}$ کا سیٹ؛ 
+\item اگر کوئی !!{predicate}~$P$ زبان $\Lang{L_2} \setminus
+  \Lang{L_1}$ میں ہے، تو $\Assign{P}{M} = \Assign{P}{M'_2}$؛
+\item اگر کوئی پریڈیکیٹ $P$ زبان $\Lang{L}_1\setminus \Lang{L}_2$ میں ہے، تو
+  $\Assign{P}{M} = h(\Assign{P}{M'_2})$، یعنی
+  $\tuple{\Assign{c_1}{M'_2}, \dots, \Assign{c_n}{M'_2}} \in
+  \Assign{P}{M}$ تبھی اور صرف تبھی جب $\tuple{\Assign{c_1}{M'_1}, \dots,
+  \Assign{c_n}{M'_1}} \in \Assign{P}{M'_1}$۔
+\item اگر کوئی !!{predicate} $P$ زبان $\Lang{L}_0$ میں ہے، تو $\Assign{P}{M} =
+  \Assign{P}{M'_2} = h(\Assign{P}{M'_1})$۔ 
+\item $\Lang{L}_1 \cup \Lang{L}_2$ کے !![obl]{function}s کے لیے، اور
+  !![obl]{constant}s کے لیے بھی، اسی طرح کیا جاتا ہے۔
+\end{enumerate}
+
+آخر میں !![obl]{formula}s پر انڈکشن سے دکھایا جاتا ہے کہ $\Lang{L'_1}$ کے سارے !![obl]{formula}s پر $\Struct{M}$ اور
+$\Struct{M'_1}$ متفق ہیں، اور $\Lang{L'_2}$ کے سارے !![obl]{formula}s پر $\Struct{M}$ اور $\Struct{M'_2}$۔ خاص طور پر،
+$\Struct{M} \Entails \Gamma^* \cup \Delta^*$ ہے۔ اس لیے $\Struct{M} \Entails !A$ ہے اور $\Struct{M} \Entails \lnot!B$ بھی، اور اس طرح $\not\Entails !A \lif !B$۔ اس کے ساتھ کریگ کی تھیورم کا ثبوت پورا ہوا۔
+\end{proof}
+
+\end{document}

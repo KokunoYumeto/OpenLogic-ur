@@ -1,0 +1,75 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: eta
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{lam}{syn}{eta}
+\olsection{$\eta$-کنورژن}
+
+$\lambda$-ٹرموں کے درمیان ایک اور ریلیشن ہے۔ \olref[fv]{sec} میں ہم نے $\lambd[x][(fx)]$ کی مثال لی تھی، جو ایک انپٹ
+لیتا ہے اور اس پر $f$ کو لگا دیتا ہے۔ یعنی یہ وہی فنکشن ہے جو~$f$ ہے: $\lambd[x][(fx)]N$ اور $fN$ دونوں ریڈیوس
+ہو کر~$fN$ ہی بنتے ہیں۔ اسی بات کو ٹھیک ٹھیک صورت دینے کے لیے $\eta$-ریڈکشن (اور $\eta$-ایکسٹینشن) ہے۔
+
+\begin{defn}[$\eta$-کانٹریکشن، $\eredone$]
+  \ollabel{defn:beredone}
+  \emph{$\eta$-کانٹریکشن} ($\eredone$) ٹرموں کے درمیان کا سب سے چھوٹا کمپیٹیبل ریلیشن ہے جو یہ شرط پوری کرتا ہے:
+  \[
+    \lambd[x][M x] \eredone M \quad\text{بشرطیکہ $x \notin FV(M)$}
+  \]
+\end{defn}
+
+\begin{defn}[$\beta\eta$-ریڈکشن، $\bered$] \ollabel{defn:bered}
+  \emph{$\beta\eta$-ریڈکشن} ($\bered$) ٹرموں کے درمیان کا سب سے چھوٹا ریفلیکسیو اور ٹرانزیٹیو ریلیشن ہے جس میں
+  $\bredone$ اور $\eredone$ دونوں شامل ہیں۔ یعنی ریفلیکسیو اور ٹرانزیٹیو ہونے کے اصولوں کے ساتھ یہ دو اصول اور ہیں:
+  \begin{enumerate}
+  \item اگر $M \bredone N$، تو $M \bered N$۔ \ollabel{defn:bered3}
+  \item اگر $M \eredone N$، تو $M \bered N$۔ \ollabel{defn:bered4}
+  \end{enumerate}
+
+\end{defn}
+
+\begin{defn}
+  ایکویولینس ریلیشن $\equal$ میں ہم $\eta$-کنورژن کا اصول شامل کرتے ہیں:
+  \[
+  \lambd[x][f x] \equal f
+  \]
+  اور اس طرح بڑھائے ہوئے ریلیشن کو $\equal[\eta]$ لکھتے ہیں۔
+\end{defn}
+
+$\eta$-ایکویولینس اس لیے اہم ہے کہ اس کا رشتہ اس بات سے ہے کہ لیمبڈا ٹرموں کی پہچان ان کی ویلیوز سے ہوتی ہے:
+
+\begin{defn}[ویلیوز سے پہچان]
+  ایکویولینس ریلیشن $\equal$ میں ہم ویلیوز سے پہچان (extensionality) کا اصول (\ext) شامل کرتے ہیں:
+  \begin{center}
+  اگر $Mx \equal Nx$، تو $M \equal N$، بشرطیکہ $x \notin FV(MN)$۔
+  \end{center}
+  اور اس طرح بڑھائے ہوئے ریلیشن کو $\equal[\ext]$ لکھتے ہیں۔
+\end{defn}
+
+موٹے طور پر یہ اصول کہتا ہے کہ دو ٹرموں کو فنکشن کی طرح دیکھیں، اور ایک ہی انپٹ پر دونوں ایک ہی کام کریں، تو انہیں
+برابر ماننا چاہیے۔
+
+اب ہم ثابت کرتے ہیں کہ $\eta$ اصول سے ٹھیک یہی ویلیوز والی پہچان ملتی ہے، اور اس کے سوا کچھ نہیں۔
+
+\begin{thm}
+  $M \equal[\ext] N$ تبھی اور صرف تبھی جب $M \equal[\eta] N$۔
+\end{thm}
+
+\begin{proof}
+  پہلے ہم ثابت کرتے ہیں کہ $\equal[\eta]$ ویلیوز سے پہچان کے اصول کے تحت بند ہے۔ یعنی $ext$ اصول سے $\equal[\eta]$
+  میں کچھ بھی نیا نہیں جڑتا۔ تب $\equal[\ext]$ پورا کا پورا $\equal[\eta]$ میں شامل ہے، اور اگر $M \equal[\ext] N$،
+  تو $M \equal[\eta] N$۔
+
+  $\equal[\eta]$ اصول \ext\ کے تحت بند ہے، یہ ثابت کرنے کے لیے غور کیجیے: جب بھی $M \equal N$ اصول \ext{} سے نکالا
+  گیا ہو، تو اس کی بنیاد $Mx \equal[\eta] Nx$ ہے۔ تب $\equal$ کے ایک اصول سے $\lambd[x][Mx] \equal[\eta] \lambd[x][Nx]$،
+  اور دونوں طرف $\eta$ لگانے سے ہمیں $M \equal[\eta] N$ ملتا ہے۔
+
+  اسی طرح ہم ثابت کرتے ہیں کہ $\eta$ اصول $\equal[ext]$ میں شامل ہے۔ $\lambd[x][Mx]$ اور $M$ کوئی بھی ہوں جن کے لیے $x
+  \notin FV(M)$، ہمیں $(\lambd[x][Mx])x \equal[\ext] Mx$ ملتا ہے، اور اس سے اصول \ext{} سے $\lambd[x][Mx] \equal[\ext]
+  M$ مل جاتا ہے۔
+\end{proof}
+
+\end{document}

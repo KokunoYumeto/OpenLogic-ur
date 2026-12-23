@@ -1,0 +1,59 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: connectives
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mvl}{syn}{con}
+
+\olsection{زبانیں اور آپریٹر}
+
+کلاسیکل پروپوزیشنل لاجک میں، اور دوسری بہت سی لاجکوں میں بھی، گنے چنے \emph{پروپوزیشنل کانسٹنٹ}
+(propositional constant) اور \emph{آپریٹر} ہوتے ہیں۔ مثلاً، ہم ابتدائی سمبلوں میں یہ لیتے ہیں:
+\begin{enumerate}
+\tagitem{prvFalse}{!!{falsity} کا پروپوزیشنل کانسٹنٹ~$\lfalse$۔}{}
+\tagitem{prvTrue}{!!{truth} کا پروپوزیشنل کانسٹنٹ~$\ltrue$۔}{}
+\item لاجک کے آپریٹر:
+  \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (نفی)}{}
+  \iftag{prvAnd}{\ycomma $\land$ (اور)}{}
+  \iftag{prvOr}{\ycomma $\lor$ (یا)}{}
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}
+\end{enumerate}
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{
+اوپر کے ابتدائی آپریٹروں کے علاوہ ہم کچھ سمبل مختصر طور پر لکھنے کے لیے بھی رکھتے ہیں، جیسے
+\startycommalist
+  \iftag{defNot}{\ycomma $\lnot$ (نفی)}{}
+  \iftag{defAnd}{\ycomma $\land$ (اور)}{}
+  \iftag{defOr}{\ycomma $\lor$ (یا)}{}
+  \iftag{defIf}{\ycomma $\lif$ (!!{conditional})}{}
+  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional})}{}
+  \iftag{defFalse}{\ycomma $\lfalse$ (!!{falsity})}{}
+  \iftag{defTrue}{\ycomma $\ltrue$ (!!{truth})}{}۔}{}
+
+کئی ویلیوز والی لاجکوں میں بھی یہی آپریٹر آتے ہیں۔ لیکن اکثر ایک ہی لاجک میں کسی آپریٹر کی، جیسے ``اور'' کی، کئی صورتیں رکھنا کام آتا ہے، اور تب انہیں الگ رکھنے کے لیے الگ الگ سمبل چاہییں۔ کئی ویلیوز والی کچھ لاجکوں میں ایسے
+آپریٹر بھی ہوتے ہیں جن کے جیسا کلاسیکل لاجک میں کچھ ہے ہی نہیں۔ اس لیے یہاں ہم عام چلن سے تھوڑی زیادہ آزادی دے کر چلیں گے۔
+
+\begin{defn}
+  \emph{پروپوزیشنل زبان} (propositional language) \emph{آپریٹروں} کے ایک سیٹ $\Lang L$ سے بنتی ہے۔ ہر آپریٹر $\star$
+  میں \emph{جگہوں کی ایک تعداد} (arity) ہوتی ہے؛ یہ تعداد~$n$ ہو، تو آپریٹر کو \emph{$n$ جگہوں والا} کہتے ہیں۔ جگہوں کی
+  تعداد~$0$ ہو، تو آپریٹر کو \emph{کانسٹنٹ} بھی کہتے ہیں؛ تعداد~$1$ ہو، تو اسے \emph{ایک جگہ والا}، اور تعداد~$2$ ہو،
+  تو \emph{دو جگہوں والا} کہتے ہیں۔
+\end{defn}
+
+\begin{ex}
+  پروپوزیشنل لاجک کی عام زبان $\Lang L_0$ میں یہ آپریٹر ہیں (ساتھ میں جگہوں کی تعداد):
+  $\lfalse$~($0$)،
+  $\lnot$~($1$)،
+  $\land$~($2$)،
+  $\lor$~($2$)،
+  $\lif$~($2$)۔ ہم جن لاجکوں کو دیکھیں گے، ان میں سے زیادہ تر اسی زبان میں ہیں۔ کچھ لاجکوں میں پرانی روایت سے کچھ
+  آپریٹروں کے سمبل الگ ہوتے ہیں۔ مثلاً، پروڈکٹ لاجک (product logic) میں ``اور'' کا سمبل اکثر~$\land$ کی جگہ $\odot$
+  ہوتا ہے۔ کبھی کبھی ایک نیا آپریٹر شامل کرنے میں بھی سہولت ہوتی ہے، جیسے ``پکا ہے'' والا آپریٹر $\triangle$ ($1$ جگہ
+  والا)۔
+\end{ex}
+
+\end{document}

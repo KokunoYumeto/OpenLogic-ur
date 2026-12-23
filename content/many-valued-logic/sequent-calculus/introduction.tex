@@ -1,0 +1,68 @@
+% Part: many-valued-logic
+% Chapter: sequent-calculus
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mvl}{seq}{int}
+
+\olsection{تعارف}
+
+کلاسیکل لاجک کا سیکوئنٹ کیلکولس (sequent calculus) !![obl]{derivation}s کا ایک سیدھا سادا اور پھرتیلا سسٹم ہے۔ اگر کئی
+ویلیوز والی کوئی لاجک ایسے میٹرکس سے بنی ہے جس میں ویلیوز کی تعداد فائنائٹ ہے، یعنی $V$ فائنائٹ ہے، تو اس کے لیے بھی ایک سیکوئنٹ
+کیلکولس بنایا جا سکتا ہے۔ یہ کیسے کریں، اس کا سراغ ہمیں کلاسیکل لاجک سے ہی ملتا ہے: دیکھیے کہ وہاں سیکوئنٹ کا مطلب
+کیا ہوتا ہے، اور نتیجہ نکالنے کے اصولوں کی شکل کیا ہے۔
+
+یاد کیجیے کہ سیکوئنٹ
+\begin{align*}
+    !A_1, \dots, !A_n & \Sequent !B_1, \dots, !B_n
+\intertext{کو اس !![obl]{formula} کی طرح پڑھا جا سکتا ہے:}
+    (!A_1 \land \cdots \land !A_m) & \lif (!B_1 \lor \cdots \lor
+!B_n)
+\end{align*}
+دوسرے لفظوں میں، !!^a{valuation}~$\pAssign{v}$ پر سیکوئنٹ $\Gamma \Sequent \Delta$ تبھی اور صرف تبھی \emph{پورا اترتا
+ہے} جب یا تو کسی $!A \in \Gamma$ کے لیے $\pValue{v}(!A) = \False$ ہو، یا کسی $!A \in \Delta$ کے لیے $\pValue{v}(!A) =
+\True$۔ اس مطلب کے ساتھ ابتدائی سیکوئنٹ (initial sequent) $!A \Sequent !A$ ہمیشہ پورے اترتے ہیں، کیونکہ یا تو $\pValue
+v(!A) = \True$ ہوتا ہے یا $\pValue(!A) = \False$۔
+
+$\Log{LK}$ میں کنڈیشنل کے نتیجہ نکالنے کے اصول یہ رہے۔ ساتھ والے فارمولے (side formulas) $\Gamma$، $\Delta$ ہم نے یہاں
+نہیں لکھے ہیں:
+
+\begin{defish}
+    \Axiom$ \fCenter !A$
+    \Axiom$ !B \fCenter $
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$ !A \lif !B \fCenter $
+    \DisplayProof
+    \hfill
+    \Axiom$ !A \fCenter !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$ \fCenter !A \lif !B $
+    \DisplayProof
+\end{defish}
+
+سیکوئنٹ کا جو مطلب ہم نے ابھی بتایا، وہ یہاں لگائیں، تو اصول $\LeftR{\lif}$ یہ کہتا ہے: اگر $\pValue v(!A) = \True$ اور
+$\pValue v(!B) = \False$، تو $\pValue v(!A \lif !B) = \False$۔ اسی طرح اصول $\RightR{\lif}$ کہتا ہے: اگر $\pValue
+v(!A) = \False$ یا $\pValue v(!B) = \True$، تو $\pValue v(!A \lif !B) = \True$۔ اور اصل میں یہ ``اگر--تو'' صرف ایک سمت میں نہیں، دونوں سمتوں میں صحیح ہیں: ``اگر'' کی جگہ ``تبھی اور صرف تبھی جب'' بھی کہہ سکتے ہیں۔ اصول $\LeftR{\land}$ اور $\RightR{\lor}$ جس شکل میں عام طور پر لکھے جاتے ہیں، اس میں ان سے نکلنے والے ``اگر--تو'' صرف ایک ہی سمت میں صحیح ہوتے ہیں۔ لیکن ان اصولوں کی دوسری صورتیں بھی ہیں، جن میں وہ دونوں سمتوں میں صحیح ہیں:
+
+\begin{defish}
+    \Axiom$!A, !B, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \hfill
+    \Axiom$ \Gamma \fCenter \Delta, !A, !B$
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
+    \DisplayProof
+\end{defish}
+
+اسی سیدھی سی بات کو $n$ ویلیوز والی لاجک پر لگائیں، تو ایسا سیکوئنٹ کیلکولس ملتا ہے جس میں دو نہیں، $n$ جگہیں ہیں، ہر
+ویلیو کے لیے ایک۔ تین ویلیوز والی لاجک میں، جہاں $V = \{\False, \Undef, \True\}$، سیکوئنٹ $\Gamma \mid \Pi \mid
+\Delta$ کی شکل کا ہوتا ہے۔ وہ !!a{valuation}~$\pAssign v$ پر تبھی اور صرف تبھی پورا اترتا ہے جب ان میں سے کم سے کم ایک بات
+صحیح ہو: کسی $!A \in \Gamma$ کے لیے $\pValue{v}(!A) = \False$، یا کسی $!A \in \Delta$ کے لیے $\pValue{v}(!A) = \True$،
+یا کسی $!A \in \Pi$ کے لیے $\pValue{v}(!A) = \Undef$۔ اس لیے ابتدائی سیکوئنٹ $!A \mid !A \mid !A$ ہمیشہ پورے اترتے ہیں۔
+
+\end{document}

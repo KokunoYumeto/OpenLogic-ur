@@ -1,0 +1,117 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: sequents
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pt}{nat}{seq}
+
+\olsection{سیکوئنٹوں والا نیچرل ڈیڈکشن: \Log{N2c} اور~\Log{N2i}}
+
+\Log{G1c} یا \Log{G1i} کی !!^a{proof}~$\delta$ دکھاتی ہے کہ اس کا آخری !!{formula}~$!A$ اس کے چالو مفروضوں سے نکلتا ہے۔ اگر $\Gamma$ ان !![obl]{formula}s~$!B$ کا سیٹ ہے جن کے لیے $!B^x$ اس !![obl]{proof}~$\delta$ میں چالو مفروضے کے طور پر آتا ہے، تو اسے ہم
+$\delta \Proves \Gamma \Sequent !A$ لکھ سکتے ہیں۔ اس سے خیال آتا ہے کہ نیچرل ڈیڈکشن کا سسٹم سیکوئنٹوں کے لیے بھی بنایا جا سکتا ہے۔ ایسے سسٹم میں ہر سیکوئنٹ اپنے ساتھ یہ معلومات لے کر چلتا ہے کہ دائیں طرف والا !!{formula} کن چالو مفروضوں پر منحصر ہے، یعنی اس سیکوئنٹ پر ختم ہونے والی ذیلی !!{proof} میں کون سے مفروضے چالو ہیں۔ یہی سیکوئنٹوں والا نیچرل ڈیڈکشن ہے، یا ``سیکوئنٹ کے انداز کا'' نیچرل ڈیڈکشن، اور اس سے جو سسٹم ملتے ہیں، انہیں ہم \Log{N2c} اور~\Log{N2i} کہتے ہیں۔
+
+\Log{N1} اور \Log{N2} کا میل اور صاف نظر آئے، اس کے لیے بائیں طرف کے سیٹوں~$\Gamma$ میں ہم لیبل والے !!{formula}s~$x:!B$ (labelled formula) رکھتے ہیں۔ \Log{N1} کے اصول صرف بنیادوں کے !![obl]{formula}s پر کام کرتے ہیں، یعنی ٹھیک اوپر کی ذیلی !![obl]{proof}s کے
+آخری !![obl]{formula}s پر۔ اس لیے \Log{N2} کے اصول بھی سیکوئنٹ کے صرف دائیں حصے پر کام کرتے ہیں۔ اس طرح سیکوئنٹوں کی بائیں طرف کے لیبل والے فارمولوں کو ہم بس کانٹیکسٹ کہہ سکتے ہیں۔
+
+\Log{N2} کی !![obl]{proof}s میں سب سے اوپر مفروضے نہیں ہوتے، بلکہ اس شکل کے ایکسیوم ہوتے ہیں:
+\[x:!A \Sequent !A.\]
+اصول ٹھیک \Log{N1} کے اصولوں سے میل کھاتے ہیں، اور \olref{tab:N2} میں دیے گئے ہیں۔
+
+\subfile{rules-N2}
+
+\Intro{\lif}، \Intro{\lnot}، \Elim{\lor} اور \Elim{\lexists} اصول مفروضہ نمٹا سکتے ہیں، لیکن ضروری نہیں کہ نمٹائیں ہی۔ یہ اجازت ہمیں یہاں بھی دینی ہے (جیسے ہم \Log{N1c} اور \Log{N1i} میں دیتے ہیں)۔ اس لیے \Log{N2c} اور~\Log{N2i} میں انہی اصولوں کو ہم
+تب بھی صحیح طریقے سے لگا ہوا مانتے ہیں جب نمٹائے جانے والے !!{formula}s $!A$، $!B$ اور $!A(a)$ اس بنیاد کے کانٹیکسٹ میں ہوں ہی نہیں جہاں انہیں نمٹنا تھا۔
+
+\begin{prop}
+اگر !!{proof}~$\delta$ سسٹم~\Log{N1c} یا \Log{N1i} میں ہے اور~$!A$ کی ہے، تو~\Log{N2c} (\Log{N2i}) میں $\Gamma \Sequent !A$ کی !!a{proof}~$\delta'$ ہے، اور یہاں $\Gamma$ ان سارے~$x:!B$ کا سیٹ ہے جن کے لیے~$\delta$ کا ایک چالو مفروضہ $!B^x$ ہے۔
+\end{prop}
+
+\begin{proof}
+  $n=\pheight{\delta}$ پر انڈکشن سے۔ اگر $n=0$ ہے، تو $\delta$ بس ایک چالو مفروضہ~$!A^x$ ہے۔ تب $\Gamma = \{x:!A\}$ ہے، اور سیکوئنٹ $\Gamma
+  \Sequent !A$ سسٹم \Log{N2c} یا~\Log{N2i} کا ایکسیوم ہے۔
+
+  اگر $n>0$ ہے، تو ہم~$\delta$ کے آخری قدم کے حساب سے کیس بانٹتے ہیں۔ ہم بس ایک کیس دیکھتے ہیں؛ باقی آپ کے لیے ہیں۔
+
+  مان لیجیے آخری قدم $\Intro{\lif}$ ہے۔ تب $\delta$ اس طرح ختم ہوتی ہے:
+  \[
+  \AxiomC{$\Discharge{!B}{x}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \DischargeRule{\Intro{\lif}}{x}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \]
+  انڈکشن کے مفروضے سے~\Log{N2c} (\Log{N2i}) میں $\Gamma' \Sequent !C$ کی !!a{proof}~$\delta_1'$ ہے، اور یہاں $\Gamma'$ میں لیبل والے وہ مفروضے ہیں جو~$\delta_1$ میں چالو ہیں۔ اب دو باتیں ہو سکتی ہیں۔ اگر~$\delta_1$ کا ایک چالو مفروضہ $!B^x$ ہے، تو وہ
+  \Intro{\lif} والے قدم پر نمٹ جاتا ہے، اور~$\delta$ کے چالو مفروضے $\Gamma =
+  \Gamma' \setminus \{x:!B\}$ ہیں۔ دوسرے لفظوں میں، !!{proof}~$\delta_1'$ سیکوئنٹ~$x:!B, \Gamma \Sequent !C$ کی ہے، اور $\delta'$ ہم یہ لے سکتے ہیں:
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1'$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  اگر~$\delta_1$ کا ایسا کوئی چالو مفروضہ $!B^x$ نہیں ہے، تو \Intro{\lif} کوئی مفروضہ نہیں نمٹاتا، اور $\delta$ اور $\delta_1$ کے چالو مفروضے ایک ہی ہیں۔~\Log{N2c} اور~\Log{N2i} میں یہ ضروری نہیں کہ \Intro{\lif} کی بنیاد میں کانٹیکسٹ والا فارمولا $x:!B$ ہو
+  ہی۔ اس لیے $\delta'$ ہم یہ لے سکتے ہیں:
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1'$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+
+  جن کیسوں میں $\delta$ کسی اور اصول پر ختم ہوتی ہے، وہ اسی طرح کے ہیں۔
+\end{proof}
+
+\begin{prop}
+اگر !!{proof}~$\delta$ سسٹم \Log{N2c} یا \Log{N2i} میں ہے اور $\Gamma \Sequent !A$ کی ہے، تو \Log{N1c} (\Log{N1i}) میں ایک !!a{proof}~$\delta'$ ہے جس کا آخری !!{formula}~$!A$ ہے، اور جس میں ہر $x:!B \in \Gamma$ کے لیے چالو مفروضہ $!B^x$ ہے۔
+\end{prop}
+
+\begin{proof}
+  یہاں بھی ہم~$\delta$ کی !!{height}~$n$ پر انڈکشن سے چلتے ہیں۔ اگر $n=0$ ہے، تو $\delta$ ایکسیوم $x:!A \Sequent !A$ ہے۔ تب !!{proof}~$\delta'$ مفروضہ~$!A^x$ ہے۔
+
+  اگر $n>0$ ہے، تو ہم~$\delta$ کے آخری قدم کے حساب سے کیس بانٹتے ہیں۔ مثلاً، اگر وہ قدم~$\Intro{\lif}$ ہے، تو $\delta$~ان دو میں سے کسی ایک طرح ختم ہوتی ہے:
+  \[
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \quad\text{ یا }\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  انڈکشن کے مفروضے سے~\Log{N1c} (\Log{N1i}) میں~$!C$ کی !!a{proof} ہے۔ پہلے کیس میں~$\delta'$ کا ایک چالو مفروضہ $!B^x$ ہے؛ دوسرے کیس میں نہیں ہے۔ تو !!{proof}~$\delta'$ پہلے کیس میں ہم ان میں سے پہلی لے سکتے ہیں، اور دوسرے کیس میں دوسری:
+  \[
+  \bottomAlignProof
+  \AxiomC{$\Discharge{!B}{x}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \DischargeRule{\Intro{\lif}}{x}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \quad\text{ یا }\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \RightLabel{\Intro{\lif}}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \]
+\end{proof}
+
+\end{document}

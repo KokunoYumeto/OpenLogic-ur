@@ -1,0 +1,88 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{card-arithmetic}{expotough}
+
+\olsection[کچھ آسانیاں]{کارڈینلوں کی پاور میں کچھ آسانیاں}
+
+$\canonord$ کی تعریف تھوڑی پیچیدہ ضرور تھی، لیکن اس سے کارڈینلوں کی جمع اور ضرب کے بارے میں ایک کام کا نتیجہ ملا،
+\olref[simp]{cardplustimesmax}۔ مگر لامتناہی کے پار پاور کو اتنے سیدھے انداز سے آسان نہیں بنایا جا سکتا۔ کیوں، یہ سمجھانے کے لیے ہم ایک
+ایسے نتیجے سے شروع کرتے ہیں جو فائنائٹ معاملے کی ایک جانی پہچانی بات کو آگے لے جاتا ہے (حالانکہ اس کا ثبوت ٹھوس چیزوں سے کافی اوپر اٹھ کر
+چلتا ہے):
+
+\begin{prop}\ollabel{simplecardexpo}
+کارڈینل $\cardfont{a}, \cardfont{b}, \cardfont{c}$ کوئی بھی ہوں، $\cardexpo{\cardfont{a}}{\cardfont{b}
+\cardplus \cardfont{c}} = \cardexpo{\cardfont{a}}{\cardfont{b}} \cardtimes
+\cardexpo{\cardfont{a}}{\cardfont{c}}$ اور
+$\cardexpo{(\cardexpo{\cardfont{a}}{\cardfont{b}})}{\cardfont{c}} = \cardexpo{\cardfont{a}}{\cardfont{b}
+\cardtimes \cardfont{c}}$۔
+\end{prop}
+
+\begin{proof}
+پہلے دعوے کے لیے ایک فنکشن $f \colon (\cardfont{b}\disjointsum\cardfont{c}) \to \cardfont{a}$ دیکھیے۔ اب اس کے ``دو
+ٹکڑے کر دیجیے'': ہر ایک $\beta \in \cardfont{b}$ کے لیے $f_\cardfont{b}(\beta) = f(\beta, 0)$ رکھیے، اور ہر ایک
+$\gamma \in \cardfont{c}$ کے لیے $f_\cardfont{c}(\gamma) = f(\gamma, 1)$۔ میپنگ $f \mapsto (f_{\cardfont{b}}
+\times f_\cardfont{c})$ ایک !!{bijection} $\funfromto{\cardfont{b} \disjointsum
+\cardfont{c}}{\cardfont{a}} \to (\funfromto{\cardfont{b}}{\cardfont{a}} \times
+\funfromto{\cardfont{c}}{\cardfont{a}})$ ہے۔
+
+دوسرے دعوے کے لیے ایک فنکشن $f \colon \cardfont{c} \to (\funfromto{\cardfont{b}}{\cardfont{a}})$ دیکھیے؛ یعنی ہر ایک
+$\gamma \in \cardfont{c}$ کے لیے ایک فنکشن $f(\gamma) \colon \cardfont{b} \to \cardfont{a}$ ہے۔ اب ہر ایک
+$\tuple{\beta, \gamma} \in \cardfont{b} \times \cardfont{c}$ کے لیے $f^*(\beta, \gamma) =
+(f(\gamma))(\beta)$ رکھیے۔ میپنگ $f \mapsto f^*$ ایک !!{bijection}
+$\funfromto{\cardfont{c}}{(\funfromto{\cardfont{b}}{\cardfont{a}})} \to \funfromto{\cardfont{b}
+\cardtimes \cardfont{c}}{\cardfont{a}}$ ہے۔
+\end{proof}
+
+اب، ہم \emph{چاہتے} یہ ہیں کہ کارڈینل لامتناہی ہوں، تب بھی $\cardexpo{\cardfont{a}}{\cardfont{b}}$ کا حساب لگانے کا کوئی آسان
+طریقہ ہو۔ اس طرف ایک اچھا قدم یہ ہے:
+
+\begin{prop}\ollabel{cardexpo2reduct}
+اگر $2 \leq \cardfont{a} \leq \cardfont{b}$ اور $\cardfont{b}$ لامتناہی ہے، تو
+$\cardexpo{\cardfont{a}}{\cardfont{b}} = \cardexpo{2}{\cardfont{b}}$
+\end{prop}
+
+\begin{proof}
+\begin{align*}
+	\cardexpo{2}{\cardfont{b}} &\leq 
+	\cardexpo{\cardfont{a}}{\cardfont{b}}\text{، کیونکہ $2 \leq \cardfont{a}$}\\
+	&\leq \cardexpo{(2^\cardfont{a})}{\cardfont{b}}
+	\text{، \olref[opps]{lem:SizePowerset2Exp} سے}\\
+	&= \cardexpo{2}{\cardfont{a} \cardtimes \cardfont{b}}
+	\text{، \olref{simplecardexpo} سے} \\
+	&= \cardexpo{2}{\cardfont{b}}
+	\text{، \olref[simp]{cardplustimesmax} سے}
+\end{align*}
+\end{proof}
+
+اسے اور آسان بنا پانے کی امید ہمیں سچ مچ نہیں کرنی چاہیے، کیونکہ \olref[card-arithmetic][opps]{cantorcor} سے $\cardfont{b} <
+\cardexpo{2}{\cardfont{b}}$ ہے۔ لیکن اس سے یہ پتا نہیں چلتا کہ جب $\cardfont{b} < \cardfont{a}$ ہو، تب
+$\cardexpo{\cardfont{a}}{\cardfont{b}}$ کے بارے میں کیا کہیں۔ ظاہر ہے، اگر $\cardfont{b}$ \emph{فائنائٹ} ہو، تو ہمیں
+پتا ہے کہ کیا کرنا ہے۔
+
+\begin{prop}
+اگر $\cardfont{a}$ لامتناہی ہے اور $n \in \omega$، تو $\cardexpo{\cardfont{a}}{n} = \cardfont{a}$
+\end{prop}
+
+\begin{proof}
+\olref[simp]{cardplustimesmax} سے $\cardexpo{\cardfont{a}}{n} = \cardfont{a} \cardtimes \cardfont{a}
+\cardtimes \ldots \cardtimes \cardfont{a} = \cardfont{a}$۔
+\end{proof}
+\noindent
+اس کے علاوہ، کچھ اور معاملوں میں بھی ہم $\cardexpo{\cardfont{a}}{\cardfont{b}}$ کے سائز کو قابو میں رکھ سکتے ہیں:
+
+\begin{prop}
+اگر $2 \leq \cardfont{b} < \cardfont{a} \leq \cardexpo{2}{\cardfont{b}}$ اور $\cardfont{b}$ لامتناہی ہے، تو
+$\cardexpo{\cardfont{a}}{\cardfont{b}} = \cardexpo{2}{\cardfont{b}}$
+\end{prop}
+
+\begin{proof}
+\olref{cardexpo2reduct} والی دلیل سے، $\cardexpo{2}{\cardfont{b}}\leq
+\cardexpo{\cardfont{a}}{\cardfont{b}} \leq \cardexpo{(\cardexpo{2}{\cardfont{b}})}{\cardfont{b}} =
+\cardexpo{2}{\cardfont{b}\cardtimes\cardfont{b}} = \cardexpo{2}{\cardfont{b}}$۔
+\end{proof}
+\noindent
+لیکن یہاں سے آگے معاملہ کافی باریک ہو جاتا ہے۔
+
+\end{document}

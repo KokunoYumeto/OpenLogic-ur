@@ -1,0 +1,142 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: compactness-direct
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{com}{cpd}}
+      {\olfileid[ur]{pl}{com}{cpd}}
+
+\olsection{کمپیکٹنس تھیورم کا سیدھا ثبوت}
+
+کمپیکٹنس تھیورم ہم سیدھا بھی ثابت کر سکتے ہیں، کمپلیٹنس تھیورم کا سہارا لیے بغیر۔ باتیں وہی کام آئیں گی جو کمپلیٹنس تھیورم کے
+ثبوت میں آئی تھیں۔ اس ثبوت میں ہم نے !![obl]{sentence}s کے ایک تضاد سے پاک سیٹ~$\Gamma$ سے شروع کیا تھا، اسے بڑھا کر
+!![obl]{sentence}s کا ایسا سیٹ~$\Gamma^*$ بنایا تھا جو تضاد سے پاک\iftag{FOL}{، گواہوں والا}{} اور !!{complete} ہو، اور پھر
+دکھایا تھا کہ $\Gamma^*$ سے بنے
+\iftag{FOL}{ٹرم
+  ماڈل~$\Struct{M(\Gamma^*)}$ میں}{!![obl]{valuation}~$\pAssign{v(\Gamma^*)}$ پر}~$\Gamma$ کے سارے !!{sentence}s
+سچ ہیں، یعنی $\Gamma$ پورا اتر سکتا ہے۔
+
+اسی طریقے سے ہم دکھا سکتے ہیں کہ جملوں کا جو سیٹ فائنائٹ حصوں میں پورا اتر سکتا ہے، وہ سارے کا سارا بھی پورا اتر سکتا ہے۔ ہمیں بس ان
+نتیجوں کے، جو سچ کے لیما تک لے جاتے ہیں، نئی صورتیں ثابت کرنی ہیں، جن میں ``تضاد سے پاک ہے'' کی جگہ ``فائنائٹ حصوں میں پورا اتر سکتا
+ہے'' رکھا ہو۔
+
+\begin{prop}
+\ollabel{prop:fsat-ccs}
+مان لیجیے $\Gamma$ !!{complete} ہے اور فائنائٹ حصوں میں پورا اتر سکتا ہے۔ تب:
+\begin{enumerate}
+\tagitem{prvAnd}{$(!A \land !B) \in \Gamma$
+  تبھی اور صرف تبھی جب $!A \in \Gamma$ اور $!B \in \Gamma$، دونوں ہوں۔}{}
+
+\tagitem{prvOr}{$(!A \lor !B) \in \Gamma$ تبھی اور صرف تبھی جب
+  $!A \in \Gamma$ ہو یا $!B \in \Gamma$۔}{}
+
+\tagitem{prvIf}{$(!A \lif !B) \in \Gamma$ تبھی اور صرف تبھی جب
+  $!A \notin \Gamma$ ہو یا $!B \in \Gamma$۔}{}
+\end{enumerate}
+\end{prop}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][com][cpd]{prop:fsat-ccs} ثابت کیجیے۔ $\Proves$ کا سہارا مت لیجیے۔
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][com][cpd]{prop:fsat-ccs} ثابت کیجیے۔ $\Proves$ کا سہارا مت لیجیے۔
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{
+\begin{lem}
+\ollabel{lem:fsat-henkin} جو بھی سیٹ~$\Gamma$ فائنائٹ حصوں میں پورا اتر سکتا ہے، اسے بڑھا کر گواہوں والا ایسا سیٹ~$\Gamma'$
+بنایا جا سکتا ہے جو فائنائٹ حصوں میں پورا اتر سکے۔
+\end{lem}
+}{}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][com][cpd]{lem:fsat-henkin} ثابت کیجیے۔ (اشارہ: اصل قدم یہ دکھانا ہے کہ اگر $\Gamma_n$ فائنائٹ حصوں میں پورا اتر
+سکتا ہے، تو $\Gamma_n \cup \{!D_n\}$ بھی اتر سکتا ہے، اور یہ !![obl]{derivation}s یا تضاد سے پاک ہونے کا کوئی سہارا لیے بغیر۔)
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{
+\begin{prop}\ollabel{prop:fsat-instances}
+مان لیجیے $\Gamma$ کمپلیٹ ہے، گواہوں والا ہے، اور فائنائٹ حصوں میں پورا اتر سکتا ہے۔
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$\lexists[x][!A(x)] \in \Gamma$ تبھی اور صرف تبھی جب کم سے کم ایک بند ٹرم~$t$ کے لیے
+  $!A(t) \in \Gamma$ ہو۔}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \in \Gamma$ تبھی اور صرف تبھی جب ہر بند ٹرم~$t$ کے لیے
+  $!A(t) \in \Gamma$ ہو۔}{}
+\end{tagenumerate}
+\end{prop}
+}{}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][com][cpd]{prop:fsat-instances} ثابت کیجیے۔
+\end{prob}
+\tagendprob
+
+\begin{lem}
+\ollabel{lem:fsat-lindenbaum} جو بھی سیٹ~$\Gamma$ فائنائٹ حصوں میں پورا اتر سکتا ہے، اسے بڑھا کر ایسا سیٹ~$\Gamma^*$ بنایا جا
+سکتا ہے جو !!{complete} ہو اور فائنائٹ حصوں میں پورا اتر سکے۔
+\end{lem}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][com][cpd]{lem:fsat-lindenbaum} ثابت کیجیے۔ (اشارہ: اصل قدم یہ دکھانا ہے کہ اگر $\Gamma_n$ فائنائٹ حصوں میں پورا
+اتر سکتا ہے، تو $\Gamma_n \cup \{!A_n\}$ اور $\Gamma_n \cup \{\lnot !A_n\}$ میں سے کم سے کم ایک فائنائٹ حصوں میں پورا اتر
+سکتا ہے۔)
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][com][cpd]{lem:fsat-lindenbaum} ثابت کیجیے۔ (اشارہ: اصل قدم یہ دکھانا ہے کہ اگر $\Gamma_n$ فائنائٹ حصوں میں پورا
+اتر سکتا ہے، تو $\Gamma_n \cup \{!A_n\}$ اور $\Gamma_n \cup \{\lnot !A_n\}$ میں سے کم سے کم ایک فائنائٹ حصوں میں پورا اتر
+سکتا ہے۔)
+\end{prob}
+\tagendprob
+
+\begin{thm}[کمپیکٹنس]
+\ollabel{thm:compactness-direct} $\Gamma$ تبھی اور صرف تبھی پورا اتر سکتا ہے جب وہ فائنائٹ حصوں میں پورا اتر سکے۔
+\end{thm}
+
+\begin{proof}
+اگر $\Gamma$ پورا اتر سکتا ہے، تو \iftag{FOL}{ایسا کوئی !!{structure}~$\Struct{M}$}{ایسی کوئی !!{valuation}~$\pAssign{v}$} ہے کہ ہر $!A
+\in \Gamma$ کے لیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔ ظاہر ہے، یہی \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}
+سیٹ~$\Gamma$ کے ہر فائنائٹ ذیلی سیٹ کے سارے جملوں کو بھی سچ \iftag{FOL}{کرتا}{کرتی} ہے، اس لیے $\Gamma$ فائنائٹ حصوں میں پورا اتر سکتا ہے۔
+
+اب مان لیجیے کہ $\Gamma$ فائنائٹ حصوں میں پورا اتر سکتا ہے۔\iftag{FOL}{ \olref{lem:fsat-henkin} سے گواہوں والا ایک ایسا سیٹ
+$\Gamma' \supseteq \Gamma$ ہے جو فائنائٹ حصوں میں پورا اتر سکتا ہے۔}{} \olref{lem:fsat-lindenbaum} سے
+$\iftag{FOL}{\Gamma'}{\Gamma}$ کو بڑھا کر ایسا سیٹ~$\Gamma^*$ بنایا جا سکتا ہے جو !!{complete} ہو اور فائنائٹ حصوں میں پورا اتر
+سکے\iftag{FOL}{، اور $\Gamma^*$ اب بھی گواہوں والا ہی ہے}{}۔ اب
+\iftag{FOL}{ٹرم
+  ماڈل~$\Struct{M(\Gamma^*)}$}{!!{valuation}~$\pAssign{v(\Gamma^*)}$}
+ویسے ہی بنائیے جیسے \olref[mod]{defn:termmodel} میں۔\iftag{FOL}{ غور کیجیے کہ \olref[mod]{prop:quant-termmodel} اس پر منحصر نہیں تھی کہ $\Gamma^*$ تضاد سے پاک ہے (اور نہ اس پر کہ وہ !!{complete} یا گواہوں والا ہے)، بلکہ صرف اس پر کہ
+$\Struct{M(\Gamma^*)}$ ناموں والا ہے۔}{} سچ کے لیما (\olref[mod]{lem:truth}) کا ثبوت یہاں بھی چل جاتا ہے، بس
+\olref[ccs]{prop:ccs}\iftag{FOL}{ اور \olref[hen]{prop:saturated-instances}}{} کے حوالوں کی جگہ
+\olref{prop:fsat-ccs}\iftag{FOL}{ اور \olref{prop:fsat-instances}}{} کے حوالے اسی ترتیب میں رکھنے ہیں۔
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+سچ کے لیما (\olref[fol][com][mod]{lem:truth}) کی وہ صورت لیجیے جو \olref[fol][com][cpd]{thm:compactness-direct} کے ثبوت کے لیے
+چاہیے، اور اس کا پورا ثبوت لکھیے۔
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+سچ کے لیما (\olref[pl][com][mod]{lem:truth}) کی وہ صورت لیجیے جو \olref[pl][com][cpd]{thm:compactness-direct} کے ثبوت کے لیے
+چاہیے، اور اس کا پورا ثبوت لکھیے۔
+\end{prob}
+\tagendprob
+
+\end{document}

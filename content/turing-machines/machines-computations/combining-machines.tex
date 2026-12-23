@@ -1,0 +1,129 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: combining-machines
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{tur}{mac}{cmb}
+\olsection{چھوٹی مشینیں جوڑ کر بڑی مشین}
+
+\begin{explain}
+ٹیورنگ مشینوں کی جو مثالیں ہم نے اب تک دیکھیں، وہ سب کافی سیدھی سادی تھیں۔ لیکن اصل میں، آج کی کسی بھی پروگرامنگ کی زبان سے جو بھی سوال حل ہو سکتا ہے، وہ ٹیورنگ مشینوں سے بھی حل ہو سکتا ہے۔ زیادہ پیچیدہ ٹیورنگ مشینیں بنانی ہوں، تو پہلے اپنی تسلی کر لینا ضروری ہے کہ ہم انہیں آپس میں جوڑ سکتے ہیں۔ تب ہم کام کو آسان حصوں میں توڑ کر زیادہ
+پیچیدہ سوال حل کرنے والی مشینیں بھی بنا سکیں گے۔ اگر کسی پیچیدہ سوال کو ٹکڑوں میں توڑنے کا کوئی فطری طریقہ مل جائے، تو ہم اس سے کئی مرحلوں میں نمٹ سکتے ہیں: کئی سیدھی سادی ٹیورنگ مشینیں بنائیے، اور انہیں جوڑ کر ایک مشین بنا لیجیے جو سوال حل کر دے۔ یہ بات خاص طور پر تب کام آئے گی جب اگلے باب میں ہم رکنے کے مسئلے سے بھڑیں گے۔
+
+تو ٹیورنگ مشینوں $M = \tuple{Q, \Sigma, q_0, \delta}$ اور~$M' = \tuple{Q', \Sigma', q_0', \delta'}$ کو آپس میں کیسے جوڑیں؟ $M$ کے رکنے کے بعد ٹیپ جس حالت میں ہو، اسی کو ہم مشین~$M'$ کی چال کی ابتدائی حالت بنا لیتے ہیں۔ ایسا کرنے والی ایک ہی ٹیورنگ مشین $M \frown M'$ حاصل کرنے کے لیے یہ کیجیے:
+\begin{enumerate}
+    \item مشین~$M'$ کی ساری سٹیٹوں~$Q'$ کو نئے نمبر (یا نئے نام) دے دیجیے، تاکہ $M$ اور~$M'$ کی کوئی سٹیٹ مشترک نہ ہو ($Q \cap Q' = \emptyset$)۔
+    \item $M \frown M'$ کی سٹیٹیں $Q \cup Q'$ ہیں۔
+    \item ٹیپ کے حروفِ تہجی (tape alphabet) $\Sigma \cup \Sigma'$ ہیں۔
+    \item ابتدائی سٹیٹ~$q_0$ ہے۔
+    \item ٹرانزیشن فنکشن $\delta''$ ہے، جس کی تعریف یہ ہے:
+\[\delta''(q,\sigma) =
+    \begin{cases}
+      \delta(q,\sigma) & \text{اگر $q \in Q$}\\
+      \delta'(q,\sigma) & \text{اگر $q \in Q'$}\\
+      \tuple{q_0', \sigma, \TMstay} & \text{اگر $q \in Q$ اور $\delta(q,\sigma)$ کی ویلیو نہیں ہے}
+    \end{cases}\]
+\end{enumerate}
+اس طرح بنی مشین جب کسی سٹیٹ $q \in Q$ میں ہوتی ہے، تو~$M$ کی ہدایتوں پر چلتی ہے، اور جب کسی سٹیٹ~$q \in Q'$ میں ہوتی ہے، تو~$M'$ کی ہدایتوں پر۔ جب وہ کسی سٹیٹ $q \in Q$ میں ہو اور ایسا سمبل~$\sigma$ دیکھ رہی ہو جس کے لیے $M$ میں کوئی ہدایت نہیں ہے (یعنی جہاں $M$ رک گئی ہوتی)، تو وہ~$M'$ کی ابتدائی سٹیٹ میں چلی جاتی ہے (اور ٹیپ پر جو لکھا
+ہے اور ہیڈ جہاں ہے، اسے ویسا ہی چھوڑ دیتی ہے)۔
+
+غور کیجیے کہ اگر مشین~$M$ سلیقے والی نہ ہو، تو ہمیں نہیں پتا کہ $M$ کے رکنے پر ہیڈ کہاں ہے۔ یعنی ضروری نہیں کہ~$M$ جس پوری حالت میں رکے، اس میں ہیڈ خانے~$1$ کو دیکھ رہا ہو۔ مشینیں جوڑتے وقت اسے ذہن میں رکھنا ضروری ہے۔
+\end{explain}
+
+\begin{ex}
+\emph{مشینیں جوڑنا:} ہم ایک مشین بنائیں گے جسے انپٹ میں~$\TMstroke$ کی دو قطاریں دے کر چلایا جائے، جن کی لمبائی $n$ اور~$m$ ہو، اور جو رکے، تو ٹیپ پر ایک ہی قطار ہو، جس میں کل $2(m+n)$ بار $\TMstroke$ ہو۔ یہ مشین بنانے کے لیے ہم ایسی دو مشینوں کو جوڑ سکتے ہیں جن سے ہم مل چکے ہیں: جمع کرنے والی مشین، اور دوگنا کرنے والی مشین۔ شروعات جمع کرنے والی مشین کی سٹیٹوں
+کی تصویر سے کرتے ہیں۔
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge [loop above] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (C);
+\end{tikzpicture}
+\]
+ہم نہیں چاہتے کہ مشین سٹیٹ~$q_2$ میں رک جائے؛ ہم چاہتے ہیں کہ وہ چلتی رہے اور آؤٹ پٹ کو دوگنا بھی کر دے۔ یاد کیجیے کہ دوگنا کرنے والی مشین انپٹ کی پہلی لکیر مٹاتی ہے اور الگ سے، آؤٹ پٹ میں، دو لکیریں لکھتی ہے۔ تو پہلے ایک ہدایت شامل کرتے ہیں، جس سے یقینی ہو جائے کہ ہیڈ جمع کرنے والی مشین کے آؤٹ پٹ کی پہلی لکیر پڑھ رہا ہے۔
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+  \node[state]         (D) [below left of=C] {$q_3$};
+  \node[state]         (E) [below left of=D] {$q_4$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
+        (D) edge [loop left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
+            edge node[left, xshift=-2mm] {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (E);
+\end{tikzpicture}
+\]
+اب انپٹ کو دوگنا کرنا آسان ہے: بس دوگنا کرنے والی مشین کو سٹیٹ~$q_4$ سے جوڑ دینا ہے۔ اس کے لیے دوگنا کرنے والی مشین کی سٹیٹوں کے نام بدلنے ہوں گے، تاکہ وہ~$q_0$ کی جگہ~$q_4$ سے شروع ہوں۔ ایسے ہمارے پاس شروع کرنے والی دو سٹیٹیں نہیں ہو جائیں گی۔ آخری تصویر ویسی نظر آنی چاہیے جیسی \olref{fig:combined} میں ہے۔
+\begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+  \node[state]         (D) [below left of=C] {$q_3$};
+  \node[state]         (E) [below left of=D] {$q_4$};
+  \node[state]         (2) [right of=E] {$q_5$};
+  \node[state]         (3) [right of=2] {$q_6$};
+  \node[state]         (4) [below of=3] {$q_7$};
+  \node[state]         (5) [left of=4]  {$q_8$};
+  \node[state]         (6) [left of=5]  {$q_9$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
+        (D) edge [loop left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
+            edge node[left, xshift=-2mm] {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (E)
+    (E) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMright}} (2)
+    (2) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (2)
+      edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (3)
+    (3) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (3)
+        edge node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (4)
+    (4) edge [loop below] node {\TMtrans{\TMblank}{\TMstroke}{\TMleft}} (4)
+        edge node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+    (5) edge [loop below]  node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (6)
+    (6) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (6)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (E);
+\end{tikzpicture}
+\]
+\caption{جمع کرنے والی اور دوگنا کرنے والی مشینیں، ایک ساتھ}
+\ollabel{fig:combined}
+\end{figure}
+\end{ex}
+
+\begin{prop}
+    اگر $M$ اور $M'$ سلیقے والی ہیں، اور فنکشن $f\colon \Nat^k \to \Nat$ کا حساب $M$ لگاتی ہے اور فنکشن $f'\colon \Nat \to \Nat$ کا حساب $M'$، تو $M \frown M'$ بھی سلیقے والی ہے اور~$\comp{f}{f'}$ کا حساب لگاتی ہے۔
+\end{prop}
+
+\begin{proof}
+    $M$ سلیقے والی ہے، اس لیے جب وہ آؤٹ پٹ~$f(n_1,\dots,n_k) = m$ دے کر رکتی ہے، تب ہیڈ خانے~$1$ کو دیکھ رہا ہوتا ہے۔ اب اگر ہم~$M'$ کی ابتدائی سٹیٹ میں چلے جائیں، تو مشین آؤٹ پٹ $f'(m)$ دے کر رکے گی، اور ہیڈ پھر خانے~$1$ کو ہی دیکھ رہا ہوگا۔ \olref[dis]{defn:disciplined} کی باقی شرطیں بھی پوری ہوتی ہیں۔
+\end{proof}
+
+\begin{prob}
+    \zcref{tur:mac:dis:prob:disc-succ} والی مشین~$M$ لیجیے، اور $M \frown M$ بنا کر $f(x) = x+2$ کا حساب لگانے والی سلیقے والی ایک ٹیورنگ مشین دیجیے۔
+\end{prob}
+\end{document}

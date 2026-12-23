@@ -1,0 +1,37 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: undecidability-and-axiomatizability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sol}{met}{nax}
+
+\olsection{سیکنڈ آرڈر لاجک ایکسیومیٹائزیبل نہیں ہے}
+
+
+\begin{thm}
+\ollabel{thm:sol-undecidable}
+سیکنڈ آرڈر لاجک اَن ڈیسائیڈیبل ہے۔
+\end{thm}
+
+\begin{proof}
+فرسٹ آرڈر !!{sentence} فرسٹ آرڈر لاجک میں تبھی اور صرف تبھی ویلیڈ ہے جب وہ سیکنڈ آرڈر لاجک میں ویلیڈ ہو، اور فرسٹ آرڈر لاجک اَن ڈیسائیڈیبل ہے۔
+\end{proof}
+
+\begin{thm}
+\ollabel{cor:sol-not-axiomatizable}
+سیکنڈ آرڈر لاجک کے لیے ایسا کوئی !!{derivation} سسٹم نہیں ہے جو بھروسہ مند بھی ہو اور کمپلیٹ بھی۔
+\end{thm}
+
+\begin{proof}
+مان لیجیے $!A$ علمِ حساب کی زبان کا !!a{sentence} ہے۔ $\Sat{N}{!A}$ تبھی اور صرف تبھی جب $\Th{PA^2} \Entails !A$۔ مان لیجیے $!P$ وہ جملہ ہے جو~$\Th{PA^2}$ کے نو ایکسیوموں کو ``اور'' سے جوڑنے پر بنتا ہے۔ $\Th{PA^2} \Entails !A$ تبھی اور صرف تبھی جب $\Entails !P \lif
+!A$، یعنی ہر !![obl]{structure}~$\Struct{M}$ کے لیے $\Sat{M}{!P \lif !A}$۔ اب !![obl]{sentence} $\lforall[z][\lforall[u][\lforall[u'][\lforall[u''][\lforall[L][(!P' \lif !A')]]]]]$ کو دیکھیے۔ وہ اس طرح بنتا ہے: پہلے بندھے ویری ایبلوں کے نام یوں بدلیے کہ $z$، $u$، $u'$، $u''$ اور~$L$ نہ~$!P$ میں آئیں، نہ~$!A$ میں؛ پھر $\Obj{0}$ کی جگہ $z$ رکھیے، $\prime$ کی جگہ ایک جگہ والا فنکشن ویری ایبل $u$، $+$ اور $\times$ کی جگہ دو جگہوں والے فنکشن ویری ایبل، اسی ترتیب میں $u'$ اور $u''$، اور $<$ کی جگہ دو جگہوں والا ریلیشن ویری ایبل~$L$؛ اور پھر ان سب پر آگے ``ہر'' لگا دیجیے۔ یہ خالص
+سیکنڈ آرڈر لاجک کا ویلیڈ جملہ ہے، تبھی اور صرف تبھی جب شروع والا جملہ ویلیڈ تھا۔ اور شروع والا جملہ ویلیڈ ہے، $\Th{PA^2} \Entails !A$، اور $\Sat{N}{!A}$، یہ تینوں ایک ہی بات ہیں۔ اس طرح، اگر سیکنڈ آرڈر لاجک کے لیے کوئی ایسا ڈیریویشن سسٹم ہوتا جو بھروسہ مند اور کمپلیٹ ہو، تو اس کی مدد سے ہم~$\Struct{N}$ میں سچ !![obl]{sentence}s کی ایک کمپیوٹیبل لسٹ $f\colon \Nat \to \Sent[L_A]$ بنا لیتے۔ یہ فنکشن~$\Th{Q}$
+میں کسی فرسٹ آرڈر فارمولے~$!B_f(x, y)$ سے ظاہر کیا جا سکتا۔ تب !!{formula}~$\lexists[x][!B_f(x, y)]$ ان فرسٹ آرڈر !![obl]{sentence}s کا سیٹ بتا دیتا جو~$\Struct{N}$ میں سچ ہیں، اور یہ ٹارسکی کی تھیورم سے ٹکراتا ہے۔
+\end{proof}
+
+
+
+\end{document}

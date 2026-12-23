@@ -1,0 +1,89 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: equinumerous-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sfr}{siz}{equ}
+
+\olsection{دو سیٹ کب برابر بڑے ہیں}
+
+سیٹ کتنا ``بڑا'' ہے، اس کا ایک فطری اندازہ ہم سب کے پاس ہے، اور فائنائٹ سیٹوں کے لیے وہ ٹھیک کام کرتا ہے۔ لیکن لامتناہی سیٹوں
+کا کیا؟ اگر ہمیں ایسا پکا طریقہ چاہیے جس سے \emph{کسی بھی} سائز کے دو سیٹوں کا موازنہ ہو سکے، تو اچھا یہی ہے کہ
+پہلے یہ طے کر لیں کہ دو سیٹ ایک ہی سائز کے کب ہیں۔ فریگے لکھتے ہیں:
+\begin{quote}
+  کوئی ویٹر یقینی بنانا چاہتا ہے کہ اس نے میز پر ٹھیک اتنی ہی چھریاں رکھی ہیں جتنی پلیٹیں۔ اسے نہ چھریاں گننے کی
+  ضرورت ہے، نہ پلیٹیں، اگر وہ بس ہر پلیٹ کے دائیں طرف ایک چھری رکھتا جائے، اور اس طرح میز کی ہر چھری کسی نہ کسی پلیٹ
+  کے دائیں طرف ہو۔ تب پلیٹوں اور چھریوں کی آپس میں ایک سے ایک جوڑی بن جاتی ہے، اور ہر جوڑی میں دونوں کی جگہ کا رشتہ بھی ایک ہی رہتا ہے۔
+  \citep[\S70]{Frege1884}
+\end{quote}
+اس اقتباس میں جو نکتہ ہے، وہ ایک باقاعدہ تعریف سے کھل کر سامنے آ جاتا ہے:
+
+\begin{defn}\ollabel{comparisondef}
+  سیٹ $A$ اور $B$ تبھی اور صرف تبھی \emph{برابر بڑے} (equinumerous) ہیں جب کوئی !!{bijection} $f \colon A \to B$
+  ہو۔ اسے ہم $\cardeq{A}{B}$ لکھتے ہیں۔
+\end{defn}
+
+\begin{prop}\ollabel{equinumerosityisequi}
+برابر بڑا ہونا ایک ایکویولینس ریلیشن ہے۔
+\end{prop}
+
+\begin{proof}
+ہمیں دکھانا ہے کہ برابر بڑا ہونا ریفلیکسیو، سمیٹرک اور ٹرانزیٹیو ہے۔ مان لیجیے $A, B$ اور $C$ سیٹ ہیں۔
+
+\emph{ریفلیکسیو ہونا۔} جو ملے وہی لوٹا دینے والی میپنگ $\Id{A} \colon A \to A$، جس میں ہر $x \in A$ کے لیے
+$\Id{A} (x) = x$ ہے، ایک !!{bijection} ہے۔ اس لیے $\cardeq{A}{A}$۔
+
+\emph{سمیٹرک ہونا۔} مان لیجیے $\cardeq{A}{B}$، یعنی کوئی !!{bijection} $f\colon A \to B$ ہے۔ $f$
+!!{bijective} ہے، اس لیے اس کا الٹا فنکشن $f^{-1}$ ہوتا ہے، اور وہ بھی !!{bijective} ہے۔ تو $f^{-1}\colon B \to
+A$ ایک !!{bijection} ہے، اور اس لیے $\cardeq{B}{A}$۔
+
+\emph{ٹرانزیٹیو ہونا۔} مان لیجیے $\cardeq{A}{B}$ اور $\cardeq{B}{C}$، یعنی !!{bijection}s $f\colon A \to B$
+اور $g\colon B \to C$ ہیں۔ تب کمپوزیشن $\comp{f}{g}\colon A \to C$ بھی !!{bijective} ہے، اس لیے
+$\cardeq{A}{C}$۔
+\end{proof}
+
+\begin{prop}
+اگر $\cardeq{A}{B}$، تو $A$ تبھی اور صرف تبھی !!{enumerable} ہے جب $B$ ہو۔
+\end{prop}
+
+\begin{editorial}
+نیچے کے ثبوت میں \olref[enm]{defn:enumerable} کا استعمال ہوتا ہے، اگر \olref[enm]{sec} شامل ہو، ورنہ \olref[enm-alt]{defn:enumerable} کا۔
+\end{editorial}
+
+\begin{proof}
+مان لیجیے $\cardeq{A}{B}$، یعنی کوئی !!{bijection} $f \colon A \to B$ ہے، اور مان لیجیے $A$ !!{enumerable} ہے۔
+\oliflabeldef{sfr:siz:enm:defn:enumerable}{
+  تب یا تو $A = \emptyset$ ہے یا کوئی !!{surjective} فنکشن $g\colon \PosInt \to A$ ہے۔ اگر $A = \emptyset$ ہے،
+  تو $B = \emptyset$ بھی ہے (ورنہ کوئی !!{element}~$y \in B$ تو ہوتا، لیکن ایسا کوئی $x \in A$ نہ ہوتا کہ $g(x) =
+  y$)۔ اور اگر $g\colon \PosInt \to A$ !!{surjective} ہے، تو $\comp{g}{f} \colon \PosInt \to B$ بھی
+  !!{surjective} ہے۔ کیوں؟ کوئی بھی $y \in B$ لیجیے۔ $f$ !!{surjective} ہے، اس لیے ایسا کوئی $x \in A$ ہے کہ $f(x)
+  = y$۔ $g$ !!{surjective} ہے، اس لیے ایسا کوئی $n \in \PosInt$ ہے کہ $g(n) = x$۔ اس لیے
+\[
+(\comp{g}{f})(n) = f(g(n)) = f(x) = y
+\]
+اور اس طرح $\comp{g}{f}$ !!{surjective} ہے۔ تو $\comp{g}{f}$ سیٹ~$B$ کی لسٹ ہے، اور اس لیے $B$~!!{enumerable}
+ہے۔}
+{
+  تب یا تو $A  = \emptyset$ ہے یا کوئی ایسا !!{bijection}~$g$ ہے جس کی رینج $A$ ہے اور جس کا ڈومین یا تو $\Nat$ ہے
+  یا نیچرل نمبروں کا شروع کا کوئی سیکوئنس۔ اگر $A = \emptyset$ ہے، تو $B = \emptyset$ بھی ہے (ورنہ کوئی ایسا~$y
+  \in B$ ہوتا جس کے لیے ایسا کوئی $x \in A$ نہ ہو کہ $g(x) = y$)۔ تو مان لیجیے ہمارے پاس وہ !!{bijection}~$g$ ہے۔
+  تب $\comp{g}{f}$ بھی ایک !!{bijection} ہے، جس کی رینج~$B$ ہے اور جس کا ڈومین وہی ہے جو~$g$ کا (یعنی یا تو $\Nat$
+  یا اس کے شروع کا کوئی حصہ)، اس لیے $B$ !!{enumerable} ہے۔}
+
+اگر $B$ !!{enumerable} ہے، تو یہی دلیل~$f$ کی جگہ !!{bijection} $f^{-1}\colon B \to A$ کے ساتھ دہرانے سے ملتا
+ہے کہ $A$ !!{enumerable} ہے۔
+\end{proof}
+
+\begin{prob}
+دکھائیے کہ اگر $\cardeq{A}{C}$ اور $\cardeq{B}{D}$، اور $A \cap B = C \cap D = \emptyset$، تو $\cardeq{A
+\cup B}{C \cup D}$۔
+\end{prob}
+
+\begin{prob}
+دکھائیے کہ اگر $A$ لامتناہی اور !!{enumerable} ہے، تو $\cardeq{A}{\Nat}$۔
+\end{prob}
+
+\end{document}

@@ -1,0 +1,288 @@
+\preto\OLEndChapterHook{\IfFileExists{include/summary-\thechapter}
+        {\section*{خلاصہ}\addcontentsline{toc}{section}{خلاصہ}
+        \let\emph\textbf\input{include/summary-\thechapter}\let\emph\textit}{}}
+
+\problemsperchapter
+
+\allowdisplaybreaks
+
+\frontmatter
+
+\OLPfrontmatter
+
+\input{include/preface}
+
+\mainmatter
+
+\part{شروعات سے پہلے}
+
+\olchapter{his}{set}{تاریخ اور قصے کہانیاں}
+
+سیٹ تھیوری فلسفے کے لیے کیا معنی رکھتی ہے، یہ سمجھنا آسان ہوگا اگر تھوڑا اندازہ ہو کہ سیٹ تھیوری آخر پیدا ہی کیوں ہوئی۔ اور وہ اندازہ حاصل کرنے کے لیے اچھا رہے گا کہ
+ہم ریاضی کی تاریخ اور اس کے قصے کہانیوں پر تھوڑا سا سوچ لیں۔ تو سیٹ تھیوری کی بات شروع کرنے سے بھی پہلے ہم ایک بہت چھوٹی سی ``تاریخ'' سے شروع
+کریں گے۔ لیکن اس لفظ کو ہم واوین میں رکھ رہے ہیں، کیونکہ یہ تاریخ بہت چھوٹی ہے، اس میں بہت چن چن کر باتیں لی گئی ہیں، اور اس پر تھوڑی بحث بھی ہو سکتی ہے۔
+
+\olimport*[history/set-theory]{infinitesimals}
+\olimport*[history/set-theory]{limits}
+\olimport*[history/set-theory]{pathologies}
+\olimport*[history/set-theory]{mythology}
+
+\section{آگے کا راستہ}
+
+پچھلے سیکشن کے سبق کا ایک حصہ یہ ہے کہ ریاضی کی تاریخ زیادہ تر جیتنے والوں نے لکھی۔ انہیں اپنا الو سیدھا کرنا تھا، فلسفے والا بھی اور ریاضی والا بھی۔ ریاضی کی تاریخ کو سنجیدگی سے پڑھنا سنجیدہ قسم کا مشکل کام ہے (اور اتنا ہی پھل بھی دیتا ہے)، اور منروا کا الو تو شام ڈھلے ہی اڑان بھرتا ہے۔
+
+اس سب کے باوجود، اس پر کوئی بحث نہیں کہ ``بگڑیل'' نتیجوں کے ساتھ ساتھ ریاضی کے دلچسپ نئے اوزار بنے، اور اس پر نئے سرے سے سوچا گیا کہ ریاضی میں پختہ ہونے کا پیمانہ
+کیا ہو۔ مثلاً، ان کے لیے کنٹینیوم کے بارے میں (``ریئل نمبروں کی لائن'' کے بارے میں) ایک خاص انداز سے سوچنا پڑا، اور فنکشنوں کو ایسی میپنگ ماننا پڑا جو ایک ایک نقطے
+پر طے ہوتی ہے۔ اور آخر میں، ان سارے اوزاروں کو پورا کھڑا کرنے کے لیے سیٹ تھیوری کو پختہ انداز سے کھڑا کرنا پڑا۔ اس میں سے کچھ کیسے ہوا، یہ باقی کتاب بتائے گی۔
+
+\Olref[sfr][][]{part} میں سیٹ تھیوری کی ایک \emph{سیدھی سادی} صورت ہوگی، اور ابھی جس ریاضی کی بات ہوئی، اس ساری کو کھڑا کرنے کے لیے وہ آرام سے کافی ہے۔ اس میں تھوڑا
+وقت لگے گا۔ لیکن \olref[sfr][][]{part} کے ختم ہوتے ہوتے ہم یہ سمجھ پائیں گے کہ ریئل نمبروں کو کچھ خاص سیٹ کیسے مانا جائے، اور ان کے فنکشنوں کو، جگہ بھرنے
+والے خم سمیت، \emph{کچھ اور} سیٹ کیسے مانا جائے۔
+
+لیکن یہ سیٹ تھیوری کتنی \emph{سیدھی سادی} ہے، یہ \olref[sth][][]{part} میں کھلے گا، جب ہمارا سامنا سیٹ تھیوری کے پیراڈوکسوں سے ہوگا، اور یہ محسوس ہوگا کہ چیزوں کو
+کہیں زیادہ ٹھیک ٹھیک انداز سے کہنا ضروری ہے۔ تب ہمیں سیٹوں کو ایکسیوموں سے کھڑا کرنا ہوگا، جس سے ہم اپنے سارے سیدھے سادے نتیجے پھر سے پا سکیں، اور (امید ہے)
+پیراڈوکسوں سے بچے بھی رہیں۔ (ریاضی کی پختگی کا الو بھی شام ڈھلے ہی اڑان بھرتا ہے۔)
+
+\OLEndChapterHook
+
+\olpart{sfr}{سیدھی سادی سیٹ تھیوری}
+
+\section*{\Olref[sfr][][]{part} میں کیا ہے}
+
+\olref[sfr][][]{part} میں ہم سیٹوں کو سیدھے سادے انداز سے، عام زبان میں دیکھیں گے۔ \Olref[sfr][set][]{chap} میں بنیادی بات آئے گی، کہ سیٹ ایسے مجموعے ہیں جو اپنے ممبروں
+سے پہچانے جاتے ہیں، اور ساتھ میں کچھ بہت بنیادی آپریشن۔ پھر \zcref[range]{sfr:rel::chap,sfr:fun::chap} میں بتایا جائے گا کہ سیٹ تھیوری ہمیں ریلیشنوں کی، اور
+(اس لیے) فنکشنوں کی بات کیسے کرنے دیتی ہے۔
+
+اس کے بعد \zcref[S,range]{sfr:siz::chap,sfr:infinite::chap} میں سیدھی سادی سیٹ تھیوری کی کچھ ابتدائی کامیابیاں آئیں گی۔ \olref[sfr][siz][]{chap} میں ہم دیکھیں گے کہ
+سیٹوں کے سائز کا موازنہ کیسے کریں۔ \olref[sfr][arith][]{chap} میں ہم دیکھیں گے کہ صحیح عددوں، ریشنل اور ریئل نمبروں کو سیٹ تھیوری اور بنیادی علمِ حساب سے کیسے بنایا جا
+سکتا ہے۔ \olref[sfr][infinite][]{chap} میں ہم سوچیں گے کہ خود بنیادی علمِ حساب کو سیٹ تھیوری کے اندر کیسے چلایا جا سکتا ہے۔
+
+دہرا دیں: یہ سب \emph{سیدھے سادے} انداز سے ہوگا۔ لیکن \olref[sfr][][]{part} میں ہم جو کچھ بھی کرتے ہیں، وہ سب پورے پختہ انداز سے بھی کیا جا سکتا ہے، اس فارمل سیٹ
+تھیوری میں جو \olref[sth][][]{part} میں آئے گی۔
+
+\olchapter{sfr}{set}{چلیے، شروع کرتے ہیں}
+
+\olimport*[sets-functions-relations/sets]{basics}
+\olimport*[sets-functions-relations/sets]{subsets}
+\olimport*[sets-functions-relations/sets]{important-sets}
+\olimport*[sets-functions-relations/sets]{unions-and-intersections}
+\olimport*[sets-functions-relations/sets]{pairs-and-products}
+\olimport*[sets-functions-relations/sets]{russells-paradox}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{rel}{ریلیشن}
+
+\olimport*[sets-functions-relations/relations]{relations-as-sets}
+\olimport*[sets-functions-relations/relations]{reflections}
+\olimport*[sets-functions-relations/relations]{special-properties}
+\olimport*[sets-functions-relations/relations]{equivalence-relations}
+\olimport*[sets-functions-relations/relations]{orders}
+\olimport*[sets-functions-relations/relations]{operations}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{fun}{فنکشن}
+
+\olimport*[sets-functions-relations/functions]{function-basics}
+\olimport*[sets-functions-relations/functions]{function-kinds}
+\olimport*[sets-functions-relations/functions]{functions-relations}
+\olimport*[sets-functions-relations/functions]{inverses}
+\olimport*[sets-functions-relations/functions]{composition}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{siz}{سیٹ کتنے بڑے ہیں}
+
+\olimport*[sets-functions-relations/size-of-sets]{introduction}
+\olimport*[sets-functions-relations/size-of-sets]{enumerability-alt}
+\olimport*[sets-functions-relations/size-of-sets]{zig-zag}
+\olimport*[sets-functions-relations/size-of-sets]{pairing}
+\olimport*[sets-functions-relations/size-of-sets]{non-enumerability-alt}
+\olimport*[sets-functions-relations/size-of-sets]{reduction-alt}
+\olimport*[sets-functions-relations/size-of-sets]{equinumerous-sets}
+\olimport*[sets-functions-relations/size-of-sets]{comparing-size}
+\olimport*[sets-functions-relations/size-of-sets]{schroder-bernstein}
+\olimport*[history/set-theory]{cantor-plane}
+\olimport*[history/set-theory]{hilbert-curve}
+
+\OLEndChapterHook
+
+\olsetchapter{nosection}
+\chapter{سیٹوں سے نمبر بنانا}
+
+\olref[his][set][]{chap} میں ہم نے کچھ تاریخ دیکھی، یہ سمجھنے کے لیے کہ سیٹ تھیوری آخر ہے ہی \emph{کیوں}۔ پھر \zcref[range]{sfr:set::chap,sfr:siz::chap} میں ہم
+سیدھی سادی سیٹ تھیوری کے کچھ اصولوں سے گزرے۔ تو اب ہم سیدھے سادے انداز سے جانتے ہیں کہ ریلیشن اور فنکشن کیسے بنائیں، سیٹوں کے سائز کا موازنہ کیسے کریں، \emph{اور اسی
+طرح کی چیزیں}۔
+
+اتنا ہاتھ میں آ گیا، تو اب ہم سیٹ تھیوری کی کچھ ابتدائی کامیابیوں کی طرف بڑھ سکتے ہیں: ریاضی کے بڑے بڑے ٹکڑوں کو (ایک معنی میں) سیٹ تھیوری اور علمِ حساب سے بنا
+دینا۔ اس باب کا مقصد یہی ہے۔
+
+\olimport*[sets-functions-relations/arithmetization]{arithmetization}
+
+\chapter{لامتناہی سیٹ}
+
+پچھلے باب میں ہم نے دکھایا کہ بہت سی چیزیں (صحیح عدد، ریشنل نمبر، اور ریئل نمبر) کیسے بنائی جائیں، یہ مان کر کہ تھوڑی سیدھی سادی سیٹ تھیوری اور نیچرل نمبر ہمارے پاس
+ہیں۔ اس باب کا سوال ہے: کیا \emph{خود} نیچرل نمبروں کا سیٹ بھی ہم سیٹ تھیوری سے بنا سکتے ہیں؟
+
+\olimport*[sets-functions-relations/infinite]{infinite}
+\olresetchapter
+
+\OLEndPartHook
+
+\olpart{sth}{سیٹ مرحلہ وار بنتے ہیں}
+
+\section*{\Olref[sth][][]{part} میں کیا ہے}
+
+\Olref[sfr][][]{part} میں سیٹوں کی بات سیدھے سادے انداز سے، عام زبان میں ہوئی تھی۔ اب وقت ہے کہ اسے پختہ کریں، اور سیٹوں کی ایک فارمل تھیوری دیں۔ \olref[sth][][]{part} کا مقصد
+یہی ہے۔
+
+ہماری فارمل تھیوری فرسٹ آرڈر تھیوری ہے، جس میں دو جگہوں والا بس ایک پریڈیکیٹ ہے، $\in$۔ ممبر ہونے کا ریلیشن کیسا برتاؤ کرتا ہے، اس کے لیے ہم کئی ایکسیوم طے کریں گے۔
+لیکن ہم ان ایکسیوموں کو ایک ایک کر کے تبھی لائیں گے جب ان کی ضرورت پڑے، اور جیسے جیسے وہ سامنے آئیں، ویسے ویسے سوچیں گے کہ انہیں صحیح کیسے ٹھہرایا جائے۔ نتیجہ یہ کہ ہمارے ایکسیوم
+آگے کے بابوں میں \emph{جگہ جگہ} آئیں گے۔
+
+پھر بھی، ہو سکتا ہے پڑھنے والے کے لیے یہ کام کا ہو کہ سارے ایکسیوموں کی لسٹ ایک ہی جگہ مل جائے۔ تو \olref[sth][][]{part} میں ہم جن ایکسیوموں کو دیکھیں گے، وہ
+\emph{سارے} یہ رہے۔ \olref[sfr][][]{part} کی طرح یہاں بھی چھوٹے اور بڑے حرف صرف اس لحاظ سے چنے گئے ہیں کہ پڑھنے میں آسانی ہو:
+
+\begin{defish}
+\emph{ممبروں سے پہچان۔}
+\[\forall A \forall B(\forall x(x \in A \liff x \in B) \lif A = B)\]
+\end{defish}
+
+\begin{defish}
+\emph{یونین۔}
+\[
+\forall A \exists U \forall x(x \in U \liff (\exists b \in A)x \in b),
+\]
+یعنی ہر سیٹ~$A$ کے لیے $\bigcup A$ ہوتا ہے۔
+\end{defish}
+
+\begin{defish}
+\emph{جوڑا۔}
+\[
+\forall a \forall b \exists P \forall x (x \in P \liff
+(x = a \lor x = b)),
+\]
+یعنی کسی بھی $a$ اور~$b$ کے لیے $\{a, b\}$ ہوتا ہے۔
+\end{defish}
+
+\begin{defish}
+\emph{پاور سیٹ۔}
+\[
+\forall A \exists P \forall x(x \in P \liff (\forall z \in x)z \in A),
+\]
+یعنی ہر سیٹ~$A$ کے لیے $\Pow{A}$ ہوتا ہے۔
+\end{defish}
+
+\begin{defish}
+\emph{لامتناہی۔}
+\begin{multline*}
+\exists I((\exists o \in I)\forall x(x \notin o) \land {}\\
+(\forall x \in I)(\exists s \in I)\forall z(z \in s \liff (z \in x \lor z = x))),
+\end{multline*}
+یعنی ایک ایسا سیٹ ہے جس کا ایک !!{element} $\emptyset$ ہے، اور جو $x \mapsto x \cup \{x\}$ کے تحت بند ہے۔
+\end{defish}
+
+\begin{defish}
+\emph{بنیاد۔}
+\[
+\forall A(\forall x\, x \notin A \lor (\exists b \in A)(\forall x \in A)x \notin b),
+\]
+یعنی $A = \emptyset$ یا $(\exists b \in A)A\cap b = \emptyset$۔
+\end{defish}
+
+\begin{defish}
+\emph{ویل آرڈرنگ۔}
+ہر سیٹ $A$ کے لیے ایک ایسا ریلیشن ہے جو $A$ کو ویل آرڈر کرتا ہے۔ (اسے فرسٹ آرڈر لاجک میں پورا لکھنا اتنا تکلیف دہ ہے کہ رہنے ہی دیتے ہیں۔)
+\end{defish}
+
+\begin{defish}
+\emph{چھانٹنے کا سانچہ۔}
+کوئی بھی فارمولا $\phi(x)$ لیں جس میں~``$S$'' نہ ہو:
+\[
+\forall A \exists S \forall x(x \in S \liff (\phi(x) \land x \in A)),
+\]
+یعنی ہر سیٹ~$A$ کے لیے $\Setabs{x \in A}{\phi(x)}$ ہوتا ہے۔
+\end{defish}
+
+\begin{defish}
+\emph{بدلنے کا سانچہ۔} کوئی بھی فارمولا $\phi(x, y)$ لیں جس میں~``$B$'' نہ ہو:
+\[
+\forall A((\forall x \in A)\lexists![y][\phi(x,y)] \lif \exists B \forall y (y \in B \liff (\exists x \in A)\phi(x,y))),
+\]
+یعنی ہر $A$ کے لیے $\Setabs{y}{(\exists x \in A)\phi(x,y)}$ ہوتا ہے، اگر $\phi$ ``فنکشن جیسا'' ہے۔
+\end{defish}
+
+دونوں سانچوں میں فارمولوں کے اندر پیرامیٹر ہو سکتے ہیں۔ اصل میں پورے \olref[sth][][]{part} میں ہم یہی مان کر چلتے ہیں کہ کسی بھی فارمولے میں پیرامیٹر ہو سکتے ہیں۔
+(فارمولے میں پیرامیٹر ہو سکتے ہیں، یہ کہنے کا مطلب کیا ہے، یہ یاد کرنا ہو، تو \olref[sfr][infinite][induction]{sec} دیکھیے۔)
+
+\begin{description}
+\item[$\Zminus$] میں یہ ہیں: ممبروں سے پہچان، یونین، جوڑا، پاور سیٹ، لامتناہی، چھانٹنے کا سانچہ۔
+\item[$\Z$] میں یہ ہیں: $\Zminus$ اور ساتھ میں بنیاد۔
+\item[$\ZFminus$] میں یہ ہیں: $\Z$ اور ساتھ میں بدلنے کا سانچہ۔
+\item[$\ZF$] میں یہ ہیں: $\ZFminus$ اور ساتھ میں بنیاد۔
+\item[$\ZFC$] میں یہ ہیں: $\ZF$ اور ساتھ میں ویل آرڈرنگ۔
+\end{description}
+
+\olimport*[set-theory/story]{story}
+
+\chapter{تھیوری $\Z$ کی طرف قدم}
+
+پچھلے باب میں ہم نے سیٹوں کی وہ تصویر دیکھی جس میں وہ مرحلہ وار بنتے ہیں۔ اس باب میں ہم اس سے زرمیلو کی سیٹ تھیوری کے، یعنی~$\Z$ کے، زیادہ تر ایکسیوم
+پانے کی کوشش کریں گے۔ یہ راستہ ہمیں \emph{پورا کا پورا} \citet{Boolos1971}، \citet{Scott1974} اور \citet{Shoenfield:AST} سے سوجھا ہے۔
+
+\olsetchapter{nosection}
+\olimport*[set-theory/z]{z}
+\olresetchapter
+
+\olimport*[set-theory/ordinals]{ordinals}
+
+\olimport*[set-theory/spine]{spine}
+
+\olimport*[set-theory/replacement]{replacement}
+
+\olimport*[set-theory/ord-arithmetic]{ord-arithmetic}
+
+\olimport*[set-theory/cardinals]{cardinals}
+
+\chapter{کارڈینلوں کا علمِ حساب}
+
+\olref[sth][cardinals][]{chap} میں ہم نے کارڈینلوں کی ایک تھیوری کھڑی کی۔ اگلا قدم یہ ہے کہ کارڈینلوں کے علمِ حساب کی تھیوری کا خاکہ کھینچیں۔ یہ باب کچھ بنیادی
+باتیں مختصر طور پر بتاتا ہے، اور پھر کچھ مشکلوں کی طرف اشارہ کرتا ہے، جو اصل میں بڑی دلچسپ نکلتی ہیں اور فلسفے کے لیے ان میں بہت کچھ ہے۔
+
+\olsetchapter{nosection}
+\olimport*[set-theory/card-arithmetic]{card-arithmetic}
+\olresetchapter
+
+\olimport*[set-theory/choice]{choice}
+
+\stopproblems
+\def\ifproblems#1{}
+
+\appendix
+\part*{ضمیمہ}\addcontentsline{toc}{part}{ضمیمہ}
+\def\figurename{تصویر}
+\setlength{\olphotowidth}{.45\textwidth}
+
+\chapter{سوانح عمریاں}
+
+\olimport*[history/biographies]{georg-cantor}
+
+\olimport*[history/biographies]{kurt-goedel}
+
+\olimport*[history/biographies]{bertrand-russell}
+
+\olimport*[history/biographies]{alfred-tarski}
+
+\olimport*[history/biographies]{ernst-zermelo}
+
+\backmatter
+
+\clearpage
+
+\photocredits
+
+\bibliographystyle{\olpath/bib/natbib-oup}
+\bibliography{\olpath/bib/open-logic}
+
+\olimport*{\olpath/locale/\ollangid/content/open-logic-about}

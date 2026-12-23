@@ -1,0 +1,51 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: non-comp-set
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{cmp}{thy}{ncp}
+\olsection{ایسے سیٹ بھی ہیں جو کمپیوٹیبل نہیں}
+
+
+اوپر ہم نے دیکھا کہ ہر کمپیوٹیبل سیٹ کمپیوٹیبلی اینیومریبل ہے۔ کیا یہ بات الٹی سمت میں بھی صحیح ہے؟ آگے کی تھیورم دکھاتی ہے کہ ضروری نہیں۔
+
+\begin{thm}\ollabel{thm:K-0}
+مان لیجیے $K_0$ یہ سیٹ ہے: $\Setabs{\tuple{e, x}}{\cfind{e}(x) \fdefined}$۔ تب $K_0$ کمپیوٹیبلی اینیومریبل ہے، لیکن کمپیوٹیبل نہیں۔
+\end{thm}
+
+\begin{proof}
+$K_0$ کمپیوٹیبلی اینیومریبل ہے، یہ دیکھنے کے لیے غور کیجیے کہ وہ اس فنکشن~$f$ کا ڈومین ہے:
+\[
+f(z) = \umin{y}{(\len{z} = 2 \land T((z)_0, (z)_1, y))}.
+\]
+وجہ یہ ہے: اگر $\cfind{e}(x)$ کی ویلیو ہے، تو $f(\tuple{e, x})$ رک جانے والے حساب کا ایک سیکوئنس ڈھونڈ لیتا ہے؛ اگر $\cfind{e}(x)$ کی ویلیو نہیں ہے، تو
+$f(\tuple{e, x})$ کی بھی نہیں ہے؛ اور اگر $z$ کسی جوڑے کا کوڈ ہی نہیں ہے، تو بھی $f(z)$ کی ویلیو نہیں ہے۔
+
+اور $K_0$ کمپیوٹیبل نہیں ہے، یہ تو بس رکنے کے مسئلے کا ڈیسائیڈیبل نہ ہونا ہی ہے، یعنی \olref[hlt]{thm:halting-problem}۔
+\end{proof}
+
+سیٹ $K_0$ ان جوڑوں $\tuple{e,x}$ کا سیٹ ہے جن کے لیے $\cfind{e}(x) \fdefined$، یعنی $\tuple{e,x} \in K_0$ تبھی اور صرف تبھی جب انپٹ~$x$ پر $\cfind{e}$
+کی ویلیو ہو (حساب رکے)۔ اس لیے اسے ``رکنے والا سیٹ'' (halting set) بھی کہتے ہیں۔ سیٹ $K = \Setabs{e}{\cfind{e}(e) \fdefined}$ ``خود پر رکنے والا سیٹ''
+(self-halting set) ہے۔ جب کوئی ایک پکا نمونہ چاہیے ہو کہ اَن ڈیسائیڈیبل سیٹ کیسا ہوتا ہے، تو اکثر اسی کو لیتے ہیں۔
+
+\begin{thm}\ollabel{thm:K}
+خود پر رکنے والا سیٹ $K = \Setabs{e}{\cfind{e}(e) \fdefined}$ !!{c.e.} ہے، لیکن ڈیسائیڈیبل نہیں۔
+\end{thm}
+
+\begin{proof}
+  مان لیجیے $K$ ڈیسائیڈیبل ہے، یعنی اس کا ہاں/نہیں فنکشن $\Char{K}$ کمپیوٹیبل ہے۔ یہ فنکشن لیجیے:
+\[d(e) = \begin{cases}
+  1 & \text{اگر $\Char{K}(e) = 0$}\\
+  \fundefined & \text{ورنہ۔}
+  \end{cases}
+  \]
+  مان لیجیے فنکشن~$d$ کا انڈیکس $k$ ہے، یعنی $d \simeq \cfind{k}$۔ تب $d(k) \simeq \cfind{k}(k)$۔ لیکن~$d$ کی تعریف سے $d(k) \fdefined$ تبھی اور صرف تبھی جب
+  $\cfind{k}(k) \fundefined$، اور یہ اس سے ٹکراتا ہے۔
+
+  فنکشن $f(x) = \umin{y}{T(x,x,y)}$ کا ڈومین $K$ ہے، اس لیے وہ !!{c.e.} ہے۔
+\end{proof}
+
+\end{document}

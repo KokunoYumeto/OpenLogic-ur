@@ -1,0 +1,63 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: partial-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+
+\begin{document}
+
+\olfileid[ur]{sfr}{fun}{par}
+
+\olsection{پارشل فنکشن}
+
+\begin{explain}
+کبھی کبھی فنکشن کی تعریف میں تھوڑی ڈھیل دینا کام آتا ہے، تاکہ یہ ضروری نہ رہے کہ جو بھی انپٹ ہو سکتا ہے، اس پر
+فنکشن کا کوئی آؤٹ پٹ بھی ہو۔ ایسی میپنگ کو \emph{پارشل فنکشن} (partial function) کہتے ہیں۔
+\end{explain}
+
+\begin{defn}
+\emph{پارشل فنکشن} $f \colon A \pto B$ ایسی میپنگ ہے جو~$A$ کے ہر !![obl]{element} کے ساتھ~$B$ کا زیادہ سے
+زیادہ ایک !!{element} جوڑتی ہے۔ اگر $f$ کسی $x \in A$ کے ساتھ~$B$ کا کوئی ممبر جوڑتا ہے، تو ہم کہتے ہیں کہ
+$f(x)$ کی \emph{ویلیو ہے} (defined)، ورنہ یہ کہ اس کی \emph{ویلیو نہیں ہے}۔ اگر $f(x)$ کی ویلیو ہے، تو
+ہم $f(x) \fdefined$ لکھتے ہیں، ورنہ $f(x) \fundefined$۔ پارشل فنکشن~$f$ کا \emph{ڈومین}~$A$ کا وہ ذیلی سیٹ
+ہے جس پر اس کی ویلیو ہے، یعنی $\dom{f} = \Setabs{x \in A}{f(x) \fdefined}$۔
+\end{defn}
+
+\begin{ex}
+ہر فنکشن $f\colon A \to B$ پارشل فنکشن بھی ہے۔ جن پارشل فنکشنوں کی ویلیو~$A$ پر ہر جگہ ہو، یعنی جنہیں ہم
+اب تک بس فنکشن کہتے آئے ہیں، انہیں \emph{ٹوٹل} فنکشن (total function) بھی کہتے ہیں۔
+\end{ex}
+
+\begin{ex}
+پارشل فنکشن $f \colon \Real \pto \Real$ کو $f(x) = 1/x$ سے طے کیجیے۔ $x = 0$ پر اس کی کوئی ویلیو نہیں ہے، اور
+باقی ہر جگہ ہے۔
+\end{ex}
+
+\begin{prob}
+$f\colon A \pto B$ دیا ہے۔ پارشل فنکشن $g\colon B \pto A$ کی تعریف ایسے دیجیے: کوئی بھی $y \in B$ لیں، اگر ایسا
+$x \in A$ ہے، اور ایک ہی ہے، کہ $f(x) = y$، تو $g(y) = x$؛ ورنہ $g(y) \fundefined$۔ دکھائیے کہ اگر $f$ ون ون
+ہے، تو ہر $x \in \dom{f}$ کے لیے $g(f(x)) = x$ ہے، اور ہر $y \in \ran{f}$ کے لیے $f(g(y)) = y$ ہے۔
+\end{prob}
+
+\begin{defn}[پارشل فنکشن کا گراف]
+مان لیجیے $f\colon A \pto B$ ایک پارشل فنکشن ہے۔~$f$ کا \emph{گراف} وہ ریلیشن $R_f \subseteq A \times B$
+ہے جس کی تعریف یہ ہے:
+\[
+R_f = \Setabs{\tuple{x,y}}{f(x) = y}.
+\]
+\end{defn}
+
+\begin{prop}
+مان لیجیے $R \subseteq A \times B$ میں یہ خاصیت ہے کہ $Rxy$ اور $Rxy'$ ہونے پر ہمیشہ $y = y'$ ہوتا ہے۔ تب $R$ اس
+پارشل فنکشن $f\colon A \pto B$ کا گراف ہے جس کی تعریف یہ ہے: اگر ایسا کوئی $y$ ہے کہ $Rxy$، تو $f(x) = y$،
+ورنہ $f(x) \fundefined$۔ اگر $R$ \emph{سیریل} (serial) بھی ہو، یعنی ہر ایک $x \in A$ کے لیے کوئی ایسا $y \in
+B$ ہو کہ $Rxy$، تو $f$ ٹوٹل ہے۔
+\end{prop}
+
+\begin{proof}
+مان لیجیے ایسا کوئی $y$ ہے کہ $Rxy$۔ اگر کوئی دوسرا $y' \neq y$ بھی ہوتا جس کے لیے $Rxy'$ ہو، تو $R$ والی شرط ٹوٹ
+جاتی۔ اس لیے اگر ایسا $y$ ہے کہ $Rxy$، تو وہ $y$ ایک ہی ہے، اور اس لیے $f$ صاف صاف طے ہے۔ ظاہر ہے، $R_f = R$، اور اگر~$R$ سیریل ہو، تو $f$ ٹوٹل ہے۔
+\end{proof}
+
+\end{document}

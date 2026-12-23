@@ -1,0 +1,81 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+	
+\olfileid[ur]{sth}{replacement}{finiteaxiomatizability}
+\olsection{الگ سے: کیا ایکسیوموں کی فائنائٹ لسٹ کافی ہے؟}
+اس باب کے آخر میں ہم بدلنے کے سانچے سے کچھ نتیجے نکالتے ہیں۔ پہلا نتیجہ \citet{Montague1961} کا ہے؛ غور کیجیے کہ یہ $\ZF$ کے
+\emph{اندر} کا ثبوت نہیں ہے، $\ZF$ کے \emph{بارے میں} ایک ثبوت ہے:
+\begin{thm}\ollabel{zfnotfinitely}
+	$\ZF$ کے لیے ایکسیوموں کی کوئی فائنائٹ لسٹ کافی نہیں ہے (not finitely axiomatizable)۔ بلکہ اس سے بھی بڑی بات سچ ہے: اگر تھیوری $\Th{T}$
+	فائنائٹ ہے اور $\Th{T} \Proves \ZF$، تو $\Th{T}$ میں تضاد ہے۔
+
+	(یہاں ہم بغیر کہے خود کو فرسٹ آرڈر لاجک کے ان جملوں تک محدود رکھتے ہیں جن میں لاجک سے باہر کا بنیادی سمبل صرف $\in$ ہے۔
+	اور $\Th{T} \Proves \ZF$ لکھ کر ہم یہ کہتے ہیں کہ ہر $\phi \in \ZF$ کے لیے $\Th{T} \Proves \phi$۔)
+\end{thm}
+\begin{proof}
+	کوئی بھی ایسی فائنائٹ $\Th{T}$ لیجیے جس کے لیے $\Th{T} \Proves \ZF$ ہو۔ تو $\Th{T}$ میں جھلک کا سانچہ ثابت ہوتا ہے، یعنی
+	\olref[sth][replacement][ref]{reflectionschema}۔ $\Th{T}$ فائنائٹ ہے، اس لیے ہم اسے ایک ہی ``اور'' والے فارمولے $\theta$ کی
+	شکل میں لکھ سکتے ہیں۔ اس فارمولے کی جھلک لیں، تو $\Th{T} \Proves \exists \beta(\theta \liff \theta^{V_\beta})$۔ اور
+	$\Th{T} \Proves \theta$ تو صاف ہی ہے، اس لیے $\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$۔
+
+	اب، اسے چھوٹا کر کے $\psi(X)$ لکھتے ہیں:
+	\[
+		\theta^X \land \text{$X$ ٹرانزیٹیو ہے} \land (\forall Y \in X)(\text{$Y$ ٹرانزیٹیو ہے}\lif \lnot \theta^{Y})
+	\]
+	موٹے طور پر یہ کہتا ہے: $X$ فارمولے $\theta$ کا ایک ٹرانزیٹیو ماڈل ہے، اور ایسے ماڈلوں میں $\in$-مِنیمل ہے۔ اب یاد کیجیے کہ
+	$\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$۔ رینک کے بارے میں جو بنیادی باتیں $\ZF$ کے اندر، اور اس لیے $\Th{T}$ کے
+	اندر بھی، سچ ہیں، ان سے ہمیں یہ ملتا ہے:
+	\begin{equation}
+		\Th{T} \Proves \exists M \psi(M). \tag{*}\label{Mpsi}
+	\end{equation}
+	$\psi(X)$ کے ``اور'' والے پہلے حصے سے، جب بھی $\Th{T} \Proves \sigma$ ہو، تب $\Th{T} \Proves \forall X(\psi(X) \lif
+	\sigma^X)$ بھی ہوتا ہے۔ تو \eqref{Mpsi} سے:
+	\begin{align*}
+		\Th{T} &\Proves \forall X(\psi(X) \lif (\exists N \psi(N))^X)\\
+	\intertext{اس سے، اور پھر سے \eqref{Mpsi} سے:}
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \psi(N))^M)
+	\intertext{تو خاص طور پر:}
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((\text{$N$ ٹرانزیٹیو ہے})^N \land (\theta^N)^M))
+	\intertext{تو ٹرانزیٹیو ہونے کے بارے میں ابتدائی دلیل سے:}
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(\text{$N$ ٹرانزیٹیو ہے} \land \theta^N))
+	\end{align*}
+	اور اس طرح $\Th{T}$ میں تضاد ہے۔\footnote{اس ``ابتدائی دلیل'' میں ٹرانزیٹیو سیٹوں کے لیے کچھ ``اٹل ہونے کی باتیں'' ثابت کرنی
+	پڑتی ہیں۔}
+\end{proof}
+
+ایسا ہی ایک نتیجہ یہ ہے، جس کی طرف \citet[223]{Potter2004} نے توجہ دلائی:
+
+\begin{prop}\ollabel{finiteextensionofZ}
+	مان لیجیے $\Z$ میں کچھ نئے ایکسیوم، جن کی تعداد فائنائٹ ہے، شامل کر کے تھیوری $\Th{T}$ بنی ہے۔ اگر $\Th{T} \Proves \ZF$، تو $\Th{T}$ میں تضاد ہے۔
+	(یہاں بھی ہم بغیر کہے وہی حدیں مان رہے ہیں جو \olref{zfnotfinitely} میں تھیں۔)
+\end{prop}
+\begin{proof}
+	چھانٹنے کے سانچے کے (لامتناہی) نمونوں کو \emph{چھوڑ کر} $\Th{T}$ کے باقی سارے ایکسیوموں سے بنے ``اور'' والے فارمولے کو $\theta$ کہیے۔
+	$\theta$ سے $\psi$ کی تعریف ویسے ہی دیں جیسے \olref{zfnotfinitely} میں دی تھی، تو ہم دکھا سکتے ہیں کہ $\Th{T} \Proves
+	\exists M \psi(M)$۔
+
+	\olref{zfnotfinitely} کی طرح ہی ہم یہ سانچہ ثابت کر سکتے ہیں: جب بھی $\Th{T} \Proves \sigma$ ہو، تب $\Th{T} \Proves
+	\forall X(\psi(X) \lif \sigma^X)$ بھی ہوتا ہے۔ پھر ہم اپنا ثبوت ٹھیک \olref{zfnotfinitely} کی طرح پورا کر دیتے ہیں۔
+
+	لیکن اس سانچے کو ثابت کرنے میں \olref{zfnotfinitely} سے تھوڑی زیادہ محنت لگتی ہے۔ آخر چھانٹنے کے سانچے کے نمونے $\Th{T}$ میں
+	تو ہیں، لیکن وہ $\theta$ کے ``اور'' والے حصے نہیں ہیں۔ یہ رکاوٹ ہم یہ ثابت کر کے پار کر سکتے ہیں کہ چھانٹنے کے سانچے کے ہر نمونے
+	$\sigma$ کے لیے $\Th{T} \Proves \forall X(\text{$X$ ٹرانزیٹیو ہے} \lif \sigma^X)$ ہوتا ہے۔ یہ ہم پڑھنے والے پر چھوڑتے ہیں۔
+\end{proof}
+\begin{prob}
+	دکھائیے کہ چھانٹنے کے سانچے کے ہر نمونے $\sigma$ کے لیے: $\Z \Proves \forall X(\text{$X$ ٹرانزیٹیو ہے} \lif \sigma^X)$۔
+	(یہ سانچہ ہم نے \olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ} میں استعمال کیا تھا۔)
+\end{prob}
+\begin{prob}
+	دکھائیے کہ ہر $\phi \in \Z$ کے لیے $\ZF \Proves \phi^{V_{\omega+\omega}}$۔
+\end{prob}
+\begin{prob}
+	\olref[sth][replacement][finiteaxiomatizability]{zfnotfinitely} اور
+	\olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ} کے ثبوتوں میں سانچے کی شکل والے جو باقی نتیجے کام آئے، انہیں جانچ لیجیے۔
+\end{prob}
+
+جیسا \olref[sth][replacement][absinf]{sec} میں کہا تھا، اس سے پتا چلتا ہے کہ بدلنے کا سانچہ
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} سے سچ مچ زیادہ طاقتور ہے۔ یا، ذرا اور باریکی سے کہیں: اگر $\Z$ + ``ہر
+ویل آرڈرنگ ٹھیک ایک آرڈینل سے آئسومورفک ہے'' تضاد سے پاک ہے، تو بدلنے کے سانچے کا کوئی نہ کوئی نمونہ ایسا ہے جو اس میں ثابت نہیں ہوتا۔
+
+\end{document}

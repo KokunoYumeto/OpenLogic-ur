@@ -1,0 +1,143 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\begin{editorial}
+  اس سیکشن میں نیچرل ڈیڈکشن کے لیے دو تعریفیں اکٹھی ہیں: کیا کس سے
+  نکالا جا سکتا ہے، اور تضاد سے پاک ہونا کیا ہے۔
+\end{editorial}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{seq}{ptn}}
+      {\olfileid[ur]{pl}{seq}{ptn}}
+
+\olsection{تھیورم، نکالا جا سکنا، اور تضاد سے پاک ہونا}
+
+\begin{explain}
+سیمینٹکس کی کئی اہم باتوں کی تعریف ہم دے چکے ہیں (ویلیڈ ہونا، لاجیکل نتیجہ، پورا اتر سکنا)۔ اب انہی سے میل کھاتی ایسی باتیں طے کرتے ہیں جو \emph{ڈیریویشنوں سے طے ہوتی ہیں} (proof-theoretic notions)۔ ان کی تعریف میں یہ نہیں دیکھا جاتا کہ
+!!{sentence}s !![obl]{structure}s میں پورے اترتے ہیں یا نہیں۔ دیکھا یہ جاتا ہے کہ کچھ خاص سیکوئنٹ نکالے جا سکتے ہیں یا نہیں۔
+یہ ایک اہم دریافت تھی کہ دونوں طرف کی یہ باتیں ایک ہی جگہ پہنچتی ہیں۔ \emph{ساؤنڈنس تھیورم} اور \emph{کمپلیٹنس تھیورم} یہی کہتی
+ہیں۔
+\end{explain}
+
+\begin{defn}[تھیورم]
+!!{sentence}~$!A$ \emph{تھیورم} ہے، اگر~$\Log{LK}$ میں سیکوئنٹ $\quad \Sequent !A$ کی کوئی !!{derivation} ہو۔ اگر $!A$ تھیورم
+ہے، تو ہم $\Proves !A$ لکھتے ہیں، اور اگر نہیں ہے، تو $\Proves/ !A$۔
+\end{defn}
+
+\begin{defn}[نکالا جا سکنا]
+!!{sentence}~$!A$ !![obl]{sentence}s کے سیٹ~$\Gamma$ \emph{سے !!{derivable} ہے}، $\Gamma \Proves !A$، تبھی اور صرف تبھی جب ایسا
+کوئی فائنائٹ ذیلی سیٹ~$\Gamma_0 \subseteq \Gamma$ ہو، اور~$\Gamma_0$ کے !![obl]{sentence}s کا ایسا کوئی سیکوئنس $\Gamma_0'$ ہو،
+کہ $\Log{LK}$ میں $\Gamma_0' \Sequent !A$ نکالا جا سکے۔ اگر $!A$ سیٹ $\Gamma$ سے نہیں نکالا جا سکتا، تو ہم $\Gamma
+\Proves/ !A$ لکھتے ہیں۔
+\end{defn}
+
+کانٹریکشن، ویکننگ اور ایکسچینج کے اصول ہمارے پاس ہیں، اس لیے اس سے کوئی فرق نہیں پڑتا کہ~$\Gamma_0'$ میں !!{sentence}s کس ترتیب
+میں ہیں اور کتنی بار آتے ہیں۔ اگر سیکوئنٹ $\Gamma_0' \Sequent !A$ نکالا جا سکتا ہے، تو ہر اس $\Gamma_0''$ کے لیے، جس میں وہی
+!!{sentence}s ہوں جو~$\Gamma_0'$ میں ہیں، $\Gamma_0'' \Sequent !A$ بھی نکالا جا سکتا ہے۔ مثلاً، اگر $\Gamma_0 = \{!B, !C\}$
+ہے، تو $\Gamma_0' = \tuple{!B, !B, !C}$ اور $\Gamma_0'' = \tuple{!C, !C, !B}$ دونوں ایسے سیکوئنس ہیں جن میں صرف~$\Gamma_0$
+کے !!{sentence}s ہیں۔ اگر ان میں سے ایک کو لے کر بنا سیکوئنٹ نکالا جا سکتا ہے، تو دوسرے کو لے کر بنا بھی۔ جیسے:
+\begin{prooftree}
+  \AxiomC{}
+  \Deduce$!B, !B, !C \fCenter !A$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!B, !C \fCenter !A$
+  \RightLabel{\LeftR{\Exchange}}
+  \UnaryInf$!C, !B \fCenter !A$
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!C, !C, !B \fCenter !A$
+\end{prooftree}
+اب سے جب $\Gamma_0$ !![obl]{sentence}s کا فائنائٹ سیٹ ہو، تب $\Gamma_0 \Sequent !A$ کا مطلب ہوگا ایسا کوئی بھی سیکوئنٹ جس کا
+بایاں حصہ~$\Gamma_0$ کے !![obl]{sentence}s کا سیکوئنس ہو۔ اور ضرورت پڑنے پر کانٹریکشن، ایکسچینج اور ویکننگ ہم بغیر کہے
+شامل مان لیں گے۔
+
+\begin{defn}[تضاد سے پاک ہونا]
+جملوں کا سیٹ~$\Gamma$ تبھی اور صرف تبھی \emph{تضاد والا} ہے جب ایسا کوئی فائنائٹ ذیلی سیٹ~$\Gamma_0 \subseteq \Gamma$ ہو کہ
+$\Log{LK}$ میں $\Gamma_0 \Sequent \quad$ نکالا جا سکے۔ اگر $\Gamma$ تضاد والا نہیں ہے، یعنی اگر ہر فائنائٹ $\Gamma_0
+\subseteq \Gamma$ کے لیے $\Log{LK}$ میں $\Gamma_0 \Sequent \quad$ نہیں نکالا جا سکتا، تو ہم اسے \emph{تضاد سے پاک} کہتے
+ہیں۔
+\end{defn}
+
+\begin{prop}[ریفلیکسیو ہونا]
+\ollabel{prop:reflexivity}
+اگر $!A \in \Gamma$، تو $\Gamma \Proves !A$۔
+\end{prop}
+
+\begin{proof}
+ابتدائی سیکوئنٹ $!A \Sequent !A$ نکالا جا سکتا ہے، اور $\{!A\} \subseteq \Gamma$ ہے۔
+\end{proof}
+  
+\begin{prop}[مونوٹونیسیٹی]
+\ollabel{prop:monotonicity}
+اگر $\Gamma \subseteq \Delta$ اور $\Gamma \Proves !A$، تو $\Delta \Proves !A$۔
+\end{prop}
+
+\begin{proof}
+مان لیجیے $\Gamma \Proves !A$، یعنی ایسا کوئی فائنائٹ $\Gamma_0 \subseteq \Gamma$ ہے کہ $\Gamma_0 \Sequent !A$ نکالا جا سکتا
+ہے۔ $\Gamma \subseteq \Delta$ ہے، اس لیے $\Gamma_0$ سیٹ~$\Delta$ کا بھی فائنائٹ ذیلی سیٹ ہے۔ اس طرح $\Gamma_0 \Sequent !A$ کی وہی
+!!{derivation} یہ بھی دکھاتی ہے کہ $\Delta \Proves !A$۔
+\end{proof}
+
+\begin{prop}[ٹرانزیٹیو ہونا]
+\ollabel{prop:transitivity}
+اگر $\Gamma \Proves !A$ اور $\{!A\} \cup \Delta \Proves !B$، تو $\Gamma \cup \Delta \Proves !B$۔
+\end{prop}
+
+\begin{proof}
+اگر $\Gamma \Proves !A$ ہے، تو ایسا کوئی فائنائٹ $\Gamma_0 \subseteq \Gamma$ ہے کہ $\Gamma_0 \Sequent !A$ کی ایک !!{derivation}~$\pi_0$ ہے۔ اگر $\{!A\} \cup \Delta \Proves !B$ ہے، تو کسی فائنائٹ ذیلی سیٹ $\Delta_0 \subseteq \Delta$ کے لیے
+$!A, \Delta_0 \Sequent !B$ کی ایک !!{derivation}~$\pi_1$ ہے۔ اب یہ !!{derivation} دیکھیے:
+\begin{prooftree}
+  \AxiomC{}
+  \RightLabel{$\pi_0$}
+  \Deduce$\Gamma_0 \fCenter !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!A, \Delta_0 \fCenter !B$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma_0, \Delta_0 \fCenter !B$
+\end{prooftree}
+$\Gamma_0 \cup \Delta_0 \subseteq \Gamma \cup \Delta$ ہے، اس لیے یہ دکھاتی ہے کہ $\Gamma \cup \Delta \Proves !B$۔
+\end{proof}
+
+غور کیجیے کہ اس کا ایک خاص مطلب یہ ہے: اگر $\Gamma \Proves !A$ اور $!A \Proves !B$، تو $\Gamma \Proves !B$۔ اس سے یہ بھی نکلتا ہے کہ اگر $!A_1, \dots, !A_n \Proves !B$ ہے، اور ہر~$i$ کے لیے $\Gamma \Proves !A_i$ ہے، تو $\Gamma \Proves !B$ ہے۔
+
+\begin{prop}
+\ollabel{prop:incons}
+$\Gamma$ تبھی اور صرف تبھی تضاد والا ہے جب ہر جملے~$!A$ کے لیے $\Gamma \Proves {!A}$ ہو۔
+\end{prop}
+
+\begin{proof}
+یہ سوال آپ کے لیے ہے۔
+\end{proof}
+
+\begin{prob}
+\olref{prop:incons} ثابت کیجیے۔
+\end{prob}
+
+\begin{prop}[کمپیکٹنس]
+  \ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item اگر $\Gamma \Proves !A$، تو ایسا کوئی فائنائٹ ذیلی سیٹ $\Gamma_0
+    \subseteq \Gamma$ ہے کہ $\Gamma_0 \Proves !A$۔
+  \item اگر~$\Gamma$ کا ہر فائنائٹ ذیلی سیٹ تضاد سے پاک ہے، تو $\Gamma$ تضاد سے پاک ہے۔
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item اگر $\Gamma \Proves !A$ ہے، تو ایسا کوئی فائنائٹ ذیلی سیٹ
+      $\Gamma_0 \subseteq \Gamma$ ہے کہ سیکوئنٹ $\Gamma_0
+      \Sequent !A$ کی ایک !!{derivation} ہے۔ اس لیے $\Gamma_0
+      \Proves !A$۔
+    \item اگر $\Gamma$ تضاد والا ہے، تو ایسا کوئی فائنائٹ
+      ذیلی سیٹ~$\Gamma_0 \subseteq \Gamma$ ہے کہ $\Log{LK}$ میں
+      $\Gamma_0 \Sequent \quad$ نکالا جا سکتا ہے۔ لیکن تب $\Gamma_0$
+      سیٹ~$\Gamma$ کا ایسا فائنائٹ ذیلی سیٹ ہے جو تضاد والا ہے۔
+  \end{enumerate}
+\end{proof}
+
+\end{document}

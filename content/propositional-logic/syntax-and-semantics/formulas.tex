@@ -1,0 +1,147 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pl}{syn}{fml}
+
+\olsection{پروپوزیشنل لاجک کے فارمولے}
+
+پروپوزیشنل لاجک کے !!{formula}s \emph{!![obl]{propositional
+    variable}s}\iftag{prvFalse}{\iftag{prvTrue}{،}{ اور} پروپوزیشنل
+  کانسٹنٹ~$\lfalse$}{}\iftag{prvTrue}{\iftag{prvFalse}{
+    اور}{ اور} پروپوزیشنل کانسٹنٹ~$\ltrue$}{} سے بنتے ہیں، اور انہیں آپس میں جوڑنے کا کام \emph{لاجک کے
+  آپریٹر} (logical connective) کرتے ہیں۔
+
+\begin{enumerate}
+\item !![obl]{propositional variable}s $\Obj p_0$، $\Obj p_1$، \dots\ کا ایک !!{denumerable} سیٹ~$\PVar$
+\tagitem{prvFalse}{!!{falsity} کا پروپوزیشنل کانسٹنٹ~$\lfalse$۔}{}
+\tagitem{prvTrue}{!!{truth} کا پروپوزیشنل کانسٹنٹ~$\ltrue$۔}{}
+\item لاجک کے آپریٹر:
+  \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (نفی، negation)}{}
+  \iftag{prvAnd}{\ycomma $\land$ (اور، conjunction)}{}
+  \iftag{prvOr}{\ycomma $\lor$ (یا، disjunction)}{}
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional}، conditional)}{}
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional}، biconditional)}{}
+\item وقفے کے نشان: (، ) اور کاما۔
+\end{enumerate}
+
+پروپوزیشنل لاجک کی اس زبان کو ہم $\Lang L_0$ لکھتے ہیں۔
+
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{
+اوپر جو بنیادی (primitive) آپریٹر بتائے گئے، ان کے علاوہ ہم یہ سمبل بھی استعمال کرتے ہیں، جو
+\emph{تعریف سے} (defined) بنے ہیں:
+\startycommalist
+  \iftag{defNot}{\ycomma $\lnot$ (نفی، negation)}{}
+  \iftag{defAnd}{\ycomma $\land$ (اور، conjunction)}{}
+  \iftag{defOr}{\ycomma $\lor$ (یا، disjunction)}{}
+  \iftag{defIf}{\ycomma $\lif$ (!!{conditional}، conditional)}{}
+  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional}، biconditional)}{}
+  \iftag{defFalse}{\ycomma $\lfalse$ (!!{falsity})}{}
+  \iftag{defTrue}{\ycomma $\ltrue$ (!!{truth})}{}۔}{}
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse}
+\begin{explain}
+تعریف سے بنا ہوا سمبل باقاعدہ طور پر زبان کا حصہ نہیں ہوتا۔ اسے ہم بس مختصر طور پر لکھنے کے لیے لے آتے ہیں: صرف
+بنیادی سمبلوں سے لکھنے پر جو فارمولے کافی لمبے ہو جاتے، وہ اس سے مختصر طور پر لکھے جا سکتے ہیں۔ یہ فائدہ تو ظاہر
+ہے۔ لیکن اس سے بڑا فائدہ یہ ہے کہ ثبوت چھوٹے ہو جاتے ہیں۔ جو سمبل بنیادی ہو، اسے ثبوتوں میں الگ سے دیکھنا پڑتا
+ہے۔ یعنی جتنے زیادہ بنیادی سمبل، اتنے ہی لمبے ہمارے ثبوت۔
+\end{explain}
+\end{tagblock}
+
+
+\begin{intro}
+ہو سکتا ہے کہ آپ ان چیزوں کو دوسرے ناموں اور دوسرے سمبلوں سے جانتے ہوں۔ لاجک کی کتابوں میں (اور پڑھانے والوں کے ہاں) ``نفی'' کے لیے عام طور پر $\sim$، $\neg$ یا~!\ چلتا ہے، اور ``اور'' یعنی ``کنجنکشن'' کے لیے $\wedge$،
+$\cdot$ یا $\&$۔ ``کنڈیشنل'' یا ``امپلیکیشن'' کے لیے $\rightarrow$، $\Rightarrow$ اور $\supset$ عام
+ہیں۔ \iftag{prvIff,defIff}{``بائی کنڈیشنل''، ``بائی امپلیکیشن'' یا ``(مٹیریل) ایکویولینس'' کے سمبل
+  $\leftrightarrow$، $\Leftrightarrow$ اور $\equiv$ ہیں۔}{}
+\iftag{prvFalse,defFalse}{سمبل $\lfalse$ کو کوئی ``فالسٹی'' کہتا ہے، کوئی ``فالسم''، کوئی ``ابسرڈٹی''
+  اور کوئی ``باٹم''۔}{}
+\iftag{prvTrue,defTrue}{سمبل $\ltrue$ کو کوئی ``ٹروتھ'' کہتا ہے، کوئی ``ویرم'' اور کوئی ``ٹاپ''۔}{}
+\end{intro}
+
+\begin{defn}[فارمولا]
+\ollabel{defn:formulas}
+پروپوزیشنل لاجک کے \emph{!![obl]{formula}s} (formula) کا سیٹ~$\Frm[L_0]$ انڈکشن سے اس طرح طے ہوتا ہے:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ ایک ایٹمک !!{formula} ہے۔}{}
+
+\tagitem{prvTrue}{$\ltrue$ ایک ایٹمک !!{formula} ہے۔}{}
+
+\item ہر !!{propositional variable}~$\Obj p_i$ ایک ایٹمک !!{formula} ہے۔
+
+\tagitem{prvNot}{اگر $!A$ !!{formula} ہے، تو $\lnot !A$ بھی !!{formula} ہے۔}{}
+
+\tagitem{prvAnd}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \land !B)$ بھی !!{formula} ہے۔}{}
+
+\tagitem{prvOr}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \lor !B)$ بھی !!{formula} ہے۔}{}
+
+\tagitem{prvIf}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \lif !B)$ بھی !!{formula} ہے۔}{}
+
+\tagitem{prvIff}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \liff !B)$ بھی !!{formula} ہے۔}{}
+
+\tagitem{limitClause}{ان کے سوا کچھ بھی !!{formula} نہیں ہے۔}{}
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+!![obl]{formula}s کی یہ تعریف ایک \emph{انڈکشن والی تعریف} (inductive definition) ہے۔ اصل میں ہم
+!![obl]{formula}s کا سیٹ لامتناہی مرحلوں (stage) میں بناتے ہیں۔ پہلے مرحلے میں ہم سارے ایٹمک فارمولوں کو فارمولا ٹھہرا
+دیتے ہیں۔ تعریف کے شروع کے کیس یہی کہتے ہیں، یعنی \iftag{prvTrue}{$\ltrue$، }{}
+\iftag{prvFalse}{$\lfalse$، }{}
+$\Obj p_i$ والے کیس۔ تو ``ایٹمک !!{formula}'' (atomic formula) کا مطلب ہوا: اس شکل کا کوئی بھی !!{formula}۔
+
+تعریف کے باقی کیس اس بات کے اصول ہیں کہ جو !!{formula}s بن چکے ہیں، ان سے نئے !!{formula}s کیسے بنیں۔ دوسرے مرحلے میں
+ان اصولوں سے ہم ایٹمک !![obl]{formula}s سے !!{formula}s بناتے ہیں۔ تیسرے مرحلے میں ہم ایٹمک فارمولوں سے اور دوسرے مرحلے
+میں ملے ہوئے فارمولوں سے نئے فارمولے بناتے ہیں، اور اسی طرح آگے۔ جو کچھ ایسے کسی مرحلے میں کبھی نہ کبھی بن جائے، وہی
+!!{formula} ہے، اور کچھ نہیں۔
+\end{explain}
+
+جب $!B$ اور $!C$ کو کسی دو جگہوں والے آپریٹر~$\ast$ سے جوڑ کر فارمولا $(!B \ast !C)$ بنے، تو اسے لکھتے وقت ہم
+اکثر سب سے باہر والے دونوں بریکٹ چھوڑ دیں گے اور بس~$!B \ast !C$ لکھیں گے۔
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse}
+\begin{defn}
+تعریف سے بنے آپریٹروں والے فارمولوں کو اس طرح سمجھیے:
+
+\begin{tagenumerate}{defTrue,defFalse,defNot,defOr,defAnd,defIf,defIff}
+
+\tagitem{defTrue}{\iftag{prvFalse}{$\lnot\lfalse$}{کسی ایک طے شدہ ایٹمک !![obl]{formula}~$!A$ کے لیے
+    $(!A \lor \lnot !A)$} کو مختصر طور پر $\ltrue$ لکھتے ہیں۔}{}
+
+\tagitem{defFalse}{\iftag{prvTrue}{$\lnot\ltrue$}{کسی ایک طے شدہ ایٹمک !![obl]{formula}~$!A$ کے لیے
+    $(!A \land \lnot !A)$} کو مختصر طور پر $\lfalse$ لکھتے ہیں۔}{}
+
+\tagitem{defNot}{$!A \lif \lfalse$ کو مختصر طور پر $\lnot !A$ لکھتے ہیں۔}{}
+
+\tagitem{defOr}{\iftag{prvAnd}{$\lnot(\lnot !A \land \lnot !B)$}{$\lnot !A \lif
+    !B$} کو مختصر طور پر $!A \lor !B$ لکھتے ہیں۔}{}
+
+\tagitem{defAnd}{\iftag{prvOr}{$\lnot(\lnot !A \lor \lnot !B)$}{$\lnot (!A \lif
+    \lnot !B)$} کو مختصر طور پر $!A \land !B$ لکھتے ہیں۔}{}
+
+\tagitem{defIf}{\iftag{prvOr}{$(\lnot !A \lor !B)$}{$\lnot (!A \land \lnot !B)$} کو مختصر طور پر
+  $!A \lif !B$ لکھتے ہیں۔}{}
+
+\tagitem{defIff}{$(!A \lif !B) \land (!B
+  \lif !A)$ کو مختصر طور پر $!A \liff !B$ لکھتے ہیں۔}{}
+\end{tagenumerate}
+\end{defn}
+\end{tagblock}
+
+\begin{defn}[ہوبہو ایک ہونا]
+سمبل $\ident$ یہ کہتا ہے کہ سمبلوں کی دو سٹرنگیں ہوبہو ایک ہیں (syntactic identity)۔ یعنی $!A \ident !B$ تبھی
+اور صرف تبھی جب $!A$ اور $!B$ سمبلوں کی برابر لمبائی والی سٹرنگیں ہوں، اور دونوں میں ہر جگہ پر ایک ہی سمبل ہو۔
+\end{defn}
+
+سمبل $\ident$ کے آس پاس ایسی سٹرنگیں بھی آ سکتی ہیں جو سرے سے سرا جوڑ کر (concatenation) بنی ہوں۔ مثلاً، $!A
+\ident (!B \lor !C)$ کا مطلب ہے: سمبلوں کی سٹرنگ~$!A$ وہی سٹرنگ ہے جو ان چیزوں کو اسی ترتیب میں سرے سے
+سرا جوڑنے پر بنتی ہے: کھلنے والا بریکٹ، سٹرنگ $!B$، سمبل $\lor$، سٹرنگ~$!C$، اور بند ہونے والا بریکٹ۔
+اگر ایسا ہے، تو ہمیں پتا ہے کہ $!A$ کا پہلا سمبل کھلنے والا بریکٹ ہے، کہ $!A$ کے اندر (دوسرے سمبل سے شروع ہو کر)
+سٹرنگ $!B$ آتی ہے، کہ اس کے ٹھیک بعد $\lor$ آتا ہے، وغیرہ۔
+
+\end{document}

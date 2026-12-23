@@ -1,0 +1,504 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: ce-topmost
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pt}{cut}{top}
+
+\olsection{سب سے اوپر والے کٹ ہٹانا}
+
+\begin{defn}
+ایسی !!a{proof}~$\pi$ لیجیے جو \CutCS{} اصول پر ختم ہوتی ہے،
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+اور جس میں \CutCS{} کا اور کوئی قدم نہیں ہے۔~$\pi$ کی \emph{کٹ اونچائی} (cut height) $\cheight{\pi} = \pheight{\pi_1} + \pheight{\pi_2}$ ہے۔~$\pi$ کی
+\emph{کٹ رینک} (cut rank) $\cutrank{\pi} = \depth{!A}$ ہے۔
+\end{defn}
+
+\begin{lem}\ollabel{lem:cut-adm-G3c}
+\CutCS{} اصول~\Log{G3c} میں جائز ہے۔ دوسرے لفظوں میں، اگر $\pi$ ایسی !!a{proof} ہے جس کے آخر میں ایک ہی بار~\CutCS{} لگا ہے، اور باقی جگہ
+صرف~$\Log{G3c}$ کے اصول لگے ہیں، تو~\Log{G3c} میں اسی آخری سیکوئنٹ کی !!a{proof}~$\pi'$ ہے۔
+\end{lem}
+
+\begin{proof}
+یہ ثبوت کٹ اونچائی اور کٹ رینک، دونوں پر ایک ساتھ، یعنی دوہری انڈکشن (double induction) سے چلتا ہے۔ !!{proof}~$\pi$ اس طرح ختم ہوتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+
+پہلا قدم: $\cheight{\pi} = 0$ اور $\cutrank{\pi} = 0$۔ $\cheight{\pi} = \pheight{\pi_1} + \pheight{\pi_2} = 0$ ہے، اس لیے $\Gamma \Sequent \Delta, !A$ اور $!A, \Gamma
+\Sequent \Delta$، دونوں ایکسیوم ہیں۔ دو کیس ہیں: (a)~یا تو $!A$ ان میں سے کسی ایک میں مرکزی نہیں ہے، یا (b)~$!A$ دونوں میں مرکزی ہے۔ نیچے ہم دکھائیں گے کہ دونوں
+کیسوں میں $\Gamma \Sequent \Delta$ کو ایکسیوم ہونا ہی ہے (اور یہ دکھانے کے لیے ہمیں انڈکشن کے مفروضے کی ضرورت نہیں)۔
+
+اب ہم کئی کیس الگ الگ کریں گے۔ تقسیم اس حساب سے ہے کہ $\pi_1$ اور $\pi_2$ ایکسیوم ہیں یا کسی قدم پر ختم ہوتی ہیں، اور اس قدم میں $!A$~مرکزی ہے یا نہیں۔ پہلا قدم کیس
+A اور~B میں آ جاتا ہے۔ اگلے قدم میں ہم مانتے ہیں کہ $\cheight{\pi} > 0$ ہے یا $\cutrank{\pi} > 0$ (یا دونوں)۔ وہاں ہم انڈکشن کا مفروضہ کام میں لا سکتے ہیں۔ وہ یہ ہے: جو
+بھی !!{proof} ایک اکیلے~\CutCS{} پر ختم ہوتی ہو، اس سے یہ آخری~\CutCS{} ہٹایا جا سکتا ہے، بشرطیکہ یا تو اس کی کٹ رینک $= \cutrank{\pi}$ ہو اور کٹ اونچائی $<
+\cheight{\pi}$، یا اس کی کٹ رینک~$< \cutrank{\pi}$ ہو۔ جس کیس میں $\cheight{\pi} = 0$ ہے (یعنی دونوں بنیادیں ایکسیوم ہیں)، وہ کیس~A اور~B میں آ جاتا ہے۔ جن کیسوں میں
+$\cheight{\pi} > 0$ ہے، وہ کیس C--D میں آتے ہیں۔
+
+\paragraph{کیس A:}
+کوئی $!B$ ایسا ہے جو $\Gamma$ اور~$\Delta$، دونوں میں آتا ہے۔ تب $\Gamma \Sequent \Delta$ ایکسیوم ہے (اگر $!B$~ایٹمک ہو)، یا پھر \olref[seq][ex]{prop:G3c-axioms} سے \Log{G3c} میں اس کی بغیر \CutCS{} والی !!a{proof}~$\pi'$ ہے۔ پہلے قدم کا کیس~(a) اس میں آ جاتا ہے: اگر سیکوئنٹ $\Gamma \Sequent \Delta, !A$ میں یا $!A, \Gamma \Sequent \Delta$ میں $!A$ مرکزی نہیں
+ہے، اور یہ ایکسیوم ہیں، تو کوئی دوسرا ایٹمک~$!B$ ضرور ہوگا جو $\Gamma$ اور~$\Delta$، دونوں میں آتا ہو۔ اگلے قدم کا وہ حصہ بھی اسی میں آ جاتا ہے جس میں ایک بنیاد ایسا ایکسیوم ہو جس میں $!A$
+مرکزی نہیں ہے (چاہے دوسری بنیاد کسی اصول کا نتیجہ ہی کیوں نہ ہو)۔
+
+\paragraph{کیس B:} دونوں بنیادیں ایکسیوم ہیں، اور $!A$ مرکزی ہے، اس لیے ایٹمک ہے۔ بائیں بنیاد $\Gamma \Sequent \Delta, !A$ کو دیکھیے۔ $!A$ مرکزی ہے، اس لیے وہ $\Gamma$ میں لازماً آتا ہے (ورنہ
+$\Gamma \Sequent \Delta, !A$ ایکسیوم نہ ہوتا)۔ اسی طرح $!A$ لازماً $\Delta$ میں بھی آتا ہے، ورنہ $!A, \Gamma \Sequent \Delta$ ایکسیوم نہ ہوتا۔ اس طرح $!A$ ایٹمک ہے اور $\Gamma$ اور $\Delta$،
+دونوں میں آتا ہے، یعنی $\Gamma \Sequent \Delta$ ایکسیوم ہے۔ پہلے قدم کا کیس~(b) اس میں آ جاتا ہے۔
+
+\begin{center}
+کیس A اور B دوسرے انداز سے
+\end{center}
+
+\paragraph{کیس A:} کٹ کی ایک بنیاد $!C, \Gamma' \Sequent \Delta', !C$ کی شکل کا ایکسیوم ہے، جس میں $!C$~ایٹمک ہے۔ اگر $!C$ کٹ-!!{formula}~$!A$ نہیں ہے، تو $!C$ لازماً $\Gamma$ اور~$\Delta$، دونوں میں آتا ہے۔ تب $\Gamma \Sequent \Delta$ ایکسیوم ہے، اور اسی کو ہم~$\pi'$ مان سکتے ہیں۔ اگر $!C \ident !A$ ہی کٹ-!!{formula} ہے، تو دو باتیں ہو سکتی ہیں۔ یا تو (جب بائیں بنیاد
+ایکسیوم ہو) $!A \in \Gamma$ ہے اور $\Gamma = \Gamma', !A$، یا (جب دائیں بنیاد ایکسیوم ہو) $!A \in \Delta$ ہے اور $\Delta = \Delta', !A$۔ پہلی صورت میں !!{proof}~$\pi_2$ سیکوئنٹ $!A, !A, \Gamma' \Sequent \Delta$ کی ہے، اور \LeftR{\Contraction} کے جائز ہونے سے (\olref[seq][inv]{prop:G3c-cont-adm}) $\Gamma \Sequent \Delta$ کی !!a{proof} ہے۔ دوسری صورت میں !!{proof}~$\pi_2$ سیکوئنٹ $\Gamma \Sequent \Delta', !A, !A$ کی ہے، اور \RightR{\Contraction} کے جائز ہونے سے ہمیں $\Gamma \Sequent \Delta$ کی !!a{proof} مل جاتی ہے۔
+
+\paragraph{کیس B:} ایک بنیاد~$\lfalse, \Gamma' \Sequent \Delta'$ کی شکل کا ایکسیوم ہے۔ اگر ایسا ایکسیوم بائیں بنیاد ہے، تو $\lfalse \in \Gamma$ ہے، اور $\Gamma \Sequent \Delta$ بھی ایکسیوم ہے۔ اگر
+ایسا ایکسیوم دائیں بنیاد ہے، تو یا تو $\lfalse \in \Gamma$ ہے (اور تب $\Gamma \Sequent \Delta$ پھر سے ایکسیوم ہے)، یا $!A \ident \lfalse$ ہے۔ اس دوسری صورت میں !!{proof}~$\pi_1$ سیکوئنٹ $\Gamma \Sequent \Delta, \lfalse$ کی ہے۔ اسے ہم~$\Gamma \Sequent \Delta$ کی !![obl]{proof} میں بدل سکتے ہیں:~$\pi_1$ کے ہر سیکوئنٹ کے دائیں حصے سے~$\lfalse$ کی ایک کاپی مٹا دیجیے۔
+(سوال:~$\pheight{\pi_1}$ پر انڈکشن سے اس کی جانچ کیجیے۔)
+
+اب مان لیجیے کہ نہ کیس~A لاگو ہوتا ہے، نہ کیس~B۔ باقی کیسوں میں $\cheight{\pi} > 0$ ہے، یعنی کم سے کم ایک بنیاد کسی قدم کا نتیجہ ہے۔
+
+\paragraph{کیس C اور D: کٹوں کی ادلا بدلی۔}
+کیس~C اور~D میں جو جو صورتیں دیکھی جائیں گی، ان سب کا سانچہ ایک ہی ہے۔ ہم ایسی !![obl]{proof} سے شروع کرتے ہیں جو~\CutCS{} پر ختم ہوتی ہے، اور جس میں ایک بنیاد ایسے اصول~$R$ سے ملی ہے جس میں
+کٹ-!!{formula}~$!A$ مرکزی نہیں ہے (مرکزی کوئی اور !!{formula}~$!D$ ہے)۔ اس !![obl]{proof} میں اصول~$R$ کے بعد \CutCS{} آتا ہے، اور سانچے کے طور پر وہ ایسی نظر آتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !D, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, \Gamma, \Pi \fCenter \Delta', \Lambda$
+\RightLabel{$R$}
+\UnaryInf$!A, \Gamma \fCenter \Delta', !D$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !D$
+\DisplayProof
+\]
+اس میں صرف وہ کیس آتا ہے جس میں $R$~ایک بنیاد والا اور دائیں طرف کا اصول ہے، اصول~$R$ کا مرکزی !!{formula} $A$ نہیں ہے، اور جو !!{formula}~$!D$ مرکزی \emph{ہے}، وہ~\CutCS{} کی دائیں بنیاد کے دائیں
+حصے میں آتا ہے۔ اگر $!D$~بائیں حصے میں آتا (یعنی $R$ بائیں طرف کا اصول ہوتا)، یا~\CutCS{} کی بائیں بنیاد میں آتا، تو، ظاہر ہے، تصویر کچھ اور ہوتی۔ $\Pi$ اور~$\Lambda$ میں جو
+!!{formula}s ہیں، وہ اصول~$R$ کے ایکٹیو !![obl]{formula}s کی جگہ کھڑے ہیں۔
+
+ہم یہ ترتیب الٹ دیتے ہیں، اور ایسی !!a{proof} لیتے ہیں جس میں کٹ~\CutCS{} کے بعد اصول $R$ آتا ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma, \Pi \fCenter \Delta', !D, \Lambda, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, \Gamma, \Pi \fCenter \Delta', !D, \Lambda$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta', !D, \Lambda$
+\RightLabel{$R$}
+\UnaryInf$\Gamma, \fCenter \Delta', !D, !D$
+\DisplayProof
+\]
+$\pi_1$ اور $\pi_3$ سے $\pi_1'$ اور $\pi_3'$ حاصل کرنے کے لیے ہم !!{hp} ویکننگ لگاتے ہیں۔
+
+یہاں ہم \CutCS{} اور~$R$ کی ترتیب بدلتے ہیں، اس لیے اسے ``کٹ کو~$R$ کے پار اوپر لے جانا'' (permuting a cut upwards) کہتے ہیں۔ اس سے اس !![obl]{proof} کی اونچائی گھٹتی ہے جو~\CutCS{} کی دائیں بنیاد پر ختم ہوتی ہے، اور اس لیے کٹ اونچائی گھٹتی ہے۔ مطلب یہ کہ نئے \CutCS{} پر ختم ہونے والی ذیلی !![obl]{proof}s کے بارے میں ہم مان سکتے ہیں کہ ان کی !!{height} $\pi_1$ اور $\pi_3$ سے زیادہ نہیں ہے،
+اس لیے کٹ اونچائی کم ہو جاتی ہے (دائیں طرف سے ہم نے ایک قدم ہٹا دیا ہے)۔ اب انڈکشن کا مفروضہ لاگو ہوتا ہے، جو ہمیں بتاتا ہے کہ یہ \CutCS{} قدم ہٹایا جا سکتا ہے۔ آخر میں ہم~$!D$ کی فالتو کاپی
+ہٹا دیتے ہیں، اور یہ اس لیے ہو پاتا ہے کہ~$\RightR{\Contraction}$ جائز ہے۔
+
+\paragraph{کیس C:}
+$\pi_1$ اور $\pi_2$ میں سے کم سے کم ایک کسی ایسے، ایک بنیاد والے اصول~$R$ پر ختم ہوتی ہے جس میں $!A$~مرکزی نہیں ہے۔ کل 18 کیس ہیں۔ یہ اس پر منحصر ہیں کہ کٹ~\CutCS{} کی بائیں بنیاد میں $!A$ مرکزی نہیں
+ہے یا دائیں میں، اور اس پر کہ ایک بنیاد والے نو اصولوں (\LeftR{\lnot}، \RightR{\lnot}، \RightR{\lor}، \LeftR{\land}، \RightR{\lif}، اور کوانٹیفائروں کے چار اصول) میں سے اصول~$R$ کون سا
+ہے۔ ہم صرف دو مثالیں دیکھتے ہیں: دونوں میں !![obl]{proof}~$\pi_2$ کے آخری قدم میں $!A$ مرکزی نہیں ہے۔ ایک میں یہ آخری اصول~$\RightR{\lif}$ ہے، دوسرے میں~\LeftR{\lexists}۔ باقی کیس ایسے ہی
+ہیں، اور انہیں آپ خود دیکھیے۔
+
+مان لیجیے $\pi$ اس طرح ختم ہوتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !B \lif !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, !B, \Gamma \fCenter \Delta', !C$
+\RightLabel{$\RightR{\lif}$}
+\UnaryInf$!A, \Gamma \fCenter \Delta', !B \lif !C$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \lif !C$
+\DisplayProof
+\]
+یہاں $\Delta = \Delta', !B \lif !C$ ہے۔ $\pi_1$ پر ہم !!{hp} ویکننگ (\olref[seq][adm]{prop:weak-G3c-adm}) لگاتے ہیں، اور $!B, \Gamma \fCenter \Delta', !B \lif !C, !C, !A$ کی
+!!a{proof} $\pi_1'$ پاتے ہیں (ویکننگ سے بائیں طرف $!B$ آیا اور دائیں طرف $!C$)۔ اسی طرح~$\pi_3$ پر \olref[seq][adm]{prop:weak-G3c-adm} لگا کر ہمیں $!A, !B, \Gamma \fCenter \Delta', !B \lif
+!C, !C$ کی !!a{proof}~$\pi_3'$ ملتی ہے (ویکننگ سے دائیں طرف $!B \lif !C$ آیا)۔ اب انڈکشن کا مفروضہ اس پر لاگو ہوتا ہے،
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta', !B \lif !C, !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, !B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\DisplayProof
+\]
+جس کا کٹ-!!{formula}~$!A$ ہے: اس !![obl]{proof} کی کٹ رینک وہی ہے جو~$\pi$ کی، اور کٹ اونچائی~$\pi$ سے کم۔ اس سے ہمیں \Log{G3c} میں~$!B, \Gamma \fCenter \Delta', !B \lif !C, !C$ کی بغیر \CutCS{} والی
+!!a{proof}~$\pi_4$ ملتی ہے۔ اس پر $\RightR{\lif}$ لگائیے، اور $\Gamma \fCenter \Delta', !B \lif !C, !B \lif !C$ کی !!a{proof} مل جاتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_4$}
+\Deduce$!B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\RightLabel{$\RightR{\lif}$}
+\UnaryInf$\Gamma \fCenter \Delta', !B \lif !C, !B \lif !C$
+\DisplayProof
+\]
+ہمیں $\Gamma \Sequent \Delta$ کی، یعنی $\Gamma \fCenter \Delta', !B \lif !C$ کی !!a{proof}~$\pi'$ چاہیے۔ وہ \olref[seq][inv]{prop:G3c-cont-adm} (یعنی کانٹریکشن کے جائز ہونے) سے مل جاتی ہے۔
+
+اب مان لیجیے $\pi$ اس طرح ختم ہوتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\lexists[x][!B(x)], \Gamma' \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{$\LeftR{\lexists}$}
+\UnaryInf$!A, \lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma' \fCenter \Delta$
+\DisplayProof
+\]
+پھر سے ہم انڈکشن کا مفروضہ لگاتے ہیں، اس بار اس پر:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1[!B(c) \Sequent {}]$}
+\Deduce$\lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta, !A$
+\AxiomC{}
+\LeftLabel{$\pi_3[\lexists[x][!B(x)] \Sequent {}]$}
+\Deduce$!A, \lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$\lexists[x][!B(x)], \lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\DisplayProof
+\]
+غور کیجیے کہ آئیگن ویری ایبل کی شرط پوری ہوتی ہے۔ وجہ یہ ہے کہ~$\pi_2$ کے~\LeftR{\lexists} پر لگی آئیگن ویری ایبل کی شرط یقینی بناتی ہے کہ $c$ نہ $\lexists[x][!B(x)]$ میں آتا ہے، نہ $\Gamma'$ میں،
+نہ~$\Delta$ میں۔ آخر میں \olref[seq][inv]{prop:G3c-cont-adm} لگائیے۔
+
+
+\paragraph{کیس D:}
+$\pi_1$ اور $\pi_2$ میں سے کم سے کم ایک کسی ایسے، دو بنیادوں والے اصول~$R$ پر ختم ہوتی ہے جس میں $!A$ مرکزی نہیں ہے۔ کل 6 کیس ہیں۔ ہم وہ کیس دیکھتے ہیں جس میں !![obl]{proof}~$\pi_2$ کے آخری قدم میں $!A$ مرکزی نہیں
+ہے، اور $\pi_2$ کا آخری اصول~$\RightR{\land}$ ہے؛ باقی کیس ایسے ہی ہیں۔
+
+مان لیجیے $\pi$ اس طرح ختم ہوتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B$
+\AxiomC{}
+\RightLabel{$\pi_4$}
+\Deduce$!A, \Gamma \fCenter \Delta', !C$
+\RightLabel{$\RightR{\land}$}
+\BinaryInf$!A, \Gamma \fCenter \Delta', !B \land !C$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+انڈکشن کا مفروضہ ان دو !![obl]{proof}s پر لاگو ہوتا ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !B, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B \land !C, !B$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !B$
+\DisplayProof
+\]
+اور
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B \land !C, !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_4'$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B \land !C, !C$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !C$
+\DisplayProof
+\]
+یہاں \Log{G3c} کی !!{proof}s $\pi_1'$ اور $\pi_1''$ ہمیں !!{proof}~$\pi_1$ سے ملی ہیں، جس پر ہم نے !!{hp} ویکننگ (\olref[seq][adm]{prop:weak-G3c-adm}) لگائی (ایک بار دائیں طرف $!B$ لا کر، اور ایک بار $!C$)۔
+!!{proof}s $\pi_3'$ اور~$\pi_4'$ بھی $\pi_3$ اور~$\pi_4$ پر !!{hp} ویکننگ لگا کر ہی ملی ہیں: $\pi_3$ سے $\pi_3'$ ملی، اور~$\pi_4$ سے $\pi_4'$ (دونوں بار دائیں طرف $!B \land !C$ لا کر)۔
+
+انڈکشن کے مفروضے سے ہمیں \Log{G3c} میں $\Gamma \fCenter \Delta', !B \land !C, !B$ کی !!{proof}~$\pi_5$ ملتی ہے اور $\Gamma \fCenter \Delta', !B \land !C, !C$ کی !!{proof}~$\pi_6$۔ ان دونوں کو ہم
+اصول~$\RightR{\land}$ سے جوڑ کر $\Gamma \Sequent \Delta', !B \land !C, !B \land !C$ کی !!a{proof} بنا لیتے ہیں:
+\[
+\AxiomC{}
+\RightLabel{$\pi_5$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !B$
+\AxiomC{}
+\RightLabel{$\pi_6$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta, !B \land !C, !B \land !C$
+\DisplayProof
+\]
+ہمیں $\Gamma \Sequent \Delta$ کی، یعنی $\Gamma \fCenter \Delta', !B \land !C$ کی !!a{proof} چاہیے، اور وہ \olref[seq][inv]{prop:G3c-cont-adm} (یعنی کانٹریکشن کے جائز ہونے) سے مل جاتی ہے۔
+
+\paragraph{کیس E: کٹوں کو ریڈیوس کرنا۔}
+آخری کیس اس صورت کا ہے جس میں $\pi_1$ اور $\pi_2$، دونوں ایسے قدموں پر ختم ہوتی ہیں جن میں $!A$ مرکزی ہے۔ چھ کیس ہیں:~$!A$ کا !!{main operator} جو جو ہو سکتا ہے، ان میں سے ہر ایک کے لیے ایک۔
+
+ہر کیس میں ہم ایسے \CutCS{} کو، جس کا کٹ-!!{formula}~$!A$ ہے، ایک یا زیادہ ایسے کٹوں میں بدل دیتے ہیں جو~$!A$ کے ذیلی !![obl]{formula}s پر، یعنی اس کے اندر کے !![obl]{formula}s پر لگے ہیں۔ یہ ذیلی !!{formula}s وہی ہیں جو ان قدموں کے ایکٹیو !!{formula}s
+تھے جن کا مرکزی !!{formula}~$!A$ ہے۔ اسی لیے ان کیسوں کو اکثر کٹ والے قدم کی ``ریڈکشن'' (reduction) یا ``کنورژن'' بھی کہتے ہیں۔
+
+\begin{enumerate}
+\item اگر $!A \ident \lnot !B$ ہے، تو $\pi$ اس طرح ختم ہوتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\Gamma \fCenter \Delta, \lnot !B$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !B, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+انڈکشن کے مفروضے سے اس !![obl]{proof} میں سے \CutCS{} ہٹایا جا سکتا ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+
+\item
+اگر $!A \ident (!B \lor !C)$ ہے، تو $\pi$ اس طرح ختم ہوتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B, !C$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lor !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!B \lor !C, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+\CutCS{} پر ختم ہونے والی یہ !!{proof} دیکھیے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B, !C$
+\AxiomC{}
+\RightLabel{$\pi_2'''$}
+\Deduce$!C, \Gamma \fCenter \Delta, !B$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta, !B$
+\DisplayProof
+\]
+یہاں $\pi_2'''$ ہمیں $\pi_2''$ پر !!{hp} ویکننگ لگا کر ملی ہے۔ اس !![obl]{proof} کی کٹ رینک $< \cutr{\pi}$ ہے، کیونکہ $\depth{!C} < \depth{!B \lor !C}$۔ اس لیے انڈکشن کے مفروضے سے \Log{G3c} میں
+$\Gamma \fCenter \Delta, !B$ کی !!a{proof} $\pi_1''$ ملتی ہے۔ اب \CutCS{} پر ختم ہونے والی یہ !!{proof} دیکھیے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+اس کی کٹ رینک $= \depth{!B} < \depth{!B \lor !C}$ ہے۔ اس لیے انڈکشن کا مفروضہ پھر لاگو ہوتا ہے، اور $\Gamma \fCenter \Delta$ کی !!a{proof} $\pi'$ مل جاتی ہے۔
+
+\item $!A \ident (!B \land !C)$۔ یہ کیس آپ کے لیے ہے۔
+
+\item اگر $!A \ident (!B \lif !C)$ ہے، تو $\pi$ اس طرح ختم ہوتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lif !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+\CutCS{} پر ختم ہونے والی یہ !!{proof} دیکھیے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+اس کی کٹ رینک~$\pi$ سے کم ہے۔ انڈکشن کے مفروضے سے $!B, \Gamma \fCenter \Delta$ کی !!a{proof}~$\pi_1''$ ملتی ہے۔ اب یہ دوسری !!{proof} دیکھیے، جو~\CutCS{} پر ہی ختم ہوتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+اس کی کٹ رینک بھی~$\pi$ کی کٹ رینک سے کم ہے۔ اس لیے انڈکشن کے مفروضے سے $\Gamma \fCenter \Delta$ کی ایک \Log{G3c}-!!{proof}~$\pi'$ مل جاتی ہے۔
+\item اگر $!A \ident \lforall[x][!B(x)]$ ہے، تو $\pi$ اس طرح ختم ہوتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B(t), \lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$\lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+انڈکشن کے مفروضے سے اس !![obl]{proof} میں سے \CutCS{} ہٹایا جا سکتا ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$!B(t), \Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B(t), \lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B(t), \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+اس میں $\pi_1''$ ہمیں $\pi_1$ پر (نہ کہ~$\pi_1'$ پر!) !!{hp} ویکننگ لگا کر ملی ہے۔ (اس !![obl]{proof} کی کٹ رینک وہی ہے، لیکن کٹ اونچائی کم ہے۔) اس سے ہمیں $!B(t), \Gamma \fCenter \Delta$ کی
+!!a{proof}~$\pi_2''$ ملتی ہے۔
+
+!!{proof}~$\pi_1'$ کا آخری سیکوئنٹ $\Gamma \Sequent \Delta, !B(c)$ ہے، اور $c$~ایک~$\RightR{\lforall}$ قدم کا آئیگن ویری ایبل ہے۔ اس لیے $c$~نہ~$!B(x)$ میں آتا ہے، نہ $\Gamma$ میں، نہ~$\Delta$ میں۔ ہم مان کر چل رہے ہیں
+کہ !!{proof}~$\pi$ ریگولر ہے۔ اس لیے $c$~صرف اس کے ٹھیک بعد والے~$\RightR{\lforall}$ قدم کا آئیگن ویری ایبل ہے اور صرف اسی کے اوپر آتا ہے، یعنی وہ صرف~$\pi_1'$ میں آتا ہے اور~$\pi_1'$ کے کسی قدم کا
+آئیگن ویری ایبل نہیں ہے۔ اب !![obl]{proof}~$\pi_2$ میں $c$ نہیں آتا، اس لیے وہ~$t$ میں بھی نہیں آ سکتا۔ \olref[seq][qua]{lem:subst-regular} سے !!{proof}~$\Subst{\pi_1'}{t}{c}$ سیکوئنٹ $\Gamma \Sequent \Delta, !B(t)$ کی ہے۔ اب ہم انڈکشن کا مفروضہ اس !![obl]{proof} پر لگاتے ہیں:
+\[
+\AxiomC{}
+\RightLabel{$\Subst{\pi_1'}{t}{c}$}
+\Deduce$\Gamma \fCenter \Delta, !B(t)$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!B(t), \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+(انڈکشن کا مفروضہ اس لیے لاگو ہوتا ہے کہ کٹ-!!{formula}~$!B(t)$ ہے، اور اس لیے اس !![obl]{proof} کی کٹ رینک~$\pi$ سے کم ہے۔)
+\item $!A \ident \lexists[x][!B(x)]$ والا کیس ہم آپ کے لیے چھوڑتے ہیں۔
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+\olref{lem:cut-adm-G3c} کے ثبوت میں کیس~D کا وہ حصہ جانچیے جس میں !![obl]{proof}~$\pi_1$ کے آخری قدم میں $!A$ مرکزی نہیں ہے، اور یہ قدم~$\LeftR{\lif}$ ہے۔ (غور کیجیے: اس سوال کا ایک حصہ یہ ہے کہ آپ صاف صاف بتائیں کہ
+آپ کو ثابت کیا کرنا ہے، یعنی اس کیس میں $\pi$ کی شکل کیا ہے۔)
+\end{prob}
+
+\begin{prob}
+\olref{lem:cut-adm-G3c} کے ثبوت میں کیس~D کا وہ حصہ جانچیے جس میں !![obl]{proof}~$\pi_1$ کے آخری قدم میں $!A$ مرکزی نہیں ہے، اور یہ قدم~$\LeftR{\lforall}$ ہے۔
+\end{prob}
+
+\begin{prob}
+\olref{lem:cut-adm-G3c} کے ثبوت میں کیس~E کا وہ حصہ جانچیے جس میں $!A$ مرکزی ہے، اور وہ بھی $\pi_1$ اور $\pi_2$، دونوں کے آخری قدموں میں، اور $!A \ident (!B \land !C)$ ہے۔
+\end{prob}
+
+\begin{prob}
+\olref{lem:cut-adm-G3c} کے ثبوت میں کیس~E کا وہ حصہ جانچیے جس میں $!A$ مرکزی ہے، اور وہ بھی $\pi_1$ اور $\pi_2$، دونوں کے آخری قدموں میں، اور $!A \ident \lexists[x][!B(x)]$ ہے۔
+\end{prob}
+
+غور کیجیے کہ کیس~E میں \CutCS{} پر ختم ہونے والی جس !![obl]{proof} پر ہم انڈکشن کا مفروضہ لگاتے ہیں، اس کی کٹ اونچائی شروع والی !![obl]{proof} کی کٹ اونچائی سے زیادہ بھی ہو سکتی ہے۔ مثلاً، $!A \ident (!B \lif !C)$ والے کیس
+میں ہم نے $\pi$ کو ایسی !![obl]{proof} میں بدلا جس میں \CutCS{} کے دو قدم ہیں:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_1''$}
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+اوپر والے \CutCS{} کی، جو $\pi_1'$ اور $\pi_2''$ کے درمیان ہے، کٹ رینک بھی~$\pi$ سے کم ہے اور کٹ اونچائی بھی۔ لیکن !!{proof}~$\pi_1''$ (جو انڈکشن کا مفروضہ لگانے سے ملی) کی کٹ اونچائی اب~$\pi$ سے کم نہیں رہتی۔ پھر بھی نیچے والے
+\CutCS{} کا کٹ-!!{formula} $!B$ ہے، اس لیے اس کی کٹ-\emph{رینک}~$\pi$ کی کٹ رینک سے کم ہے۔
+
+\olref{lem:cut-adm-G3c} سے پتا چلتا ہے کہ !![obl]{proof} سے سب سے اوپر والا ایک \CutCS{} قدم ہٹایا جا سکتا ہے۔ اب ہم دکھا سکتے ہیں کہ !![obl]{proof} سے \CutCS{} کے چاہے جتنے قدم ہٹائے جا سکتے ہیں: بس اس لیما کو ایک کے بعد ایک
+ان سب سے اوپر والی ذیلی !![obl]{proof}s پر لگاتے جائیے جو~\CutCS{} پر ختم ہوتی ہیں۔
+
+\begin{thm}\ollabel{thm:cut-elim-G3c-topmost} $\Log{G3c} + \CutCS$ کی ہر !!{proof} $\pi$ کو~\Log{G3c} کی !![obl]{proof} میں بدلا جا سکتا ہے۔
+\end{thm}
+
+\begin{proof}
+  انڈکشن اس پر ہے کہ~$\pi$ میں \CutCS{} کے کتنے قدم ہیں؛ مان لیجیے یہ تعداد~$n$ ہے۔ اگر $n=0$ ہے، تو کرنے کو کچھ ہے ہی نہیں: $\pi$ پہلے سے~\Log{G3c} کی !!a{proof} ہے۔ ورنہ وہ ذیلی !!{proof}~$\pi'$ لیجیے جو \CutCS{} کے کسی
+  سب سے اوپر والے قدم پر ختم ہوتی ہے۔ اس میں \CutCS{} اصول ایک ہی بار لگا ہے، اور وہ بھی آخری قدم میں۔ \olref{lem:cut-adm-G3c} لگا کر اسے بغیر \CutCS{} والی !![obl]{proof}~$\pi''$ میں بدل دیجیے، اور ذیلی !!{proof}~$\pi'$ کی جگہ~$\pi''$ رکھ
+  دیجیے۔ اس سے ایسی !!a{proof} ملتی ہے جس میں \CutCS{} کے $n-1$ قدم ہیں، اور اس پر انڈکشن کا مفروضہ لاگو ہوتا ہے۔
+\end{proof}
+
+\end{document}

@@ -1,0 +1,251 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: construction-of-model
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{com}{mod}}
+      {\olfileid[ur]{pl}{com}{mod}}
+
+\olsection{ماڈل بنانا}
+
+\begin{explain}
+\iftag{FOL}{ابھی ہمیں $\eq$ کی فکر نہیں ہے۔ یعنی ابھی ہم بس اتنا دکھانا چاہتے ہیں کہ !![obl]{sentence}s کے جس
+  تضاد سے پاک سیٹ~$\Gamma$ میں~$\eq$ نہ آئے، وہ پورا اتر سکتا ہے۔ پہلے ہم~$\Gamma$ کو بڑھا کر
+  سیٹ~$\Gamma^*$ بناتے ہیں، جو تضاد سے پاک، !!{complete} اور گواہوں والا، تینوں ہے۔ اب
+  ماڈل~$\Struct{M(\Gamma^*)}$ کی تعریف سیدھی ہے۔ ڈومین ہم~$\Lang{L'}$ کی بند ٹرموں کے سیٹ کو بناتے
+  ہیں۔ ہر !![obl]{constant} کو ہم خود اسی سے جوڑتے ہیں، اور یقینی بناتے ہیں کہ یہ ہر بند ٹرم کے لیے چلے، یعنی
+  ہر بند ٹرم~$t$ کے لیے $\Value{t}{M(\Gamma^*)} = t$ ہو۔ !![obl]{predicate}s کا مطلب ہم اس طرح رکھتے
+  ہیں کہ کوئی ایٹمک !!{sentence} $\Struct{M(\Gamma^*)}$ میں تبھی اور صرف تبھی سچ ہو جب وہ~$\Gamma^*$ میں
+  ہو۔ ظاہر ہے، اس سے~$\Gamma^*$ کے سارے ایٹمک !!{sentence}s $\Struct{M(\Gamma^*)}$ میں سچ ہو
+  جائیں گے۔ باقی جملے بھی سچ ہوں گے، بشرطیکہ جس $\Gamma^*$ سے ہم شروع کریں وہ تضاد سے پاک، کمپلیٹ اور گواہوں
+  والا ہو۔}{اب ہم ایسی !!{valuation} بتانے کو تیار ہیں جو ہر $!A \in \Gamma$ کو سچ کر دے۔ اس کے لیے پہلے ہم
+  لنڈنباؤم کا لیما لگاتے ہیں: اس سے ہمیں ایک کمپلیٹ اور تضاد سے پاک $\Gamma^* \supseteq \Gamma$ ملتا
+  ہے۔ اور~$\Gamma^*$ میں جو !!{propositional variable}s ہیں، انہی سے ہم~$\pAssign v(\Gamma^*)$ طے
+  کرتے ہیں۔}
+\end{explain}
+
+\iftag{FOL}{
+\begin{defn}[ٹرم ماڈل]
+\ollabel{defn:termmodel}
+مان لیجیے $\Gamma^*$ زبان~$\Lang L$ کے !![obl]{sentence}s کا ایسا سیٹ ہے جو !!{complete}، تضاد سے پاک اور گواہوں والا، تینوں ہے۔
+تب $\Gamma^*$ کا \emph{ٹرم ماڈل}~$\Struct M(\Gamma^*)$ یہ !!{structure} ہے:
+\begin{enumerate}
+\item اس کا !!{domain}~$\Domain{M(\Gamma^*)}$ زبان~$\Lang L$ کی ساری بند ٹرموں کا سیٹ ہے۔
+\item !![obl]{constant} $c$ کا مطلب خود $c$ ہے: $\Assign{c}{M(\Gamma^*)} = c$۔
+\item !![obl]{function}~$f$ کا مطلب وہ فنکشن ہے جو انپٹ میں بند ٹرمیں $t_1$، \dots، $t_n$ ملنے پر
+  ویلیو میں بند ٹرم $f(t_1, \dots, t_n)$ دیتا ہے:
+\[
+\Assign{f}{M(\Gamma^*)}(t_1, \dots, t_n) = f(t_1,\dots, t_n)
+\]
+\item اگر $R$ ایک $n$ جگہوں والا !!{predicate} ہے، تو
+  \[
+  \tuple{t_1, \dots,
+  t_n} \in \Assign{R}{M(\Gamma^*)} \text{ تبھی اور صرف تبھی جب } \Atom{R}{t_1, \dots,
+    t_n} \in \Gamma^*.
+  \]
+\end{enumerate}
+\end{defn}
+}{
+\begin{defn}
+\ollabel{defn:termmodel}
+مان لیجیے $\Gamma^*$ !![obl]{formula}s کا کمپلیٹ اور تضاد سے پاک سیٹ ہے۔ تب ہم رکھتے ہیں:
+\[
+\pAssign v(\Gamma^*)(p) = \begin{cases}
+  \True & \text{اگر $p \in \Gamma^*$ ہو}\\
+  \False & \text{اگر $p \notin \Gamma^*$ ہو}
+  \end{cases}
+\]
+\end{defn}
+}
+
+\iftag{FOL}{
+اب ہم جانچیں گے کہ سچ مچ $\Value{t}{M(\Gamma^*)} = t$ ہے۔
+
+\begin{lem} 
+\ollabel{lem:val-in-termmodel} مان لیجیے $\Struct M(\Gamma^*)$ \olref{defn:termmodel} والا ٹرم ماڈل ہے۔ تب
+$\Value{t}{M(\Gamma^*)} = t$۔
+\end{lem}
+\begin{proof} 
+ثبوت $t$ پر انڈکشن سے ہے۔ پہلے قدم میں $t$ ایک !!{constant} ہے، اور بات سیدھی ٹرم ماڈل کی تعریف سے نکلتی ہے۔ اگلے قدم کے لیے مان
+لیجیے کہ $t_1, \ldots, t_n$ ایسی بند ٹرمیں ہیں کہ $\Value{t_i}{M(\Gamma^*)} = t_i$، اور $f$ ایک $n$ جگہوں والا !!{function} ہے۔
+تب
+\begin{align*}
+\Value{f(t_1,\ldots,t_n)}{M(\Gamma^*)} &= \Assign{f}{M(\Gamma^*)}(\Value{t_1}
+ {M(\Gamma^*)}, 
+\ldots, \Value{t_n}{M(\Gamma^*)}) \\
+&= \Assign{f}{M(\Gamma^*)}(t_1, \dots, t_n) \\
+&= f(t_1,\dots, t_n),
+\end{align*}
+اور اس طرح انڈکشن سے یہ ہر بند ٹرم~$t$ کے لیے صحیح ہے۔
+\end{proof}
+}
+
+\iftag{FOL}{
+\begin{explain}
+  \iftag{prvEx}{ایسا ہو سکتا ہے کہ کسی !![obl]{structure}~$\Struct{M}$ میں ``کوئی'' والا
+    !!{sentence}~$\lexists[x][!A(x)]$ سچ ہو، لیکن اس کا ایک بھی نمونہ~$!A(t)$ اس میں سچ نہ ہو۔}{}
+  \iftag{prvAll}{ایسا بھی ہو سکتا ہے کہ کسی !![obl]{structure}~$\Struct{M}$ میں ``ہر'' والے
+    !![obl]{sentence}~$\lforall[x][!A(x)]$ کے سارے نمونے~$!A(t)$ سچ ہوں، لیکن
+    خود~$\lforall[x][!A(x)]$ سچ نہ ہو۔}{} وجہ یہ ہے کہ ضروری نہیں کہ~$\Domain{M}$ کا ہر !!{element}
+  کسی بند ٹرم کی ویلیو ہو (ہو سکتا ہے $\Struct{M}$ ناموں والا سٹرکچر نہ ہو)۔ اسی لیے پورا اترنے کی تعریف
+  ویری ایبل اسائنمنٹوں کی مدد سے دی جاتی ہے۔ لیکن ہمارے ٹرم ماڈل~$\Struct{M(\Gamma^*)}$ کے لیے اس کی
+  ضرورت نہ پڑتی، کیونکہ وہ ناموں والا ہے۔ اگلا نتیجہ یہی کہتا ہے۔
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:quant-termmodel}
+مان لیجیے $\Struct M(\Gamma^*)$ \olref{defn:termmodel} والا ٹرم ماڈل ہے۔
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ تبھی اور صرف تبھی جب کم سے کم ایک بند ٹرم~$t$
+  کے لیے $\Sat{M(\Gamma^*)}{!A(t)}$ ہو۔}{}
+\tagitem{prvAll}{$\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ تبھی اور صرف تبھی جب ہر بند ٹرم~$t$ کے لیے
+  $\Sat{M(\Gamma^*)}{!A(t)}$ ہو۔}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{
+  \iftag{probEx}{یہ سوال آپ کے لیے ہے۔}{\olref[syn][ass]{prop:sat-quant} سے
+    $\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ تبھی اور صرف تبھی جب کم سے کم ایک ویری ایبل
+    اسائنمنٹ~$s$ کے لیے $\Sat{M(\Gamma^*)}{!A(x)}[s]$ ہو۔ $\Domain{M(\Gamma^*)}$ میں
+    زبان~$\Lang{L}$ کی بند ٹرمیں ہی ہیں، اس لیے ایسا تبھی اور صرف تبھی ہوتا ہے جب کم سے کم ایک بند ٹرم~$t$ ایسی ہو کہ $s(x) = t$ اور $\Sat{M(\Gamma^*)}{!A(x)}[s]$۔
+    \olref[fol][syn][ext]{prop:ext-formulas} سے، $s(x) = t$ ہونے پر
+    $\Sat{M(\Gamma^*)}{!A(x)}[s]$ تبھی اور صرف تبھی جب $\Sat{M(\Gamma^*)}{!A(t)}[s]$۔ اور
+    \olref[fol][syn][ass]{prop:sentence-sat-true} سے $\Sat{M(\Gamma^*)}{!A(t)}[s]$ تبھی اور
+    صرف تبھی جب $\Sat{M(\Gamma^*)}{!A(t)}$، کیونکہ $!A(t)$ جملہ ہے۔}}{}
+\tagitem{prvAll}{
+  \iftag{probAll}{یہ سوال آپ کے لیے ہے۔}{\olref[syn][ass]{prop:sat-quant} سے
+    $\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ تبھی اور صرف تبھی جب ہر ویری ایبل اسائنمنٹ $s$ کے لیے
+    $\Sat{M(\Gamma^*)}{!A(x)}[s]$ ہو۔ یاد کیجیے کہ $\Domain{M(\Gamma^*)}$ میں زبان~$\Lang{L}$
+    کی بند ٹرمیں ہی ہیں۔ اس لیے ہر بند ٹرم~$t$ کے لیے $s(x) = t$ والی ایک ویری ایبل اسائنمنٹ ہے، اور
+    ویری ایبل اسائنمنٹ کوئی بھی ہو، $s(x)$ کوئی نہ کوئی بند ٹرم~$t$ ہی ہوتی ہے۔
+    \olref[fol][syn][ext]{prop:ext-formulas} سے، $s(x) = t$ ہونے پر
+    $\Sat{M(\Gamma^*)}{!A(x)}[s]$ تبھی اور صرف تبھی جب $\Sat{M(\Gamma^*)}{!A(t)}[s]$۔ اور
+    \olref[fol][syn][ass]{prop:sentence-sat-true} سے $\Sat{M(\Gamma^*)}{!A(t)}[s]$ تبھی اور
+    صرف تبھی جب $\Sat{M(\Gamma^*)}{!A(t)}$، کیونکہ $!A(t)$ جملہ ہے۔}}{}
+\end{tagenumerate}
+\end{proof}
+}{}
+
+\tagprob[FOL]{probEx,probAll}
+\begin{prob}
+\olref[fol][com][mod]{prop:quant-termmodel} کا ثبوت پورا کیجیے۔
+\end{prob}
+\tagendprob
+
+\begin{lem}[سچ کا لیما]
+\ollabel{lem:truth} \iftag{FOL}{مان لیجیے $!A$ میں~$\eq$ نہیں آتا۔ تب}{}
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ تبھی اور صرف تبھی جب $!A \in \Gamma^*$۔
+\end{lem}
+
+\begin{proof}
+دونوں طرف کی بات ہم ایک ساتھ ثابت کرتے ہیں، $!A$ پر انڈکشن سے۔
+\begin{enumerate}
+\tagitem{prvFalse}{\indcase{!A}{\lfalse}
+  {$\iftag{FOL}{\Sat/{M(\Gamma^*)}{\lfalse}}{\pSat/{v(\Gamma^*)}{\lfalse}}$،
+    پورا اترنے کی تعریف سے۔ دوسری طرف، $\lfalse \notin
+    \Gamma^*$، کیونکہ $\Gamma^*$ تضاد سے پاک ہے۔}}{}
+
+\tagitem{prvTrue}{\indcase{!A}{\ltrue}
+  {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\ltrue}$،
+    پورا اترنے کی تعریف سے۔ دوسری طرف، $\ltrue \in
+    \Gamma^*$، کیونکہ $\Gamma^*$ تضاد سے پاک اور !!{complete} ہے، اور
+    $\Gamma^* \Proves \ltrue$۔}}{}
+
+\tagitem{FOL}{\indcase{!A}{R(t_1, \dots, t_n)}
+  {$\Sat{M(\Gamma^*)}{\Atom{R}{t_1, \dots, t_n}}$ تبھی اور صرف تبھی جب $\tuple{t_1,
+      \dots, t_n} \in \Assign{R}{M(\Gamma^*)}$ ہو (پورا اترنے کی تعریف سے)، اور یہ تبھی اور
+    صرف تبھی جب $R(t_1, \dots, t_n) \in \Gamma^*$ ہو (کیونکہ $\Struct
+    M(\Gamma^*)$ ہم نے بنایا ہی ایسے ہے)۔}}{\indcase{!A}{p}{$\pSat{v(\Gamma^*)}{p}$ تبھی اور
+    صرف تبھی جب $\pAssign v(\Gamma^*)(p) = \True$ ہو (پورا اترنے کی تعریف سے)، اور یہ تبھی اور
+    صرف تبھی جب $p \in \Gamma^*$ ہو (کیونکہ $\pAssign v(\Gamma^*)$ ہم نے بنائی ہی ایسے ہے)۔}}
+
+\tagitem{prvNot}{
+  \indcase{!A}{\lnot !B}
+    {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$ تبھی اور صرف تبھی جب
+    $\iftag{FOL}{\Sat/{M(\Gamma^*)}{!B}}{\pSat/{v(\Gamma^*)}{!B}}$ (پورا اترنے کی
+    تعریف سے)۔ انڈکشن کے مفروضے سے
+    $\iftag{FOL}{\Sat/{M(\Gamma^*)}{!B}}{\pSat/{v(\Gamma^*)}{!B}}$ تبھی اور صرف تبھی جب
+    $!B \notin \Gamma^*$۔ اور $\Gamma^*$ تضاد سے پاک اور !!{complete} ہے، اس لیے $!B
+    \notin \Gamma^*$ تبھی اور صرف تبھی جب $\lnot !B \in \Gamma^*$۔}}{}
+
+\tagitem{prvAnd}{
+\iftag{probAnd}{
+  \indcase!{!A}{!B \land !C}{}}{
+  \indcase{!A}{!B \land
+    !C}{$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$
+    تبھی اور صرف تبھی جب
+    $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!B}$ اور
+    $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ دونوں ہوں (پورا اترنے کی تعریف
+    سے)، اور یہ تبھی اور صرف تبھی جب $!B \in \Gamma^*$ اور $!C \in \Gamma^*$ دونوں ہوں (انڈکشن کے
+    مفروضے سے)۔ \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-and} سے ایسا تبھی اور صرف تبھی ہوتا ہے
+    جب $(!B \land !C) \in \Gamma^*$۔}}}{}
+
+\tagitem{prvOr}{
+\iftag{probOr}{
+  \indcase!{!A}{!B \lor !C}{}}{
+  \indcase{!A}{!B \lor !C}
+    {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$
+    تبھی اور صرف تبھی جب $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!B}$ ہو یا
+    $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ (پورا اترنے کی تعریف
+    سے)، اور یہ تبھی اور صرف تبھی جب $!B \in \Gamma^*$ ہو یا $!C \in \Gamma^*$ (انڈکشن کے
+    مفروضے سے)۔ ایسا تبھی اور صرف تبھی ہوتا ہے جب $(!B \lor !C) \in \Gamma^*$
+    (\olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-or} سے)۔}}}{}
+  
+\tagitem{prvIf}{
+\iftag{probIf}{
+  \indcase!{!A}{!B \lif !C}{}}{
+  \indcase{!A}{!B \lif !C}
+    {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$
+    تبھی اور صرف تبھی جب $\iftag{FOL}{\Sat/{M(\Gamma^*)}}{\pSat/{v(\Gamma^*)}}{!B}$ ہو یا $\iftag{FOL}{\Sat{M (\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ (پورا اترنے کی تعریف
+    سے)، اور یہ تبھی اور صرف تبھی جب $!B \notin \Gamma^*$ ہو یا $!C \in \Gamma^*$ (انڈکشن کے
+    مفروضے سے)۔ ایسا تبھی اور صرف تبھی ہوتا ہے جب $(!B \lif !C) \in \Gamma^*$
+    (\olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if} سے)۔}}}{}
+
+\iftag{FOL}{
+\tagitem{prvAll}{
+  \iftag{probAll}{
+    \indcase!{!A}{\lforall[x][!B(x)]}{}}{
+    \indcase{!A}{\lforall[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ تبھی اور صرف تبھی جب ہر
+      ٹرم~$t$ کے لیے $\Sat{M(\Gamma^*)}{!B(t)}$ ہو
+      (\olref{prop:quant-termmodel})۔ انڈکشن کے مفروضے سے ایسا تبھی اور صرف تبھی ہوتا ہے جب ہر
+      ٹرم~$t$ کے لیے $!B(t) \in \Gamma^*$ ہو۔ اور
+      \olref[hen]{prop:saturated-instances} سے یہ تبھی اور صرف تبھی ہوتا ہے جب
+      $\lforall[x][!A(x)] \in \Gamma^*$۔}}}{}
+
+\tagitem{prvEx}{
+  \iftag{probEx}{
+    \indcase!{!A}{\lexists[x][!B(x)]}{}}{
+    \indcase{!A}{\lexists[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ تبھی اور صرف تبھی جب کم سے
+      کم ایک ٹرم~$t$ کے لیے $\Sat{M(\Gamma^*)}{!B(t)}$ ہو
+      (\olref{prop:quant-termmodel})۔ انڈکشن کے مفروضے سے ایسا تبھی اور صرف تبھی ہوتا ہے جب کم سے کم
+      ایک ٹرم~$t$ کے لیے $!B(t) \in \Gamma^*$ ہو۔ اور
+      \olref[hen]{prop:saturated-instances} سے یہ تبھی اور صرف تبھی ہوتا ہے جب
+      $\lexists[x][!B(x)] \in \Gamma^*$۔}}}{}
+}{}
+\end{enumerate}
+\end{proof}
+
+
+\tagprob[FOL]{probOr,probAnd,probIf,probIff,probEx,probAll}
+
+\begin{prob}
+\olref[fol][com][mod]{lem:truth} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+\tagendprob
+
+\tagprob[notFOL]{probOr,probAnd,probIf,probIff}
+
+\begin{prob}
+\olref[pl][com][mod]{lem:truth} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+\tagendprob
+
+\end{document}

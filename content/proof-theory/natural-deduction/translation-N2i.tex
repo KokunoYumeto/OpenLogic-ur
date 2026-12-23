@@ -1,0 +1,106 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: translation-N2i
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pt}{nat}{tni}
+
+\olsection{\Log{N2} سے \Log{G2} میں ترجمہ}
+
+\begin{prop}\ollabel{prop:N2-to-G2} اگر $\Log{N2c}\ (\Log{N2i}) \Proves
+\Gamma \Sequent !A$، تو $\Log{G2c}\ (\Log{N2i}) + \Cut \Proves \Gamma'
+\Sequent \Delta$۔ یہاں $\Gamma'$ ان !![obl]{formula}s کا ملٹی سیٹ ہے جو $\Gamma$ سے لیبل ہٹانے پر ملتے ہیں۔ اور $!A$ اگر~$\lfalse$ نہ ہو، تو $\Delta = \{!A\}$ ہے، اور اگر ہو، تو $\Delta = \emptyset$۔
+\end{prop}
+
+\begin{proof}
+یہاں بھی ثبوت $\Gamma \Sequent !A$ کی !![obl]{proof}~$\delta$ کی اونچائی پر انڈکشن سے ہے۔ اگر $\delta$ ایکسیوم
+$x:!A \Sequent !A$ ہے، تو $\pi$ اس سے میل کھانے والا ایکسیوم $!A \Sequent !A$ ہے، یا، اگر $!A \ident \lfalse$ ہو، تو $\lfalse \Sequent \ $۔
+
+اگر $\delta$ نتیجہ نکالنے کے کسی اصول پر ختم ہوتی ہے، تو ہم کیس بانٹتے ہیں:
+\begin{enumerate}
+  \item اگر $R$ اصول \Intro{\lif} ہے، مرکزی فارمولا $!B \lif !C$ ہے، اور $x:!B$ بنیاد کے کانٹیکسٹ میں ہے مگر نتیجے کے کانٹیکسٹ میں نہیں، تو $\delta$ اس طرح ختم ہوتی ہے:
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  انڈکشن کے مفروضے سے $!B, \Gamma'
+  \Sequent !C$ کی !!a{proof}~$\pi_1$ ملتی ہے (یا، اگر $!C \ident \lfalse$ ہو، تو $!B, \Gamma' \Sequent \ $ کی)۔ اس پر~\RightR{\lif} لگا کر ہمیں $\pi$ مل جاتی ہے ($!C \ident \lfalse$ ہو، تو پہلے \RightR{\Weakening} لگانا پڑتا ہے)۔
+  \item اگر $R$ اصول \Intro{\lif} ہے، لیکن $x:!B$ بنیاد کے کانٹیکسٹ میں نہیں ہے، تو $\delta$ اس طرح ختم ہوتی ہے:
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  انڈکشن کے مفروضے سے $\Gamma'
+  \Sequent !C$ کی !!a{proof}~$\pi_1$ ملتی ہے۔ اس پر پہلے \LeftR{\Weakening} لگا کر~$!B$ شامل کیجیے، اور پھر~\RightR{\lif} لگائیے: ہمیں $\pi$ مل جاتی ہے۔
+  \item اگر $R$ اصول \Elim{\lif} ہے، تو $\delta$ اس طرح ختم ہوتی ہے:
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma_1 \fCenter !B \lif !A$
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \Deduce$\Gamma_2 \fCenter !B$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$\Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  یہاں $\Gamma = \Gamma_1 \cup \Gamma_2$ ہے۔ انڈکشن کے مفروضے سے $\Gamma_1' \Sequent !B \lif !A$ کی !!{proof} $\pi_1$ ملتی ہے اور $\Gamma_2' \Sequent !B$ کی !!{proof}
+  $\pi_2$۔ !!{proof}~$\pi$ ہمیں اس طرح ملتی ہے:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter !B \lif !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma_2' \fCenter !B$
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!B \lif !A, \Gamma_2' \fCenter !A$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  ہو سکتا ہے کہ ملٹی سیٹ $\Gamma_1' \cup \Gamma_2'$ اور $\Gamma' =
+  (\Gamma_1 \cup \Gamma_2)'$ برابر نہ ہوں۔ مثلاً، اگر $\Gamma_1$ اور $\Gamma_2$، دونوں میں $x:!C$ ہے، تو $\Gamma_1' \cup \Gamma_2'$ میں
+  $!C$ کی دو کاپیاں ہیں، لیکن $(\Gamma_1 \cup \Gamma_2)'$ میں صرف ایک۔ جتنے چاہییں اتنے \LeftR{\Contraction} قدم جوڑ کر ہم اسے ٹھیک کر سکتے ہیں۔
+
+  اگر کہیں $!A \ident \lfalse$ ہو، تو $\delta_2$ پر انڈکشن کا مفروضہ لگانے سے $\Gamma_2' \Sequent \ $ کی !!a{proof} ملتی ہے۔ اس میں جتنے چاہییں اتنے
+  \LeftR{\Weakening} قدم اور ایک \RightR{\Weakening}، جو~$!A$ لائے، جوڑ کر ہمیں !!{proof}~$\pi$ مل سکتی ہے۔
+\item اگر $R$ اصول \FalseCl{} ہے، تو $\delta$ اس طرح ختم ہوتی ہے:
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x: \lnot !A, \Gamma \fCenter \lfalse$
+  \RightLabel{\FalseCl}
+  \UnaryInf$\Gamma \fCenter !A$
+  \DisplayProof
+  \]
+  انڈکشن کے مفروضے سے $\lnot !A,
+  \Gamma' \Sequent \ $ کی !!a{proof} $\pi_1$ ہے۔ !!{proof}~$\pi$ ہم یہ لیتے ہیں:
+  \[
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\fCenter !A, \lnot !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$x: \lnot !A, \Gamma' \fCenter $
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma' \fCenter !A$
+  \DisplayProof
+  \]
+\end{enumerate}
+غور کیجیے کہ صرف \FalseCl{} کے ترجمے سے ایسی !!a{proof}~$\pi$ بنتی ہے جس میں دائیں طرف ایک سے زیادہ !!{formula}s ہوں۔ یعنی~\Log{N2i} کی !![obl]{proof} کا ترجمہ ایک \Log{G2i}-!!{proof} ہی ہوتا ہے۔
+\end{proof}
+
+\end{document}

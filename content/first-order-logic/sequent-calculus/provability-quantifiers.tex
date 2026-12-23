@@ -1,0 +1,52 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: provability-quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{seq}{qpr}
+\olsection{نکالا جا سکنا اور کوانٹیفائر}
+
+\begin{explain}
+  کمپلیٹنس تھیورم کے لیے یہ بھی ضروری ہے کہ سیکوئنٹ کیلکولس کے اصولوں سے~$\Proves$ کے بارے
+  میں وہ باتیں ملیں جو ہم اس سیکشن میں ثابت کر رہے ہیں۔
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:strong-generalization} اگر $c$ ایسا کانسٹنٹ ہے جو نہ $\Gamma$ میں آتا ہے، نہ $!A(x)$ میں، اور $\Gamma \Proves
+!A(c)$، تو $\Gamma \Proves \lforall[x][!A(x)]$۔
+\end{thm}
+
+\begin{proof}
+مان لیجیے کسی فائنائٹ $\Gamma_0 \subseteq \Gamma$ کے لیے $\pi_0$ سیکوئنٹ $\Gamma_0 \Sequent !A(c)$ کی $\Log{LK}$-!!{derivation} ہے۔ اس کے نیچے $\RightR{\lforall}$ اصول لگا دیں، تو ہمیں $\Gamma_0 \Sequent \lforall[x][!A(x)]$ کی
+!!{derivation} مل جاتی ہے۔ $c$ نہ $\Gamma$ میں آتا ہے، نہ $!A(x)$ میں، اس لیے آئیگن ویری ایبل کی شرط پوری ہوتی ہے۔
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$۔}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$۔}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{سیکوئنٹ $!A(t) \Sequent \lexists[x][!A(x)]$ نکالا جا سکتا ہے:
+  \begin{prooftree}
+    \Axiom$!A(t) \fCenter !A(t)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$!A(t) \fCenter \lexists[x][!A(x)]$
+    \end{prooftree}}{}
+\tagitem{prvAll}{سیکوئنٹ $\lforall[x][!A(x)] \Sequent !A(t)$ نکالا جا سکتا ہے:
+  \begin{prooftree}
+    \Axiom$!A(t) \fCenter !A(t)$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x)] \fCenter !A(t)$
+    \end{prooftree}}{}
+\end{tagenumerate}
+\end{proof}
+
+\end{document}

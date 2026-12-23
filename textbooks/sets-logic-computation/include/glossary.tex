@@ -1,0 +1,554 @@
+\newglossaryentry{dtheorem}{
+  name = {ڈیڈکشن تھیورم},
+  sort={abmcmbmccbtcgaabeckcmcibocf},
+  description = {بتاتی ہے کہ کسی جملے کے کسی مفروضے کا لاجیکل نتیجہ ہونے کا، یا اس سے نکالے جا سکنے کا، اس کنڈیشنل سے
+    کیا تعلق ہے جو ان دونوں سے بنتا ہے۔ سیمینٹک صورت (\olref[fol][syn][sem]{thm:sem-deduction}) کہتی ہے کہ
+    $\Gamma \cup \{!A\} \Entails !B$ تبھی اور صرف تبھی جب $\Gamma \Entails !A \lif
+    !B$۔ پروف تھیوری والی صورت کہتی ہے کہ $\Gamma \cup
+   \{!A\} \Proves !B$ تبھی اور صرف تبھی جب $\Gamma \Proves !A \lif !B$}}
+
+\newglossaryentry{set-extensionality} {
+  name={ممبروں سے پہچان (سیٹوں کی)},
+  sort={acfcfbcbocichaabscnaabdcjbibbcgaabscmbfcichaacccm},
+  description={سیٹ $A$ اور~$B$ ایک ہی ہیں، $A = B$، تبھی اور صرف تبھی جب~$A$ کا ہر ممبر~$B$ کا بھی ممبر ہو،
+    اور~$B$ کا ہر ممبر~$A$ کا بھی (دیکھیے \olref[sfr][set][bas]{sec})}}
+
+\newglossaryentry{sat-extensionality}{
+        name = {صرف اپنے سمبلوں پر منحصر ہونا (پورا اترنے کا)},
+  sort={abubocaaabbbdcgcnaabscfbccecichaabdboaacfcgbjbuboaacjcicgbbaabdcibobbaabbbebocgcnaaccbb},
+        description = {فارمولا~$!A$ پورا اترتا ہے یا نہیں، یہ صرف اس پر منحصر ہے کہ لاجک سے باہر کے ان سمبلوں
+        کو اور ان کھلے ویری ایبلوں کو کیا ملا ہے جو~$!A$ میں سچ مچ آتے ہیں}}
+
+\newglossaryentry{set} {
+  name={سیٹ},
+  sort={abscmbf},
+  description={چیزوں کا مجموعہ، جس میں اس سے فرق نہیں پڑتا کہ اسے بتایا کیسے گیا، چیزیں کس ترتیب میں ہیں، اور کون سی
+    چیز کتنی بار گنوائی گئی (دیکھیے \olref[sfr][set][bas]{sec})} }
+
+\newglossaryentry{symmetric} {
+  name={سمیٹرک},
+  sort={abscfcmbfbocc},
+  description={$R$ تبھی اور صرف تبھی سمیٹرک ہے جب $Rxy$ ہونے پر ہمیشہ $Ryx$ بھی ہو
+    (دیکھیے \olref[sfr][rel][prp]{sec})} }
+
+\newglossaryentry{cp} {
+  name={کارٹیشین پروڈکٹ},
+  sort={accbbbobfcmbtcmcgaabdbocibmccbf},
+  symbol = {\ensuremath{A \times B}},
+  description={$A$ اور $B$ کے {ممبروں} کے سارے جوڑوں کا سیٹ؛ $A
+    \times B = \Setabs{\tuple{x, y}}{x \in A \text{ اور } y \in B}$
+    (دیکھیے \olref[sfr][set][pai]{sec})} }
+
+\newglossaryentry{subset} {
+  name={ذیلی سیٹ},
+  sort={abncmcecmaabscmbf},
+  plural={ذیلی سیٹ},
+  symbol = {\ensuremath{A \subseteq B}},
+  description = {ایسا سیٹ جس کا ہر {ممبر} کسی دیے ہوئے سیٹ~$B$ کا بھی {ممبر} ہو
+    (دیکھیے \olref[sfr][set][sub]{sec})}  }
+
+\newglossaryentry{finsequence} {
+  name = {سیکوئنس (فائنائٹ)},
+  sort={abscmcccicmcgbsaacabbcmcgbbcmbf},
+  symbol = {\ensuremath{A^*}},
+  description = {$A$ کے {ممبروں} کی فائنائٹ سٹرنگ؛ کسی $n$ کے لیے $A^n$ کا ایک {ممبر}
+    (دیکھیے \olref[sfr][set][imp]{sec})}}
+
+\newglossaryentry{infsequence} {
+  name = {سیکوئنس (لامتناہی)},
+  sort={abscmcccicmcgbsaacebbcfbecgbbcjcm},
+  symbol = {\ensuremath{A^\omega}},
+  description = {$A$ کے {ممبروں} کا ایسا سیکوئنس جس میں کوئی جگہ خالی نہ ہو اور جو کبھی ختم نہ ہو؛
+    ٹھیک ٹھیک کہیں تو، ایک فنکشن $s\colon \PosInt \to A$ (دیکھیے
+    \olref[sfr][set][imp]{sec})}}
+
+\newglossaryentry{ps} {
+  name={پاور سیٹ},
+  sort={abdbbciboaabscmbf},
+  symbol = {\ensuremath{\Pow{A}}},
+  description={وہ سیٹ جس میں سیٹ~$A$ کے سارے \glspl{subset} ہیں،
+    $\Pow{A} = \Setabs{x}{x \subseteq A}$ (دیکھیے
+    \olref[sfr][set][sub]{sec})} }
+
+\newglossaryentry{union} {
+  name={یونین},
+  sort={acmcicgcmcg},
+  symbol = {\ensuremath{A \cup B}},
+  description={$A$ اور $B$، دونوں کے سارے {ممبروں} کو ملا کر بنا سیٹ: $A
+    \cup B = \Setabs{x}{x \in A \lor x\in B}$ (دیکھیے
+    \olref[sfr][set][uni]{sec})} }
+
+\newglossaryentry{intersection} {
+  name={انٹرسیکشن},
+  sort={abbcgbfbobscmccbtcg},
+  symbol = {\ensuremath{A \cap B}},
+  description={ان ساری چیزوں کا سیٹ جو $A$ اور~$B$، دونوں کی {ممبر} ہیں:
+    $A \cap B = \Setabs{x}{x \in A \land x\in B}$ (دیکھیے
+    \olref[sfr][set][uni]{sec})} }
+
+\newglossaryentry{difference} {
+  name={فرق},
+  sort={acabocb},
+  symbol = {\ensuremath{A \setminus B}},
+  description={$A$ کے ان سارے {ممبروں} کا سیٹ جو~$B$ کے {ممبر} نہیں ہیں:
+    $A \setminus B = \Setabs{x}{x \in A \text{ اور }
+    x \notin B}$ (دیکھیے \olref[sfr][set][uni]{sec})} }
+
+\newglossaryentry{disjoint}{
+  name={ڈسجوائنٹ},
+  sort={abmbsbhcibbcmcgbf},
+  description={دو سیٹ جن کا ایک بھی مشترک {ممبر} نہ ہو (دیکھیے
+    \olref[sfr][set][uni]{sec})}}
+
+\newglossaryentry{composition} {
+  name={کمپوزیشن},
+  sort={acccfbdcibqcmbtcg},
+  symbol = {\ensuremath{g \circ f}},
+  description={وہ فنکشن جو $f$ اور $g$ کو ``کڑی کی طرح جوڑنے'' سے بنتا ہے؛ $(g \circ f)(x) = g(f(x))$ (دیکھیے
+    \olref[sfr][fun][cmp]{sec})} }
+
+\newglossaryentry{function} {
+  name={فنکشن},
+  sort={acacgccbtcg},
+  plural={فنکشن},
+  symbol = {\ensuremath{f \colon A \to B}},
+  description={ایسی میپنگ جو \gls{fdomain}~$A$ کے ہر ممبر کو کوڈومین~$B$ کے ایک ممبر پر لے جاتی ہے
+    (دیکھیے \olref[sfr][fun][bas]{sec})} }
+
+\newglossaryentry{fdomain} {
+  name = {ڈومین (فنکشن کا)},
+  sort={abmcicfcmcgaacacgccbtcgaaccbb},
+  symbol = {\ensuremath{\dom{f}}},
+  description = {ان چیزوں کا سیٹ جن پر کسی (پارشل) فنکشن کی ویلیو ہے
+    (دیکھیے \olref[sfr][fun][bas]{sec})}}
+
+\newglossaryentry{range}{
+  name = {رینج},
+  sort={abocmcgbh},
+  symbol = {\ensuremath{\ran{f}}},
+  description = {کوڈومین کا وہ ذیلی سیٹ جو $f$ سچ مچ آؤٹ پٹ میں دیتا ہے؛
+    $\ran{f} = \Setabs{y \in B}{f(x) = y \text{، کسی $x \in
+        A$ کے لیے}}$ (دیکھیے \olref[sfr][fun][bas]{sec})}}
+
+\newglossaryentry{graph} {
+  name={گراف (فنکشن کا)},
+  sort={acdbobbcaaacacgccbtcgaaccbb},
+  description={وہ ریلیشن $R_f \subseteq A \times B$ جس کی تعریف ہے $R_f
+    = \Setabs{\tuple{x,y}}{f(x) = y}$، جب $f\colon A \pto B$ ہو (دیکھیے
+    \olref[sfr][fun][rel]{sec})} }
+
+\newglossaryentry{inverse} {
+  name={الٹا فنکشن},
+  sort={abbcebfbbaacacgccbtcg},
+  description={اگر $f\colon A \to B$ ایک \gls{bijection} ہے، تو $f^{-1} \colon
+    B \to A$ وہ فنکشن ہے جس میں $f^-1(y) =$ وہ واحد $x \in
+    A$ جس کے لیے $f(x) = y$ ہو (دیکھیے \olref[sfr][fun][inv]{sec})} }
+
+\newglossaryentry{pf} {
+  name={پارشل فنکشن},
+  sort={abdbbbobtceaacacgccbtcg},
+    symbol = {\ensuremath{f \colon A \pto B}},
+  description={ایسی میپنگ جو~$A$ کے ہر {ممبر} کے ساتھ~$B$ کا زیادہ سے زیادہ ایک {ممبر} جوڑتی ہے۔ اگر $f$
+    کسی $x \in A$ کے ساتھ~$B$ کا کوئی ممبر جوڑتا ہے، تو $f(x)$ کی ویلیو ہے، ورنہ اس کی ویلیو نہیں ہے
+    (دیکھیے \olref[sfr][fun][par]{sec})} }
+
+\newglossaryentry{tc} {
+  name={ٹرانزیٹیو کلوژر},
+  sort={abfbobbcgbqcmbfcmciaacccecibrbo},
+  symbol = {\ensuremath{R^+}},
+  description={سب سے چھوٹا \gls{transitive} ریلیشن جس میں~$R$ سمایا ہو
+    (دیکھیے \olref[sfr][rel][ops]{sec})} }
+
+\newglossaryentry{ir} {
+  name={الٹا ریلیشن},
+  sort={abbcebfbbaabocmcecmbtcg},
+  symbol = {\ensuremath{R^{-1}}},
+  description={ریلیشن $R$ کو ``الٹ دیں''، تو جو ملے؛ $R^{-1} =
+    \Setabs{\tuple{y, x}}{\tuple{x, y} \in R}$ (دیکھیے
+    \olref[sfr][rel][ops]{sec})} }
+
+\newglossaryentry{preorder} {
+  name={پری آرڈر},
+  sort={abdbocmaababobmbo},
+  description={ایسا ریلیشن جو \gls{reflexive} بھی ہو اور \gls{transitive} بھی (دیکھیے
+    \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{po} {
+  name={پارشل آرڈر},
+  sort={abdbbbobtceaababobmbo},
+  description={ایسا ریلیشن جو \gls{reflexive}، \gls{anti-symmetric} اور
+    \gls{transitive}، تینوں ہو (دیکھیے \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{to} {
+  name={ٹوٹل آرڈر},
+  sort={abfcibfceaababobmbo},
+  description={دیکھیے \gls{lo}}}
+
+\newglossaryentry{irreflexive} {
+  name={اِریفلیکسیو},
+  sort={abbbocmcacecmccbscmci},
+  description={$R$ اِریفلیکسیو ہے، اگر کسی بھی $x \in A$ کے لیے $Rxx$ نہ ہو (دیکھیے
+    \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{asymmetric} {
+  name={اے سمیٹرک},
+  sort={abbcnaabscfcmbfbocc},
+  description={$R$ اے سمیٹرک ہے، اگر ایسا کوئی جوڑا $x,y\in A$ نہ ہو جس کے لیے
+    $Rxy$ اور $Ryx$ دونوں ہوں (دیکھیے \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{so} {
+  name={سٹرکٹ آرڈر},
+  sort={absbfboccbfaababobmbo},
+  description={ایسا ریلیشن جو \gls{irreflexive}، \gls{asymmetric} اور
+    \gls{transitive}، تینوں ہو (دیکھیے \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{slo} {
+  name={سٹرکٹ لینیئر آرڈر},
+  sort={absbfboccbfaacecmcgcmcmboaababobmbo},
+  description={ایسا \gls{so} جو کنیکٹڈ بھی ہو (دیکھیے
+    \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{lo} {
+  name={لینیئر آرڈر},
+  sort={acecmcgcmcmboaababobmbo},
+  description={ایسا \gls{po} جو کنیکٹڈ بھی ہو (دیکھیے
+    \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{br} {
+  name={دو جگہوں والا ریلیشن},
+  sort={ablciaabhcdcjcichaacibbcebbaabocmcecmbtcg},
+  description={$A^{2}$ کا کوئی ذیلی سیٹ؛ $\tuple{x, y} \in R$ کی جگہ ہم $Rxy$ (یا $xRy$) لکھتے ہیں
+    (دیکھیے \olref[sfr][rel][set]{sec})} }
+
+\newglossaryentry{reflexive} {
+  name={ریفلیکسیو},
+  sort={abocmcacecmccbscmci},
+  description={$R$ تبھی اور صرف تبھی ریفلیکسیو ہے جب ہر $x \in A$ کے لیے $Rxx$ ہو (دیکھیے
+    \olref[sfr][rel][prp]{sec})} }
+
+\newglossaryentry{transitive} {
+  name={ٹرانزیٹیو},
+  sort={abfbobbcgbqcmbfcmci},
+  description={$R$ تبھی اور صرف تبھی ٹرانزیٹیو ہے جب $Rxy$ اور $Ryz$ ہونے پر ہمیشہ
+    $Rxz$ بھی ہو (دیکھیے \olref[sfr][rel][prp]{sec})} }
+
+\newglossaryentry{anti-symmetric} {
+  name={اینٹی سمیٹرک},
+  sort={abbcmcgbfcmaabscfcmbfbocc},
+  description={$R$ تبھی اور صرف تبھی اینٹی سمیٹرک ہے جب $Rxy$ اور
+    $Ryx$، دونوں ہونے پر ہمیشہ $x=y$ ہو؛ دوسرے لفظوں میں: اگر $x\neq y$، تو یا تو $Rxy$ نہیں ہوتا
+    یا $Ryx$ نہیں ہوتا (دیکھیے \olref[sfr][rel][prp]{sec})} }
+
+\newglossaryentry{connected} {
+  name={کنیکٹڈ},
+  sort={acccgcmccbfbm},
+  description={$R$ کنیکٹڈ ہے، اگر ان سبھی $x, y\in A$ کے لیے
+    جن میں $x \neq y$ ہو، $Rxy$ ہو یا~$Ryx$ (دیکھیے
+    \olref[sfr][rel][prp]{sec})} }
+
+\newglossaryentry{er} {
+  name={ایکویولینس ریلیشن},
+  sort={abbcmcccicmcicecmcgbsaabocmcecmbtcg},
+  description={ایسا ریلیشن جو ریفلیکسیو، سمیٹرک اور ٹرانزیٹیو، تینوں ہو (دیکھیے
+    \olref[sfr][rel][prp]{sec})} }
+
+\newglossaryentry{sf} {
+  name={آن ٹو},
+  sort={abacgaabfci},
+  description={$f \colon A \to B$ تبھی اور صرف تبھی {آن ٹو} ہے جب~$f$ کی رینج پورا~$B$ ہو،
+    یعنی ہر $y \in B$ کے لیے کم سے کم ایک ایسا $x \in A$ ہو کہ~$f(x) = y$ (دیکھیے
+    \olref[sfr][fun][kin]{sec})} }
+
+\newglossaryentry{if} {
+  name={ون ون},
+  sort={acicgaacicg},
+  description={$f \colon A \to B$ تبھی اور صرف تبھی {ون ون} ہے جب
+    ہر $y \in B$ کے لیے زیادہ سے زیادہ ایک ایسا $x \in A$ ہو کہ~$f(x) =
+    y$؛ بات وہی ہے اگر کہیں کہ جب بھی $x \neq x'$ ہو، تب $f(x) \neq f(x')$ ہو
+    (دیکھیے \olref[sfr][fun][kin]{sec})} }
+
+\newglossaryentry{bijection} {
+  name={بائجیکشن},
+  sort={abcbbcmbhcmccbtcg},
+  description={ایسا فنکشن جو {آن ٹو} بھی ہو اور
+    {ون ون} بھی (دیکھیے \olref[sfr][fun][kin]{sec})} }
+
+\newglossaryentry{enumeration} {
+  name={لسٹ},
+  sort={acebsbf},
+  description={سیٹ~$A$ کے سارے {ممبروں} کی لسٹ، جو لامتناہی بھی ہو سکتی ہے؛ ٹھیک ٹھیک کہیں تو، ایک آن ٹو فنکشن
+    $f\colon \Nat \to A$ (دیکھیے \olref[sfr][siz][enm]{sec})} }
+
+\newglossaryentry{equinumerous} {
+  name={برابر بڑے},
+  sort={abcbobbbcboaabcbpcn},
+  description={$A$ اور $B$ تبھی اور صرف تبھی برابر بڑے ہیں جب $A$ سے $B$ پر کوئی ٹوٹل
+    بائجیکشن ہو (دیکھیے \olref[sfr][siz][equ]{sec})} }
+
+\newglossaryentry{finitely satisfiable} {
+  name={فائنائٹ حصوں میں پورا اتر سکنے والا},
+  sort={acabbcmcgbbcmbfaabjbucichaacfcmchaabdcibobbaabbbeboaabscccgcnaacibbcebb},
+  description={$\Gamma$ تبھی اور صرف تبھی فائنائٹ حصوں میں پورا اتر سکتا ہے جب ہر فائنائٹ
+    $\Gamma_0 \subseteq \Gamma$ پورا اتر سکتا ہو (دیکھیے
+    \olref[fol][com][com]{sec})} }
+
+\newglossaryentry{mcs} {
+  name={کمپلیٹ اور تضاد سے پاک سیٹ},
+  sort={acccfbdcecmbfaabbciboaabebvbbblaabscnaabdbbccaabscmbf},
+  description={{جملوں} کا سیٹ تبھی اور صرف تبھی کمپلیٹ اور تضاد سے پاک ہے جب وہ
+    تضاد سے پاک ہو، اور ہر {جملے}~$!A$ کے لیے $!A$ یا
+    $\lnot !A$ اس سیٹ میں ہو (دیکھیے \olref[fol][com][ccs]{sec})} }
+
+\newglossaryentry{mos} {
+  name={ماڈل},
+  sort={acfbbbmce},
+  description={جس {سٹرکچر} میں~$\Gamma$ کا ہر {جملہ} سچ ہو، وہ~$\Gamma$ کا ماڈل ہے (دیکھیے
+    \olref[fol][mat][exs]{sec})} }
+
+\newglossaryentry{closed} {
+  name={بند},
+  sort={abccgbl},
+  description={{جملوں} کا سیٹ~$\Gamma$ تبھی اور صرف تبھی بند ہے جب
+    $\Gamma \Entails !A$ ہونے پر ہمیشہ $!A \in \Gamma$ ہو۔ سیٹ
+    $\Setabs{!A}{\Gamma \Entails !A}$ کو~$\Gamma$ کا کلوژر کہتے ہیں (دیکھیے
+    \olref[fol][mat][int]{sec})} }
+
+\newglossaryentry{derivability} {
+  name={نکالا جا سکنا},
+  sort={acgccbbcebbaabhbbaabscccgbb},
+  symbol = {\ensuremath{\Gamma \Proves !A}},
+  description={سیکوئنٹ کیلکولس میں $!A$ کو~$\Gamma$ سے {نکالا جا سکتا ہے}، اگر کسی ایسے
+    \gls{sequent} $\Gamma_0 \Sequent !A$ کی کوئی \gls{derivation} ہو
+    جس میں $\Gamma_0 \subseteq \Gamma$ ہو، اور یہ~$\Gamma$ کے جملوں کا ایک فائنائٹ سیکوئنس ہو (دیکھیے
+    \olref[fol][seq][ptn]{sec})۔ نیچرل ڈیڈکشن میں $!A$ کو~$\Gamma$ سے {نکالا جا سکتا ہے}، اگر ایسی
+    {ڈیریویشن} ہو جس کا آخری {فارمولا}~$!A$ ہو اور جس میں ہر مفروضہ یا تو {نمٹا ہوا} ہو یا~$\Gamma$ میں ہو (دیکھیے
+    \olref[fol][ntd][ptn]{sec})} }
+
+\newglossaryentry{theorem} {
+  name={تھیورم},
+  sort={abeckcmcibocf},
+  symbol = {\ensuremath{\Proves !A}},
+  description={سیکوئنٹ کیلکولس میں {فارمولا}~$!A$ (لاجک کی) تھیورم ہے، اگر سیکوئنٹ $\Sequent !A$ کی کوئی {ڈیریویشن} ہو
+    (دیکھیے \olref[fol][seq][ptn]{sec})۔  نیچرل ڈیڈکشن میں {فارمولا}~$!A$ تھیورم ہے، اگر
+    $!A$ کی ایسی {ڈیریویشن} ہو جس میں ہر مفروضہ \gls{discharged} ہو
+    (دیکھیے \olref[fol][ntd][ptn]{sec})۔ ہم یہ بھی کہتے ہیں کہ $!A$ تھیوری~$\Gamma$ کی تھیورم ہے،
+    اگر $\Gamma \Proves !A$ ہو} }
+
+\newglossaryentry{consistent} {
+  name={تضاد سے پاک},
+  sort={abebvbbblaabscnaabdbbcc},
+  description={سیکوئنٹ کیلکولس میں جملوں کا سیٹ~$\Gamma$ تبھی اور صرف تبھی تضاد سے پاک ہے
+    جب کسی \gls{sequent} $\Gamma_0 \Sequent \quad$ کی، جس میں $\Gamma_0 \subseteq \Gamma$ ہو، کوئی \gls{derivation} نہ ہو
+    (دیکھیے \olref[fol][seq][ptn]{sec})۔ نیچرل ڈیڈکشن میں $\Gamma$ تبھی اور صرف تبھی
+    تضاد سے پاک ہے جب $\Gamma \Proves/ \lfalse$ ہو
+    (دیکھیے \olref[fol][ntd][ptn]{sec})۔ اگر $\Gamma$ تضاد سے پاک نہیں ہے،
+    تو وہ تضاد والا ہے۔} }
+
+\newglossaryentry{inconsistent} {
+  name={تضاد والا},
+  sort={abebvbbblaacibbcebb},
+  description = {دیکھیے \gls{consistent}}}
+
+\newglossaryentry{derivation} {
+  name={ڈیریویشن},
+  sort={abmcmbocmcicmbtcg},
+  description={سیکوئنٹ کیلکولس میں، سیکوئنٹوں کا ایسا درخت جس میں ہر سیکوئنٹ یا تو ابتدائی سیکوئنٹ ہو، یا نتیجہ نکالنے کے کسی اصول کے مطابق
+    ٹھیک اوپر والے سیکوئنٹوں سے نکلتا ہو (دیکھیے \olref[fol][seq][rul]{sec})۔ نیچرل ڈیڈکشن میں، فارمولوں کا ایسا درخت جس میں ہر فارمولا
+    یا تو مفروضہ ہو، یا نتیجہ نکالنے کے کسی اصول کے مطابق
+    ٹھیک اوپر والے فارمولوں سے نکلتا ہو
+    (دیکھیے \olref[fol][ntd][rul]{sec})} }
+
+\newglossaryentry{eigenvariable}{
+  name = {آئیگن ویری ایبل},
+  sort={abacmcmcdcgaacicmbocmaabbcmbcce},
+  description = {سیکوئنٹ کیلکولس میں،
+    $\LeftR{\lexists}$ یا $\RightR{\lforall}$ والے قدم کی بنیاد کا ایک خاص کانسٹنٹ سمبل، جو نتیجے میں نہیں آ سکتا
+    (دیکھیے \olref[fol][seq][rul]{sec})۔ نیچرل ڈیڈکشن میں،
+    $\Elim{\lexists}$ یا $\Intro{\lforall}$ والے قدم کی بنیاد کا ایک خاص کانسٹنٹ سمبل، جو نہ نتیجے میں آ سکتا ہے
+    اور نہ کسی ایسے مفروضے میں جو ابھی \gls{undischarged} ہو (دیکھیے
+    \olref[fol][ntd][rul]{sec})}}
+
+\newglossaryentry{discharged}{
+  name = {نمٹا ہوا},
+  sort={acgcfbfbbaacjcibb},
+  description = {!![obl]{derivation} میں کوئی \gls{assumption} اپنے نیچے کے کسی اصول سے نمٹ سکتا ہے
+    (تب اصول اور مفروضہ، دونوں پر ایک ہی لیبل لگتا ہے، جیسے $[!A]^2$)۔ جو نمٹا نہ ہو، اسے
+    چالو کہتے ہیں (دیکھیے \olref[fol][ntd][rul]{sec})}}
+
+\newglossaryentry{undischarged}{
+  name = {چالو},
+  sort={abibbceci},
+  description = {دیکھیے \gls{discharged}}}
+
+\newglossaryentry{assumption}{
+  name = {مفروضہ},
+  sort={acfcabocibvcj},
+  description = {وہ فارمولا جو !![obl]{derivation} میں سب سے اوپر کھڑا ہو؛ اسے ابتدائی فارمولا بھی کہتے ہیں۔
+    وہ \gls{discharged} ہو سکتا ہے یا چالو (دیکھیے \olref[fol][ntd][rul]{sec})}}
+
+\newglossaryentry{soundness} {
+  name={ساؤنڈنس},
+  sort={absbbcicgbmcgbs},
+  description={!!{derivation} سسٹم کی ایک خاصیت: سسٹم بھروسہ مند ہے، اگر
+    $\Gamma \Proves !A$ ہونے پر ہمیشہ $\Gamma \Entails !A$ بھی ہو (دیکھیے
+    \olref[fol][seq][sou]{sec} اور \olref[fol][ntd][sou]{sec})} }
+
+\newglossaryentry{sequent}{
+  name={سیکوئنٹ},
+  sort={abscmcccicmcgbf},
+  description = {$\Gamma \Sequent \Delta$ کی شکل کا ایکسپریشن، جس میں $\Gamma$ اور $\Delta$ جملوں کے فائنائٹ سیکوئنس ہیں
+    (دیکھیے \olref[fol][seq][rul]{sec})} }
+
+
+\newglossaryentry{sentence} {
+  name={جملہ},
+  sort={abhcfcecj},
+  description={ایسا {فارمولا} جس میں کوئی ویری ایبل \gls{free} نہ ہو (دیکھیے
+    \olref[fol][syn][fvs]{sec})} }
+
+\newglossaryentry{variable assignment} {
+  name={ویری ایبل اسائنمنٹ},
+  sort={acicmbocmaabbcmbcceaabbbsbbcmcgcfcgbf},
+  plural={ویری ایبل اسائنمنٹس},
+  description={ایسا \gls{function} جو ہر {ویری ایبل} کو~$\Domain M$ کے ایک ممبر پر لے جاتا ہے
+    (دیکھیے \olref[fol][syn][sat]{sec})} }
+
+\newglossaryentry{$x$-variant} {
+  name={$x$ پر بدلی ہوئی اسائنمنٹ},
+  sort={abdboaabcblcecmaacjcicmcmaabbbsbbcmcgcfcgbf},
+  description={دو \glspl{variable assignment} ایک دوسرے کی $x$ پر بدلی ہوئی اسائنمنٹس ہیں، $s \sim_x
+    s'$، اگر ان میں زیادہ سے زیادہ یہی فرق ہو کہ وہ~$x$ کو کیا دیتے ہیں (دیکھیے
+    \olref[fol][syn][sat]{sec})} }
+
+\newglossaryentry{valid} {
+  name={ویلیڈ},
+  sort={acicmcecmbm},
+  symbol = {\ensuremath{\Entails !A}},
+  description={جملہ $!A$ تبھی اور صرف تبھی \emph{ویلیڈ} ہے جب
+    ہر \gls{structure}~$\Struct M$ کے لیے $\Sat{M}{!A}$ ہو (دیکھیے
+    \olref[fol][syn][sem]{sec})} }
+
+\newglossaryentry{entailment} {
+  name={لاجیکل نتیجہ},
+  sort={acebbbhcmccceaacgbecmbhcj},
+  symbol = {\ensuremath{\Gamma \Entails !A}},
+  description={جملہ~$!A$ جملوں کے سیٹ~$\Gamma$ کا لاجیکل نتیجہ تبھی اور صرف تبھی ہے جب ہر اس
+    \gls{structure}~$\Struct M$ کے لیے جس میں $\Sat{M}{\Gamma}$ ہو، $\Sat{M}{!A}$ بھی ہو
+    (دیکھیے \olref[fol][syn][sem]{sec})} }
+
+\newglossaryentry{satisfiable} {
+  name={پورا اتر سکنے والا},
+  sort={abdcibobbaabbbeboaabscccgcnaacibbcebb},
+  description={جملوں کا سیٹ~$\Gamma$ پورا اتر سکتا ہے، اگر کسی \gls{structure}~$\Struct M$ کے لیے
+    $\Sat{M}{\Gamma}$ ہو؛ ورنہ وہ کہیں پورا نہیں اتر سکتا
+    (دیکھیے \olref[fol][syn][sem]{sec})} }
+
+\newglossaryentry{cs} {
+    name={ناموں والا},
+  sort={acgbbcfcichaacibbcebb},
+    description={ایسا \gls{structure} جس میں ڈومین کا ہر ممبر کسی نہ کسی بند ٹرم کی {ویلیو} ہو
+      (دیکھیے \olref[fol][syn][str]{sec})} }
+
+\newglossaryentry{subformula} {
+  name={ذیلی فارمولا},
+  sort={abncmcecmaacabbbocfcicebb},
+  description={فارمولے کا وہ حصہ جو خود بھی فارمولا ہو (دیکھیے
+    \olref[fol][syn][sbf]{sec})} }
+
+\newglossaryentry{free for} {
+  name={(کسی ویری ایبل کے لیے) کھلا},
+  sort={accckcebbaaccbscmaacicmbocmaabbcmbcceaacccnaacecmcn},
+  description={ٹرم~$t$ فارمولے $!A$ میں $x$ کے لیے {کھلی} ہے، اگر $!A$ میں~$x$ جہاں جہاں \gls{free} ہے،
+    وہاں وہ کسی ایسے کوانٹیفائر کے دائرے میں نہ پڑے جو~$t$ کے کسی ویری ایبل کو باندھتا ہو (دیکھیے
+    \olref[fol][syn][sub]{sec})} }
+
+\newglossaryentry{church-turing thesis} {
+  name={چرچ--ٹیورنگ تھیسس},
+  sort={abibobiaabfcmcibocgcdaabeckcmbsbs},
+  description={کہتا ہے کہ جس بھی چیز کا حساب کسی طے شدہ طریقے سے لگ سکتا ہے، وہ ٹیورنگ کمپیوٹیبل ہے
+    (دیکھیے \olref[tur][mac][ctt]{sec})} }
+
+\newglossaryentry{completeness} {
+  name={کمپلیٹنس},
+  sort={acccfbdcecmbfcgbs},
+  description={!!{derivation} سسٹم کی ایک خاصیت؛ سسٹم کمپلیٹ ہے، اگر جب بھی $!A$ سیٹ~$\Gamma$ کا لاجیکل نتیجہ ہو،
+    تب ایسی {ڈیریویشن} بھی ہو جس سے $\Gamma \Proves !A$ ملے؛ بات وہی ہے اگر کہیں کہ
+    جملوں کا ہر \gls{consistent} سیٹ \gls{satisfiable} ہوتا ہے
+    (دیکھیے \olref[fol][com][int]{sec})} }
+
+\newglossaryentry{formula} {
+  name={فارمولا},
+  sort={acabbbocfcicebb},
+  description={فرسٹ آرڈر زبان~$\Lang L$ کے وہ ایکسپریشن جو ریلیشن یا خاصیت بتاتے ہیں، یا جو سچ یا جھوٹ ہوتے ہیں (دیکھیے
+    \olref[fol][syn][frm]{sec})} }
+
+\newglossaryentry{structure} {
+  name={سٹرکچر},
+  sort={absbfboccbibo},
+  symbol = {\ensuremath{\Struct{M}}},
+  description={کسی فرسٹ آرڈر زبان کا ایک مطلب؛ اس میں ایک \gls{sdomain} ہوتا ہے، اور یہ طے ہوتا ہے کہ زبان کے
+    کانسٹنٹ، پریڈیکیٹ اور فنکشن سمبلوں کو کیا ملے (دیکھیے
+    \olref[fol][syn][str]{sec})} }
+
+\newglossaryentry{sdomain} {
+  name = {ڈومین (سٹرکچر کا)},
+  sort={abmcicfcmcgaabsbfboccbiboaaccbb},
+  symbol = {\ensuremath{\Domain{M}}},
+  description = {وہ سیٹ، جو خالی نہ ہو، جس میں سے \gls{structure} اپنے سمبلوں کو اور {ویری ایبلوں} کو ویلیو دیتا ہے (دیکھیے
+    \olref[fol][syn][str]{sec})} }
+
+\newglossaryentry{halting problem} {
+  name={رکنے کا مسئلہ},
+  sort={abocccgcnaaccbbaacfbscmcecj},
+  description={یہ پتا کرنے کا سوال کہ (کسی بھی $e$ اور $n$ کے لیے) انپٹ میں~$n$ لکیریں ملنے پر
+    ٹیورنگ مشین~$M_e$ رکتی ہے یا نہیں (دیکھیے
+    \olref[tur][und][hal]{sec})} }
+
+\newglossaryentry{bound} {
+  name={بندھا},
+  sort={abccgblckbb},
+  description={ویری ایبل اپنی جس جگہ پر ایسے کوانٹیفائر کے دائرے میں ہو جس میں یہی ویری ایبل لگا ہے، وہاں وہ بندھا ہے
+    (دیکھیے \olref[fol][syn][fvs]{sec})}
+}
+
+\newglossaryentry{free} {
+  name={کھلا},
+  sort={accckcebb},
+    description={ویری ایبل اپنی جس جگہ پر \gls{bound} نہ ہو، وہاں وہ کھلا ہے
+    (دیکھیے \olref[fol][syn][fvs]{sec})}
+}
+
+\newglossaryentry{compactness theorem} {
+  name = {کمپیکٹنس تھیورم},
+  sort={acccfbdcmccbfcgbsaabeckcmcibocf},
+  description = {کہتی ہے کہ جملوں کا ہر \gls{finitely satisfiable} سیٹ
+    پورا اتر سکتا ہے (دیکھیے
+    \olref[fol][com][com]{sec})}}
+
+\newglossaryentry{ls}{
+  name = {لووینہائم--سکولم تھیورم},
+  sort={acecicicmcgcjbbcmcfaabscccicecfaabeckcmcibocf},
+  description = {کہتی ہے کہ جملوں کا جو بھی سیٹ پورا اتر سکتا ہے، اس کا ایک
+    کاؤنٹیبل ماڈل ہوتا ہے (دیکھیے \olref[fol][com][dls]{sec})}}
+
+\newglossaryentry{Church-Turing Theorem}{
+  name = {چرچ--ٹیورنگ تھیورم},
+  sort={abibobiaabfcmcibocgcdaabeckcmcibocf},
+  description = {کہتی ہے کہ ایسی کوئی ٹیورنگ مشین نہیں جو فیصلہ کر دے کہ فرسٹ آرڈر لاجک کا
+    کوئی دیا ہوا جملہ \gls{valid} ہے یا نہیں (دیکھیے
+    \olref[tur][und][uns]{sec})}}
+
+\newglossaryentry{decision problem}{
+  name = {فیصلے کا مسئلہ},
+  sort={acacmbucecnaaccbbaacfbscmcecj},
+  description = {یہ فیصلہ کرنے کا سوال کہ فرسٹ آرڈر لاجک کا کوئی دیا ہوا جملہ
+    \gls{valid} ہے یا نہیں (دیکھیے \gls{Church-Turing
+    Theorem})}}
+
+\newglossaryentry{completeness-theorem}{
+  name = {کمپلیٹنس تھیورم},
+  sort={acccfbdcecmbfcgbsaabeckcmcibocf},
+  description = {کہتی ہے کہ فرسٹ آرڈر لاجک کمپلیٹ ہے: جملوں کا ہر
+    \gls{consistent} سیٹ \gls{satisfiable} ہوتا ہے}}
+
+

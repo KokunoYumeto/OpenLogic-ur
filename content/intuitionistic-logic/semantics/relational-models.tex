@@ -1,0 +1,65 @@
+% part: intuitionistic-logic
+% chapter: semantics
+% section: relational-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{int}{sem}{rel}
+
+\olsection{\usetoken{P}{relational model}}
+
+انٹیوشنسٹک پروپوزیشنل لاجک کی ٹھیک ٹھیک سیمینٹکس دینی ہو، تو ہمیں یہ تعریف دینی ہوگی کہ ماڈل کسے گنا جائے، یعنی وہ چیز
+جس کے حساب سے ہم دیکھ سکیں کہ !!{formula}s سچ ہیں یا نہیں۔ ایسی تعریف کی مدد سے پھر سیمینٹکس کی باتیں بھی طے کی جا سکتی ہیں،
+جیسے ویلیڈ ہونا اور لاجیکل نتیجہ۔ ایک ایسی سیمینٹکس !![obl]{relational model}s سے ملتی ہے۔
+
+\begin{defn}
+  انٹیوشنسٹک پروپوزیشنل لاجک کا !!{relational model} ایک تِکڑی $\mModel{M} = \tuple{W, R, V}$ ہے، جہاں
+  \begin{enumerate}
+  \item $W$ ایسا سیٹ ہے جو خالی نہیں،
+  \item $R$ سیٹ~$W$ پر ایک پارشل آرڈر ہے (یعنی دو جگہوں والا ایسا ریلیشن جو ریفلیکسیو، اینٹی سمیٹرک اور ٹرانزیٹیو ہو)، اور
+  \item $V$ ایک فنکشن ہے جو ہر !!{propositional
+    variable}~$p$ کو~$W$ کا ایک ذیلی سیٹ دیتا ہے، اور وہ بھی ایسے کہ
+  \item $R$ کے ساتھ آگے بڑھنے پر $V$ کچھ کھوتا نہیں (monotone)، یعنی اگر $w
+    \in V(p)$ اور $Rww'$، تو $w' \in V(p)$۔
+  \end{enumerate}
+\end{defn}
+
+\begin{defn}\ollabel{defn:true-at-w}
+  $\mModel{M}$ کی دنیا $w$ میں $!A$ کا \emph{سچ ہونا}، یعنی $\mSat{M}{!A}[w]$، انڈکشن سے اس طرح طے ہوتا ہے:
+  \begin{enumerate}
+  \item \indcase{!A}{p}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب $w \in V(p)$۔}
+  \item \indcase{!A}{\lfalse}{$\mSat{M}{\indfrm}[w]$ صحیح نہیں ہے}۔
+  \item \indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب ایسی کوئی $w'$ نہ ہو جس کے لیے $Rww'$ اور $\mSat{M}{!B}[w']$ دونوں ہوں}۔
+  \item \indcase{!A}{!B \land !C}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    $\mSat{M}{!B}[w]$ اور $\mSat{M}{!C}[w]$، دونوں ہوں}۔
+  \item \indcase{!A}{!B \lor !C}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب
+    $\mSat{M}{!B}[w]$ یا $\mSat{M}{!C}[w]$ ہو (یا دونوں)}۔
+  \item \indcase{!A}{!B \lif !C}{$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب یہ
+    بات صحیح ہو: جس جس $w'$ کے لیے $Rww'$ ہے، اس کے لیے یا تو $\mSat{M}{!B}[w']$ نہیں ہے یا
+    $\mSat{M}{!C}[w']$ ہے} (یا دونوں)۔
+  \end{enumerate}
+  اگر $\mSat{M}{!A}[w]$ صحیح نہ ہو، تو ہم $\mSat/{M}{!A}[w]$ لکھتے ہیں۔ اگر $\Gamma$ !![obl]{formula}s کا سیٹ ہے، تو
+  $\mSat{M}{\Gamma}[w]$ کا مطلب ہے کہ ہر $!B \in \Gamma$ کے لیے $\mSat{M}{!B}[w]$۔
+\end{defn}
+
+\begin{prob}
+  دکھائیے کہ \olref[int][sem][rel]{defn:true-at-w} کے حساب سے
+  $\mSat{M}{\lnot !A}[w]$ تبھی اور صرف تبھی جب $\mSat{M}{!A \lif \lfalse}[w]$۔
+\end{prob}
+
+\begin{prop}\ollabel{prop:true-monotonic}
+  جو بات ایک دنیا میں سچ ہے، وہ~$R$ کے ساتھ آگے کی ہر دنیا میں سچ رہتی ہے۔ یعنی اگر
+  $\mSat{M}{!A}[w]$ اور $Rww'$، تو $\mSat{M}{!A}[w']$۔
+\end{prop}
+
+\begin{proof}
+  اس کا ثبوت آپ دیجیے۔
+\end{proof}
+
+\begin{prob}
+  \olref[int][sem][rel]{prop:true-monotonic} ثابت کیجیے۔
+\end{prob}
+
+\end{document}

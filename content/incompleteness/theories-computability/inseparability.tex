@@ -1,0 +1,43 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: inseparability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{inc}{tcp}{ins}
+
+\olsection{$\Th{Q}$ جن جملوں کو ثابت کرتی ہے اور جنہیں جھٹلاتی ہے، انہیں کمپیوٹیبل انداز سے الگ نہیں کیا جا سکتا}
+
+
+مان لیجیے $\Th{\bar Q}$ ان جملوں کا سیٹ ہے جن کی {\em نفی} $\Th{Q}$ میں نکالی جا سکتی ہے، یعنی $\Th{\bar Q} = \Setabs{!A}{\Th{Q} \Proves
+  \lnot !A}$۔ یاد کیجیے: ڈسجوائنٹ سیٹ $A$ اور $B$ کمپیوٹیبل انداز سے الگ نہیں کیے جا سکتے (computably inseparable)، اگر ایسا کوئی کمپیوٹیبل سیٹ $C$ نہ ہو کہ $A
+\subseteq C$ اور $B \subseteq \Complement{C}$۔
+
+\begin{lem}
+$\Th{Q}$ اور $\Th{\bar Q}$ کمپیوٹیبل انداز سے الگ نہیں کیے جا سکتے۔ 
+\end{lem}
+
+\begin{proof}
+مان لیجیے $C$ ایک ایسا کمپیوٹیبل سیٹ ہے کہ $\Th{Q} \subseteq C$ اور $\Th{\bar Q} \subseteq \Complement{C}$۔ مان لیجیے $R(x,y)$ یہ ریلیشن ہے:
+\begin{quote}
+$x$ کسی فارمولے $!D(u)$ کا کوڈ ہے، اور $!D(\num y)$ سیٹ $C$ میں ہے۔
+\end{quote}
+ہم دکھائیں گے کہ $R(x,y)$ ایک یونیورسل کمپیوٹیبل ریلیشن ہے، اور اس سے تضاد نکل آئے گا۔
+
+مان لیجیے $S(y)$ کمپیوٹیبل ہے، اور $\Th{Q}$ میں اسے $!D_S(u)$ ظاہر کرتا ہے۔ تب
+\begin{eqnarray*}
+S(\num n) & \lif & \Th{Q} \Proves !D_S(\num n) \\
+& \lif & !D_S(\num n) \in C
+\end{eqnarray*}
+اور 
+\begin{eqnarray*}
+\lnot S(\num n) & \lif & \Th{Q} \Proves \lnot !D_S(\num n) \\
+& \lif & !D_S(\num n) \in \Th{\bar Q} \\
+& \lif & !D_S(\num n) \not\in C
+\end{eqnarray*}
+تو $S(y)$ اور $R(\#(!D_S(\num u)),y)$ ایک ہی بات ہیں۔ 
+\end{proof}
+
+\end{document}

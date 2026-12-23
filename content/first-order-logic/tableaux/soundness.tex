@@ -1,0 +1,174 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: soundness.tex
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{tab}{sou}}
+      {\olfileid[ur]{pl}{tab}{sou}}
+      
+\olsection{ساؤنڈنس: سسٹم بھروسہ مند ہے}
+
+\begin{explain}
+کوئی !!{derivation} سسٹم، جیسے ٹیبلو، \emph{بھروسہ مند} ہے اگر اس سے ایسی کوئی چیز نہ نکل سکے جو اصل میں صحیح نہ ہو۔ تو ساؤنڈنس ایک طرح سے اس بات کی گارنٹی ہے کہ !!{derivation} سسٹم
+ہمیں دھوکہ نہیں دے گا۔ ڈیریویشنوں سے طے ہونے والی کس بات کو ہم دیکھ رہے ہیں، اس کے حساب سے ہم اس طرح کی باتیں
+یقینی طور پر جاننا چاہیں گے:
+\begin{enumerate}
+\item جو بھی~$!A$ نکالا جا سکتا ہے، وہ \iftag{FOL}{ویلیڈ}{ٹاٹولوجی} ہے؛
+\item اگر کوئی !!{sentence} کچھ دوسرے !![obl]{sentence}s سے نکالا جا سکتا ہے، تو وہ
+  ان کا لاجیکل نتیجہ بھی ہے؛
+\item اگر !![obl]{sentence}s کا کوئی سیٹ تضاد والا ہے، تو وہ کہیں پورا نہیں اتر سکتا۔
+\end{enumerate}
+یہ !!{derivation} سسٹم کی اہم خاصیتیں ہیں۔ ان میں سے ایک بھی صحیح نہ ہو، تو !!{derivation} سسٹم میں کھوٹ ہے: اس سے ضرورت سے زیادہ
+نکل آئے گا۔ اس لیے یہ ثابت کرنا بے حد ضروری ہے کہ !!{derivation} سسٹم بھروسہ مند ہے۔
+
+ڈیریویشنوں سے طے ہونے والی ان ساری باتوں کی تعریف کسی نہ کسی طرح کے بند !![obl]{tableau}s سے دی گئی ہے۔ اس لیے اوپر کی (1)--(3)
+ثابت کرنے کے لیے ہمیں یہ ثابت کرنا ہوگا کہ بند !![obl]{tableau}s میں مطلب کے حساب سے کون سی خاصیت ہوتی ہے۔ پہلے ہم طے کریں گے کہ
+!![obl]{signed formula} کا کسی سٹرکچر میں پورا اترنا کیا ہے۔ پھر ہم دکھائیں گے کہ اگر کوئی !!{tableau} بند ہے، تو ایسا کوئی
+سٹرکچر نہیں جس میں اس کے سارے مفروضے پورے اتریں۔ تب (1)--(3) اس نتیجے سے سیدھے سیدھے نکل آئیں گی۔
+\end{explain}
+
+\begin{defn}
+!!{signed formula} $\sFmla{\True}{!A}$ کسی \iftag{FOL}{!![obl]{structure} میں}{!![obl]{valuation} پر}، یعنی $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ کے حساب سے، تبھی اور صرف تبھی \emph{پورا
+اترتا ہے} جب $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ ہو۔ اور وہیں $\sFmla{\False}{!A}$ تبھی اور صرف تبھی پورا اترتا ہے جب $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ ہو۔ !![obl]{signed formula}s
+کا سیٹ~$\Gamma$ بھی $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ کے حساب سے تبھی اور صرف تبھی پورا اترتا ہے جب ہر $\sFmla{S}{!A} \in \Gamma$ پورا اترے۔ $\Gamma$~\emph{پورا اتر
+سکتا ہے}، اگر \iftag{FOL}{ایسا کوئی !!{structure} ہو جس میں}{ایسی کوئی !!{valuation} ہو جس پر} وہ پورا اترے؛ اور اگر نہیں، تو وہ
+\emph{کہیں پورا نہیں اتر سکتا}۔
+\end{defn}
+
+\begin{thm}[ساؤنڈنس]
+  \ollabel{thm:tableau-soundness}
+  اگر $\Gamma$ کا کوئی بند !!{tableau} ہے، تو $\Gamma$ کہیں پورا نہیں اتر سکتا۔
+\end{thm}
+
+\begin{proof}
+!![obl]{tableau} کی شاخ کے بارے میں ہم تبھی اور صرف تبھی کہیں گے کہ وہ پوری اتر سکتی ہے جب اس پر آئے !![obl]{signed formula}s کا سیٹ
+پورا اتر سکتا ہو۔ اور !![obl]{tableau} کے بارے میں ہم کہیں گے کہ وہ پورا اتر سکتا ہے، اگر اس میں کم سے کم ایک ایسی شاخ ہو جو پوری اتر
+سکے۔
+
+ہم یہ دکھاتے ہیں: جو !!{tableau} پورا اتر سکتا ہے، اسے نتیجہ نکالنے کے کسی اصول سے آگے بڑھائیں، تو ہمیشہ ایسا ہی !!{tableau}
+ملتا ہے جو پورا اتر سکتا ہے۔ اس سے تھیورم ثابت ہو جائے گی۔ وجہ یہ ہے: ہر بند !!{tableau} اس !![obl]{tableau} پر اصول لگاتے لگاتے
+بنتا ہے جس میں صرف~$\Gamma$ کے مفروضے ہوں۔ تو اگر $\Gamma$ پورا اتر سکتا، تو اس کا ہر !!{tableau} پورا اتر سکتا۔ لیکن صاف ہے کہ بند !!{tableau} پورا نہیں اتر سکتا: اس کی ہر شاخ میں $\sFmla{\True}{!A}$ اور $\sFmla{\False}{!A}$ دونوں ہیں، اور ایسا
+کوئی سٹرکچر نہیں ہو سکتا جس میں~$!A$ پورا اترے بھی اور نہ بھی اترے۔
+
+مان لیجیے ہمارے پاس ایسا !!{tableau} ہے جو پورا اتر سکتا ہے، یعنی جس میں کم سے کم ایک شاخ پوری اتر سکتی ہے۔ نتیجہ نکالنے کا اصول
+لگانے پر یا تو کسی شاخ میں !!{signed formula}s جڑتے ہیں، یا کوئی شاخ دو میں بٹ جاتی ہے۔ اگر !![obl]{tableau} میں پوری اتر
+سکنے والی کوئی ایسی شاخ ہے جسے یہ اصول آگے نہیں بڑھاتا، تو آگے بڑھائے گئے !![obl]{tableau} میں بھی وہ شاخ ویسی ہی رہتی ہے اور پوری
+اتر سکتی ہے، اس لیے آگے بڑھایا گیا ٹیبلو پورا اتر سکتا ہے۔ تو ہمیں صرف وہ کیس دیکھنا ہے جس میں اصول ایسی شاخ پر لگے جو پوری اتر سکتی
+ہے۔
+
+مان لیجیے $\Gamma$ اس شاخ کے !![obl]{signed formula}s کا سیٹ ہے، اور $\sFmla{S}{!A} \in \Gamma$ وہ !!{signed formula} ہے
+جس پر اصول لگا ہے۔ اگر اصول سے شاخ نہیں بٹتی، تو ہمیں دکھانا ہے کہ آگے بڑھی ہوئی شاخ، یعنی $\Gamma$ اور ساتھ میں اصول کے نتیجے،
+اب بھی پوری اتر سکتی ہے۔ اگر اصول سے شاخ بٹتی ہے، تو ہمیں دکھانا ہے کہ بننے والی دو شاخوں میں سے کم سے کم ایک پوری اتر سکتی ہے۔
+  
+پہلے ان اصولوں کو دیکھتے ہیں جن سے شاخ نہیں بٹتی۔
+\begin{enumerate}
+\item شاخ کو $\sFmla{\True}{\lnot !B} \in \Gamma$ پر $\TRule{\True}{\lnot}$ لگا کر آگے
+  بڑھایا گیا ہے۔ تب آگے بڑھی ہوئی شاخ میں یہ !!{signed formula}s ہیں: $\Gamma \cup
+  \{\sFmla{\False}{!B}\}$۔ مان لیجیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$۔ تب خاص طور پر $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !B}$ ہے۔ اس طرح
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$، یعنی $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ کے حساب سے $\sFmla{\False}{!B}$ پورا اترتا ہے۔
+\item شاخ کو $\sFmla{\False}{\lnot !B} \in \Gamma$ پر $\TRule{\False}{\lnot}$ لگا کر آگے
+  بڑھایا گیا ہے: یہ سوال آپ کے لیے ہے۔
+\item شاخ کو $\sFmla{\True}{!B \land !C} \in \Gamma$ پر $\TRule{\True}{\land}$ لگا کر آگے
+  بڑھایا گیا ہے۔ اس سے شاخ پر نشان والے دو نئے !!{formula}s آتے ہیں: $\sFmla{\True}{!B}$ اور
+  $\sFmla{\True}{!C}$۔ مان لیجیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، اور اس لیے خاص طور پر $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B \land !C}$۔ تب
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ اور $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ دونوں ہیں۔ مطلب یہ کہ $\sFmla{\True}{!B}$ اور $\sFmla{\True}{!C}$ دونوں
+  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ کے حساب سے پورے اترتے ہیں۔
+\item شاخ کو $\sFmla{\False}{!B \lor !C} \in \Gamma$ پر $\TRule{\False}{\lor}$ لگا کر آگے
+  بڑھایا گیا ہے: یہ سوال آپ کے لیے ہے۔
+\item شاخ کو $\sFmla{\False}{!B \lif !C} \in \Gamma$ پر $\TRule{\False}{\lif}$ لگا کر آگے
+  بڑھایا گیا ہے۔ اس سے شاخ پر نشان والے دو نئے !!{formula}s آتے ہیں: $\sFmla{\True}{!B}$ اور
+  $\sFmla{\False}{!C}$۔ مان لیجیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، اور اس لیے خاص طور پر $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B \lif !C}$۔ تب
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ ہے اور $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$۔ مطلب یہ کہ $\sFmla{\True}{!B}$ اور $\sFmla{\False}{!C}$ دونوں $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ کے حساب سے
+  پورے اترتے ہیں۔
+
+\iftag{FOL}{
+\item شاخ کو $\sFmla{\True}{\lforall[x][!B(x)]} \in \Gamma$ پر $\TRule{\True}{\lforall}$
+  لگا کر آگے بڑھایا گیا ہے۔ اس سے شاخ پر نشان والا ایک نیا !!{formula}~$\sFmla{\True}{!A(t)}$ آتا ہے۔
+  مان لیجیے $\Sat{M}{\Gamma}$، اور اس لیے خاص طور پر $\Sat{M}{\lforall[x][!A(x)]}$۔
+  \olref[syn][sem]{prop:quant-terms} سے $\Sat{M}{!A(t)}$۔ اس لیے $\sFmla{\True}{!A(t)}$
+  سٹرکچر $\Struct{M}$ میں پورا اترتا ہے۔
+
+\item شاخ کو $\sFmla{\False}{\lforall[x][!B(x)]} \in \Gamma$ پر $\TRule{\False}{\lforall}$
+  لگا کر آگے بڑھایا گیا ہے۔ اس سے نشان والا ایک نیا !!{formula}~$\sFmla{\False}{!A(a)}$ آتا ہے، جہاں $a$
+  ایسا !!{constant} ہے جو~$\Gamma$ میں نہیں آتا۔ $\Gamma$ پورا اتر سکتا ہے، اس لیے ایسا کوئی
+  $\Struct{M}$ ہے کہ $\Sat{M}{\Gamma}$، اور خاص طور پر $\Sat/{M}{\lforall[x][!B(x)]}$۔ ہمیں
+  دکھانا ہے کہ $\Gamma \cup \{\sFmla{\False}{!A(a)}\}$ پورا اتر سکتا ہے۔ اس کے لیے ہم اس کام کا ایک سٹرکچر~$\Struct{M'}$ اس طرح طے کرتے ہیں۔
+
+  \olref[syn][ass]{prop:sat-quant} سے $\Sat/{M}{\lforall[x][!B(x)]}$ تبھی اور صرف تبھی جب کم
+  سے کم ایک $s$ کے لیے $\Sat/{M}{!B(x)}[s]$ ہو۔ اب مان لیجیے $\Struct{M'}$ ہوبہو $\Struct{M}$
+  جیسا ہے، بس اس میں $\Assign{a}{M'} = s(x)$ ہے۔ $a$ سیٹ~$\Gamma$ میں کہیں نہیں آتا، اس لیے
+  \olref[syn][ext]{cor:extensionality-sent} سے ہر $\sFmla{\True}{!C} \in \Gamma$ کے لیے
+  $\Sat{M'}{!C}$ ہے، اور ہر $\sFmla{\False}{!C} \in \Gamma$ کے لیے $\Sat/{M'}{!C}$۔
+
+  \olref[syn][ext]{prop:extensionality} سے $\Sat/{M'}{!A(x)}[s]$۔
+  \olref[syn][ext]{prop:ext-formulas} سے $\Sat/{M'}{!A(a)}[s]$۔ $!A(a)$ !!{sentence} ہے،
+  اس لیے \olref[syn][ass]{prop:sentence-sat-true} سے $\Sat/{M'}{!A(a)}$، یعنی
+  $\sFmla{\False}{!A(a)}$ سٹرکچر $\Struct{M'}$ میں پورا اترتا ہے۔
+\item شاخ کو $\sFmla{\True}{\lexists[x][!B(x)]} \in \Gamma$ پر $\TRule{\True}{\lexists}$
+  لگا کر آگے بڑھایا گیا ہے: یہ سوال آپ کے لیے ہے۔
+\item شاخ کو $\sFmla{\False}{\lexists[x][!B(x)]} \in \Gamma$ پر $\TRule{\False}{\lexists}$
+  لگا کر آگے بڑھایا گیا ہے: یہ سوال آپ کے لیے ہے۔}{}
+\end{enumerate}
+اب ان اصولوں کو دیکھتے ہیں جن سے شاخ بٹ جاتی ہے۔
+\begin{enumerate}
+\item شاخ کو $\sFmla{\False}{!B \land !C} \in \Gamma$ پر $\TRule{\False}{\land}$ لگا کر آگے
+  بڑھایا گیا ہے۔ اس سے دو شاخیں بنتی ہیں: بائیں $\sFmla{\False}{!B}$ سے ہو کر آگے جاتی ہے، اور دائیں
+  $\sFmla{\False}{!C}$ سے ہو کر۔ مان لیجیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، اور اس لیے خاص طور پر $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B \land !C}$۔ تب
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$ ہے یا $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$۔ پہلے کیس میں $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ کے حساب سے $\sFmla{\False}{!B}$ پورا اترتا ہے، یعنی بائیں شاخ کے
+  فارمولے $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ کے حساب سے پورے اترتے ہیں۔ دوسرے کیس میں $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ کے حساب سے $\sFmla{\False}{!C}$ پورا اترتا ہے، یعنی دائیں شاخ کے
+  فارمولے $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ کے حساب سے پورے اترتے ہیں۔
+\item شاخ کو $\sFmla{\True}{!B \lor !C} \in \Gamma$ پر $\TRule{\True}{\lor}$ لگا کر آگے
+  بڑھایا گیا ہے: یہ سوال آپ کے لیے ہے۔
+\item شاخ کو $\sFmla{\True}{!B \lif !C} \in \Gamma$ پر $\TRule{\True}{\lif}$ لگا کر آگے
+  بڑھایا گیا ہے: یہ سوال آپ کے لیے ہے۔
+\item شاخ کو \Cut{} سے آگے بڑھایا گیا ہے۔ اس سے دو شاخیں بنتی ہیں: ایک میں $\sFmla{\True}{!B}$ ہے،
+  دوسری میں $\sFmla{\False}{!B}$۔ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ ہے، اور یا تو $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ ہے یا $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$۔ اس لیے بائیں اور
+  دائیں شاخ میں سے کوئی ایک $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ کے حساب سے پوری اترتی ہے۔
+\end{enumerate}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][tab][sou]{thm:tableau-soundness} کا ثبوت پورا کیجیے۔
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][tab][sou]{thm:tableau-soundness} کا ثبوت پورا کیجیے۔
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+اگر $\Proves !A$، تو $!A$ \iftag{FOL}{ویلیڈ}{ٹاٹولوجی} ہے۔
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:entailment-soundness}
+اگر $\Gamma \Proves !A$، تو $\Gamma \Entails !A$۔
+\end{cor}
+
+\begin{proof}
+  اگر $\Gamma \Proves !A$ ہے، تو کچھ $!B_1$، \dots، $!B_n \in \Gamma$ کے لیے
+  $\{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}$ کا ایک بند
+  !!{tableau} ہے۔ \olref{thm:tableau-soundness} سے ہر \iftag{FOL}{!![obl]{structure}}{!![obl]{valuation}}~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ کے حساب سے یا تو کم سے کم ایک $!B_i$ جھوٹ ہے، یا $!A$
+  سچ ہے۔ اس لیے اگر $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، تو $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ بھی۔
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+اگر $\Gamma$ پورا اتر سکتا ہے، تو وہ تضاد سے پاک ہے۔
+\end{cor}
+
+\begin{proof}
+ہم اس کا کانٹراپازیٹیو (contrapositive) ثابت کرتے ہیں: جو تضاد سے پاک نہیں، وہ پورا بھی نہیں اتر سکتا۔ مان لیجیے $\Gamma$
+تضاد سے پاک نہیں ہے۔ تب ایسے $!B_1$، \dots، $!B_n \in \Gamma$ ہیں کہ $\{\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}$ کا ایک بند !!{tableau} ہے۔ \olref{thm:tableau-soundness} سے ایسا کوئی $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ نہیں ہے کہ سارے $i=1$، \dots،~$n$ کے لیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B_i}$ ہو۔
+لیکن تب $\Gamma$ کہیں پورا نہیں اتر سکتا۔
+\end{proof}
+
+\end{document}

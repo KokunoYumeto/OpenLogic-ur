@@ -1,0 +1,121 @@
+% Part: applied-modal-logic
+% Chapter: temporal-logic
+% Section: temporal-logic-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{aml}{tl}{sem}
+
+\olsection{ٹیمپورل لاجک کی سیمینٹکس}
+
+\begin{defn}
+ٹیمپورل لاجک کی بنیادی زبان میں یہ چیزیں ہیں:
+\begin{enumerate}
+  \tagitem{prvFalse}{!!{falsity} کا پروپوزیشنل کانسٹنٹ~$\lfalse$۔}{}
+  \tagitem{prvTrue}{!!{truth} کا پروپوزیشنل کانسٹنٹ~$\ltrue$۔}{}
+  \item !![obl]{propositional variable}s کا ایک !!{denumerable} سیٹ: $\Obj
+    p_0$، $\Obj p_1$، $\Obj p_2$، \dots
+  \item پروپوزیشنل لاجک کے آپریٹر: \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (نفی)}{}
+  \iftag{prvAnd}{\ycomma $\land$ (اور)}{}
+  \iftag{prvOr}{\ycomma $\lor$ (یا)}{}
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}۔
+  \item ماضی کے آپریٹر $\Ptemp$ اور $\Htemp$۔
+  \item مستقبل کے آپریٹر $\Ftemp$ اور $\Gtemp$۔
+\end{enumerate}
+\end{defn}
+
+آگے چل کر ہم دیکھیں گے کہ ان میں دوسری طرح کے موڈل آپریٹر بھی جوڑے جا سکتے ہیں۔
+
+\begin{defn}
+ٹیمپورل زبان کے \emph{!!{formula}s} انڈکشن سے اس طرح طے ہوتے ہیں:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ ایک ایٹمک !!{formula} ہے۔}{}
+
+\tagitem{prvTrue}{$\ltrue$ ایک ایٹمک !!{formula} ہے۔}{}
+
+\item ہر پروپوزیشنل ویری ایبل $\Obj p_i$ ایک (ایٹمک) !!{formula} ہے۔
+
+\tagitem{prvNot}{اگر $!A$ !!{formula} ہے، تو $\lnot !A$ بھی !!{formula} ہے۔}{}
+
+\tagitem{prvAnd}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \land !B)$ بھی
+  !!{formula} ہے۔}{}
+
+\tagitem{prvOr}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \lor !B)$ بھی
+  !!{formula} ہے۔}{}
+
+\tagitem{prvIf}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \lif !B)$ بھی
+  !!{formula} ہے۔}{}
+
+\tagitem{prvIff}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \liff !B)$ بھی
+  !!{formula} ہے۔}{}
+
+\item اگر $!A$ !!{formula} ہے، تو $\Ptemp  !A$، $\Htemp  !A$، $\Ftemp !A$، $\Gtemp  !A$، یہ سب بھی
+  !!{formula}s ہیں۔
+
+\tagitem{limitClause}{ان کے سوا کچھ بھی !!{formula} نہیں ہے۔}{}
+\end{enumerate}
+\end{defn}
+
+ٹیمپورل لاجکوں کی سیمینٹکس ریلیشنل ماڈلوں سے دی جاتی ہے، جیسے اس خاندان (intensional logic) کی دوسری لاجکوں کی۔
+
+\begin{defn}
+  ٹیمپورل زبان کا \emph{ماڈل} تین چیزوں سے بنتا ہے،
+  $\mModel{M} = \tuple{T, \prec, V}$، جہاں
+  \begin{enumerate}
+  \item $T$ ایک سیٹ ہے جو خالی نہیں ہے؛ اس کی چیزوں کو ہم وقت کے لمحے سمجھتے ہیں۔
+  \item $\prec$ سیٹ $T$ پر دو جگہوں والا ایک ریلیشن ہے۔
+  \item $V$ ایک فنکشن ہے جو ہر !!{propositional variable}~$p$ کو وقت کے لمحوں کا ایک سیٹ $V(p)$ دیتا ہے۔
+  \end{enumerate}
+  جب $t \prec t'$ صحیح ہو، تب ہم کہتے ہیں کہ لمحہ $t$ لمحے~$t'$ سے \emph{پہلے} آتا ہے۔ جب $t \in V(p)$ ہو، تب ہم کہتے ہیں
+  کہ $p$ لمحے~$t$ پر \emph{سچ} ہے۔
+\end{defn}
+
+آپ دیکھیں گے کہ پہلے آنے کے ریلیشن $\prec$ پر ہم نے ابھی کوئی شرط نہیں لگائی ہے۔ مطلب یہ کہ فی الحال ہمارے ٹیمپورل ماڈلوں کی
+بناوٹ پر کوئی پابندی نہیں ہے۔ اس لیے ایسے ماڈل بھی ہو سکتے ہیں جن میں وقت سیدھی لائن میں چلتا ہے، ایسے بھی جن میں اس کی شاخیں
+پھوٹتی ہیں، ایسے بھی جن میں وہ گول گھومتا ہے، اور ایسے بھی جن میں اس کی بناوٹ کچھ بھی ہو۔
+
+نارمل موڈل لاجک کی طرح ہی، ہر ٹیمپورل ماڈل طے کر دیتا ہے کہ اس کے کس لمحے پر کون کون سے !!{formula}s سچ گنے جائیں گے۔
+ریلیشنل سیمینٹکس کی اس بنیادی بات کو ہم یہاں بھی ویسے ہی لکھتے ہیں: ``ماڈل $\mModel{M}$ میں !!{formula}~$!A$ لمحے~$t$ پر سچ ہے''۔ اس کی تعریف انڈکشن سے دی جاتی ہے، اور جو آپریٹر موڈل نہیں ہیں، ان سب کے لیے وہ ہوبہو نارمل
+موڈل لاجک والی ہی ہے۔
+
+\begin{defn}\ollabel{defn:tmodels}
+  \emph{ماڈل~$\mModel M$ میں !!{formula}~$!A$ لمحے~$t$ پر سچ ہے}، سمبلوں میں $\mSat{M}{!A}[t]$: اس کی تعریف
+  انڈکشن سے یہ ہے:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat{M}{\lfalse}[t]$ کبھی نہیں}۔}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M}{\ltrue}[t]$ ہمیشہ}۔}{}
+  \item $\mSat{M}{p}[t]$ تبھی اور صرف تبھی جب $t \in V(p)$۔
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[t]$ تبھی اور صرف تبھی جب
+    $\mSat/{M}{!B}[t]$}۔}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[t]$ تبھی اور صرف تبھی جب
+    $\mSat{M}{!B}[t]$ اور $\mSat{M}{!C}[t]$، دونوں ہوں}۔}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[t]$ تبھی اور صرف تبھی جب
+    $\mSat{M}{!B}[t]$ یا $\mSat{M}{!C}[t]$} (یا دونوں)۔}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[t]$ تبھی اور صرف تبھی جب
+    $\mSat/{M}{!B}[t]$ یا $\mSat{M}{!C}[t]$}۔}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[t]$ تبھی اور صرف تبھی جب
+    یا تو $\mSat{M}{!B}[t]$ اور $\mSat{M}{!C}[t]$ دونوں ہوں، یا
+    نہ $\mSat{M}{!B}[t]$ ہو، نہ $\mSat{M}{!C}[t]$}۔}{}
+  \item\ollabel{defn:sub:mmodels-p}
+    \indcase{!A}{\Ptemp  !B}{$\mSat{M}{\indfrm}[t]$ تبھی اور صرف تبھی جب
+    $t' \prec t$ والے کم سے کم ایک $t' \in T$ کے لیے $\mSat{M}{!B}[t']$ ہو۔}
+\item\ollabel{defn:sub:mmodels-h}
+    \indcase{!A}{\Htemp  !B}{$\mSat{M}{\indfrm}[t]$ تبھی اور صرف تبھی جب
+    $t' \prec t$ والے ہر $t' \in T$ کے لیے $\mSat{M}{!B}[t']$ ہو۔}
+   \item\ollabel{defn:sub:mmodels-f}
+    \indcase{!A}{\Ftemp  !B}{$\mSat{M}{\indfrm}[t]$ تبھی اور صرف تبھی جب
+    $t \prec t'$ والے کم سے کم ایک $t' \in T$ کے لیے $\mSat{M}{!B}[t']$ ہو۔}
+\item\ollabel{defn:sub:mmodels-g}
+    \indcase{!A}{\Gtemp  !B}{$\mSat{M}{\indfrm}[t]$ تبھی اور صرف تبھی جب
+    $t \prec t'$ والے ہر $t' \in T$ کے لیے $\mSat{M}{!B}[t']$ ہو۔}
+  \end{enumerate}
+\end{defn}
+
+اس سیمینٹکس کو دیکھ کر شاید آپ کو نظر آ جائے کہ $\Ptemp$ اور~$\Htemp$ آپس میں جوڑی دار آپریٹر ہیں، اور $\Ftemp$ اور $\Gtemp$
+بھی۔ اس لیے ہم $\Htemp  !A$ کی تعریف $\lnot \Ptemp \lnot !A$ سے دے سکتے تھے، اور اسی طرح $\Gtemp$ کی~$\Ftemp$ سے۔
+
+\end{document}

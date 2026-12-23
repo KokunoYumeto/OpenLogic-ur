@@ -1,0 +1,106 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: goedel
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mvl}{thr}{god}
+
+\olsection{گوڈل لاجک}
+
+کرٹ گوڈل نے $n$ ویلیوز والی لاجکوں کا ایک سیکوئنس دیا۔ ان میں سے ہر ایک میں وہ سارے !!{formula}s آتے ہیں جو
+انٹیوشنسٹک لاجک میں ویلیڈ ہیں، اور ہر ایک کلاسیکل لاجک کے اندر ہی رہتی ہے۔ ان میں پہلی دلچسپ لاجک یہ ہے:
+
+\begin{defn}\ollabel{defn:goedel}
+\emph{$3$ ویلیوز والی گوڈل لاجک}~$\LogGod$ کا میٹرکس یہ ہے:
+\begin{enumerate}
+  \item پروپوزیشنل لاجک کی عام زبان $\Lang L_0$، جس میں
+  $\lfalse$، $\lnot$، $\land$، $\lor$، $\lif$ ہیں۔
+  \item سچ جھوٹ کی ویلیوز کا سیٹ $V = \{\True, \Undef, \False\}$۔
+  \item سچ گنی جانے والی ویلیو صرف $\True$ ہے، یعنی $V^+ = \{\True\}$۔
+  \item $\lfalse$ کے لیے $\tf{\lfalse} = \False$۔ باقی آپریٹروں کے لیے سچ جھوٹ کے فنکشن ان ٹیبلوں سے ملتے ہیں:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}[\LogGod]$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\False$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\False$\\ 
+      $\False$ & $\False$ & $\False$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\True$ & $\True$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\True$ & $\True$ & $\False$  \\ 
+      $\False$ & $\True$ & $\True$ & $\True$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+آپ دیکھیں گے کہ $\land$ اور~$\lor$ کی ٹیبلیں وہی ہیں جو لوکاشیویچ لاجک اور مضبوط کلینی لاجک میں ہیں، لیکن $\lnot$
+اور~$\lif$ کی ٹیبلیں تینوں میں الگ ہیں۔ گوڈل لاجک میں $\tf{\lnot}(\Undef) = \False$۔ لوکاشیویچ لاجک اور کلینی لاجک
+کے برعکس، یہاں $\tf{\lif}(\Undef, \False) = \False$؛ اور کلینی لاجک کے برعکس (لیکن لوکاشیویچ لاجک کی طرح)،
+$\tf{\lif}(\Undef, \Undef) = \True$۔
+
+اوپر انٹیوشنسٹک لاجک سے جس رشتے کی طرف اشارہ کیا تھا، اس سے ہی اندازہ ہو جاتا ہے کہ $\LogGod[3]$ انٹیوشنسٹک
+لاجک کے قریب ہے۔ انٹیوشنسٹک لاجک کی ساری سچی باتیں~$\LogGod[3]$ میں ٹاٹولوجی ہیں، اور کلاسیکل لاجک کی بہت سی ٹاٹولوجیاں جو انٹیوشنسٹک لاجک میں ویلیڈ نہیں ہیں،~$\LogGod[3]$ میں بھی ٹاٹولوجی نہیں ہیں۔ مثلاً، یہ ٹاٹولوجی
+نہیں ہیں:
+\begin{align*}
+  & p \lor \lnot p && (p \lif q) \lif (\lnot p \lor q) \\
+  & \lnot\lnot p \lif p && \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+  & ((p \lif q) \lif p) \lif p && \lnot(p \lif q) \lif (p \land \lnot q)
+\end{align*}
+لیکن ایسا نہیں ہے کہ $\LogGod[3]$ کی ہر ٹاٹولوجی انٹیوشنسٹک لاجک میں ویلیڈ ہو؛ مثلاً، $\lnot\lnot p \lor \lnot p$ اور $(p \lif q) \lor (q \lif p)$ وہاں ویلیڈ نہیں ہیں۔
+
+\begin{prob}
+  سچ جھوٹ کی ٹیبلیں دے کر دکھائیے کہ یہ~$\LogGod[3]$ کی ٹاٹولوجیاں ہیں:
+  \begin{align*}
+    & \lnot\lnot p \lor \lnot p\\
+    & (p \lif q) \lor (q \lif p) \\
+    & \lnot(p \land q) \lif (\lnot p \lor \lnot q) \\
+    & (p \lif q) \lor (q \lif r) \lor (r \lif s)
+  \end{align*}
+\end{prob}
+
+\begin{prob}
+  سچ جھوٹ کی ٹیبلیں دے کر دکھائیے کہ یہ~$\LogGod[3]$ کی ٹاٹولوجیاں نہیں ہیں:
+  \begin{align*}
+    & (p \lif q) \lif (\lnot p \lor q) \\
+    & \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+    & ((p \lif q) \lif p) \lif p \\
+    & \lnot(p \lif q) \lif (p \land \lnot q)
+  \end{align*}
+\end{prob}
+
+\begin{prob}
+  ان میں سے کون سی باتیں گوڈل لاجک میں صحیح ہیں؟ ہر ایک کے لیے سچ جھوٹ کی ٹیبل دیجیے۔
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $p \land q \Entails p$
+    \item $p \Entails p \land p$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+\end{document}

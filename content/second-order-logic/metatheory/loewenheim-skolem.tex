@@ -1,0 +1,41 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: loewenheim-skolem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sol}{met}{lst}
+
+\olsection{سیکنڈ آرڈر لاجک میں لووینہائم--سکولم تھیورم نہیں چلتی}
+
+\begin{explain}
+(نیچے جانے والی، یعنی چھوٹے ماڈل کی طرف لے جانے والی) لووینہائم--سکولم تھیورم کہتی ہے کہ !![obl]{sentence}s کے جس بھی سیٹ کا کوئی لامتناہی ماڈل ہے، اس کا ایک !!{enumerable} ماڈل بھی ہے۔ یہ بھی کمپلیٹنس تھیورم سے نکلتی ہے: کمپلیٹنس کا ثبوت !![obl]{sentence}s کے ہر تضاد سے پاک سیٹ کے لیے ایک ماڈل بنا دیتا ہے، اور وہ ماڈل !!{enumerable} ہوتا ہے۔ اوپر جانے والی، یعنی بڑے ماڈل کی طرف لے جانے والی لووینہائم--سکولم تھیورم بھی ہے، جو کہتی ہے کہ اگر !![obl]{sentence}s کے
+کسی سیٹ کا !!a{denumerable} ماڈل ہے، تو اس کا ایک !!{nonenumerable} ماڈل بھی ہے۔ سیکنڈ آرڈر لاجک میں دونوں تھیورمیں نہیں چلتیں۔
+\end{explain}
+
+
+\begin{thm}
+\ollabel{thm:sol-no-ls} سیکنڈ آرڈر لاجک میں لووینہائم--سکولم تھیورم نہیں چلتی: ایسے !!{sentence}s ہیں جن کے لامتناہی ماڈل تو ہیں، لیکن !!{enumerable} ماڈل ایک بھی نہیں۔
+\end{thm}
+
+\begin{proof}
+یاد کیجیے کہ یہ جملہ 
+\[
+\fn{Count} \ident \lexists[z][\lexists[u][\lforall[X][((X(z) \land
+      \lforall[x][(X(x) \lif X(u(x)))]) \lif \lforall[x][X(x)])]]]
+\]
+!![obl]{structure}~$\Struct{M}$ میں تبھی اور صرف تبھی سچ ہے جب $\Domain{M}$ !!{enumerable} ہو۔ اس لیے $\lnot\fn{Count}$ سٹرکچر~$\Struct{M}$ میں تبھی اور صرف تبھی سچ ہے جب $\Domain{M}$ !!{nonenumerable} ہو۔ ایسے !!{structure}s ہیں: کوئی بھی !!{nonenumerable} سیٹ !!{domain} بنا لیجیے، جیسے $\Pow{\Nat}$ یا~$\Real$۔ تو $\lnot \fn{Count}$ کے لامتناہی ماڈل ہیں، لیکن !!{enumerable} ماڈل ایک بھی نہیں۔
+\end{proof}
+
+\begin{thm}
+ایسے !!{sentence}s ہیں جن کے !!{denumerable} ماڈل ہیں، لیکن !!{nonenumerable} ماڈل ایک بھی نہیں۔
+\end{thm}
+
+\begin{proof}
+$\fn{Count} \land \fn{Inf}$ ڈومین $\Nat$ میں سچ ہے، لیکن ایسے کسی بھی !!{structure}~$\Struct{M}$ میں نہیں جس کا $\Domain{M}$ !!{nonenumerable} ہو۔
+\end{proof}
+
+
+\end{document}

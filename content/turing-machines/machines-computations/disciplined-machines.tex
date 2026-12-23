@@ -1,0 +1,75 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: disciplined-machines
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{tur}{mac}{dis}
+\olsection{سلیقے والی مشینیں}
+
+\begin{explain}
+\olref[hal]{sec} میں ہم نے ایسی ٹیورنگ مشینیں دیکھی تھیں جن میں رکنے کے لیے ایک ہی سٹیٹ~$h$ طے ہے۔ ایسی مشینیں اگر رکتی ہیں، تو یقینی ہے کہ سٹیٹ~$h$ میں ہی رکتی ہیں۔ اس طرح رکنے والی ایک ہی سٹیٹ رکھنے والی مشینوں میں اس سے زیادہ ``سلیقہ'' ہے جتنا ہم ٹیورنگ مشینوں سے عام طور پر چاہتے ہیں۔ ٹیورنگ مشینوں کے برتاؤ پر ہم اور بھی
+پابندیاں لگا سکتے ہیں۔ مثلاً، ہم نے ٹیورنگ مشینوں کو اس سے بھی نہیں روکا کہ وہ کبھی خانے~$0$ والا ٹیپ کے سرے کا نشان مٹا دیں، یا خانے~$0$ سے بائیں طرف جانے کی کوشش کریں۔ (ہماری تعریف کہتی ہے کہ ایسے میں ہیڈ بس خانے~$0$ پر ہی رہتا ہے؛ دوسری تعریفوں میں مشین رک جاتی ہے۔) اسی طرح کبھی کبھی اچھا رہتا ہے اگر ہم مان سکیں کہ
+ٹیورنگ مشین رکتی ہے، تو خانے~$1$ پر ہی رکتی ہے۔
+\end{explain}
+
+\begin{defn}\ollabel{defn:disciplined}
+ٹیورنگ مشین~$M$ تبھی اور صرف تبھی \emph{سلیقے والی} (disciplined) ہے جب
+\begin{enumerate}
+    \item اس میں رکنے کے لیے ایک ہی سٹیٹ~$h$ طے ہو،
+    \item وہ اگر رکے، تو خانے~$1$ کو دیکھتے ہوئے ہی رکے،
+    \item وہ خانے~$0$ کا سمبل $\TMendtape$ کبھی نہ مٹائے، اور
+    \item وہ خانے~$0$ سے بائیں طرف جانے کی کوشش کبھی نہ کرے۔
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+یہ بات ہم کر چکے ہیں کہ ہر ٹیورنگ مشین کو ایسی مشین میں بدلا جا سکتا ہے جس کا برتاؤ وہی ہو، لیکن جس میں رکنے کے لیے ایک سٹیٹ طے ہو۔ اس کے لیے بس ایک نئی سٹیٹ~$h$ شامل کرنی ہے، اور جس جس جوڑے $\tuple{q,\sigma}$ پر شروع والے $\delta$ کی ویلیو نہیں ہے، اس کے لیے ہدایت $\delta(q, \sigma) = \tuple{h, \sigma, N}$ جوڑ دینی ہے۔ یہ بھی سچ ہے،
+حالانکہ اسے ثابت کرنا بورنگ ہے، کہ ہر ٹیورنگ مشین~$M$ کو سلیقے والی ایسی ٹیورنگ مشین~$M'$ میں بدلا جا سکتا ہے جو انہی انپٹ پر رکے اور وہی آؤٹ پٹ دے۔ مثلاً، اگر ٹیورنگ مشین رکتی ہے اور خانے~$1$ پر نہیں ہے، تو ہم کچھ ہدایتیں جوڑ سکتے ہیں جن سے ہیڈ بائیں طرف چلتا جائے جب تک اسے ٹیپ کے سرے کا نشان نہ ملے، پھر ایک خانہ دائیں طرف جائے، اور پھر
+رک جائے۔ باقی شرطوں سے کیسے نمٹا جائے، یہ ہم آپ کے سوچنے کے لیے چھوڑتے ہیں۔
+\end{explain}
+
+\begin{ex}
+    \olref{fig:adder-disc} میں ہم \olref[una]{ex:adder} والی جمع کرنے والی مشین کو سلیقے والی مشین بنا دیتے ہیں۔
+    \begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below right of=B] {$q_2$};
+  \node[state]         (D) [below left of=C] {$q_3$};
+  \node[state]         (H) [left of=D] {$h$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+           edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
+        (D) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
+        edge node {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (H);
+\end{tikzpicture}
+\]
+\caption{سلیقے والی مشین جو جمع کرتی ہے}
+\ollabel{fig:adder-disc}
+\end{figure}
+\end{ex}
+
+\begin{prop}\ollabel{prop:disciplined} ہر ٹیورنگ مشین~$M$ کے لیے سلیقے والی ایک ایسی ٹیورنگ مشین~$M'$ ہے کہ اگر $M$ آؤٹ پٹ~$O$ دے کر رکتی ہے، تو وہ بھی آؤٹ پٹ~$O$ دے کر رکتی ہے، اور اگر $M$ نہیں رکتی، تو وہ بھی نہیں رکتی۔ خاص طور پر، جس بھی فنکشن $f\colon\Nat^n \to \Nat$ کا حساب کوئی ٹیورنگ مشین لگا سکتی ہے، اس کا حساب سلیقے
+والی کوئی ٹیورنگ مشین بھی لگا سکتی ہے۔
+\end{prop}
+
+\begin{prob}\label{tur:mac:dis:prob:disc-succ}
+$f(x) = x+1$ کا حساب لگانے والی سلیقے والی ایک مشین دیجیے۔
+\end{prob}
+
+
+\begin{prob}\label{tur:mac:dis:prob:copier}
+سلیقے والی ایک ایسی مشین ڈھونڈیے جو انپٹ $\TMstroke^n$ پر شروع کرنے پر آؤٹ پٹ $\TMstroke^n \concat \TMblank \concat \TMstroke^n$ دے۔
+\end{prob}
+
+\end{document}

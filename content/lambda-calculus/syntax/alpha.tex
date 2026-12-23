@@ -1,0 +1,245 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: alpha
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{lam}{syn}{alp}
+\olsection{$\alpha$-کنورژن}
+
+$\lambd[x][x]$ اور $\lambd[y][y]$ کا آپس میں کیا رشتہ ہے؟ دونوں سے آئیڈینٹیٹی فنکشن ہی لکھا جاتا ہے۔ ظاہر ہے، لکھائی کے حساب سے یہ الگ الگ ٹرمیں ہیں۔ فرق صرف بندھے ویری ایبل کے نام کا ہے: ایک میں بندھے ویری ایبل کا ``نام بدل'' دیں، تو دوسری مل جاتی ہے۔ اسے \emph{$\alpha$-کنورژن} (conversion) کہتے ہیں۔
+
+\begin{defn}[بندھے ویری ایبل کا نام بدلنا، $\aconvone$]
+  مان لیجیے کسی ٹرم $M$ میں ایک جگہ $\lambd[x][N]$ آتا ہے، $y \notin \FV{N}$، اور $\Subst{N}{y}{x}$ بنتا ہے۔ اگر اس
+  جگہ $\lambd[x][N]$ کو ہٹا کر
+  \begin{equation*}
+    \lambd[y][\Subst{N}{y}{x}]
+  \end{equation*}
+  رکھ دیں، تو ایک ٹرم $M'$ ملتی ہے۔ اسے \emph{بندھے ویری ایبل کا نام بدلنا} (change of bound variable) کہتے ہیں، اور $M
+  \redone[\alpha] M'$ لکھتے ہیں۔
+\end{defn}
+
+\begin{defn}[کمپیٹیبل ریلیشن]
+  ٹرموں کے درمیان کا ریلیشن $R$ \emph{کمپیٹیبل} (compatible) کہلاتا ہے اگر وہ یہ شرطیں پوری کرے:
+  \begin{enumerate}
+  \item اگر $R N N'$، تو $R \lambd[x][N] \lambd[x][N']$
+  \item اگر $R P P'$، تو $R (PQ) (P'Q)$
+  \item اگر $R Q Q'$، تو $R (PQ) (PQ')$
+  \end{enumerate}
+\end{defn}
+
+تو تعریف کو اب ہم دوسرے لفظوں میں کہتے ہیں:
+\begin{defn}[بندھے ویری ایبل کا نام بدلنا، $\aconvone$]
+  \emph{بندھے ویری ایبل کا نام بدلنا} ($\redone[\alpha]$) ٹرموں کے درمیان کا سب سے چھوٹا کمپیٹیبل ریلیشن ہے جو یہ شرط پوری
+  کرتا ہے:
+  \begin{align*}
+    &\lambd[x][N] \redone[\alpha] \lambd[y][\Subst{N}{y}{x}] && \text{اگر $x \neq y$، $y \notin \FV{N}$} \\
+    & &&\text{اور $\Subst{N}{y}{x}$ بنتا ہو}
+  \end{align*}
+\end{defn}
+
+``سب سے چھوٹا'' کا مطلب یہاں یہ ہے کہ ریلیشن میں صرف وہ جوڑے ہیں جو کمپیٹیبل ہونے کے لیے اور اس الگ سے دی گئی شرط
+کے لیے ضروری ہیں، اور ان کے سوا کچھ نہیں۔ اس لیے اس ریلیشن کی تعریف ایسے بھی دی جا سکتی ہے:
+
+\begin{defn}[بندھے ویری ایبل کا نام بدلنا، $\aconvone$] \ollabel{defn:aconvone}
+  \emph{بندھے ویری ایبل کا نام بدلنا} ($\aconvone$) قدم بہ قدم اس طرح طے ہوتا ہے:
+  \begin{enumerate}
+  \item اگر $N \aconvone N'$، تو $\lambd[x][N] \aconvone
+    \lambd[x][N']$ \ollabel{defn:aconvone1}
+  \item اگر $P \aconvone P'$، تو $(PQ) \aconvone (P'Q)$ \ollabel{defn:aconvone2}
+  \item اگر $Q \aconvone Q'$، تو $(PQ) \aconvone (PQ')$ \ollabel{defn:aconvone3}
+  \item اگر $x \neq y$، $y \notin \FV{N}$ اور $\Subst{N}{y}{x}$ بنتا ہو، تو
+    $\lambd[x][N] \redone[\alpha] \lambd[y][\Subst{N}{y}{x}]$۔
+    \ollabel{defn:aconvone4}
+  \end{enumerate}
+\end{defn}
+
+یہ تعریفیں ایک ہی بات کہتی ہیں، لیکن اس کا ثبوت ہم آپ کے لیے چھوڑتے ہیں۔ اب سے ہم قدم بہ قدم والی تعریف سے کام
+لیں گے۔
+
+\begin{defn}[$\alpha$-کنورژن، $\aconv$]
+  \emph{$\alpha$-کنورژن} ($\aconv$) ٹرموں کے درمیان کا سب سے چھوٹا ریفلیکسیو اور ٹرانزیٹیو ریلیشن ہے جس میں
+  $\aconvone$ شامل ہے۔
+\end{defn}
+
+اوپر کی طرح، ``سب سے چھوٹا'' کا مطلب ہے کہ ریلیشن میں صرف وہ جوڑے ہیں جو ٹرانزیٹیو ہونے کے لیے ضروری ہیں یا
+$\aconvone$ سے آتے ہیں۔ اس سے ہمیں یہی بات کہنے والی ایک اور تعریف ملتی ہے:
+
+\begin{defn}[$\alpha$-کنورژن، $\aconv$] \ollabel{defn:aconv}
+  \emph{$\alpha$-کنورژن} ($\aconv$) قدم بہ قدم اس طرح طے ہوتا ہے:
+  \begin{enumerate}
+  \item اگر $P \aconv Q$ اور $Q \aconv R$، تو $P \aconv R$۔
+    \ollabel{defn:aconv1}
+  \item اگر $P \aconvone Q$، تو $P \aconv Q$۔ \ollabel{defn:aconv2}
+  \item $P \aconv P$۔ \ollabel{defn:aconv3}
+  \end{enumerate}
+\end{defn}
+
+\begin{ex}
+  $\lambd[x][f x]$ کے $\alpha$-کنورژن سے $\lambd[y][f y]$ ملتا ہے، اور $\lambd[y][f y]$ کے $\alpha$-کنورژن سے
+  $\lambd[x][f x]$۔ موٹے طور پر کہیں، تو دونوں ایسے فنکشن ہیں جو ایک انپٹ لیتے ہیں اور اس پر $f$ کی ویلیو
+  لوٹاتے ہیں، اور $f$ سے دونوں کا اشارہ ماحول کے ویری ایبل~$f$ کی طرف ہے۔
+
+  $\lambd[x][f x]$ کے $\alpha$-کنورژن سے $\lambd[x][g x]$ نہیں ملتا۔ موٹے طور پر کہیں، تو پہلے کا اشارہ ماحول کے
+  ویری ایبل $f$ کی طرف ہے اور دوسرے کا~$g$ کی طرف، اور اسی سے وہ الگ الگ فنکشن ہو جاتے ہیں: جس ماحول میں $f$ اور $g$
+  الگ ہوں، وہاں دونوں الگ الگ کام کرتے ہیں۔
+\end{ex}
+
+\begin{prob}
+  کیا ان جوڑوں کی ٹرمیں $\alpha$-کنورژن سے ایک دوسرے میں بدلی جا سکتی ہیں؟
+  \begin{enumerate}
+  \item $\lambd[x][\lambd[y][x]]$ اور $\lambd[y][\lambd[x][y]]$
+  \item $\lambd[x][\lambd[y][x]]$ اور $\lambd[c][\lambd[b][a]]$
+  \item $\lambd[x][\lambd[y][x]]$ اور $\lambd[c][\lambd[b][a]]$
+  \end{enumerate}
+\end{prob}
+
+\begin{lem}\ollabel{lem:fv-one}
+  اگر $P \aconvone Q$، تو $\FV{P} = \FV{Q}$۔
+\end{lem}
+
+\begin{proof}
+  $P \aconvone Q$ کی !![obl]{derivation} پر انڈکشن سے۔
+  \begin{enumerate}
+  \item اگر آخری اصول \olref{defn:aconvone4} ہے، تو $P$ کی شکل $\lambd[x][N]$ ہے اور $Q$ کی شکل
+    $\lambd[y][\Subst{N}{y}{x}]$؛ ساتھ ہی $x \neq y$، $y \notin \FV{N}$ اور $\Subst{N}{y}{x}$ بنتا ہے۔ اب دیکھنا ہے کہ $x
+    \in \FV{N}$ ہے یا نہیں، اور دونوں کو الگ الگ لیتے ہیں:
+    \begin{enumerate}
+    \item اگر $x \in FV(N)$، تو:
+      \begin{align*}
+        \FV{\lambd[y][\Subst{N}{y}{x}]} &=
+        \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
+        & = ((\FV{N} \setminus \{x\}) \cup \{y\}) \setminus \{y\}
+         && \text{ \olref[sub]{thm:infv} سے} \\
+        & = \FV{N} \setminus \{x\} \\
+        & = \FV{\lambd[x][N]}
+      \end{align*}
+    \item اگر $x \notin FV(N)$، تو:
+      \begin{align*}
+        \FV{\lambd[y][\Subst{N}{y}{x}]}
+        & = \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
+        & = \FV{N} \setminus \{x\}
+         && \text{\olref[sub]{thm:notinfv} سے} \\
+        & = \FV{\lambd[x][N]}.
+      \end{align*}
+    \end{enumerate}
+  \item باقی تینوں کیس آپ کے لیے ہیں۔
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][alp]{lem:fv-one} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+\begin{lem}\ollabel{lem:inv}
+  اگر $P \aconvone Q$، تو $Q \aconvone P$۔
+\end{lem}
+
+\begin{proof}
+  $P \aconvone Q$ کی !![obl]{derivation} پر انڈکشن سے۔
+  \begin{enumerate}
+  \item اگر آخری اصول \olref{defn:aconvone4} ہے، تو $P$ کی شکل $\lambd[x][N]$ ہے اور $Q$ کی شکل
+    $\lambd[y][\Subst{N}{y}{x}]$، اور یہاں $x \neq y$، $y \notin \FV{N}$ اور $\Subst{N}{y}{x}$ بنتا ہے۔ پہلے،
+    \olref[sub]{thm:clr} سے $y \notin \FV{\Subst{N}{y}{x}}$۔ \olref[sub]{thm:inv} سے
+    $\Subst{\Subst{N}{y}{x}}{x}{y}$ بنتا تو ہے ہی، ساتھ ہی وہ~$N$ کے برابر بھی ہے۔ تب \olref{defn:aconvone4} سے
+    ہمیں ملتا ہے $\lambd[y][\Subst{N}{y}{x}] \aconvone \lambd[x][\Subst{\Subst{N}{y}{x}}{x}{y}] = \lambd[x][N]$۔
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][alp]{lem:inv} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+\begin{thm}
+  $\alpha$-کنورژن ٹرموں کے درمیان ایک ایکویولینس ریلیشن ہے، یعنی وہ ریفلیکسیو، سمیٹرک اور ٹرانزیٹیو ہے۔
+\end{thm}
+
+\begin{proof}
+  \begin{enumerate}
+  \item $M$ کوئی بھی ٹرم ہو، $M$ سے $M$ تک پہنچنے کے لیے بندھے ویری ایبل کا نام \emph{صفر} بار بدلنا پڑتا ہے۔
+  \item اگر بندھے ویری ایبلوں کے نام ایک کے بعد ایک بدل کر $P$ کے $\alpha$-کنورژن سے $Q$ ملتا ہے، تو $Q$ سے شروع کر کے
+    ہم انہی تبدیلیوں کو الٹی ترتیب میں ایک ایک کر کے پلٹ سکتے ہیں (\olref{lem:inv} سے)، اور~$P$ تک پہنچ جاتے ہیں۔
+  \item اگر ایسی تبدیلیوں کے ایک سلسلے میں $P$ کے $\alpha$-کنورژن سے $Q$ ملتا ہے، اور ایک دوسرے سلسلے میں $Q$ سے
+    $R$، تو پہلے پہلا سلسلہ اور پھر دوسرا لگا کر ہم $P$ کو $R$ میں بدل سکتے ہیں۔
+  \end{enumerate}
+\end{proof}
+
+اب سے ہم کہیں گے کہ $M$ اور $N$ \emph{$\alpha$-ایکویولینٹ} ہیں، یعنی $M \aeq N$، تبھی اور صرف تبھی جب $M$ کے
+$\alpha$-کنورژن سے $N$ ملتا ہو (اور ابھی ابھی ہم نے دکھایا کہ ایسا تبھی اور صرف تبھی ہوتا ہے جب $N$ کے
+$\alpha$-کنورژن سے~$M$ ملتا ہو)۔
+
+\begin{thm}\ollabel{thm:fv}
+  اگر $M \aeq N$، تو $\FV{M} = \FV{N}$۔
+\end{thm}
+
+\begin{proof}
+  یہ \olref{lem:fv-one} سے فوراً نکلتا ہے۔
+\end{proof}
+
+\begin{lem}\ollabel{lem:sub:R}
+  اگر $R \aeq R'$ اور $\Subst{M}{R}{y}$ بنتا ہو، تو $\Subst{M}{R'}{y}$ بھی بنتا ہے، اور وہ $\Subst{M}{R}{y}$ کا
+  $\alpha$-ایکویولینٹ ہے۔
+\end{lem}
+
+\begin{proof}
+  اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][alp]{lem:sub:R} ثابت کیجیے۔
+\end{prob}
+
+یاد کیجیے کہ \olref[sub]{sec} میں کچھ کیس ایسے تھے جن میں ویری ایبل کی جگہ ٹرم رکھی ہی نہیں جا سکتی۔ لیکن ٹرموں پر
+$\alpha$-کنورژن کر کے، یعنی بندھے ویری ایبلوں کے نام بدل کر، ہم ایسا کر سکتے ہیں کہ وہ ہمیشہ رکھی جا سکے۔ جو ٹرمیں
+ملتی ہیں، وہ تب بھی $\alpha$-ایکویولینٹ رہتی ہیں، جیسا کہ یہ تھیورم دکھاتی ہے:
+
+\begin{thm}\ollabel{thm:sub}
+  $M$، $R$ اور~$y$ کوئی بھی ہوں، ایسا $M'$ ہوتا ہے کہ $M \aeq M'$ اور $\Subst{M'}{R}{y}$ بنتا ہے۔ اتنا ہی نہیں، اگر کوئی
+  اور جوڑا $M'' \aeq M$ اور $R''$ ہو جس کے لیے $\Subst{M''}{R''}{y}$ بنتا ہو اور $R'' \aeq R$، تو $\Subst{M'}{R}{y}
+  \aeq \Subst{M''}{R''}{y}$۔
+\end{thm}
+
+\begin{proof}
+  $M$ کی بناوٹ پر انڈکشن سے:
+  \begin{enumerate}
+  \item $M$ ایک ویری ایبل~$z$ ہے: یہ آپ خود کیجیے۔
+  \item مان لیجیے $M$ کی شکل $\lambd[x][N]$ ہے۔ ایسا ویری ایبل $z$ چنیے جو $x$ اور $y$ دونوں سے الگ ہو، اور جس کے لیے $z
+    \notin \FV{N}$ اور $z \notin \FV{R}$۔ انڈکشن کے مفروضے سے ایسا $N'$ ہے کہ $N' \aeq N$ اور $\Subst{N'}{z}{x}$ بنتا
+    ہے۔ تب \olref{defn:aconvone}\olref{defn:aconvone1} سے $\lambd[x][N] \aeq \lambd[x][N']$ بھی صحیح ہے۔ اب
+    \olref{defn:aconvone}\olref{defn:aconvone4} سے $\lambd[x][N'] \aeq \lambd[z][\Subst{N'}{z}{x}]$۔ یہ ہم کر سکتے
+    ہیں، کیونکہ $z \ne x$، $z \notin FV(N')$ اور $\Subst{N'}{z}{x}$ بنتا ہے۔ آخر میں،
+    $\Subst{\lambd[z][\Subst{N'}{z}{x}]}{R}{y}$ بنتا ہے، کیونکہ $z \neq y$ اور $z \notin FV(R)$۔
+
+    اتنا ہی نہیں، اگر کوئی اور $N''$ اور $R''$ ہوں جو یہی شرطیں پوری کرتے ہوں، تو
+    \begin{multline*}
+      \Subst{(\lambd[z][\Subst{N''}{z}{x}])}{R''}{y} =\\
+    \begin{aligned}
+      &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R''}{y}] \\
+      &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R}{y}] && \text{\olref{lem:sub:R} سے}\\
+      &=\lambd[z][\Subst{\Subst{N'}{z}{x}}{R}{y}]
+      && \text{انڈکشن کے مفروضے سے}\\
+      &=\Subst{(\lambd[z][\Subst{N'}{z}{x}])}{R}{y}
+    \end{aligned}
+    \end{multline*}
+    \item $M$ کی شکل $(PQ)$ ہے: یہ بھی آپ کے لیے ہے۔
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][alp]{thm:sub} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+\begin{cor}\ollabel{cor:sub}
+  $M$، $R$ اور~$y$ کوئی بھی ہوں، ایسے $M'$ اور $R'$ کا جوڑا ہوتا ہے کہ $M' \aeq M$، $R \aeq R'$ اور $\Subst{M'}{R'}{y}$
+  بنتا ہے۔ اتنا ہی نہیں، اگر کوئی اور جوڑا $M'' \aeq M$ اور $R''$ ہو، اور $\Subst{M'}{R'}{y}$ بنتا ہو، تو
+  $\Subst{M'}{R'}{y} \aeq \Subst{M''}{R''}{y}$۔
+\end{cor}
+
+\begin{proof}
+  یہ \olref{thm:sub} سے فوراً نکلتا ہے۔
+\end{proof}
+
+\end{document}
+

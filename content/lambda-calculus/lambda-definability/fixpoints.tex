@@ -1,0 +1,152 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: fixpoints
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{lam}{ldf}{fp}
+
+\olsection{فکسڈ پوائنٹ}
+
+مان لیجیے ہم فیکٹوریل فنکشن (factorial function) کی ریکرسیو تعریف دینا چاہتے ہیں، یعنی ایسی ٹرم $\fn{Fac}$
+چاہتے ہیں جس میں یہ خاصیت ہو:
+\[
+\fn{Fac} \ident \lambd[n][\fn{IsZero}\, n\, \num 1 (\fn{Mult}\, n (\fn{Fac}(\fn{Pred} \, n)))]
+\]
+مطلب، اگر $n = 0$، تو $n$ کا فیکٹوریل $1$ ہے، ورنہ $n-1$ کے فیکٹوریل کا $n$ گنا۔ ظاہر ہے، ٹرم
+$\fn{Fac}$ کی تعریف اس طرح نہیں دی جا سکتی، کیونکہ خود $\fn{Fac}$ دائیں طرف بھی بیٹھا ہے۔ اپنی ہی طرف اشارہ کرنے
+والی ایسی ریکرسیو تعریفیں لیمبڈا کیلکولس کا حصہ نہیں ہیں۔ جب ہم کسی ٹرم کی تعریف ایسے دیتے ہیں، جیسے
+\[
+\fn{Mult} \ident \lambd[ab][a (\fn{Add}\, b) 0]
+\]
+تو دائیں طرف صرف وہ ٹرمیں آتی ہیں جو پہلے ہی طے ہو چکی ہیں، جیسے $\fn{Add}$۔ $\fn{Add}$ کو ہم ہمیشہ ہٹا سکتے ہیں:
+اس کی جگہ وہ ٹرم رکھ دیجیے جس سے اس کی تعریف دی گئی تھی۔ تب $\fn{Mult}$ ایک پیور لیمبڈا ٹرم بن جائے گی۔ اور اگر خود
+$\fn{Add}$ میں بھی ایسے نام والی ٹرمیں ہوں (جیسے $\fn{Add}'$ میں ہیں)، تو یہی سلسلہ آگے چلاتے جائیں، آخر میں پیور
+لیمبڈا ٹرم مل ہی جائے گی۔
+
+لیکن $\fn{Fac}$ کی اوپر والی تعریف جیسی ریکرسیو تعریفوں میں ایسا نہیں ہوتا۔ اگر ہم دائیں طرف والے $\fn{Fac}$ کی
+جگہ خود $\fn{Fac}$ کی تعریف رکھ دیں، تو یہ ملتا ہے:
+\begin{align*}
+  \fn{Fac} & \ident \lambd[n][\fn{IsZero}\, n\, \num{1}] \\
+    & \qquad (\fn{Mult}\, n
+  ((\lambd[n][\fn{IsZero} \, n \, \num 1\, (\fn{Mult}\, n\, (\fn{Fac}
+    (\fn{Pred}\, n)))]) (\fn{Pred}\, n)))
+\end{align*}
+اور دائیں طرف کے $\fn{Fac}$ سے پیچھا اب بھی نہیں چھُوٹا۔ صاف ہے کہ اسے دہراتے جائیں، تو تعریف لمبی ہی ہوتی جائے گی، اور پیور لیمبڈا ٹرم کبھی ہاتھ نہیں لگے گی۔ اس طرح فیکٹوریل کی (یا کسی بھی ریکرسیو فنکشن کی) تعریف دینے کا یہ
+طریقہ چل نہیں سکتا۔
+
+پھر بھی یہ ریکرسیو تعریف ہمیں ایک بات تو بتاتی ہے: اگر $f$ فیکٹوریل فنکشن کی ٹرم ہوتی، تو ٹرم
+\[
+\fn{Fac}' \ident \lambd[g][\lambd[n][\fn{IsZero} \, n \, \num 1\, (\fn{Mult} \, n\, (g (\fn{Pred} n)))]]
+\]
+کو $f$ پر لگانے سے جو ملتا ہے، یعنی $\fn{Fac}'\,f$، وہ بھی فیکٹوریل فنکشن کی ہی ٹرم ہوتی۔ یعنی اگر ہم
+$\fn{Fac}'$ کو ایسا فنکشن مانیں جو ایک فنکشن لیتا ہے اور ایک فنکشن لوٹاتا ہے، تو $\fn{Fac'}\, f$ کی ویلیو بس~$f$ ہی
+ہے، بشرطیکہ $f$ فیکٹوریل ہو۔ جس فنکشن~$f$ میں یہ خاصیت ہو کہ $\fn{Fac}' \, f \equal[\beta] f$، اسے $\fn{Fac}'$ کا
+\emph{فکسڈ پوائنٹ} (fixpoint) کہتے ہیں۔ تو فیکٹوریل $\fn{Fac}'$ کا ایک فکسڈ پوائنٹ ہے۔
+
+لیمبڈا کیلکولس میں ایسی ٹرمیں ہیں جو کسی دی ہوئی ٹرم کا فکسڈ پوائنٹ نکال دیتی ہیں، اور ان کی مدد سے $\fn{Fac}'$
+جیسی ٹرم سے فیکٹوریل کی تعریف بنائی جا سکتی ہے۔
+
+\begin{defn}
+  \ollabel{defn:Turing-Y}
+  \emph{Y-کمبینیٹر} (Y-combinator) یہ ٹرم ہے:
+  \[
+  Y \ident (\lambd[ux][x(uux)])(\lambd[ux][x(uux)]).
+  \]
+\end{defn}
+
+\begin{thm}
+  $Y$ میں یہ خاصیت ہے کہ ہر ٹرم $g$ کے لیے $Yg \red g(Yg)$۔ اس لیے $Yg$ ہمیشہ~$g$ کا ایک فکسڈ پوائنٹ ہوتا ہے۔
+\end{thm}
+
+\begin{proof}
+  $(\lambd[ux][x(uux)])$ کو مختصر طور پر~$U$ لکھتے ہیں، تاکہ $Y \ident UU$ ہو۔ تب
+  \begin{align*}
+    Y g &\ident (\lambd[ux][x(uux)])U\,g \\
+    &\red (\lambd[x][x(UUx)])g\\
+    & \red g(UUg) \ident g(Yg).
+  \end{align*}
+  $g(Yg)$ اور $Yg$ دونوں ریڈیوس ہو کر $g(Yg)$ بنتے ہیں، اس لیے $g(Yg) \equal[\beta] Yg$، اور اس طرح $Yg$ ٹرم~$g$ کا ایک
+  فکسڈ پوائنٹ ہے۔
+\end{proof}
+
+ظاہر ہے، $Yg$ ایک ریڈیکس ہے، اس لیے یہ ریڈکشن بغیر رکے چلتی رہ سکتی ہے:
+\begin{align*}
+  Y g &\red g (Y g) \\
+    &\red g (g (Y g)) \\
+    &\red g(g (g (Y g)))\\
+    &\ldots
+\end{align*}
+تو ہم $Yg$ کو ایسے سمجھ سکتے ہیں جیسے $g$ کو خود پر لامتناہی بار لگا دیا گیا ہو۔ اس پر~$g$ کو ایک بار اور لگائیں، تو یوں
+سمجھیے کہ ہم نے کچھ نیا نہیں کیا؛ $g$~کو $Yg$ پر لامتناہی بار لگا کر اس پر~$g$ کو ایک بار اور لگانا بھی تو $g$~کو~$Yg$ پر
+لامتناہی بار لگانا ہی ہے۔
+
+غور کیجیے کہ~$Yg$ سے شروع ہونے والے $\beta$-ریڈکشن کے قدموں کا اوپر والا سیکوئنس لامتناہی ہے۔ تو اگر ہم $Yg$ کو کسی
+ٹرم پر لگائیں، یعنی $(Yg)N$ کو دیکھیں، تو وہ ٹرم بھی ریڈیوس ہو کر لامتناہی الگ الگ ٹرمیں بن سکتی ہے، جیسے $(g(Yg))N$،
+$(g(g(Yg)))N$، \dots۔ پھر بھی یہ ممکن ہے کہ ریڈکشن کے قدموں کا کوئی \emph{دوسرا} سیکوئنس کسی نارمل فارم پر جا کر
+رک جائے۔
+
+فیکٹوریل کو ہی لیجیے۔ $\fn{Fac}$ کی جگہ $Y\, \fn{Fac}'$ رکھیے (یعنی $\fn{Fac'}$ کا ایک فکسڈ پوائنٹ)۔ تب:
+\begin{align*}
+  \fn{Fac}\,\num 3
+  &\red Y\, \fn{Fac}' \, \num 3 \\
+  &\red \fn{Fac}' (Y \,\fn{Fac}') \, \num 3 \\
+  &\ident (\lambd[x][\lambd[n][\fn{IsZero} \, n\, \num 1\,
+      (\fn{Mult}\, n\, (x (\fn{Pred}\, n)))]]) \, \fn{Fac} \, \num 3\\
+  & \red \fn{IsZero} \, \num 3\, \num 1\,
+      (\fn{Mult}\, \num 3\, (\fn{Fac} (\fn{Pred}\, \num 3))) \\
+  &\red  \fn{Mult}\, \num 3 \, (\fn{Fac} \, \num 2).
+  \intertext{اسی طرح،}
+  \fn{Fac}\,\num 2
+  &\red  \fn{Mult}\, \num 2 \, (\fn{Fac} \, \num 1) \\
+  \fn{Fac}\,\num 1
+  &\red  \fn{Mult}\, \num 1 \, (\fn{Fac} \, \num 0)
+  \intertext{لیکن}
+  \fn{Fac}\,\num 0
+  &\red \fn{Fac}' (Y \,\fn{Fac}') \, \num 0 \\
+  &\ident (\lambd[x][\lambd[n][\fn{IsZero} \, n\, \num 1\,
+      (\fn{Mult}\, n\, (x (\fn{Pred}\, n)))]]) \, \fn{Fac} \, \num 0\\
+  & \red \fn{IsZero} \, \num 0\, \num 1\,
+      (\fn{Mult}\, \num 0\, (\fn{Fac} (\fn{Pred}\, \num 0))).\\
+  &\red \num 1.
+  \intertext{تو سب ملا کر}
+  \fn{Fac}\,\num 3
+  &\red  \fn{Mult}\, \num 3 \,
+  (\fn{Mult} \, \num 2\, (\fn{Mult} \, \num 1\, \num 1)).
+\end{align*}
+
+جو بات $\fn{Fac'}$ کے لیے صحیح ہے، وہی ہر ریکرسیو تعریف کے لیے بھی صحیح ہے۔ مان لیجیے ہمارے پاس ایک ریکرسیو مساوات ہے:
+\begin{align*}
+g\,x_1\dots x_n & \equal[\beta] N
+\intertext{جہاں $N$ میں~$g$ اور $x_1$، \dots،~$x_n$ آ سکتے ہیں۔ تب ہمیشہ ایک ایسی ٹرم~$G \ident (Y \lambd[g][\lambd[x_1\dots x_n][N]])$ ہوتی ہے کہ}
+G\,x_1 \dots x_n & \equal[\beta] \Subst{N}{G}{g}.
+\intertext{کیونکہ فکسڈ پوائنٹ والی تھیورم سے}
+G \ident (Y \lambd[g][\lambd[x_1\dots x_n][N]]) & \red \lambd[g][\lambd[x_1\dots x_n][N]](Y \lambd[g][\lambd[x_1\dots x_n][N]])\\
+& \ident (\lambd[g][\lambd[x_1\dots x_n][N]])\,G
+\intertext{اور اس لیے}
+G\,x_1 \dots x_n 
+& \red (\lambd[g][\lambd[x_1\dots x_n][N]])\,G\,x_1\dots x_n\\
+& \red (\lambd[x_1\dots x_n][\Subst{N}{G}{g}])\,x_1\dots x_n\\
+  & \red \Subst{N}{G}{g}.
+\end{align*}
+
+\olref{defn:Turing-Y} والا $Y$ کمبینیٹر ایلن ٹیورنگ کا ہے۔ الونزو چرچ نے اس کی ایک دوسری صورت سجھائی تھی، جسے
+ہم~$Y_C$ کہیں گے:
+\[
+Y_C \ident \lambd[g][(\lambd[x][g(xx)])(\lambd[x][g(xx)])].
+\]
+چرچ کا کمبینیٹر ٹیورنگ والے سے تھوڑا کمزور ہے: اس کے لیے $Y_C g \equal[\beta] g(Y_C g)$ تو صحیح ہے، لیکن $Y_C g
+\bred g(Y_C g)$ صحیح نہیں ہے۔ مان لیجیے $V$ ٹرم $\lambd[x][g(xx)]$ ہے، تاکہ $Y_C \ident \lambd[g][VV]$ ہو۔ تب
+\begin{align*}
+  VV & \ident (\lambd[x][g(xx)])V \red g(VV)
+  \text{ اور اس لیے }\\
+  Y_C g & \ident (\lambd[g][VV])g \red VV \red g(VV), \text{ لیکن ساتھ ہی }\\
+  g(Y_C g) & \ident g((\lambd[g][VV])g) \red g(VV).
+\end{align*}
+دوسرے لفظوں میں، $Y_C g$ اور $g(Y_C g)$ دونوں ریڈیوس ہو کر ایک ہی ٹرم $g(VV)$ بنتی ہیں؛ اس لیے $Y_C g \equal[\beta]
+g(Y_C g)$۔ استعمال کے لیے اکثر اتنا ہی کافی ہوتا ہے۔
+
+\end{document}
+

@@ -1,0 +1,74 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: structural-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{seq}{srl}}
+      {\olfileid[ur]{pl}{seq}{srl}}
+
+\olsection{سٹرکچرل اصول}
+
+ہمیں کچھ ایسے اصول بھی چاہییں جن سے سیکوئنٹ کی بائیں اور دائیں طرف کے !![obl]{sentence}s کی جگہ بدلی جا سکے (structural rules)۔ لاجک والے اصولوں میں یہ شرط ہے کہ بنیاد کے جن !![obl]{sentence}s پر اصول لگنا ہے، وہ یا تو سب سے بائیں ہوں یا سب سے دائیں۔ اس لیے ہمیں ایک
+``ایکسچینج'' اصول چاہیے، جس سے ہم !![obl]{sentence}s کو صحیح جگہ پہنچا سکیں۔ کبھی کبھی یہ بھی ضروری ہوتا ہے کہ ہم ہوبہو ایک جیسے دو !![obl]{sentence}s کو ملا کر ایک کر سکیں، اور کسی بھی طرف ایک !!{sentence} جوڑ سکیں۔
+
+\subsection{ویکننگ (weakening)}
+
+\begin{defish}
+\Axiom$ \Gamma \fCenter \Delta $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !A, \Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A$
+\DisplayProof
+\end{defish}
+
+\subsection{کانٹریکشن (contraction)}
+
+\begin{defish}
+\Axiom$ !A, !A, \Gamma \fCenter \Delta $
+\RightLabel{\LeftR{\Contraction}}
+\UnaryInf$ !A, \Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta, !A, !A$
+\RightLabel{\RightR{\Contraction}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A$
+\DisplayProof
+\end{defish}
+
+\subsection{ایکسچینج (exchange)}
+
+\begin{defish}
+\Axiom$ \Gamma, !A, !B, \Pi \fCenter \Delta $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ \Gamma, !B, !A, \Pi \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta, !A, !B, \Lambda$
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ \Gamma \fCenter \Delta, !B, !A, \Lambda$
+\DisplayProof
+\end{defish}
+
+جب ویکننگ، کانٹریکشن اور ایکسچینج ایک کے بعد ایک لگیں، تو انہیں ہم اکثر دوہری لائن سے دکھائیں گے۔
+
+اس کے بعد والا اصول، جسے ``کٹ'' (cut) کہتے ہیں، سچ پوچھیے تو ضروری نہیں ہے۔ لیکن اس کی مدد سے، پہلے بنی ہوئی !![obl]{derivation}s سے پھر کام لینا اور انہیں
+آپس میں جوڑنا بہت آسان ہو جاتا ہے۔
+\begin{defish}
+\[
+\Axiom$ \Gamma \fCenter \Delta, !A$
+\Axiom$ !A, \Pi \fCenter \Lambda $
+\RightLabel{\Cut}
+\BinaryInf$ \Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+\end{defish}
+
+\end{document}

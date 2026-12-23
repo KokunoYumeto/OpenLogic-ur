@@ -1,0 +1,72 @@
+% part: intuitionistic-logic
+% chapter: semantics
+% section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{int}{sem}{sem}
+
+\olsection{ماڈل میں سچ ہونا، ویلیڈ ہونا اور لاجیکل نتیجہ}
+
+\begin{defn}
+  ہم کہتے ہیں کہ $!A$ \emph{ماڈل $\mModel{M} = \tuple{W,R,V}$ میں سچ ہے،} $
+  \mSat{M}{!A}$، اگر اور صرف اگر ہر $w \in W$ کے لیے $\mSat{M}{!A}[w]$ ہو۔
+  $!A$ تبھی اور صرف تبھی \emph{ویلیڈ} ہے، $\Entails !A$، جب وہ سارے ماڈلوں میں سچ ہو۔
+  ہم کہتے ہیں کہ~$!A$ !![obl]{formula}s کے سیٹ~$\Gamma$ کا \emph{لاجیکل نتیجہ} ہے، $\Gamma
+  \Entails !A$، اگر اور صرف اگر ہر ماڈل~$\mModel{M}$ اور ہر~$w$ کے لیے
+  یہ بات صحیح ہو: اگر $\mSat{M}{\Gamma}[w]$، تو $\mSat{M}{!A}[w]$ بھی۔
+\end{defn}
+
+\begin{prop}\ollabel{prop:sat-entails}
+  \begin{enumerate}
+  \item\ollabel{prop:sat-entails1} اگر $\mSat{M}{\Gamma}[w]$ اور
+    $\Gamma \Entails !A$، تو $\mSat{M}{!A}[w]$۔
+  \item\ollabel{prop:sat-entails2} اگر $\mSat{M}{\Gamma}$ اور $\Gamma
+    \Entails !A$، تو $\mSat{M}{!A}$۔
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item مان لیجیے $\mSat{M}{\Gamma}$۔ $\Gamma \Entails !A$ ہے، اس لیے ہم
+    جانتے ہیں کہ اگر $\mSat{M}{\Gamma}[w]$، تو $\mSat{M}{!A}[w]$۔ ہر $u \in W$ کے لیے
+    $\mSat{M}{\Gamma}[u]$ ہے، اس لیے
+    $\mSat{M}{\Gamma}[w]$ بھی ہے۔ تو $\mSat{M}{!A}[w]$۔
+  \item یہ \olref{prop:sat-entails1} سے فوراً مل جاتا ہے۔
+  \end{enumerate}
+\end{proof}
+
+
+\begin{defn}\ollabel{defn:restrict}
+  مان لیجیے $\mModel{M}$ ایک ریلیشنل ماڈل ہے اور $w \in W$۔~$\mModel{M}$ کو~$w$
+  \emph{تک محدود} (restriction) کریں، تو یہ ماڈل $\mModel{M}_w=\tuple{W_w, R_w, V_w}$ ملتا ہے:
+  \begin{align*}
+    W_w & = \Setabs{u \in W}{Rwu},\\
+    R_w  & = R \cap (W_w)^2, \text{ اور }\\
+    V_w(p) & = V(p) \cap W_w.
+  \end{align*}
+\end{defn}
+
+\begin{prop}\ollabel{prop:restrict}
+  $\mSat{M}{!A}[w]$ تبھی اور صرف تبھی جب $\mSat{M_w}{!A}$۔
+\end{prop}
+
+\begin{prob}
+  \olref[int][sem][sem]{prop:restrict} ثابت کیجیے۔
+\end{prob}
+
+\begin{prop}
+  مان لیجیے ہر ایسے ماڈل~$\mModel{M}$ کے لیے جس میں $\mSat{M}{\Gamma}$ ہو،
+  $\mSat{M}{!A}$ بھی ہے۔ تب $\Gamma \Entails !A$۔
+\end{prop}
+
+\begin{proof}
+  مان لیجیے $\mSat{M}{\Gamma}[w]$۔ \olref{prop:restrict} کو
+  ہر~$!B \in \Gamma$ پر لگائیں، تو ہمیں $\mSat{M_w}{\Gamma}$ ملتا ہے۔
+  جیسا ہم نے مانا ہے، اس سے $\mSat{M_w}{!A}$ ہے۔ \olref{prop:restrict} کو
+  ایک بار پھر لگائیں، تو $\mSat{M}{!A}[w]$ مل جاتا ہے۔
+\end{proof}
+
+\end{document}

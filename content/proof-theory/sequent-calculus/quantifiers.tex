@@ -1,0 +1,124 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pt}{seq}{qua}
+
+\olsection{ریگولر ڈیریویشنیں، اور کانسٹنٹ کی جگہ ٹرم رکھنا}
+
+کوانٹیفائروں کے اصولوں سے کچھ پیچیدگیاں آ جاتی ہیں۔ ان کی وجہ وہ ``آئیگن ویری ایبل کی شرطیں'' ہیں جو \LeftR{\lexists}
+اور~\RightR{\lforall} اصولوں پر لگتی ہیں۔ اگر ہم یقینی بنا لیں کہ ان قدموں کا !!{constant}~$a$ کبھی دوبارہ استعمال نہ ہو، تو
+ان میں سے زیادہ تر پیچیدگیاں سلجھ جاتی ہیں۔ اس کے لیے یہ تعریف لے آتے ہیں۔
+
+\begin{defn}
+\Log{G1c} یا \Log{G3c} کی !!^a{proof}~$\pi$ \emph{ریگولر} (regular) ہے، اگر
+\begin{enumerate}
+  \item کوئی بھی آئیگن ویری ایبل~$a$ ایک سے زیادہ \LeftR{\lexists} یا~\RightR{\lforall} قدموں کا آئیگن ویری ایبل نہ ہو، اور
+  \item جب بھی $a$ کسی \LeftR{\lexists} یا~\RightR{\lforall} قدم کا آئیگن ویری ایبل ہو، تب وہ~$\pi$ میں صرف اس قدم کے اوپر آئے۔
+\end{enumerate}
+\end{defn}
+
+\begin{lem}\ollabel{lem:subst-regular} مان لیجیے $\pi$ ریگولر ہے اور $\Gamma \Sequent \Delta$ پر ختم ہوتی ہے، $c$ ایسا !!{constant} ہے
+جو~$\pi$ میں آئیگن ویری ایبل کا کام نہیں کرتا، اور $t$~ایسی ٹرم ہے جس میں~$\pi$ کا کوئی آئیگن ویری ایبل نہیں ہے۔~$\pi$ میں جہاں جہاں~$c$ آتا
+ہے، وہاں~$t$ رکھ دیجیے۔ اس سے جو $\Subst{\pi}{t}{c}$ بنتی ہے، وہ بھی ایک ریگولر !!{proof} ہے۔ $\Subst{\pi}{t}{c}$ کا آخری سیکوئنٹ
+$\Subst{\Gamma}{t}{c} \Sequent \Subst{\Delta}{t}{c}$ ہے، اور یہاں $\Subst{\Gamma}{t}{c} = \Setabs{!A(t)}{!A(c) \in \Gamma}$۔
+\end{lem}
+
+\begin{proof}
+  $\pheight{\pi}$ پر انڈکشن سے۔ اگر $\pheight{\pi} = 0$ ہے، تو $\pi$ میں بس ایک ایکسیوم ہے۔ تب $\Subst{\pi}{t}{c}$ بھی ایکسیوم ہے،
+  کیونکہ اس کا ہر !!{formula}~$!A(c)$ بدل کر $!A(t)$ ہو جاتا ہے۔
+
+  اگر $\pheight{\pi} > 0$ ہے، تو ہم~$\pi$ کے آخری قدم کے حساب سے کیس بانٹتے ہیں۔ جن کیسوں میں آخری اصول سٹرکچرل ہے (\Log{G1c} میں) یا کسی آپریٹر کا
+لاجک والا اصول ہے، وہ آسان ہیں، اور انہیں ہم آپ کے لیے چھوڑ دیتے ہیں۔ ہم وہ کیس دیکھتے ہیں جن میں $\pi$ کسی کوانٹیفائر والے قدم پر ختم ہوتی ہے۔
+  \begin{enumerate}
+    \item اگر آخری قدم $\RightR{\lforall}$ ہے، تو $\pi$ کی شکل یہ ہے:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi'$}
+    \Deduce$\Gamma(c) \fCenter \Delta'(c), !A(a,c)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma(c) \fCenter \Delta'(c), \lforall[x][!A(x,c)]$
+    \DisplayProof
+    \]
+    انڈکشن کے مفروضے سے !!{proof}~$\Subst{\pi'}{t}{c}$ ریگولر ہے، اور وہ سیکوئنٹ $\Gamma(t) \fCenter \Delta'(t), !A(a,t)$ کی ہے۔ $a$
+    تو~$\pi$ کا ایک آئیگن ویری ایبل ہے، اس لیے ٹرم~$t$ میں $a$ نہیں آتا۔ اس لیے $\Subst{\pi}{t}{c}$ کا آخری قدم، یعنی
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\pi'}{t}{c}$}
+    \Deduce$\Gamma(t) \fCenter \Delta'(t), !A(a,t)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma(t) \fCenter \Delta'(t), \lforall[x][!A(x,t)]$
+    \DisplayProof
+    \]
+    صحیح ہے: اس کے نتیجے میں~$a$ نہیں ہے۔
+    \item اگر آخری قدم \Log{G3c} کا $\LeftR{\lforall}$ ہے، تو $\pi$ کی شکل یہ ہے:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi'$}
+    \Deduce$!A(s(c),c), \lforall[x][!A(x,c)], \Gamma(c) \fCenter \Delta'(c)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x,c)], \Gamma(c) \fCenter \Delta'(c)$
+    \DisplayProof
+    \]
+    انڈکشن کے مفروضے سے !!{proof}~$\Subst{\pi'}{t}{c}$ ریگولر ہے، اور وہ سیکوئنٹ
+    $!A(s(t),t), \lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$ کی ہے۔ $\Subst{\pi}{t}{c}$ کا آخری قدم، یعنی
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\pi'}{t}{c}$}
+    \Deduce$!A(s(t),t), \lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$
+    \DisplayProof
+    \]
+    صحیح ہے۔~\Log{G1c} کے \LeftR{\lforall} والا کیس ایسا ہی ہے، بس تھوڑا کم پیچیدہ۔
+    \item آخری قدم \RightR{\lexists} یا \LeftR{\lexists} ہے: ان کیسوں کو ہم آپ پر چھوڑتے ہیں۔
+  \end{enumerate}
+  ہر کیس میں ہم نے کسی ریگولر !![obl]{proof} کے (یا، دو بنیادوں والے اصولوں میں، دو ریگولر !![obl]{proof}s کے) آخر میں ایک سیکوئنٹ
+  جوڑا۔ نیا سیکوئنٹ $\pi$ کے آخری سیکوئنٹ سے صرف اس بات میں الگ ہے کہ $c$ کی جگہ ٹرم~$t$ آ گئی ہے۔ اس کے علاوہ، $\pi$ اور
+  $\Subst{\pi}{t}{c}$ کے آئیگن ویری ایبل ایک ہی ہیں، اور ہم مان کر چلے تھے کہ $t$ میں~$\pi$ کا کوئی آئیگن ویری ایبل نہیں ہے۔ اس لیے نئے آخری سیکوئنٹ
+  میں $\Subst{\pi}{t}{c}$ کا کوئی آئیگن ویری ایبل نہیں ہے۔ تو $\Subst{\pi}{t}{c}$ ریگولر ہے۔
+\end{proof}
+
+\begin{prop}
+اگر !!{proof}~$\pi$ سسٹم \Log{G1c} یا \Log{G3c} کی ہے، تو ایک ایسی ریگولر !!{proof}~$\pi'$ ہے جس کی بناوٹ وہی ہے (اور اس لیے خاص طور پر
+!!{height} بھی وہی)، اور جو $\pi$ سے صرف اس بات میں الگ ہے کہ اس کے آئیگن ویری ایبل بدل دیے گئے ہیں۔
+\end{prop}
+
+\begin{proof}
+صرف اسی ثبوت کے لیے ایک نام رکھ لیتے ہیں۔~$\pi$ کے آئیگن ویری ایبل والے کسی قدم کو ہم \emph{صاف} (clean) کہیں گے اگر اس کا آئیگن ویری ایبل نہ کسی اور
+قدم کا آئیگن ویری ایبل ہو، اور نہ~$\pi$ میں اس قدم کے ٹھیک اوپر کی ذیلی !!{proof} کو چھوڑ کر کہیں اور آتا ہو۔ ورنہ اسے \emph{میلا} (dirty) کہیں گے۔
+مان لیجیے~$\pi$ میں آئیگن ویری ایبل والے میلے قدموں کی تعداد $n$ ہے۔ ہم~$n$ پر انڈکشن سے دکھاتے ہیں کہ $\pi$~کو ویسی ریگولر
+!![obl]{proof}~$\pi'$ میں بدلا جا سکتا ہے جیسی ہمیں چاہیے۔ اگر $n=0$ ہے، تو~$\pi$ میں آئیگن ویری ایبل والے سارے قدم صاف ہیں، یعنی $\pi$ ریگولر ہے، اور
+ثابت کرنے کو کچھ بچتا نہیں۔ ورنہ آئیگن ویری ایبل والا کوئی ایسا قدم چنیے جس سے اوپر ویسا اور کوئی قدم نہ ہو، جیسے کوئی \RightR{\lforall}۔ اس پر ختم ہونے والی~$\pi$ کی ذیلی !!{proof}~$\pi_1$ اس شکل کی ہے:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\Gamma \fCenter \Delta, !A(c)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+    \DisplayProof
+    \]
+غور کیجیے کہ $c$ آئیگن ویری ایبل ہے، اس لیے وہ نہ~$\Gamma$ میں آتا ہے، نہ $\Delta$ میں، نہ $\lforall[x][!A(x)]$ میں۔ !!{proof} $\pi_2$
+ریگولر ہے، کیونکہ اس میں آئیگن ویری ایبل والا ایک بھی قدم نہیں ہے۔ مان لیجیے $a$ ایسا !!{constant} ہے جو~$\pi$ میں نہیں آتا۔
+\olref{lem:subst-regular} سے !!{proof}~$\Subst{\pi_2}{a}{c}$ ریگولر ہے اور سیکوئنٹ $\Gamma \fCenter \Delta, !A(a)$ کی ہے۔ اس پر
+ہم~$\RightR{\lforall}$ لگا سکتے ہیں۔ اگر ہم~$\pi$ میں $\pi_1$ کی جگہ یہ !!{proof} $\pi_1'$ رکھ دیں،
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\pi_2}{a}{c}$}
+    \Deduce$\Gamma \fCenter \Delta, !A(a)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+    \DisplayProof
+    \]
+تو ہم نے آئیگن ویری ایبل والے ایک میلے قدم کی جگہ صاف قدم رکھ دیا، اور فرق بس اتنا ہے کہ آئیگن ویری ایبل $c$ کی جگہ~$a$ آ گیا۔ اب جو !!{proof} بنی، اس میں آئیگن ویری ایبل والے
+میلے قدم $n-1$ ہیں، اور باقی بات انڈکشن کے مفروضے سے نکل آتی ہے۔
+\end{proof}
+
+ابھی ابھی ثابت کی گئی اس پروپوزیشن کا ہم الگ سے نام نہیں لیں گے، لیکن یہ مان کر چلیں گے کہ جن !![obl]{proof}s کی بات ہو، وہ سب ریگولر ہیں:
+اگر نہ ہوں، تو آئیگن ویری ایبل بدل کر ہم انہیں ہمیشہ ریگولر بنا سکتے ہیں۔
+
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{z}{union}
+\olsection{یونین کا ایکسیوم}
+
+\olref[sth][z][sep]{prop:intersectionsexist} سے ہمیں انٹرسیکشن مل گئے۔ لیکن اگر ہم چاہتے ہیں کہ یونین بھی ہر حال میں ہوں، چاہے
+جتنے بھی سیٹوں کا لیں، تو ہمیں ایک اور ایکسیوم رکھنا ہوگا:
+
+\begin{axiom}[یونین] کوئی بھی سیٹ $A$ لیں، سیٹ $\bigcup A = \Setabs{x}{(\exists b \in A) x \in b}$ ہوتا ہے۔
+\[
+	\forall A \exists U \forall x(x \in U \liff (\exists b \in A)x \in b)
+\]
+\end{axiom}
+
+یہ ایکسیوم بھی اسی سمجھ سے صحیح ٹھہرتا ہے کہ سیٹ مرحلہ وار جمع ہوتے ہیں۔ مان لیجیے $A$ ایک سیٹ ہے، تو $A$ کسی مرحلے $S$ پر بنا ہے
+(\stageshier{} سے)۔ $A$ کا ہر ممبر مرحلے $S$ سے \emph{پہلے} بنا تھا (\stagesacc{} سے)؛ اور اسی دلیل سے، $A$ کے ہر ممبر کا ہر
+ممبر بھی $S$ سے پہلے بنا تھا۔ تو \emph{وہ} سارے سیٹ $S$ سے پہلے ہاتھ میں ہیں، اور $S$ پر ان سے ایک سیٹ بن سکتا ہے۔ اور وہ سیٹ ٹھیک
+$\bigcup A$ ہی ہے۔
+
+\end{document}

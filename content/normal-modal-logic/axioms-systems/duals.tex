@@ -1,0 +1,38 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: duals
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{prf}{dua}
+
+\olsection{جوڑی دار فارمولے}
+
+\begin{defn}\ollabel{def:duals}
+  \Ax{T}، \Ax{B}، \Ax{4} اور \Ax{5} میں سے ہر !![obl]{formula} کا ایک \emph{جوڑی دار} (dual) ہے، جسے ہم نام کے نیچے
+  چھوٹا سا $\Diamond$ لگا کر لکھتے ہیں:
+  \begin{align}
+    \tag{\Ax{T_\Diamond}} p & \lif \Diamond p\\
+    \tag{\Ax{B_\Diamond}} \Diamond\Box p & \lif p\\
+    \tag{\Ax{4_\Diamond}} \Diamond\Diamond p & \lif \Diamond p\\
+    \tag{\Ax{5_\Diamond}} \Diamond\Box p & \lif \Box p
+    \end{align}
+\end{defn}
+
+اوپر کا ہر جوڑی دار !!{formula} اپنے !![obl]{formula} سے ایسے ملتا ہے: $p$ کی جگہ $\lnot p$ رکھیے، کانٹراپازیٹیو
+لیجیے، $\lnot\Box\lnot$ کی جگہ $\Diamond$ رکھیے، اور $\lnot\Diamond\lnot$ کی جگہ~$\Box$۔ اس معنی میں \Ax{D}، یعنی
+$\Box!A \lif \Diamond!A$، اپنا جوڑی دار آپ ہی ہے۔
+
+\begin{prop}\ollabel{prop:dualsys}
+  \olref[nml][prf][dua]{def:duals} کے ہر !![obl]{formula}~$!A$ کے لیے $\Log{K}!A = \Log{K}!A_{\Diamond}$۔
+\end{prop}
+\begin{proof}
+  یہ سوال آپ کے لیے ہے۔
+\end{proof}
+\begin{prob}
+  \olref[nml][prf][dua]{prop:dualsys} ثابت کیجیے۔
+\end{prob}
+
+\end{document}

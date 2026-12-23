@@ -1,0 +1,76 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: language-epistemic-logic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{aml}{el}{lan}
+
+\olsection{ایپسٹیمک لاجک کی زبان}
+
+\begin{defn}
+مان لیجیے $G$ ایسے سمبلوں کا سیٹ ہے جو لوگوں کے لیے آتے ہیں۔ کئی لوگوں والی ایپسٹیمک لاجک کی بنیادی زبان میں یہ چیزیں ہیں:
+\begin{enumerate}
+  \tagitem{prvFalse}{!!{falsity} کا پروپوزیشنل کانسٹنٹ~$\lfalse$۔}{}
+  \tagitem{prvTrue}{!!{truth} کا پروپوزیشنل کانسٹنٹ~$\ltrue$۔}{}
+  \item !![obl]{propositional variable}s کا ایک !!{denumerable} سیٹ: $\Obj
+    p_0$، $\Obj p_1$، $\Obj p_2$، \dots
+  \item پروپوزیشنل لاجک کے آپریٹر: \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (نفی)}{}
+  \iftag{prvAnd}{\ycomma $\land$ (اور)}{}
+  \iftag{prvOr}{\ycomma $\lor$ (یا)}{}
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}۔
+  \item علم کا آپریٹر $\Knows_a$، جہاں $a \in G$۔
+\end{enumerate}
+\end{defn}
+
+اگر ہمیں اپنے سسٹم میں صرف ایک شخص کے علم سے مطلب ہو، تو سیٹ~$G$ کا اور الگ الگ لوگوں کا ذکر چھوڑا جا سکتا
+ہے۔ تب ہمارے پاس بس بنیادی آپریٹر~$\Knows$ ہوتا ہے۔
+
+\begin{defn}
+ایپسٹیمک زبان کے \emph{!!{formula}s} انڈکشن سے اس طرح طے ہوتے ہیں:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ ایک ایٹمک !!{formula} ہے۔}{}
+
+\tagitem{prvTrue}{$\ltrue$ ایک ایٹمک !!{formula} ہے۔}{}
+
+\item ہر پروپوزیشنل ویری ایبل $\Obj p_i$ ایک (ایٹمک) !!{formula} ہے۔
+
+\tagitem{prvNot}{اگر $!A$ !!{formula} ہے، تو $\lnot !A$ بھی !!{formula} ہے۔}{}
+
+\tagitem{prvAnd}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \land !B)$ بھی
+  !!{formula} ہے۔}{}
+
+\tagitem{prvOr}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \lor !B)$ بھی
+  !!{formula} ہے۔}{}
+
+\tagitem{prvIf}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \lif !B)$ بھی
+  !!{formula} ہے۔}{}
+
+\tagitem{prvIff}{اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $(!A \liff !B)$ بھی
+  !!{formula} ہے۔}{}
+
+\item اگر $!A$ !!{formula} ہے اور $a \in G$، تو $\Knows_a !A$ بھی !!{formula} ہے۔
+
+\tagitem{limitClause}{ان کے سوا کچھ بھی !!{formula} نہیں ہے۔}{}
+\end{enumerate}
+\end{defn}
+
+اگر کسی !![obl]{formula}~$!A$ میں $\Knows_a$ نہ آتا ہو، تو ہم کہتے ہیں کہ وہ \emph{بغیر موڈل آپریٹر کا} ہے۔
+
+\begin{defn}
+  آپریٹر $\Knows$ ایک ایک شخص کے علم کا سمبل ہے؛ $\EKnows$ پورے گروپ کے علم (group knowledge) کا، اور اسے اکثر
+  ``سب جانتے ہیں'' پڑھا جاتا ہے۔ جب $G' \subseteq G$ ہو، تب $\EKnows_{G'} !A$ کو ہم اس کی مختصر شکل طے کرتے ہیں:
+  \[\bigwedge_{b \in G'} \Knows_b !A.\]
+\end{defn}
+
+علم کا ایک اور بھی مضبوط مطلب طے کیا جا سکتا ہے: لوگوں کے کسی گروپ~$G$ کا \emph{مشترک علم} (common knowledge)۔
+جب کوئی بات کسی گروپ کا مشترک علم ہو، تب اس گروپ میں ہر کسی کو وہ پتا ہے، ہر کسی کو پتا ہے کہ باقی سب کو بھی وہ پتا ہے، ہر کسی کو یہ بھی
+پتا ہے کہ باقی سب کو یہ پتا ہے \dots، اور یہ سلسلہ کہیں رکتا نہیں، چاہے اس گروپ میں سے آپ کسی کو بھی اور کسی بھی ترتیب میں لیں۔ یہ گروپ کے علم سے کہیں زیادہ مضبوط شرط ہے۔ ایسے ریلیشنل ماڈل آسانی سے
+بنائے جا سکتے ہیں جن میں کوئی !!{formula} گروپ کا علم تو ہو، لیکن مشترک علم نہ ہو۔ ``یہ~$G$ کا مشترک علم ہے کہ~$!A$''،
+اس کے لیے ہم سمبل $\CKnows_G !A$ لکھیں گے۔
+
+\end{document}

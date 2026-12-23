@@ -1,0 +1,66 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{ordinals}{ordtype}
+\olsection{آرڈینل ہی آرڈر ٹائپ ہیں}
+
+بدلنے کا سانچہ اب ہاتھ میں ہے، یعنی اب ہم $\ZFminus$ میں کام کر رہے ہیں۔ تو آخرکار ہم وہ نتیجہ ثابت کر سکتے ہیں جس پر ہماری نظر
+تھی:
+
+\begin{thm}\ollabel{thmOrdinalRepresentation}
+ہر ویل آرڈرنگ ٹھیک ایک آرڈینل سے آئسومورفک ہے۔
+\end{thm}
+
+\begin{proof}
+مان لیجیے $\tuple{A, <}$ ایک ویل آرڈرنگ ہے۔ \olref[basic]{ordisoidentity} سے وہ زیادہ سے زیادہ ایک آرڈینل سے آئسومورفک
+ہے۔ تو الٹا مان کر چلتے ہیں: مان لیجیے $\tuple{A, <}$ \emph{کسی بھی} آرڈینل سے آئسومورفک نہیں ہے۔ پہلے ہم ``$\tuple{A, <}$
+کو جتنا ہو سکے، اتنا چھوٹا کریں گے''۔ تفصیل سے: اگر شروع کا کوئی پراپر حصہ $\tuple{A_a, <_a}$ ایسا ہے جو کسی بھی آرڈینل سے
+آئسومورفک نہیں ہے، تو اس خاصیت والا سب سے چھوٹا $a \in A$ ہوتا ہے؛ تب مان لیجیے $B = A_a$ اور $\mathord{\lessdot} =
+\mathord{<_a}$۔ ورنہ، مان لیجیے $B = A$ اور $\mathord{\lessdot} = \mathord{<}$۔
+
+تعریف سے، $B$ کے شروع کا ہر پراپر حصہ کسی نہ کسی آرڈینل سے آئسومورفک ہے، اور اوپر کی طرح وہ آرڈینل ایک ہی ہے۔ اس لیے بدلنے کے
+سانچے سے یہ سیٹ ہوتا ہے، اور یہ ایک فنکشن ہے:
+\[
+	f = \Setabs{\tuple{\beta, b}}{b \in B\text{ اور }\ordeq{\beta}{\tuple{B_b, \lessdot_b}}}
+\]
+تضاد تک پہنچنے کے لیے ہم دکھائیں گے کہ کسی آرڈینل $\alpha$ کے لیے $f$ ایک آئسومورفزم $\alpha \to B$ ہے۔
+
+صاف ہے کہ $\ran{f} = B$۔ اور \olref[iso]{lemordsegments} سے $f$ ترتیب کو برقرار رکھتا ہے، یعنی $\gamma \in \beta$ تبھی
+اور صرف تبھی جب $f(\gamma) \lessdot f(\beta)$۔ $\dom{f}$ ایک آرڈینل ہے، یہ دکھانے کے لیے
+\olref[basic]{corordtransitiveord} کے حساب سے اتنا دکھانا کافی ہے کہ $\dom{f}$ ٹرانزیٹیو ہے۔ تو کوئی بھی $\beta \in
+\dom{f}$ لیجیے، یعنی کسی $b$ کے لیے $\ordeq{\beta}{\tuple{B_b, \lessdot_b}}$ ہے۔ اگر $\gamma \in \beta$، تو
+\olref[iso]{wellordinitialsegment} سے $\gamma \in \dom{f}$؛ یہ بات ایسے ہر ممبر کے لیے سچ ہے، اس لیے $\beta \subseteq
+\dom{f}$۔
+\end{proof}
+
+اس نتیجے سے ہمیں وہ تعریف دینے کا حق مل جاتا ہے جسے ہم \olref[vn]{sec} سے ہی دینا چاہ رہے تھے:
+
+\begin{defn}
+اگر $\tuple{A, <}$ ایک ویل آرڈرنگ ہے، تو اس کا آرڈر ٹائپ $\ordtype{A, <}$ وہ واحد آرڈینل $\alpha$ ہے جس کے لیے
+$\ordeq{\tuple{A, < }}{\alpha}$ ہو۔
+\end{defn}
+
+اتنا ہی نہیں، اس تعریف سے دو خوبصورت اصولوں کا حق بھی مل جاتا ہے:
+
+\begin{cor}\ollabel{ordtypesworklikeyouwant}
+جب $\tuple{A, <}$ اور $\tuple{B, \lessdot}$ ویل آرڈرنگ ہوں:
+\begin{align*}
+	\ordtype{A, <} = \ordtype{B, \lessdot}&\text{ تبھی اور صرف تبھی جب }\ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}\\
+	\ordtype{A, <} \in \ordtype{B, \lessdot}&\text{ تبھی اور صرف تبھی جب کسی }b \in B\text{ کے لیے }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}
+\end{align*}
+\end{cor}
+
+\begin{proof}
+برابری والی بات \olref[basic]{ordisoidentity} سے صحیح ہے۔ دوسرا دعویٰ ثابت کرنے کے لیے مان لیجیے $\ordtype{A, <} = \alpha$ اور
+$\ordtype{B, \lessdot} = \beta$، اور مان لیجیے $f \colon \beta \to \tuple {B, \lessdot}$ ہمارا آئسومورفزم ہے۔ تب:
+\begin{align*}
+	\alpha \in \beta&\text{ تبھی اور صرف تبھی جب }\funrestrictionto{f}{\alpha} \colon \alpha \to B_{f(\alpha)}\text{ آئسومورفزم ہو }\\
+	&\text{ تبھی اور صرف تبھی جب }\ordeq{\tuple{A, <}}{\tuple{B_{f(\alpha)}, \lessdot_{f(\alpha)}}}\\
+	&\text{ تبھی اور صرف تبھی جب کسی $b \in B$ کے لیے }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}
+\end{align*}
+اور یہ قدم \olref[iso]{ordisounique}، \olref[iso]{wellordinitialsegment} اور \olref[basic]{ordissetofsmallerord}
+سے ملتے ہیں۔
+\end{proof}
+
+\end{document}

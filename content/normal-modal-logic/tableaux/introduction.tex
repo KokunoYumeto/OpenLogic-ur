@@ -1,0 +1,44 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{tab}{int}
+
+\olsection{موڈل ٹیبلو میں نیا کیا ہے}
+
+!!^{tableau}s !![obl]{signed formula}s کے ایک خاص قسم کے درخت ہیں، جن کی شاخیں نیچے کی طرف پھوٹتی ہیں۔ نشان والا فارمولا
+سچ جھوٹ کی ویلیو کے ایک نشان ($\True$ یا $\False$) اور ایک !![obl]{sentence} کا جوڑا ہے:
+\[
+\sFmla{\True}{!A} \text{ یا } \sFmla{\False}{!A}.
+\]
+!!^{tableau} کچھ \emph{مفروضوں} سے شروع ہوتا ہے۔ اس کے بعد کا ہر !!{signed formula} نتیجہ نکالنے کا کوئی اصول لگانے سے بنتا ہے۔
+کچھ اصول درخت کے کسی سرے پر ایک یا زیادہ !!{signed formula}s جوڑتے ہیں؛ کچھ دو نئے سرے جوڑتے ہیں، اور تب دو شاخیں بن جاتی
+ہیں۔ اصول سے جو !!{signed formula}s بنتے ہیں، وہ اس !![obl]{formula} سے کم پیچیدہ ہوتے ہیں جس پر اصول لگا تھا۔ جب کسی شاخ میں $\sFmla{\True}{!A}$ اور $\sFmla{\False}{!A}$ دونوں ہوں، تو ہم کہتے ہیں کہ شاخ
+\emph{بند} ہے۔ اگر !![obl]{tableau} کی ہر شاخ بند ہو، تو پورا !!{tableau} بند ہے۔ بند !!{tableau} ایک ایسی !!{derivation} ہے جو دکھاتی ہے کہ جن !![obl]{signed formula}s سے !!{tableau} شروع ہوا تھا، ان کا سیٹ کہیں پورا نہیں اتر سکتا۔ اس سے ہم ایک ریلیشن
+$\Proves$ طے کر سکتے ہیں: $\Gamma \Proves !A$ تبھی اور صرف تبھی جب ایسا کوئی فائنائٹ سیٹ~$\Gamma_0 = \{!B_1, \dots, !B_n\}
+\subseteq \Gamma$ ہو کہ ان مفروضوں کا ایک بند !!{tableau} ہو:
+\[
+\{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}.
+\]
+
+موڈل لاجک کے لیے ہمیں دو کام کرنے ہیں: !![obl]{signed formula} کی تعریف تھوڑی اور بڑھانی ہے،
+اور~\iftag{prvBox}{$\Box$\iftag{prvDiamond}{ اور $\Diamond$}{}}{$\Diamond$} کے اصول شامل کرنے ہیں۔ موڈل !![obl]{tableau}s
+میں !![obl]{formula}s کے ساتھ نشان ($\True$ یا $\False$) تو ہوتا ہی ہے، ایک \emph{پریفکس} (prefix)~$\sigma$ بھی ہوتا ہے۔
+پریفکس پازیٹیو صحیح عددوں کے ایسے سیکوئنس ہیں جو خالی نہ ہوں، یعنی $\sigma \in (\PosInt)^* \setminus \{\emptyseq\}$۔
+ایسے پریفکس ہم باہر کے بریکٹ~$\tuple{\ }$ کے بغیر لکھتے ہیں، اور ان کے !![obl]{element}s کے درمیان کاما ($,$) کی جگہ نقطہ~($.$) لگاتے ہیں۔
+اگر $\sigma$ کوئی پریفکس ہے، تو $\sigma.n$ کا مطلب ہے $\sigma \concat \tuple{n}$؛ مثلاً، اگر $\sigma = 1.2.1$، تو
+$\sigma.3$ ہے $1.2.1.3$۔ تو مثال کے طور پر،
+\[
+\sFmla{\True}{\Box !A \lif !A}[1.2]
+\]
+ایک \emph{پریفکس اور نشان والا فارمولا} ہے (یا مختصر طور پر بس \emph{پریفکس والا !!{formula}})۔
+
+سیدھے لفظوں میں بات یہ ہے: کوئی ماڈل سوچیے جس میں !![obl]{tableau} کی شاخ کے !!{formula}s شاید پورے اتریں؛ پریفکس اس ماڈل کی کسی دنیا
+کا نام ہے۔ اور اگر $\sigma$ کسی دنیا کا نام ہے، تو $\sigma.n$ ایسی دنیا کا نام ہے جہاں تک~$\sigma$ سے (یعنی~اس نام کی
+دنیا سے) پہنچ ہے۔
+
+\end{document}

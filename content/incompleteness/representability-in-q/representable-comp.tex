@@ -1,0 +1,67 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: representable-comp
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{inc}{req}{rpc}
+\olsection{جو فنکشن $\Th{Q}$ میں ظاہر کیے جا سکتے ہیں، وہ کمپیوٹیبل ہیں}
+
+ہم ثابت کریں گے کہ جو بھی فنکشن~$\Th{Q}$ میں ظاہر کیا جا سکتا ہے، وہ کمپیوٹیبل ہے۔ پہلے ہمیں~$\Th{Q}$ میں ظاہر کیے جا سکنے والے فنکشنوں کے بارے میں ایک لیما ثابت کرنا ہے۔
+
+\begin{lem}\ollabel{lem:rep-q}
+  اگر $f(x_0,
+  \dots, x_k)$ تھیوری~$\Th{Q}$ میں ظاہر کیا جا سکتا ہے، تو ایک ایسا !!{formula}~$!A(x_0, \dots, x_k, y)$ ہے کہ
+  \[
+  \Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{m})
+  \quad\text{تبھی اور صرف تبھی جب}\quad m = f(n_0, \dots, n_k).
+  \]
+\end{lem}
+
+\begin{proof}
+  ``اگر'' والی سمت تو \olref[int]{defn:representable-fn}\olref[int]{defn:rep:a} ہی ہے۔ ``صرف تبھی'' والی سمت یوں نظر آتی ہے: مان لیجیے $\Th{Q} \Proves !A_f(\num{n_0},
+\dots, \num{n_k}, \num{m})$، لیکن $m \neq f(n_0, \dots, n_k)$۔ مان لیجیے $l = f(n_0, \dots, n_k)$۔ \olref[int]{defn:representable-fn}\olref[int]{defn:rep:a} سے $\Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{l})$۔ \olref[int]{defn:representable-fn}\olref[int]{defn:rep:b} سے
+$\lforall[y][(!A_f(\num{n_0}, \dots, \num{n_k}, y) \lif \num{l} = y)]$ بھی نکلتا ہے۔ اب تھوڑی لاجک لگائیے، اور ساتھ میں یہ بات لیجیے جو ہم نے مانی تھی، کہ $\Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{m})$؛ اس سے نکلتا ہے کہ $\Th{Q} \Proves \eq[\num{l}][\num{m}]$۔ دوسری طرف، \olref[bre]{lem:q-proves-neq} سے $\Th{Q}
+\Proves \eq/[\num{l}][\num{m}]$۔ تو $\Th{Q}$ میں تضاد ہے۔ لیکن یہ ہو نہیں سکتا: $\Th{Q}$ سٹینڈرڈ ماڈل (دیکھیے \olref[int][def]{def:standard-model}) میں سچ ہے، یعنی $\Sat{N}{\Th{Q}}$، اور جو تھیوری کسی سٹرکچر میں سچ ہو، وہ ساؤنڈنس تھیورم سے ہمیشہ تضاد سے پاک ہوتی ہے
+(\tagrefs{prfAX/{fol:axd:sou:cor:consistency-soundness},
+prfSC/{fol:seq:sou:cor:consistency-soundness},
+prfND/{fol:ntd:sou:cor:consistency-soundness},
+prfTab/{fol:tab:sou:cor:consistency-soundness}})۔
+\end{proof}
+
+\begin{lem}
+جو بھی فنکشن $\Th{Q}$ میں ظاہر کیا جا سکتا ہے، وہ کمپیوٹیبل ہے۔
+\end{lem}
+
+\begin{proof}
+پہلے موٹے طور پر سمجھ لیں کہ یہ سچ کیوں ہے۔~$f$ کی ویلیو نکالنے کے لیے ہم یہ کرتے ہیں۔ علمِ حساب کی زبان کی ساری ممکن !![obl]{derivation}s~$\delta$ کی لسٹ بناتے جائیے۔ یہ کام مشینی انداز سے ہو سکتا ہے۔ ہر ایک کے لیے دیکھیے کہ وہ $!A_f(\num{n_0}, \dots, \num{n_k}, \num{m})$ کی شکل کے کسی !![obl]{formula} کی !!a{derivation} ہے یا نہیں (یہ
+\olref{lem:rep-q} والا !!{formula} ہے، جو $f$ کو~$\Th{Q}$ میں ظاہر کرتا ہے)۔ اگر ہے، تو \olref{lem:rep-q} سے $m = f(n_0, \dots, n_k)$، اور~$f$ کی ویلیو ہاتھ آ گئی۔ تلاش کبھی نہ کبھی رکے گی ہی، کیونکہ $\Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{f(n_0, \dots, n_k)})$، اس لیے آخرکار ہمیں صحیح قسم کا کوئی $\delta$ مل ہی جائے گا۔
+
+یہ ابھی پوری طرح ٹھیک ٹھیک نہیں ہے: ہمارا طریقہ صرف نمبروں پر نہیں، !![obl]{derivation}s اور !![obl]{formula}s پر چلتا ہے، اور ہم نے یہ بھی ٹھیک سے نہیں سمجھایا کہ ``ساری ممکن !![obl]{derivation}s کی لسٹ بنانا'' مشینی انداز سے کیوں ہو سکتا ہے۔ لیکن جیسا ہم دیکھ چکے ہیں، ٹرموں، !![obl]{formula}s اور !![obl]{derivation}s کے لیے گوڈل
+نمبروں کا کوڈ بنایا جا سکتا ہے۔ ہم حساب لگانے کا ایک ٹھیک ٹھیک ماڈل بھی لا چکے ہیں: جنرل ریکرسیو فنکشن۔ اور ہم یہ بھی دیکھ چکے ہیں کہ ریلیشن $\Prf[\Th{Q}](d,y)$ (پریمیٹیو) ریکرسیو ہے؛ وہ تبھی اور صرف تبھی صحیح ہے جب $d$ تھیوری~$\Th{Q}$ کے ایکسیوموں سے، گوڈل نمبر~$y$ والے !![obl]{formula} کی کسی !![obl]{derivation} کا گوڈل نمبر ہو۔ ہمیں دو
+اور پریمیٹیو ریکرسیو فنکشن چاہیے ہوں گے: $\fn{num}$ (\olref[art][trm]{prop:num-primrec}) اور $\fn{Subst}$ (\olref[art][sub]{prop:subst-primrec})۔ ان سے، سب سے چھوٹا نمبر ڈھونڈ کر،~$f$ کی تعریف دی جا سکتی ہے؛ اس طرح $f$ ریکرسیو ہے۔
+
+پہلے یہ تعریف دیجیے:
+\begin{multline*}
+  A(n_0, \dots, n_k, m) = \\
+  \fn{Subst}(\fn{Subst}(\dots\fn{Subst}(\Gn{!A_f}, \fn{num}(n_0), \Gn{x_0}),\\ \dots),
+  \fn{num}(n_k),  \Gn{x_k}), \fn{num}(m), \Gn{y})
+\end{multline*}
+دیکھنے میں یہ پیچیدہ لگتا ہے، لیکن ہے بس اتنا سا فنکشن: $A(n_0, \dots, n_k,
+m) = \Gn{!A_f(\num{n_0}, \dots, \num{n_k}, \num{m})}$۔
+
+اب ریلیشن~$R(n_0, \dots, n_k, s)$ کو دیکھیے، جو تب صحیح ہے جب $(s)_0$ تھیوری~$\Th{Q}$ سے $!A_f(\num{n_0}, \dots, \num{n_k}, \num{(s)_1})$ کی کسی !![obl]{derivation} کا گوڈل نمبر ہو:
+\[
+R(n_0, \dots, n_k, s) \quad\text{تبھی اور صرف تبھی جب}\quad \Prf[\Th{Q}]((s)_0, A(n_0,
+\dots, n_k, (s)_1))
+\]
+اگر ہمیں کوئی ایسا~$s$ مل جائے جس کے لیے $R(n_0, \dots, n_k, s)$ صحیح ہو، تو ہمیں نمبروں کا ایک جوڑا مل گیا: $(s)_0$ اور~$(s)_1$، جس میں $(s)_0$ فارمولے~$A_f(\num{n_0}, \dots, \num{n_k}, (s)_1)$ کی کسی !![obl]{derivation} کا گوڈل نمبر ہے۔ تو~$s$ کو ڈھونڈنا ویسا ہی ہے جیسا اوپر موٹے طور پر دیے گئے ثبوت میں $d$ اور $m$ کے جوڑے کو ڈھونڈنا۔ اور جو کمپیوٹیبل فنکشن ایسا $s$
+``ڈھونڈتا'' ہے، اس کی تعریف ریگولر فنکشنوں پر سب سے چھوٹا نمبر ڈھونڈ کر دی جا سکتی ہے۔ غور کیجیے کہ $R$ ریگولر ہے: ہر $n_0$، \dots، $n_k$ کے لیے $\Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{f(n_0, \dots, n_k)})$ کی !!a{derivation}~$\delta$ ہے، اس لیے $s = \tuple{\Gn{\delta}, f(n_0, \dots, n_k)}$ کے لیے $R(n_0, \dots, n_k, s)$ صحیح ہے۔ تو $f$ کو ہم ایسے لکھ سکتے ہیں:
+\[
+f(n_0,\dots,n_{k}) = (\umin{s}{R(n_0, \dots, n_k, s)})_1.
+\]
+\end{proof}
+
+\end{document}

@@ -1,0 +1,85 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{axd}{prv}}
+      {\olfileid[ur]{pl}{axd}{prv}}
+
+\olsection{نکالا جا سکنا اور تضاد سے پاک ہونا}
+
+``کس سے کیا نکالا جا سکتا ہے'' والے ریلیشن کی کئی خاصیتیں اب ہم ثابت کریں گے۔ وہ اپنے آپ میں بھی دلچسپ ہیں، لیکن کمپلیٹنس تھیورم کے
+ثبوت میں ان میں سے ہر ایک کا اپنا کام ہوگا۔
+
+\begin{prop}\ollabel{prop:provability-contr}
+  اگر $\Gamma \Proves !A$ اور $\Gamma \cup \{!A\}$ تضاد والا ہے، تو
+  $\Gamma$ تضاد والا ہے۔
+\end{prop}
+
+\begin{proof}
+  اگر $\Gamma \cup \{!A\}$ تضاد والا ہے، تو $\Gamma \cup \{!A\}
+  \Proves \lfalse$۔ \olref[ptn]{prop:reflexivity} سے ہر $!B \in \Gamma$ کے لیے
+  $\Gamma \Proves !B$۔ اور ہم نے مانا ہے کہ $\Gamma \Proves !A$ بھی ہے، اس لیے
+  ہر $!B \in \Gamma \cup \{!A\}$ کے لیے $\Gamma \Proves !B$۔
+  \olref[ptn]{prop:transitivity} سے $\Gamma \Proves \lfalse$، یعنی
+  $\Gamma$ تضاد والا ہے۔
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ تبھی اور صرف تبھی جب $\Gamma \cup \{\lnot !A\}$ تضاد والا ہو۔
+\end{prop}
+
+\begin{proof}
+پہلے مان لیجیے $\Gamma \Proves !A$۔ تب \olref[ptn]{prop:monotonicity} سے $\Gamma \cup \{\lnot !A\} \Proves !A$۔
+\olref[ptn]{prop:reflexivity} سے $\Gamma \cup \{\lnot !A\} \Proves \lnot !A$۔ اور \olref[prp]{ax:lnot2} سے $\Proves \lnot !A
+\lif (!A \lif \lfalse)$ بھی ہے۔ تو \olref[ded]{prop:mp} کو دو بار لگانے سے $\Gamma \cup \{\lnot !A\} \Proves \lfalse$ ملتا
+ہے۔
+
+اب مان لیجیے $\Gamma \cup \{\lnot !A\}$ تضاد والا ہے، یعنی $\Gamma \cup \{\lnot !A\} \Proves \lfalse$۔ ڈیڈکشن تھیورم سے
+$\Gamma \Proves \lnot !A \lif \lfalse$۔ \olref[prp]{ax:lfalse2} سے $\Gamma \Proves (\lnot !A \lif \lfalse) \lif \lnot\lnot
+!A$، اس لیے \olref[ded]{prop:mp} سے $\Gamma \Proves \lnot\lnot !A$۔ اور $\Gamma \Proves \lnot\lnot !A \lif !A$ ہے
+(\olref[prp]{ax:dne})، اس لیے ایک بار پھر \olref[ded]{prop:mp} سے $\Gamma \Proves !A$۔
+\end{proof}
+
+\begin{prob}
+ثابت کیجیے کہ $\Gamma \Proves \lnot !A$ تبھی اور صرف تبھی جب $\Gamma \cup \{!A\}$ تضاد والا ہو۔
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  اگر $\Gamma \Proves !A$ اور $\lnot !A \in \Gamma$، تو $\Gamma$ تضاد والا ہے۔
+\end{prop}
+
+\begin{proof}
+  \olref[prp]{ax:lnot2} سے $\Gamma \Proves \lnot !A \lif (!A \lif \lfalse)$۔
+  \olref[ded]{prop:mp} کو دو بار لگانے سے $\Gamma \Proves \lfalse$۔
+\end{proof}
+
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  اگر $\Gamma \cup \{!A\}$ اور $\Gamma \cup \{\lnot !A\}$ دونوں
+  تضاد والے ہیں، تو $\Gamma$ تضاد والا ہے۔
+\end{prop}
+
+\begin{proof}
+یہ سوال آپ کے لیے ہے۔
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+  \olref[fol][axd][prv]{prop:provability-exhaustive} ثابت کیجیے۔
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+  \olref[pl][axd][prv]{prop:provability-exhaustive} ثابت کیجیے۔
+\end{prob}
+\tagendprob
+
+
+\end{document}

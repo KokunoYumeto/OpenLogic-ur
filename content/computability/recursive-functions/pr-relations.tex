@@ -1,0 +1,148 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: pr-relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{cmp}{rec}{prr}
+\olsection{پریمیٹیو ریکرسیو ریلیشن}
+
+
+\begin{defn}
+ہم کہتے ہیں کہ ریلیشن $R(\vec x)$ پریمیٹیو ریکرسیو ہے، اگر اس کا ہاں/نہیں فنکشن
+\[
+\Char{R}(\vec x) = \left\{
+  \begin{array}{ll}
+  1 & \mbox{اگر $R(\vec x)$ صحیح ہے} \\
+  0 & \mbox{ورنہ}
+  \end{array}
+\right.
+\]
+پریمیٹیو ریکرسیو ہو۔
+\end{defn}
+
+دوسرے لفظوں میں، جب کوئی پریمیٹیو ریکرسیو ریلیشن $R(\vec x)$ کی بات کرتا ہے، تو وہ $\Char{R}(\vec x) = 1$ کی
+شکل کے ریلیشن کی بات کر رہا ہوتا ہے، جہاں $\Char{R}$ ایک ایسا پریمیٹیو ریکرسیو فنکشن ہے جو ہر انپٹ پر یا تو 1
+لوٹاتا ہے یا 0۔ مثال کے طور پر، ریلیشن $\fn{IsZero}(x)$ لیجیے، جو تبھی اور صرف تبھی صحیح ہے جب $x = 0$ ہو۔ اس سے جڑا
+فنکشن $\Char{\fn{IsZero}}$ ہے، جس کی تعریف پریمیٹیو ریکرژن سے یہ ہے:
+\begin{align*}
+\Char{\fn{IsZero}}(0) & = 1,\\
+\Char{\fn{IsZero}}(x+1) & = 0.
+\end{align*}
+
+اتنا تو صاف ہی ہے کہ ریلیشنوں کے اندر دوسرے پریمیٹیو ریکرسیو فنکشن لگائے جا سکتے ہیں۔ اس لیے یہ بھی پریمیٹیو
+ریکرسیو ہیں:
+\begin{enumerate}
+\item برابری والا ریلیشن $x = y$، جس کی تعریف $\fn{IsZero}(\left|x - y\right|)$ ہے
+\item ``سے چھوٹا'' والا ریلیشن $x \leq y$، جس کی تعریف $\fn{IsZero}(x \tsub y)$ ہے
+\end{enumerate}
+
+
+\begin{prop}
+  پریمیٹیو ریکرسیو ریلیشنوں کا سیٹ بولین (Boolean) آپریشنوں کے تحت بند ہے۔ یعنی اگر $P(\vec x)$ اور $Q(\vec x)$
+  پریمیٹیو ریکرسیو ہیں، تو یہ بھی ہیں:
+  \begin{enumerate}
+  \item $\lnot P(\vec x)$
+  \item $P(\vec x) \land Q(\vec x)$
+  \item $P(\vec x) \lor Q(\vec x)$
+  \item $P(\vec x) \lif Q(\vec x)$
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  مان لیجیے $P(\vec x)$ اور $Q(\vec x)$ پریمیٹیو ریکرسیو ہیں، یعنی ان کے ہاں/نہیں فنکشن $\Char{P}$ اور $\Char{Q}$
+  پریمیٹیو ریکرسیو ہیں۔ ہمیں دکھانا ہے کہ $\lnot P(\vec x)$ وغیرہ کے ہاں/نہیں فنکشن بھی پریمیٹیو ریکرسیو ہیں۔
+\[
+  \Char{\lnot P}(\vec x) = \begin{cases}
+    0 & \text{اگر $\Char{P}(\vec x) = 1$}\\
+    1 & \text{ورنہ}
+  \end{cases}
+  \]
+  $\Char{\lnot P}(\vec x)$ کی تعریف ہم $1 \tsub \Char{P}(\vec x)$ دے سکتے ہیں۔
+\[
+  \Char{P \land Q}(\vec x) = \begin{cases}
+    1 & \text{اگر $\Char{P}(\vec x) = \Char{Q}(\vec x) = 1$}\\
+    0 & \text{ورنہ}
+  \end{cases}
+  \]
+  $\Char{P \land Q}(\vec x)$ کی تعریف ہم $\Char{P}(\vec x) \cdot \Char{Q}(\vec x)$ دے سکتے ہیں، یا پھر
+  $\fn{min}(\Char{P}(\vec x), \Char{Q}(\vec x))$۔ اسی طرح،
+\begin{align*}
+    \Char{P \lor Q}(\vec x) & = \fn{max}(\Char{P}(\vec x), \Char{Q}(\vec x)) \text{ اور }\\
+    \Char{P \lif Q}(\vec x) & = \fn{max}(1 \tsub
+  \Char{P}(\vec x), \Char{Q}(\vec x)).
+  \end{align*}
+\end{proof}
+
+\begin{prop}
+  پریمیٹیو ریکرسیو ریلیشنوں کا سیٹ حد والے کوانٹیفائروں (bounded quantification) کے تحت بند ہے۔ یعنی اگر $R(\vec
+  x, z)$ پریمیٹیو ریکرسیو ریلیشن ہے، تو یہ ریلیشن بھی ہیں:
+\begin{align*}
+    & \bforall{z < y}{R(\vec x, z)} \text{ اور }\\
+    & \bexists{z < y}{R(\vec x, z)}.
+  \end{align*}
+  $\bforall{z < y}{R(\vec x, z)}$ انپٹ $\vec x$ اور $y$ کے لیے تبھی اور صرف تبھی صحیح ہے جب~$y$ سے چھوٹے ہر~$z$ کے لیے
+  $R(\vec x, z)$ صحیح ہو، اور اسی طرح $\bexists{z < y}{R(\vec x, z)}$ تب، جب~$y$ سے چھوٹے کم سے کم ایک~$z$ کے لیے۔
+\end{prop}
+
+\begin{proof}
+  $\bforall{z < 0}{R(\vec x, z)}$ کو ہم سچ مان لیتے ہیں (اس سیدھی سی وجہ سے کہ~$0$ سے چھوٹا کوئی $z$ ہے ہی نہیں)، اور
+  $\bexists{z < 0}{R(\vec x, z)}$ کو جھوٹ۔ حد والا ``ہر'' ٹھیک ویسے ہی کام کرتا ہے جیسے کوئی فائنائٹ حاصل ضرب، یا بار بار
+  سب سے چھوٹا نمبر لیتے جانا۔ یعنی اگر $P(\vec x, y) \defiff \bforall{z < y}{R(\vec x, z)}$ ہو، تو $\Char{P}(\vec
+  x, y)$ کی تعریف یوں دی جا سکتی ہے:
+\begin{align*}
+    \Char{P}(\vec x, 0) & = 1\\
+    \Char{P}(\vec x, y+1) & =
+    \fn{min}(\Char{P}(\vec x, y), \Char{R}(\vec x, y)).
+  \end{align*}
+  حد والے ``کوئی'' کی تعریف بھی اسی طرح $\fn{max}$ سے دی جا سکتی ہے۔ یا پھر وہ حد والے ``ہر'' سے مل جاتی ہے، اس بات
+  کی مدد سے: $\bexists{z < y}{R(\vec x, z)} \liff \lnot \bforall{z < y}{\lnot R(\vec x, z)}$۔ غور کیجیے کہ،
+  مثلاً، $\bexists{x \leq y}{\dots x\dots}$ کی شکل کا حد والا کوانٹیفائر وہی بات کہتا ہے جو $\bexists{x < y+1}{\dots
+  x \dots}$ کہتا ہے۔
+\end{proof}
+
+\begin{prob}
+  دکھائیے کہ تین جگہوں والا ریلیشن $x \equiv y \mod n$ (یعنی~$n$ سے تقسیم کرنے پر دونوں میں باقی ایک ہی بچنا، congruence
+  modulo $n$) پریمیٹیو ریکرسیو ہے۔
+\end{prob}
+
+ایک اور کام کا پریمیٹیو ریکرسیو فنکشن ہے شرط والا فنکشن (conditional function) $\fn{cond}(x,y,z)$، جس کی تعریف
+یہ ہے:
+\begin{align*}
+  \fn{cond}(x,y,z) & = \begin{cases}
+  y & \text{اگر $x = 0$} \\
+  z & \text{ورنہ۔}
+\end{cases}
+\intertext{اس کی ریکرسیو تعریف یہ ہے:}
+\fn{cond}(0,y,z) & = y,\\
+\fn{cond}(x+1,y,z) & = z.
+\end{align*}
+اسی کے بھروسے ہم پریمیٹیو ریکرسیو فنکشنوں کی ایسی تعریف بھی دے سکتے ہیں جس میں پریمیٹیو ریکرسیو ریلیشنوں سے
+الگ الگ کیس بانٹے گئے ہوں:
+
+\begin{prop}
+اگر $g_0(\vec x)$، \dots، $g_m(\vec x)$ پریمیٹیو ریکرسیو فنکشن ہیں، اور $R_0(\vec x)$، \dots،
+$R_{m-1}(\vec x)$ پریمیٹیو ریکرسیو ریلیشن، تو فنکشن $f$ بھی پریمیٹیو ریکرسیو ہے جس کی تعریف یہ ہے:
+\[
+f(\vec x) = \begin{cases}
+    g_0(\vec x) & \text{اگر $R_0(\vec{x})$ صحیح ہے} \\
+    g_1(\vec x) & \text{اگر $R_1(\vec{x})$ صحیح ہے اور $R_0(\vec{x})$ نہیں} \\
+    \vdots & \\
+    g_{m-1}(\vec x) & \text{اگر $R_{m-1}(\vec{x})$ صحیح ہے اور اس سے پہلے والوں میں سے کوئی نہیں}
+    \\
+    g_m(\vec x) & \mbox{ورنہ}
+\end{cases}
+\]
+\end{prop}
+
+\begin{proof}
+  $m = 1$ ہو، تو یہ بس وہ فنکشن ہے جس کی تعریف یہ ہے:
+\[
+  f(\vec x) = \fn{cond}(\Char{\lnot R_0}(\vec x),g_0(\vec x),g_1(\vec
+  x)).
+  \]
+  $m$ اگر $1$ سے بڑا ہو، تو اسی شکل کی تعریفوں کو ایک کے اندر ایک لگاتے جائیے۔
+\end{proof}
+\end{document}

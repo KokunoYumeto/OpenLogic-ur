@@ -1,0 +1,313 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: invertibility
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pt}{seq}{inv}
+
+\olsection{کن اصولوں کو پلٹا جا سکتا ہے}
+
+\begin{defn}
+اصول~$R$،
+\[
+\AxiomC{$S_1$}
+\AxiomC{$\dots$}
+\AxiomC{$S_n$}
+\RightLabel{$R$}
+\TrinaryInfC{$S$}
+\DisplayProof
+\]
+کسی سسٹم میں \emph{پلٹنے کے لائق} (invertible) ہے اگر یہ صحیح ہو: جب بھی $\Proves S$ ہو، تب $i = 1$، \dots،~$n$ کے لیے $\Proves[h_i] S_i$ بھی
+ہوتا ہے۔ وہ سسٹم میں \emph{!!{hp} پلٹنے کے لائق} (height-preserving invertible، مختصر طور پر hp-invertible) ہے اگر یہ صحیح ہو: جب بھی
+$\Proves_n S$ ہو، تب $i = 1$، \dots،~$n$ کے لیے $\Proves[n] S_i$ بھی ہوتا ہے۔
+\end{defn}
+
+\begin{lem}\ollabel{lem:G3c-invert}
+$\lnot$، $\land$، $\lor$ اور $\lif$ کے لیے~\Log{G3c} کے اصول !!{hp} پلٹنے کے لائق ہیں، یعنی:
+\begin{enumerate}
+  \item \RightR{\lnot}: اگر $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, \lnot !A$، تو $\Log{G3c} \Proves[n] !A, \Gamma \Sequent
+  \Delta$۔
+  \item \LeftR{\lnot}: اگر $\Log{G3c} \Proves[n] \Gamma, \lnot !A
+  \Sequent \Delta$، تو $\Log{G3c} \Proves[n] \Gamma \Sequent \Delta,
+  !A$۔
+  \item \RightR{\land}: اگر $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A \land !B$، تو $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A$ اور $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !B$۔
+  \item \LeftR{\land}: اگر $\Log{G3c} \Proves[n] \Gamma, !A \land !B
+  \Sequent \Delta$، تو $\Log{G3c} \Proves[n] !A, !B, \Gamma \Sequent
+  \Delta$۔
+  \item \RightR{\lor}: اگر $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A \lor !B$، تو $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A, !B$۔
+  \item \LeftR{\lor}: اگر $\Log{G3c} \Proves[n] !A \lor !B, \Gamma \Sequent
+  \Delta$، تو $\Log{G3c} \Proves[n] !A, \Gamma \Sequent
+  \Delta$ اور $\Log{G3c} \Proves[n] !B, \Gamma \Sequent
+  \Delta$۔
+  \item \RightR{\lif}: اگر $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A \lif !B$، تو $\Log{G3c} \Proves[n] !A, \Gamma \Sequent
+  \Delta, !B$۔
+  \item \LeftR{\lif}: اگر $\Log{G3c} \Proves[n] !A \lif !B, \Gamma
+  \Sequent \Delta$، تو $\Log{G3c} \Proves[n] \Gamma \Sequent \Delta,
+  !A$ اور $\Log{G3c} \Proves[n] !B, \Gamma \Sequent \Delta$۔
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+ہمیں یہ دکھانا ہے:~\Log{G3c} کا کوئی بھی اصول~$R$ لیں، اگر~$R$ کے نتیجے~$S$ کی !!a{proof}~$\pi$ ہے، تو~$R$ کی بنیادوں $S_i$ کی بھی ایسی
+!!{proof}s~$\pi_i$ ہیں جن کے لیے $\pheight{\pi_i} \le \pheight{\pi}$۔ اصول \LeftR{\land} کو دیکھیے: مان لیجیے ایسی !!a{proof}~$\pi$ ہے
+جس کا آخری سیکوئنٹ $!A \land !B, \Gamma \Sequent \Delta$ کی شکل کا ہے۔ ہمیں دکھانا ہے کہ $!A, !B, \Gamma \Sequent \Delta$ کی ایک ایسی
+!!{proof} $\pi'$ ہے جس کے لیے $\pheight{\pi'} \le \pheight{\pi}$۔ یہ ہم $n = \pheight{\pi}$ پر انڈکشن سے کرتے ہیں۔
+
+اگر $n = 0$ ہے، تو $\pi$ میں بس ایک ایکسیوم ہے: $!A \land !B, \Gamma \Sequent \Delta$۔ \Log{G3c} میں ایکسیوم $!C, \Gamma \Sequent \Delta, !C$
+کی شکل کے ہوتے ہیں، اور ان میں $!C$ ایٹمک ہوتا ہے۔ دوسرے لفظوں میں، $!C$ خود $!A \land !B$ نہیں ہو سکتا۔ تو اگر $!A \land !B, \Gamma \Sequent
+\Delta$ ایکسیوم ہے، تو کوئی ایٹمک $!C$ ایسا ضرور ہوگا جو $\Gamma$ اور~$\Delta$، دونوں کا !!{element} ہو۔ لیکن تب $!A, !B, \Gamma \Sequent
+\Delta$ بھی ایکسیوم ہے، اور ہمیں اپنی !!{proof}~$\pi'$ مل گئی (اس کی !!{height} بھی~$0$ ہے)۔
+
+اگر $n>0$ ہے، تو $\pi$ کسی قدم پر ختم ہوتی ہے۔ ہمیں اپنا دعویٰ~$n$ کے لیے ثابت کرنا ہے، لیکن ہم یہ مان کر چل سکتے ہیں کہ جس بھی !![obl]{proof} کی اونچائی~$<n$
+ہو، اس کے لیے وہ صحیح ہے، چاہے اس کا کانٹیکسٹ الگ ہی کیوں نہ ہو۔ دوسرے لفظوں میں، کوئی بھی $k<n$ لیں اور $\Pi$ اور $\Lambda$ کچھ بھی ہوں، اگر $!A \land !B, \Pi
+\Sequent \Lambda$ کی !!a{proof} ہے جس کی !!{height}~$k$ ہے، تو $!A, !B, \Pi \Sequent \Lambda$ کی بھی !!a{proof} ہے جس کی
+!!{height}~$\le k$ ہے۔
+
+دو کیس ہیں: بائیں طرف کا $!A \land !B$ یا تو مرکزی !!{formula} ہے، یا نہیں ہے۔ اگر وہ مرکزی ہے، تو آخری قدم \LeftR{\land} ہے، اور ٹھیک اوپر کی
+ذیلی !!{proof}~$\pi_1$ سیکوئنٹ $!A, !B, \Gamma \Sequent \Delta$ پر ختم ہوتی ہے۔ اس کیس میں نتیجہ صحیح ہے، کیونکہ $\pheight{\pi_1} < \pheight{\pi}$۔
+
+اگر $!A \land !B$ مرکزی نہیں ہے، تو مرکزی کوئی اور !!{formula} ہے، اور $!A \land !B$ آخری قدم کے کانٹیکسٹ میں ہے۔ تب انڈکشن کا مفروضہ آخری اصول~$R$ کے ٹھیک
+اوپر کی ذیلی !![obl]{proof}s پر لاگو ہوتا ہے۔ اس سے ہمیں !!a{proof}~$\pi_1'$ ملتی ہے، یا دو !!{proof}s~$\pi_1'$ اور~$\pi_2'$۔ ان کی !!{height}~$\pi$ کے ٹھیک اوپر کی
+ذیلی !![obl]{proof}s کی اونچائی سے زیادہ نہیں ہے۔ $\pi_1'$ اور $\pi_2'$ کے آخری سیکوئنٹوں میں بائیں طرف کے کانٹیکسٹ میں $!A \land !B$ کی جگہ
+$!A, !B$ ہے۔ اب اصول~$R$ لگائیے، اور !!{proof}~$\pi'$ مل جاتی ہے۔ مثلاً، مان لیجیے $\pi$ کا آخری اصول~\LeftR{\lif} ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!A \land !B, \Gamma' \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A \land !B, \Gamma', !D \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!A \land !B, \Gamma', !C \lif !D \fCenter \Delta$
+\DisplayProof
+\]
+یہاں بائیں طرف کا $!C \lif !D$ مرکزی !!{formula} ہے، اور بائیں طرف کا کانٹیکسٹ $!A \land !B, \Gamma'$ ہے (یعنی $\Gamma = \Gamma', !C \lif !D$)۔
+انڈکشن کے مفروضے سے ہمیں $!A \land !B, \Gamma' \Sequent \Delta, !C$ کی !!{proof} $\pi_1'$ ملتی ہے اور $!A \land !B, \Gamma', !D \Sequent
+\Delta$ کی !!{proof} $\pi_2'$۔ یہ دونوں سیکوئنٹ پھر سے \LeftR{\lif} اصول کی بنیادیں بن سکتے ہیں، اور اس سے~$\pi'$ ملتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!A, !B, \Gamma' \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!A, !B, \Gamma', !D \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!A, !B, \Gamma', !C \lif !D \fCenter \Delta$
+\DisplayProof
+\]
+اب حساب یہ ہے:
+\begin{align*}
+\pheight{\pi} & = \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1\\
+\pheight{\pi'} & = \max(\pheight{\pi_1'}, \pheight{\pi_2'}) + 1
+\intertext{تعریف سے، اور}
+\pheight{\pi_1'} & \le \pheight{\pi_1}\\
+\pheight{\pi_2'} & \le \pheight{\pi_2}
+\intertext{انڈکشن کے مفروضے سے۔ اس لیے}
+\pheight{\pi'} & \le \pheight{\pi}.
+\end{align*}
+\end{proof}
+
+\begin{prob}
+\RightR{\lif} کے لیے \olref{lem:G3c-invert} کا ثبوت دیجیے۔
+\end{prob}
+
+\begin{lem}\ollabel{lem:invert-quant}
+اصول \RightR{\lforall} اور \LeftR{\lexists} اس معنی میں !!{hp} پلٹنے کے لائق ہیں:
+\begin{enumerate}
+  \item اگر $\Log{G3c} \Proves[n] \Gamma \Sequent \Delta,
+  \lforall[x][!A(x)]$، تو $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A(c)$، اور
+  \item اگر $\Log{G3c} \Proves[n] \lexists[x][!A(x)], \Gamma \Sequent
+  \Delta$، تو $\Log{G3c} \Proves[n] !A(c), \Gamma \Sequent \Delta$۔
+\end{enumerate}
+یہاں $c$ کوئی بھی ایسا سمبل ہے جو $\Gamma$ اور $\Delta$ میں نہ آتا ہو، اور پہلے والی بات میں $\lforall[x][!A(x)]$ میں نہ آتا ہو، اور دوسری میں
+$\lexists[x][!A(x)]$ میں۔
+\end{lem}
+
+\begin{proof}
+  ہم (1) دکھاتے ہیں؛ (2) آپ کے لیے ہے۔ دلیل \olref{lem:G3c-invert} کے ثبوت جیسی ہی ہے۔ انڈکشن کے اگلے قدم میں یہاں بھی دو کیس ہیں۔ جس کیس میں
+  $\lforall[x][!A(x)]$ مرکزی !!{formula} ہے، وہ یہاں بھی جلدی نمٹ جاتا ہے۔ آخری $\RightR{\lforall}$ قدم کی بنیاد اسی شکل کی ہے جو ہمیں چاہیے، یعنی
+  $\Gamma \Sequent \Delta, !A(a)$، اور اس پر ختم ہونے والی ٹھیک اوپر کی ذیلی !!{proof}~$\pi_1$ کے لیے $\pheight{\pi_1} < \pheight{\pi}$ ہے۔
+  اس کے علاوہ، آئیگن ویری ایبل کی شرط سے ہمیں ملتا ہے کہ $a$ نہ $\Gamma$ میں آتا ہے، نہ $\Delta$ میں، نہ $\lforall[x][!A(x)]$ میں۔ ہم مان سکتے ہیں کہ $\pi_1$ ریگولر ہے۔
+  اس لیے \olref[qua]{lem:subst-regular} سے !!{proof}~$\Subst{\pi_1}{c}{a}$ سیکوئنٹ $\Gamma \Sequent \Delta, !A(c)$ کی ہے، اور اس کی
+  !!{height} بھی وہی ہے۔
+
+  دوسرے کیس میں $\lforall[x][!A(x)]$ آخری قدم کا مرکزی !!{formula} نہیں ہے؛ مرکزی کوئی اور ہے۔ یہاں بھی ہم مثال کے طور پر ایک کیس دیکھتے ہیں۔ مان لیجیے آخری
+  قدم~\RightR{\land} ہے۔ تب $\Delta$ میں کوئی !!{formula}~$!B \land !C$ کی شکل کا ہے اور وہی مرکزی ہے۔ !!{proof}~$\pi$ اس طرح ختم ہوتی ہے:
+  \[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', \lforall[x][!A(x)], !B$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma \fCenter \Delta', \lforall[x][!A(x)], !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta', \lforall[x][!A(x)], !B \land !C$
+\DisplayProof
+\]
+یہاں $\Delta = \Delta', !B \land !C$ ہے۔ مان لیجیے $c$ ایسا !!{constant} ہے جو $\Delta$ میں نہیں آتا۔ ظاہر ہے، تب وہ $\Delta', !B$ میں بھی نہیں آتا اور $\Delta',
+!C$ میں بھی نہیں۔ اس لیے انڈکشن کا مفروضہ $\pi_1$ اور~$\pi_2$ پر لاگو ہوتا ہے، اور ہمیں ایسی !!{proof}s~$\pi_1'$ اور $\pi_2'$ ملتی ہیں جن کے لیے $\pheight{\pi_1'}
+\le \pheight{\pi_1}$ اور $\pheight{\pi_2'} \le \pheight{\pi_2}$۔ $\Gamma \Sequent \Delta, !A(c)$ کی جو !!{proof}~$\pi'$ ہمیں چاہیے، وہ یہ ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta', !A(c), !B$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta', !A(c), !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta', !A(c), !B \land !C$
+\DisplayProof
+\]
+اور $\pheight{\pi'} = \max(\pheight{\pi_1'}, \pheight{\pi_2'})+1 \le \pheight{\pi}$ ہے۔
+\end{proof}
+
+\Olref{lem:G3c-invert} کٹ ہٹانے کی تھیورم کے ثبوت میں بڑے کام آتا ہے۔ لیکن اس سے یہ بھی دکھایا جا سکتا ہے:
+
+\begin{prop}\ollabel{prop:G3c-cont-adm}
+\Log{G1c} کے کانٹریکشن والے اصول \LeftR{\Contraction} اور \RightR{\Contraction} سسٹم~\Log{G3c} میں !!{hp} جائز ہیں۔
+\end{prop}
+
+\begin{proof}
+\RightR{\Contraction} اور \LeftR{\Contraction} کی دلیل ہم ساتھ ساتھ دیتے ہیں۔ مان لیجیے !!{proof}~$\pi$ سسٹم~\Log{G3c} میں ہے، اور وہ $\Gamma \Sequent \Delta, !A, !A$ کی ہے یا $!A, !A, \Gamma \Sequent \Delta$ کی۔ ہمیں دکھانا ہے کہ تب ایک \Log{G3c}-!!{proof}~$\pi'$ بھی ہے، جس کے لیے $\pheight{\pi'} \le
+\pheight{\pi}$، اور جو پہلے معاملے میں $\Gamma \Sequent \Delta, !A$ کی ہے اور دوسرے معاملے میں $!A, \Gamma \Sequent \Delta$ کی۔ یہ ہم $n =
+\pheight{\pi}$ پر انڈکشن سے کرتے ہیں۔
+
+اگر $n=0$ ہے، تو $\pi$ بس ایک ایکسیوم ہے۔ لیکن اگر سیکوئنٹ $\Gamma \Sequent \Delta, !A, !A$ سسٹم~\Log{G3c} کا ایکسیوم ہے، تو $\Gamma \Sequent \Delta, !A$ بھی ہے:
+یا تو کوئی ایٹمک~$!C$ ایسا ہے جو $\Gamma$ اور~$\Delta$، دونوں کا !!{element} ہے، یا پھر $!A$ ایٹمک ہے اور~$\Gamma$ کا !!{element} ہے۔ آخری سیکوئنٹ اگر $!A, !A,
+\Gamma \Sequent \Delta$ ہو، تو بھی یہی دلیل چلتی ہے۔
+
+اگر $n>0$ ہے، تو $\pi$ کسی اصول~$R$ پر ختم ہوتی ہے۔ پہلے وہ کیس لیتے ہیں جس میں $!A$ اس آخری قدم کا مرکزی !!{formula} نہیں ہے۔ تب ہمیں !!{proof}~$\pi'$ ویسے ہی مل سکتی ہے جیسے \olref{lem:G3c-invert} کے ثبوت میں: انڈکشن کا مفروضہ~$\pi$ کے ٹھیک اوپر کی ذیلی !![obl]{proof}s پر لگائیے، اور جو ایک یا دو !!{proof}s ملیں، ان پر وہی
+اصول~$R$ لگائیے۔ انڈکشن کا مفروضہ یہ ہے: اگر $\Pi \Sequent \Lambda, !D, !D$ کی ایسی !!a{proof} ہے جس کی !!{height}~$k<n$ ہے، تو $\Pi \Sequent \Lambda, !D$ کی بھی
+!!a{proof} ہے جس کی !!{height}~$\le k$ ہے۔ اور اسی طرح $!D, !D, \Pi \Sequent \Lambda$ سے $!D, \Pi \Sequent \Lambda$ کی۔ (غور کیجیے کہ انڈکشن کا مفروضہ تب بھی لاگو ہوتا ہے
+جب کانٹیکسٹ $\Gamma$ اور $\Delta$ سے الگ ہوں، یا جس !![obl]{formula} کی کانٹریکشن ہو رہی ہے وہ~$!A$ سے الگ ہو!)
+
+مثلاً، مان لیجیے $R$ اصول $\RightR{\land}$ ہے اور $\pi$~اس طرح ختم ہوتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !B, !A, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma \fCenter \Delta', !C, !A, !A$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !A, !A$
+\DisplayProof
+\]
+یہاں $\Delta = \Delta', !B \land !C$ ہے۔ انڈکشن کے مفروضے سے ہمیں $\Gamma \fCenter \Delta', !B, !A$ کی !!{proof} $\pi_1'$ ملتی ہے، جس کے لیے
+$\pheight{\pi_1'} \le  \pheight{\pi_1}$، اور $\Gamma \fCenter \Delta', !C, !A$ کی !!{proof} $\pi_2'$، جس کے لیے $\pheight{\pi_2'} \le
+\pheight{\pi_2}$۔ !!{proof}~$\pi'$ یہ ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta', !B, !A$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta', !C, !A$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !A$
+\DisplayProof
+\]
+
+اب وہ کیس جس میں $!A$ آخری قدم کا مرکزی !!{formula} ہے۔ یہاں ہم~$\pi$ کے ٹھیک اوپر کی ذیلی !![obl]{proof}s پر پہلے پلٹنے والا لیما (\olref{lem:G3c-invert}) لگاتے ہیں، پھر
+انڈکشن کا مفروضہ، اور پھر دوبارہ اصول~$R$۔ مثلاً، مان لیجیے $\pi$ سے $\Gamma \Sequent \Delta, !A, !A$ نکلتا ہے، $!A \ident (!B \land !C)$ ہے، اور وہی آخری قدم کا
+مرکزی !!{formula} ہے۔ تب $\pi$ ایسی نظر آتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !B \land !C, !B$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma \fCenter \Delta, !B \land !C, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta, !B \land !C, !B \land !C$
+\DisplayProof
+\]
+$\pi_1$ پر \olref{lem:G3c-invert} لگائیے، تو $\Gamma \Sequent \Delta, !B, !B$ کی !!a{proof}~$\pi_1'$ ملتی ہے۔ (اس سے $\Gamma \Sequent \Delta, !C, !B$ کی
+بھی !!a{proof} ملتی ہے، لیکن اس کی ہمیں ضرورت نہیں۔) اسی طرح~$\pi_2$ پر \olref{lem:G3c-invert} لگا کر ہمیں $\Gamma \Sequent \Delta, !C, !C$ کی
+!!a{proof}~$\pi_2'$ ملتی ہے۔ \RightR{\land} کو پلٹنے سے !!{height} نہیں بڑھتی، اس لیے $\pheight{\pi_1'} \le  \pheight{\pi_1} < \pheight{\pi}$ اور
+$\pheight{\pi_2'} \le  \pheight{\pi_2} < \pheight{\pi}$۔ اس طرح انڈکشن کا مفروضہ $\pi_1'$ اور $\pi_2'$ پر لاگو ہوتا ہے: $\Gamma \Sequent \Delta,
+!B$ کی !!{proof}~$\pi_1''$ ہے اور $\Gamma \Sequent \Delta, !C$ کی !!{proof} $\pi_2''$، اور ان کے لیے $\pheight{\pi_1''} \le \pheight{\pi_1'} \le
+\pheight{\pi_1}$ اور $\pheight{\pi_2''} \le \pheight{\pi_2'} \le \pheight{\pi_2}$ ہیں۔ تب !!{proof}~$\pi'$ یہ ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$\Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta, !B \land !C$
+\DisplayProof
+\]
+اور $\pheight{\pi'} \le \pheight{\pi}$ ہے۔
+
+جن کیسوں میں !!{formula} مرکزی ہے اور اصول کوانٹیفائر والا ہے، ان میں ہمیں خاص دھیان رکھنا ہوگا۔
+
+مان لیجیے $!A \ident \lforall[x][!B(x)]$ ہے، اور وہ دائیں طرف مرکزی !!{formula} ہے۔ تب $\pi$ اس طرح ختم ہوتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, \lforall[x][!B(x)], !B(a)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!B(x)], \lforall[x][!B(x)]$
+\DisplayProof
+\]
+\olref{lem:invert-quant} سے، کوئی بھی ایسا~$c$ لیں جو $\Gamma \fCenter \Delta, \lforall[x][!B(x)], !B(a)$ میں نہ آتا ہو، $\Gamma \fCenter \Delta, !B(c),
+!B(a)$ کی !!a{proof}~$\pi_1'$ ہے جس کی !!{height} $\le \pheight{\pi_1}$ ہے۔ ہم مان سکتے ہیں کہ $\pi_1'$ ریگولر ہے۔ اس لیے \olref[qua]{lem:subst-regular} سے
+!!{proof} $\Subst{\pi_1'}{a}{c}$ سیکوئنٹ $\Gamma \fCenter \Delta, !B(a), !B(a)$ کی ہے، اور اس کی بھی !!{height} $\le \pheight{\pi_1}$ ہے۔ اب انڈکشن کا
+مفروضہ لاگو ہوتا ہے، اور اس سے ہمیں $\Gamma \fCenter \Delta, !B(a)$ کی !!a{proof}~$\pi_1''$ ملتی ہے۔ \RightR{\lforall} اصول لگائیے، تو~$\pi'$ مل جاتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B(a)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\DisplayProof
+\]
+اور $\pheight{\pi'} \le \pheight{\pi}$ ہے۔
+
+اب مان لیجیے $!A \ident \lexists[x][!B(x)]$ ہے، اور وہ دائیں طرف مرکزی !!{formula} ہے۔ تب $\pi$ ایسی نظر آتی ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, \lexists[x][!B(x)], \lexists[x][!B(x)], !B(t)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$\Gamma \fCenter \Delta, \lexists[x][!B(x)], \lexists[x][!B(x)]$
+\DisplayProof
+\]
+انڈکشن کا مفروضہ~$\pi_1$ پر لاگو ہوتا ہے، اس لیے $\Gamma \Sequent \Delta, \lexists[x][!B(x)], !B(t)$ کی !!a{proof}~$\pi_1'$ ہے۔ (غور کیجیے، یہاں پلٹنے والے کسی
+لیما کی ضرورت نہیں پڑی!) تب !!{proof}~$\pi'$ یہ ہے:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta,  \lexists[x][!B(x)], !B(t)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$\Gamma \fCenter \Delta, \lexists[x][!B(x)]$
+\DisplayProof
+\]
+اور $\pheight{\pi'} \le \pheight{\pi}$ ہے۔
+\end{proof}
+
+\begin{prob}
+\LeftR{\Contraction} کے لیے \olref{prop:G3c-cont-adm} کے ثبوت کا خاکہ بنائیے۔ وہ کیس بتائیے جن میں $!A \ident (!B \land !C)$ اور $!A \ident (!B
+\lif !C)$ ہے۔
+\end{prob}
+
+\begin{prob}
+\LeftR{\Contraction} کے لیے \olref{prop:G3c-cont-adm} کے ثبوت کا خاکہ کوانٹیفائروں والے باقی کیسوں کے لیے بنائیے، یعنی جب $!A \ident
+\lforall[x][!B(x)]$ ہو اور جب $!A \ident \lexists[x][!B(x)]$ ہو۔
+\end{prob}
+
+
+\end{document}

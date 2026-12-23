@@ -1,0 +1,197 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: lukasiewicz
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mvl}{thr}{luk}
+
+\olsection{لوکاشیویچ لاجک}
+
+کئی ویلیوز والی لاجک کا پورا خاکہ سب سے پہلے چھاپنے والوں میں پولینڈ کے فلسفی یان لوکاشیویچ تھے؛ سال تھا 1921۔ اس کے پیچھے ارسطو کی سمندری لڑائی والی پہیلی تھی: لگتا ہے کہ \emph{آج} یہ جملہ نہ سچ ہے اور
+نہ جھوٹ کہ ``کل سمندر میں لڑائی ہوگی''۔ وہ سچ ہے یا جھوٹ، یہ ابھی طے ہی نہیں ہوا ہے۔ لوکاشیویچ کی تجویز تھی کہ ``مستقبل
+کی'' ایسی ``غیر یقینی باتوں'' (future contingents) کو ایک تیسری ویلیو دے دی جائے۔
+\begin{quote}
+میں بغیر کسی تضاد کے مان سکتا ہوں کہ اگلے سال کے کسی خاص وقت پر، جیسے 21 دسمبر کو دوپہر بارہ بجے، میرا وارسا میں ہونا آج کسی بھی طرف طے نہیں ہے، نہ یہ کہ میں وہاں رہوں گا اور نہ یہ کہ نہیں رہوں گا۔ اس لیے یہ ممکن ہے، لیکن لازمی نہیں، کہ اس وقت میں وارسا میں رہوں گا۔ یہ مان
+لیں، تو ``میں اگلے سال 21 دسمبر کو دوپہر بارہ بجے وارسا میں رہوں گا''، یہ بات آج نہ سچ ہو سکتی ہے اور نہ جھوٹ۔ کیونکہ
+اگر وہ ابھی سچ ہوتی، تو میرا آگے چل کر وارسا میں ہونا لازمی ہوتا، اور یہ اس بات سے ٹکراتا ہے جو ہم نے مانی ہے۔ اور اگر وہ
+ابھی جھوٹ ہوتی، تو میرا آگے چل کر وارسا میں ہونا ناممکن ہوتا، اور یہ بھی اس بات سے ٹکراتا ہے جو ہم نے مانی ہے۔ اس لیے جس بات پر ہم غور کر رہے ہیں، وہ اس گھڑی نہ سچ ہے اور نہ جھوٹ، اور اس کی لازماً کوئی تیسری ویلیو ہے، جو ``0'' یعنی جھوٹ سے بھی
+الگ ہو اور ``1'' یعنی سچ سے بھی۔ اس ویلیو کو ہم ``$\frac{1}{2}$'' لکھ سکتے ہیں۔ یہ ``ممکن'' کی ویلیو ہے، جو ``سچ''
+اور ``جھوٹ'' کے ساتھ تیسری ویلیو بن کر آ ملتی ہے۔
+\end{quote}
+لوکاشیویچ کی اس تیسری ویلیو کو ہم $\Undef$ لکھیں گے۔\footnote{لوکاشیویچ یہاں ``ممکن'' کو ایسے مطلب میں لیتے ہیں جو
+آج عام نہیں ہے: ممکن، لیکن لازمی نہیں۔}
+
+اس مطلب کے ساتھ آپریٹروں $\lnot$، $\land$ اور $\lor$ کے لیے سچ جھوٹ کے فنکشن آسانی سے طے ہو جاتے ہیں۔ مستقبل کی غیر یقینی
+بات کی نفی بھی مستقبل کی غیر یقینی بات ہے، اس لیے $\tf{\lnot}(\Undef) = \Undef$۔ اگر ``اور'' والے فارمولے کا ایک حصہ طے نہ ہو اور دوسرا سچ ہو، تو پورا فارمولا بھی طے نہیں ہے۔ آخر جو حصہ مستقبل پر اٹکا ہے، وہ جیسا نکلے، اسی حساب سے
+پورا فارمولا سچ بھی نکل سکتا ہے اور جھوٹ بھی۔ تو \[
+    \tf{\land}(\True, \Undef) =
+\tf{\land}(\Undef, \True) =
+\Undef.
+\]
+لیکن اگر دوسرا حصہ جھوٹ ہو، تو پورا فارمولا سچ نکل ہی نہیں سکتا، تو \[\tf{\land}(\False, \Undef) =
+\tf{\land}(\False, \Undef) = \False.\]
+باقی ویلیوز (جب انپٹ طے ہو چکی ویلیوز ہوں، $\True$ یا $\False$) ویسی ہی ہیں جیسی کلاسیکل لاجک میں۔
+
+کنڈیشنل کا معاملہ تھوڑا ٹیڑھا ہے۔ مان لیجیے $q$ مستقبل کی کوئی غیر یقینی بات ہے۔ اگر $p$ جھوٹ ہے، تو $p \lif q$ سچ ہوگا، $q$
+چاہے جیسا بھی نکلے۔ اس لیے ہمیں $\tf{\lif}(\False, \Undef) = \True$ رکھنا چاہیے۔ اور اگر $p$ سچ ہے، تو $q \lif p$ سچ
+ہوگا، $q$ چاہے جو بھی نکلے، اس لیے $\tf{\lif}(\Undef, \True) = \True$۔ اگر $p$ سچ ہے، تو $p \lif q$ سچ بھی نکل سکتا
+ہے اور جھوٹ بھی، اس لیے $\tf{\lif}(\True, \Undef) = \Undef$۔ اسی طرح، اگر $p$ جھوٹ ہے، تو $q \lif p$ سچ بھی نکل سکتا ہے اور
+جھوٹ بھی، اس لیے $\tf{\lif}(\Undef, \False) = \Undef$۔ اب وہی کیس بچا جس میں $p$ اور $q$ دونوں مستقبل کی غیر یقینی باتیں ہوں۔
+جس سوچ سے ہم چلے تھے، اس کے حساب سے تو یہاں $\Undef$ ہی دینا چاہیے۔ لیکن تب $!A \lif !A$ ٹاٹولوجی \emph{نہیں} رہے گی۔
+$!A \lor \lnot !A$ اور $\lnot(!A \land \lnot !A)$ کو چھوڑنے میں لوکاشیویچ کو کوئی دقت نہیں تھی، لیکن $!A \lif !A$ کو
+چھوڑنے کی بات پر وہ اڑ گئے۔ تو انہوں نے طے کر دیا کہ $\tf{\lif}(\Undef, \Undef) = \True$۔
+
+\begin{defn}\ollabel{def:lukasiewicz}
+تین ویلیوز والی لوکاشیویچ لاجک کا میٹرکس یہ ہے:
+\begin{enumerate}
+  \item پروپوزیشنل لاجک کی عام زبان $\Lang L_0$، جس میں
+  $\lnot$، $\land$، $\lor$، $\lif$ ہیں۔
+  \item سچ جھوٹ کی ویلیوز کا سیٹ $V = \{\True, \Undef, \False\}$۔
+  \item سچ گنی جانے والی ویلیو صرف $\True$ ہے، یعنی $V^+ = \{\True\}$۔
+  \item سچ جھوٹ کے فنکشن ان ٹیبلوں سے ملتے ہیں:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogLuk[3]]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\False$\\ 
+      $\False$ & $\False$ & $\False$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogLuk[3]]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\True$ & $\True$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogLuk[3]]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\True$ & $\True$ & $\Undef$  \\ 
+      $\False$ & $\True$ & $\True$ & $\True$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+آسانی سے دیکھا جا سکتا ہے کہ جس !![obl]{formula}~$!A$ میں صرف $\lnot$، $\land$ اور $\lor$ ہوں، اور جس کے سارے
+!![obl]{propositional variable}s کو~$\Undef$ دیا گیا ہو، اس کی ویلیو بھی~$\Undef$ ہوگی۔ تو مثلاً، کلاسیکل لاجک کی ٹاٹولوجیاں $p \lor \lnot p$ اور $\lnot(p \land \lnot p)$ یہاں $\LogLuk[3]$ میں ٹاٹولوجی نہیں ہیں، کیونکہ جب بھی $\pAssign
+v(p) = \Undef$، تب $\pValue{v}(!A) = \Undef$۔
+
+جن !![obl]{valuation}s میں $\pAssign v(p) = \True$ یا $\False$ ہو، ان میں $\pValue v(!A)$ وہی ہوگی جو کلاسیکل لاجک
+میں ہوتی ہے۔
+
+\begin{prop}
+  اگر~$!A$ میں آنے والے ہر $p$ کے لیے $\pAssign v(p) \in \{\True, \False\}$، تو $\pValue v(!A)[\LogLuk[3]] =
+  \pValue v(!A)[\LogCL]$۔
+\end{prop}
+
+\begin{prob}\label{mvl:thr:luk:prob:luk-iff} مان لیجیے~$\LogLuk[3]$ میں ہم یہ رکھتے ہیں:
+  $\pValue v(!A \liff !B) = \pValue v((!A \lif !B) \land (!B \lif
+  !A))$۔ تب $\liff$ کی سچ جھوٹ کی ٹیبل کیا ہوگی؟
+\end{prob}
+
+کلاسیکل لاجک کی بہت سی ٹاٹولوجیاں \LogLuk[3] میں بھی ٹاٹولوجی \emph{ہیں}، جیسے $\lnot p \lif (p \lif q)$۔ کلاسیکل
+لاجک کی ہی طرح ہم اسے سچ جھوٹ کی ٹیبل سے جانچ سکتے ہیں:
+\begin{center}
+\begin{tabular}{cc|cccccc}
+  $p$ & $q$ & $\lnot$ & $p$ & $\lif$ & $\smash{(}p$ & $\lif$ & $q\smash{)}$ \\ \hline
+  \True & \True & \False & \True & \True & \True & \True & \True \\
+  \True & \Undef & \False & \True & \True & \True & \Undef & \Undef \\
+  \True & \False & \False & \True & \True & \True & \False & \False \\
+  \Undef & \True & \Undef & \Undef & \True & \Undef & \True & \True \\
+  \Undef & \Undef & \Undef & \Undef & \True & \Undef & \True & \Undef \\
+  \Undef & \False & \Undef & \Undef & \True & \Undef & \Undef & \False \\
+  \False & \True & \True & \False & \True & \False & \True & \True \\
+  \False & \Undef & \True & \False & \True & \False & \True & \Undef \\
+  \False & \False & \True & \False & \True & \False & \True & \False \\  
+\end{tabular}
+\end{center}
+
+\begin{prob}
+  دکھائیے کہ یہ \LogLuk[3] میں ٹاٹولوجی ہیں:
+  \begin{enumerate}
+    \item $p \lif (q \lif p)$
+    \item\label{mvl:thr:luk:prob:luk-taut-2} $\lnot(p \land q) \liff (\lnot p \lor \lnot q)$
+    \item\label{mvl:thr:luk:prob:luk-taut-3} $\lnot(p \lor q) \liff (\lnot p \land \lnot q)$
+  \end{enumerate}
+  (\olref[mvl][thr][luk]{prob:luk-taut-2} اور
+  \olref[mvl][thr][luk]{prob:luk-taut-3} میں $!A \liff !B$ کو $(!A \lif !B) \land (!B \lif !A)$ کی مختصر شکل مانیے،
+  یا \olref[mvl][thr][luk]{prob:luk-iff} کا اپنا جواب دیکھیے۔)
+\end{prob}
+
+\begin{prob}
+  دکھائیے کہ کلاسیکل لاجک کی یہ ٹاٹولوجیاں~\LogLuk[3] میں ٹاٹولوجی نہیں ہیں:
+  \begin{enumerate}
+    \item $(\lnot p \land p) \lif q$
+    \item $((p \lif q) \lif p) \lif p$
+    \item $(p \lif (p \lif q)) \lif (p \lif q)$
+  \end{enumerate}
+\end{prob}
+
+تو کوئی شاید یہ سوچے: کلاسیکل لاجک کی ہر ٹاٹولوجی~$\LogLuk[3]$ میں ٹاٹولوجی نہ سہی، مگر ہر !![obl]{valuation} میں اس کی
+ویلیو کم سے کم~$\True$ یا~$\Undef$ میں سے ایک تو ہوگی۔ ایسا بھی نہیں ہے۔ اس کا توڑ یہ فارمولا ہے:
+\[
+  \lnot(p \lif \lnot p) \lor \lnot(\lnot p \lif p)
+\]
+جب $p$ کی ویلیو~$\Undef$ ہو، تب اس کی ویلیو $\False$ ہوتی ہے۔
+
+\begin{prob}
+  ان میں سے کون سی باتیں لوکاشیویچ لاجک میں صحیح ہیں؟ ہر ایک کے لیے سچ جھوٹ کی ٹیبل دیجیے۔
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $\lnot\lnot p \Entails p$
+    \item $p \land q \Entails p$
+    \item $p \Entails p \land p$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+لوکاشیویچ کو امید تھی کہ وہ اپنے تین ویلیوز والے سسٹم پر ممکن ہونے کی ایک لاجک کھڑی کر لیں گے۔ اس کے لیے وہ ایک جگہ
+والا آپریٹر $\Diamond !A$ لائے (``$!A$ ممکن ہے'')، اور اس کے ساتھ $\Box !A$ (``$!A$ لازمی ہے''):
+\begin{center}
+  \begin{tabular}{c|c} 
+    $\tf{\Diamond}$ & \\ 
+    \hline  
+    $\True$ & $\True$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\False$ 
+  \end{tabular}
+  \quad
+  \begin{tabular}{c|c} 
+    $\tf{\Box}$ & \\ 
+    \hline  
+    $\True$ & $\True$ \\ 
+    $\Undef$ & $\False$ \\
+    $\False$ & $\False$ 
+  \end{tabular}
+\end{center}
+یعنی $p$ ممکن تبھی اور صرف تبھی ہے جب اس کا جھوٹ ہونا پہلے سے طے نہ ہو؛ اور $p$ لازمی تبھی اور صرف تبھی ہے جب اس کا سچ ہونا
+پہلے سے طے ہو۔
+
+\begin{prob}
+  \LogLuk[3] میں $\Box$ اور~$\Diamond$ کی سچ جھوٹ کی ٹیبلیں بھی جوڑ لیجیے۔ دکھائیے کہ تب $\Box p \liff \lnot\Diamond \lnot
+  p$ اور $\Diamond p \liff \lnot \Box \lnot p$ ٹاٹولوجی ہیں۔
+\end{prob}
+
+لیکن اس موڈل لاجک کی کمیاں جلد ہی سامنے آ گئیں: آگے چاہے جو بھی ہو جائے، $p \land \lnot p$ کبھی سچ نہیں نکل سکتا۔ تو یہ
+ابھی طے نہ بھی ہو (اور اس لیے غیر یقینی ہو)، تب بھی اسے ناممکن ہی گننا چاہیے، یعنی $\lnot \Diamond(p \land \lnot p)$ ٹاٹولوجی
+ہونی چاہیے۔ لیکن اگر $\pAssign v(p) = \Undef$، تو $\pValue v(\lnot \Diamond(p \land \lnot p)) = \Undef$۔ لوکاشیویچ کی
+یہ بات تو صحیح تھی کہ ممکن اور لازمی جیسے موڈل فرق دکھانے کے لیے دو ویلیوز کافی نہیں ہیں، لیکن تیسری ویلیو لے آنا بھی
+کافی نہیں ہے۔
+
+\end{document}

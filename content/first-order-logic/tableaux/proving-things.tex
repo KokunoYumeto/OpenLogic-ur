@@ -1,0 +1,429 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: proving-things
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{tab}{pro}}
+      {\olfileid[ur]{pl}{tab}{pro}}
+
+\olsection{ٹیبلو بنا کر دیکھتے ہیں}
+
+\begin{ex}
+چلیے، !![obl]{sentence} $(!A \land !B) \lif !A$ کا ایک بند !!{tableau} ڈھونڈتے ہیں۔
+
+شروعات ہم یہاں سے کرتے ہیں کہ اس سے میل کھانے والا مفروضہ !![obl]{tableau} میں سب سے اوپر لکھ دیں۔
+\begin{oltableau}
+  [\sFmla{\False}{(\formula{A} \land \formula{B}) \lif \formula{A}},
+    just = \TAss]
+\end{oltableau}
+
+مفروضہ ایک ہی ہے، تو ایسا !!{signed formula} بھی ایک ہی ہے جس پر ہم اصول لگا سکتے ہیں۔ (کسی بھی !![obl]{signed formula} پر ہمیشہ
+زیادہ سے زیادہ ایک ہی اصول لگ سکتا ہے: وہ جو اس کے نشان کا اور اس کے !![obl]{sentence} کے !![obl]{main operator} کا ہے۔) یہاں
+اس کا مطلب یہ ہے کہ ہمیں $\TRule{\False}{\lif}$ لگانا ہوگا۔
+\begin{oltableau}
+  [\sFmla{\False}{(\formula{A} \land \formula{B}) \lif \formula{A}},
+    checked, just = \TAss
+    [\sFmla{\True}{\formula{A} \land \formula{B}},
+      just={\TRule{\False}{\lif}[1]}
+      [\sFmla{\False}{\formula{A}}, just={\TRule{\False}{\lif}[1]}]
+    ]
+  ]
+\end{oltableau}
+کن !![obl]{signed formula}s پر ہم ان کا اصول لگا چکے ہیں، اس کا حساب رکھنے کے لیے ہم اس جملے کے ساتھ ٹک لگا دیتے ہیں۔ لیکن
+ٹک \emph{صرف} تبھی لگائیے جب اصول ساری کھلی شاخوں پر لگ چکا ہو۔ ایک بار کسی !![obl]{signed formula} پر اس کا اصول ہر کھلی
+شاخ میں لگ گیا، تو ہمیں لوٹ کر وہ اصول دوبارہ نہیں لگانا پڑے گا۔ یہاں ایک ہی شاخ ہے، اس لیے اصول ایک ہی بار لگانا ہے۔ (غور کیجیے
+کہ ٹک بس ٹیبلو بناتے وقت کی سہولت کے لیے ہیں؛ قاعدے سے وہ ٹیبلو کے سنٹیکس کا حصہ نہیں ہیں۔)
+
+اب نشان والا ایک نیا !!{formula} ہے جس پر ہم اصول لگا سکتے ہیں: لائن~$2$ کا $\sFmla{\True}{!A \land !B}$۔ اس پر
+$\TRule{\True}{\land}$ اصول لگائیں، تو یہ ملتا ہے:
+\begin{oltableau}
+  [\sFmla{\False}{(\formula{A} \land \formula{B}) \lif \formula{A}},
+    checked, just = \TAss
+    [\sFmla{\True}{\formula{A} \land \formula{B}},
+      just={\TRule{\False}{\lif}[1]}, checked
+      [\sFmla{\False}{\formula{A}}, just={\TRule{\False}{\lif}[1]}
+        [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\land}[2]}
+          [\sFmla{\True}{\formula{B}}, just={\TRule{\True}{\land}[2]}, close
+          ]
+        ]
+      ]
+    ]
+  ]
+\end{oltableau}
+اب شاخ میں $\sFmla{\True}{!A}$ بھی ہے (لائن~$4$ پر) اور $\sFmla{\False}{!A}$ بھی (لائن~$3$ پر)، اس لیے شاخ بند ہے۔ اور شاخ یہی
+ایک ہے، اس لیے !!{tableau} بند ہے۔ تو ہمیں~$(!A \land !B) \lif !A$ کا ایک بند !!{tableau} مل گیا۔
+\end{ex}
+
+\begin{ex}
+اب $(\lnot !A \lor !B) \lif (!A \lif !B)$ کا ایک بند !!{tableau} ڈھونڈتے ہیں۔
+
+ہم اس سے میل کھانے والے مفروضے سے شروع کرتے ہیں:
+\begin{oltableau}
+  [\sFmla{\False}{(\lnot \formula{A} \lor \formula{B}) \lif
+      (\formula{A} \lif \formula{B})}, just=\TAss]
+\end{oltableau}
+اس !![obl]{tableau} میں نشان والا جو ایک !!{formula} ہے، اس کا !!{main operator}~$\lif$ ہے اور نشان~$\False$۔ اس لیے ہم اس پر
+$\TRule{\False}{\lif}$ اصول لگاتے ہیں، اور ہمیں ملتا ہے:
+\begin{oltableau}
+  [\sFmla{\False}{(\lnot \formula{A} \lor \formula{B})
+      \lif (\formula{A} \lif \formula{B})}, just=\TAss, checked
+    [\sFmla{\True}{\lnot \formula{A} \lor \formula{B}},
+      just={\TRule{\False}{\lif}[1]}
+      [\sFmla{\False}{(\formula{A} \lif \formula{B})},
+        just={\TRule{\False}{\lif}[1]}
+      ]
+    ]
+  ]
+\end{oltableau}
+اب ہمیں چننا ہے کہ لائن~$2$ پر~$\TRule{\True}{\lor}$ لگائیں یا لائن~$3$ پر $\TRule{\False}{\lif}$۔ اصل میں اس سے کوئی فرق نہیں
+پڑتا کہ ہم کون سی ترتیب چنیں، بس ہر !![obl]{signed formula} پر اس کا اصول ہر شاخ میں لگ جانا چاہیے۔ تو چلیے، پہلا چنتے ہیں۔
+$\TRule{\True}{\lor}$ اصول سے !!{tableau} میں دو نئی شاخیں پھوٹتی ہیں، اور اصول کے دونوں نتیجے ان دو نئی شاخوں میں جڑنے والے، نشان لگے نئے !!{formula}s بنتے ہیں۔ اس سے یہ ملتا ہے:
+\begin{oltableau}
+  [\sFmla{\False}{(\lnot \formula{A} \lor \formula{B}) \lif
+      (\formula{A} \lif \formula{B})}, just=\TAss, checked
+    [\sFmla{\True}{\lnot \formula{A} \lor \formula{B}},
+      just={\TRule{\False}{\lif}[1]}, checked
+      [\sFmla{\False}{(\formula{A} \lif \formula{B})},
+        just={\TRule{\False}{\lif}[1]}
+        [\sFmla{\True}{\lnot \formula{A}}, just={\TRule{\True}{\lor}[2]}]
+        [\sFmla{\True}{\formula{B}}, just={\TRule{\True}{\lor}[2]}]
+      ]
+    ]
+  ]
+\end{oltableau}
+لائن~$3$ پر $\TRule{\False}{\lif}$ اصول ہم نے ابھی تک نہیں لگایا ہے۔ اب وہی کرتے ہیں۔ وقت بچانے کے لیے اسے ہم دونوں شاخوں پر ایک
+ساتھ لگاتے ہیں۔ یاد کیجیے کہ !![obl]{signed formula} کے ساتھ ٹک ہم صرف تبھی لگاتے ہیں جب اس کا اصول ہر کھلی شاخ میں لگ چکا
+ہو۔ اس لیے اچھا یہی ہے کہ جن جن شاخوں میں وہ !!{signed formula} ہو، ان سب کے سرے پر اس کا اصول ایک ساتھ ہی لگا دیں۔ تب ہمیں الگ الگ شاخوں میں اور نیچے جا کر اس !![obl]{signed formula} پر لوٹنا نہیں پڑے گا۔
+\begin{oltableau}
+  [\sFmla{\False}{(\lnot \formula{A} \lor \formula{B}) \lif
+      (\formula{A} \lif \formula{B})}, just=\TAss, checked
+    [\sFmla{\True}{\lnot \formula{A} \lor \formula{B}},
+      just={\TRule{\False}{\lif}[1]}, checked
+      [\sFmla{\False}{(\formula{A} \lif \formula{B})},
+        just={\TRule{\False}{\lif}[1]}, checked
+        [\sFmla{\True}{\lnot \formula{A}}, just={\TRule{\True}{\lor}[2]}
+          [\sFmla{\True}{\formula{A}}, just={\TRule{\False}{\lif}[3]}
+            [\sFmla{\False}{\formula{B}}, just={\TRule{\False}{\lif}[3]}]
+          ]
+        ]
+        [\sFmla{\True}{\formula{B}}, just={\TRule{\True}{\lor}[2]}
+          [\sFmla{\True}{\formula{A}}, just={\TRule{\False}{\lif}[3]}
+            [\sFmla{\False}{\formula{B}}, just={\TRule{\False}{\lif}[3]}, close]
+          ]
+        ]
+      ]
+    ]
+  ]
+\end{oltableau}
+دائیں شاخ اب بند ہے۔ بائیں شاخ پر ہم اب بھی لائن~$4$ پر $\TRule{\True}{\lnot}$ اصول لگا سکتے ہیں۔ اس سے~$\sFmla{\False}{!A}$
+ملتا ہے، اور بائیں شاخ بھی بند ہو جاتی ہے:
+\begin{oltableau}
+  [\sFmla{\False}{(\lnot \formula{A} \lor \formula{B}) \lif
+      (\formula{A} \lif \formula{B})}, just=\TAss, checked
+    [\sFmla{\True}{\lnot \formula{A} \lor \formula{B}},
+      just={\TRule{\False}{\lif}[1]}, checked
+      [\sFmla{\False}{(\formula{A} \lif \formula{B})},
+        just={\TRule{\False}{\lif}[1]}, checked
+        [\sFmla{\True}{\lnot \formula{A}}, just={\TRule{\True}{\lor}[2]}
+          [\sFmla{\True}{\formula{A}}, just={\TRule{\False}{\lif}[3]}
+            [\sFmla{\False}{\formula{B}}, just={\TRule{\False}{\lif}[3]}
+              [\sFmla{\False}{\formula{A}},
+                just={\TRule{\True}{\lnot}[4]}, close]
+            ]
+          ]
+        ]
+        [\sFmla{\True}{\formula{B}}, just={\TRule{\True}{\lor}[2]}
+          [\sFmla{\True}{\formula{A}}, just={\TRule{\False}{\lif}[3]}
+            [\sFmla{\False}{\formula{B}},
+              just={\TRule{\False}{\lif}[3]}, close]
+          ]
+        ]
+      ]
+    ]
+  ]
+\end{oltableau}
+\end{ex}
+
+\begin{ex}
+مفروضے کے طور پر ہم جتنے چاہیں اتنے !!{signed formula}s لے کر !!{tableau}s دے سکتے ہیں۔ جن اصولوں سے شاخیں پھوٹتی ہیں، وہ بھی اکثر ایک سے
+زیادہ لگانے پڑتے ہیں، اور !![obl]{tableau} میں چاہے جتنی شاخیں ہو سکتی ہیں۔ مثلاً، $\{\sFmla{\True}{!A \lor (!B \land !C)},
+\sFmla{\False}{(!A \lor !B) \land (!A \lor !C)}\}$ کا ایک !!{tableau} دیکھیے۔ ہم پہلے مفروضے پر $\TRule{\True}{\lor}$ لگا کر
+شروع کرتے ہیں:
+\begin{oltableau}
+  [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
+    just=\TAss, checked
+    [\sFmla{\False}{(\formula{A} \lor \formula{B}) \land
+        (\formula{A} \lor \formula{C})}, just=\TAss
+      [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\lor}[1]}]
+      [\sFmla{\True}{\formula{B} \land \formula{C}},
+        just={\TRule{\True}{\lor}[1]}]
+    ]
+  ]
+\end{oltableau}
+اب ہم لائن~$2$ پر $\TRule{\False}{\land}$ اصول لگا سکتے ہیں۔ اسے ہم دونوں شاخوں پر ایک ساتھ لگاتے ہیں، اور اس لیے لائن~$2$ پر
+ٹک لگا سکتے ہیں:
+\begin{oltableau}
+  [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
+    just=\TAss, checked
+    [\sFmla{\False}{(\formula{A} \lor \formula{B}) \land
+        (\formula{A} \lor \formula{C})}, just=\TAss, checked
+      [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\lor}[1]}
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}]
+      ]
+      [\sFmla{\True}{\formula{B} \land \formula{C}},
+        just={\TRule{\True}{\lor}[1]}
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}]
+      ]
+    ]
+  ]
+\end{oltableau}
+اب ہم $\TRule{\False}{\lor}$ ان ساری شاخوں پر لگا سکتے ہیں جن میں $!A \lor !B$ ہے:
+\begin{oltableau}
+  [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
+    just=\TAss, checked
+    [\sFmla{\False}{(\formula{A} \lor \formula{B}) \land
+        (\formula{A} \lor \formula{C})}, just=\TAss, checked
+      [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\lor}[1]}
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}}, just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{B}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}]
+      ]
+      [\sFmla{\True}{\formula{B} \land \formula{C}},
+        just={\TRule{\True}{\lor}[1]}
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}}, just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{B}},
+              just={\TRule{\False}{\lor}[4]}]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}]
+      ]
+    ]
+  ]
+\end{oltableau}
+سب سے بائیں شاخ اب بند ہے۔ اب $!A \lor !C$ پر $\TRule{\False}{\lor}$ لگاتے ہیں:
+\begin{oltableau}
+  [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
+    just=\TAss, checked
+    [\sFmla{\False}{(\formula{A} \lor \formula{B}) \land
+        (\formula{A} \lor \formula{C})}, just=\TAss, checked
+      [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\lor}[1]}
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{B}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}, move by=2
+            [\sFmla{\False}{\formula{C}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+      ]
+      [\sFmla{\True}{\formula{B} \land \formula{C}},
+        just={\TRule{\True}{\lor}[1]}
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{B}},
+              just={\TRule{\False}{\lor}[4]}
+            ]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}, move by=2
+            [\sFmla{\False}{\formula{C}},
+              just={\TRule{\False}{\lor}[4]}]
+          ]
+        ]
+      ]
+    ]
+  ]
+\end{oltableau}
+غور کیجیے کہ $\TRule{\False}{\lor}$ دوسری بار لگانے سے جو ملا، اسے ہم نے تھوڑا نیچے کھسکا دیا ہے، تاکہ بات صاف رہے۔ یہاں اس کی
+ضرورت نہیں تھی، کیونکہ دونوں جگہ دائیں طرف لکھا اصول ایک ہی ہوتا۔
+
+دو شاخیں ابھی کھلی ہیں، اور لائن~$3$ کے $\sFmla{\True}{!B \land !C}$ پر ابھی ٹک نہیں لگا۔ اس پر ہم $\TRule{\True}{\land}$
+لگاتے ہیں، اور ہمیں ایک بند !!{tableau} مل جاتا ہے:
+\begin{oltableau}
+  [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
+    just=\TAss, checked
+    [\sFmla{\False}{(\formula{A} \lor \formula{B}) \land
+        (\formula{A} \lor \formula{C})}, just=\TAss, checked
+      [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\lor}[1]}
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{B}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{C}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+      ]
+      [\sFmla{\True}{\formula{B} \land \formula{C}},
+        just={\TRule{\True}{\lor}[1]}, checked
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{B}},
+              just={\TRule{\False}{\lor}[4]}
+              [\sFmla{\True}{\formula{B}},
+                just={\TRule{\True}{\land}[3]}
+                [\sFmla{\True}{\formula{C}},
+                  just={\TRule{\True}{\land}[3]},close
+                ]
+              ]
+            ]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{C}},
+              just={\TRule{\False}{\lor}[4]}
+              [\sFmla{\True}{\formula{B}},
+                just={\TRule{\True}{\land}[3]}
+                [\sFmla{\True}{\formula{C}},
+                  just={\TRule{\True}{\land}[3]},close
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+\end{oltableau}
+
+موازنے کے لیے، یہ رہا مفروضوں کے اسی سیٹ کا ایک اور بند !!{tableau}، جس میں اصول دوسری ترتیب میں لگے ہیں:
+\begin{oltableau}
+  [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
+    just=\TAss, checked
+    [\sFmla{\False}{(\formula{A} \lor \formula{B}) \land
+        (\formula{A} \lor \formula{C})}, just=\TAss, checked
+      [\sFmla{\False}{\formula{A} \lor \formula{B}},
+        just={\TRule{\False}{\land}[2]}, checked
+        [\sFmla{\False}{\formula{A}},
+          just={\TRule{\False}{\lor}[3]}
+          [\sFmla{\False}{\formula{B}},
+            just={\TRule{\False}{\lor}[3]}
+            [\sFmla{\True}{\formula{A}},
+              just={\TRule{\True}{\lor}[1]},close
+            ]
+            [\sFmla{\True}{\formula{B} \land \formula{C}},
+              just={\TRule{\True}{\lor}[1]}, checked
+              [\sFmla{\True}{\formula{B}},
+                just={\TRule{\True}{\land}[6]}
+                [\sFmla{\True}{\formula{C}},
+                  just={\TRule{\True}{\land}[6]},close
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+      [\sFmla{\False}{\formula{A} \lor \formula{C}},
+        just={\TRule{\False}{\land}[2]}, checked
+        [\sFmla{\False}{\formula{A}},
+          just={\TRule{\False}{\lor}[3]}
+          [\sFmla{\False}{\formula{C}},
+            just={\TRule{\False}{\lor}[3]}
+            [\sFmla{\True}{\formula{A}},
+              just={\TRule{\True}{\lor}[1]},close
+            ]
+            [\sFmla{\True}{\formula{B} \land \formula{C}},
+              just={\TRule{\True}{\lor}[1]}, checked
+              [\sFmla{\True}{\formula{B}},
+                just={\TRule{\True}{\land}[6]}
+                [\sFmla{\True}{\formula{C}},
+                  just={\TRule{\True}{\land}[6]},close
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+\end{oltableau}
+\end{ex}
+
+\begin{prob}
+ان کے بند !!{tableau}s دیجیے:
+\begin{enumerate}
+\item $\sFmla{\True}{!A \land (!B \land !C)}, \sFmla{\False}{(!A \land !B) \land !C}$۔
+\item $\sFmla{\True}{!A \lor (!B \lor !C)}, \sFmla{\False}{(!A \lor !B) \lor !C}$۔
+\item $\sFmla{\True}{!A \lif (!B \lif !C)}, \sFmla{\False}{!B \lif (!A \lif !C)}$۔
+\item $\sFmla{\True}{!A}, \sFmla{\False}{\lnot\lnot !A}$۔
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+ان کے بند !!{tableau}s دیجیے:
+\begin{enumerate}
+\item $\sFmla{\True}{(!A \lor !B) \lif !C}, \sFmla{\False}{!A \lif !C}$۔
+\item $\sFmla{\True}{(!A \lif !C) \land (!B \lif !C)}, \sFmla{\False}{(!A \lor !B) \lif !C}$۔
+\item $\sFmla{\False}{\lnot(!A \land \lnot !A)}$۔
+\item $\sFmla{\True}{!B \lif !A}, \sFmla{\False}{\lnot !A \lif \lnot !B}$۔
+\item $\sFmla{\False}{(!A \lif \lnot !A) \lif \lnot !A}$۔
+\item $\sFmla{\False}{\lnot(!A \lif !B) \lif \lnot !B}$۔
+\item $\sFmla{\True}{!A \lif !C}, \sFmla{\False}{\lnot (!A \land \lnot !C)}$۔
+\item $\sFmla{\True}{!A \land \lnot !C}, \sFmla{\False}{\lnot (!A \lif !C)}$۔
+\item $\sFmla{\True}{!A \lor !B}, \sFmla{\True}{\lnot !B}, \sFmla{\False}{!A}$۔
+\item $\sFmla{\True}{\lnot !A \lor \lnot !B}, \sFmla{\False}{\lnot(!A \land !B)}$۔
+\item $\sFmla{\False}{(\lnot !A \land \lnot !B) \lif\lnot(!A \lor !B)}$۔
+\item $\sFmla{\False}{\lnot(!A \lor !B) \lif (\lnot !A \land \lnot !B)}$۔
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+ان کے بند !!{tableau}s دیجیے:
+\begin{enumerate}
+\item $\sFmla{\True}{\lnot(!A \lif !B)}, \sFmla{\False}{!A}$۔
+\item $\sFmla{\True}{\lnot(!A \land !B)}, \sFmla{\False}{\lnot !A \lor \lnot !B}$۔
+\item $\sFmla{\True}{!A \lif !B}, \sFmla{\False}{\lnot !A \lor !B}$۔
+\item $\sFmla{\False}{\lnot \lnot !A \lif !A}$۔
+\item $\sFmla{\True}{!A \lif !B}, \sFmla{\True}{\lnot !A \lif !B}, \sFmla{\False}{!B}$۔
+\item $\sFmla{\True}{(!A \land !B) \lif !C}, \sFmla{\False}{(!A \lif !C) \lor (!B \lif !C)}$۔
+\item $\sFmla{\True}{(!A \lif !B) \lif !A}, \sFmla{\False}{!A}$۔
+\item $\sFmla{\False}{(!A \lif !B) \lor (!B \lif !C)}$۔
+\end{enumerate}
+\end{prob}
+
+\end{document}

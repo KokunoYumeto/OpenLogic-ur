@@ -1,0 +1,96 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{syn}{sub}
+
+\olsection{کئی ویری ایبلوں کی جگہ ایک ساتھ فارمولے رکھنا}
+
+کسی !![obl]{formula}~$!A$ میں کوئی !!{propositional variable} جہاں جہاں آتا ہے، وہاں ہر جگہ اسے ہٹا کر کوئی دوسرا
+!!{formula} رکھ دیں، تو جو ملتا ہے، وہ~$!A$ کا \emph{نمونہ} (instance) ہے۔ !![obl]{formula}s کے نمونوں کی بات
+ہم اکثر کریں گے: ویلیڈ ہونے کی بحث میں بھی، اور !![obl]{derivability} کی بحث میں بھی۔ اس لیے اس کی ٹھیک ٹھیک تعریف
+دے دینا کام آئے گا۔
+
+\begin{defn}\ollabel{def:subst-inst}
+  مان لیجیے $!A$ ایک موڈل !!{formula} ہے، جس کے سارے !!{propositional variable}s $p_1$، \dots، $p_n$ میں سے
+  ہیں، اور $!D_1$، \dots، $!D_n$ بھی موڈل !!{formula}s ہیں۔ تب~$!A$ میں سارے $p_i$ ایک ساتھ ہٹا کر ہر ایک کی جگہ اس کا اپنا $!D_i$ رکھنے
+  پر (simultaneous substitution) جو ملتا ہے، اسے ہم
+  $\SSubst{!A}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$ لکھتے ہیں۔ ٹھیک ٹھیک کہیں، تو یہ~$!A$ پر
+  انڈکشن سے دی گئی تعریف ہے:
+  \begin{enumerate}
+    \tagitem{prvFalse}{\indcase{!A}{\lfalse}{
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ فارمولا $\lfalse$ ہے۔}}{}
+    \tagitem{prvTrue}{\indcase{!A}{\ltrue}{
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ فارمولا $\ltrue$ ہے۔}}{}
+    \item \indcase{!A}{q}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+        \subst{!D_n}{p_n}}$ فارمولا $q$ ہے، بشرطیکہ $i = 1$، \dots،~$n$ کے لیے
+      $q \not\ident p_i$ ہو۔}
+    \item \indcase{!A}{p_i}{$\SSubst{\indfrm}{\subst{!D_1}{p_1},
+        \dots, \subst{!D_n}{p_n}}$ فارمولا $!D_i$ ہے۔}
+    \tagitem{prvNot}{\indcase{!A}{\lnot !B}{
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$ فارمولا
+        $\lnot \SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$ ہے۔}}{}
+    \tagitem{prvAnd}{\indcase{!A}{(!B \land
+        !C)}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ یہ فارمولا ہے:
+        \[(\SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \land
+          \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}).\]}}{}
+    \tagitem{prvOr}{\indcase{!A}{(!B \lor
+          !C)}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ یہ فارمولا ہے:
+        \[(\SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \lor
+          \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}).\]}}{}
+    \tagitem{prvIf}{\indcase{!A}{(!B \lif
+          !C)}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ یہ فارمولا ہے:
+        \[(\SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \lif
+          \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}).\]}}{}
+    \tagitem{prvIff}{\indcase{!A}{(!B \liff
+          !C)}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ یہ فارمولا ہے:
+        \[(\SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \liff
+          \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}).\]}}{}
+    \item \indcase{!A}{\Box !B}{
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$ فارمولا
+        $\Box
+        \SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$ ہے۔}
+    \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$ فارمولا
+        $\Diamond
+        \SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$ ہے۔}}{}
+  \end{enumerate}
+  فارمولا $\SSubst{!A}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$ کو~$!A$ کا \emph{بدلنے سے بنا ہوا نمونہ}
+  (substitution instance) کہتے ہیں۔
+\end{defn}
+
+\begin{ex}
+  مان لیجیے $!A$ فارمولا $p_1 \lif \Box(p_1 \land p_2)$ ہے، $!D_1$ فارمولا $\Diamond(p_2 \lif p_3)$ ہے، اور
+  $!D_2$ فارمولا $\lnot\Box p_1$۔ تب $\SSubst{!A}{\subst{!D_1}{p_1}, \subst{!D_2}{p_2}}$ یہ ہے:
+  \begin{align*}
+    \Diamond(p_2 \lif p_3) &
+    \lif \Box(\Diamond(p_2 \lif p_3) \land \lnot\Box p_1)
+    \intertext{جبکہ $\SSubst{!A}{\subst{!D_2}{p_1}, \subst{!D_1}{p_2}}$ یہ ہے:}
+    \lnot\Box p_1 &
+    \lif \Box(\lnot\Box p_1 \land \Diamond(p_2 \lif p_3))
+    \intertext{غور کیجیے کہ سب کچھ ایک ساتھ رکھنے سے ہر بار وہی نہیں ملتا جو ایک کے بعد ایک کر کے رکھنے سے
+      ملتا ہے۔ مثلاً، اوپر کے $\SSubst{!A}{\subst{!D_1}{p_1}, \subst{!D_2}{p_2}}$ کا موازنہ
+      $\Subst{(\Subst{!A}{!D_1}{p_1})}{!D_2}{p_2}$ سے کیجیے، جو یہ ہے:}
+    \Diamond(p_2 \lif p_3) & \Subst{\lif \Box(\Diamond(p_2 \lif p_3) \land p_2)}{\lnot\Box p_1}{p_2}, \text{ یعنی }\\
+    \Diamond(\lnot\Box p_1 \lif p_3) &
+    \lif \Box(\Diamond(\lnot\Box p_1
+    \lif p_3) \land \lnot\Box p_1)\\
+    \intertext{اور $\Subst{(\Subst{!A}{!D_2}{p_2})}{!D_1}{p_1}$ سے بھی، جو یہ ہے:}
+    p_1 & \lif \Subst{\Box(p_1 \land \lnot\Box p_1)}{\Diamond(p_2 \lif p_3)}{p_1}, \text{ یعنی }\\
+    \Diamond(p_2 \lif p_3) &
+    \lif \Box(\Diamond(p_2
+    \lif p_3) \land \lnot\Box\Diamond(p_2 \lif p_3)).
+  \end{align*}
+\end{ex}
+
+\end{document}

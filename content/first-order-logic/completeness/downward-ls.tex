@@ -1,0 +1,48 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: downward-ls
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{com}{dls}
+\olsection{لووینہائم--سکولم تھیورم}
+
+لووینہائم--سکولم تھیورم (L\"owenheim--Skolem theorem) کہتی ہے کہ اگر کسی تھیوری کا کوئی لامتناہی ماڈل ہے، تو اس کا ایک ایسا ماڈل بھی
+ہے جو زیادہ سے زیادہ !!{denumerable} ہو۔ اس سے فوراً ایک بات ملتی ہے: فرسٹ آرڈر لاجک یہ نہیں کہہ سکتی کہ کسی
+!![obl]{structure} کا سائز !!{nonenumerable} ہے۔ جو !!{sentence}، یا !![obl]{sentence}s کا جو سیٹ، سارے !!{nonenumerable}
+!![obl]{structure}s میں پورا اترتا ہے، وہ کم سے کم ایک !!{enumerable} سٹرکچر میں بھی پورا اترتا ہے۔
+
+\begin{thm} 
+\ollabel{thm:downward-ls} اگر $\Gamma$ تضاد سے پاک ہے، تو اس کا ایک !!{enumerable} ماڈل ہے، یعنی وہ ایسے !![obl]{structure} میں
+پورا اتر سکتا ہے جس کا ڈومین یا تو فائنائٹ ہو یا !!{denumerable}۔
+\end{thm}
+
+\begin{proof}
+اگر $\Gamma$ تضاد سے پاک ہے، تو کمپلیٹنس تھیورم کے ثبوت سے ہمیں جو !!{structure}~$\Struct M$ ملتا ہے، اس کا ڈومین $\Domain{M}$
+زبان~$\Lang L$ کی ٹرموں کے سیٹ سے بڑا نہیں ہے۔ اس لیے $\Struct M$ زیادہ سے زیادہ !!{denumerable} ہے۔
+\end{proof}
+
+\begin{thm}
+\ollabel{noidentity-ls} اگر $\Gamma$ بغیر برابری والی فرسٹ آرڈر لاجک کی زبان کے !![obl]{sentence}s کا تضاد سے پاک سیٹ ہے،
+تو اس کا ایک !!{denumerable} ماڈل ہے، یعنی وہ ایسے !![obl]{structure} میں پورا اتر سکتا ہے جس کا ڈومین لامتناہی بھی ہو اور
+!!{enumerable} بھی۔
+\end{thm}
+
+\begin{proof}
+اگر $\Gamma$ تضاد سے پاک ہے اور اس میں ایسا کوئی جملہ نہیں جس میں برابری آتی ہو، تو کمپلیٹنس تھیورم کے ثبوت سے ہمیں جو
+!!{structure}~$\Struct M$ ملتا ہے، اس کا ڈومین $\Domain{M}$ ٹھیک زبان~$\Lang L'$ کی ٹرموں کا سیٹ ہے۔ اس لیے $\Struct{M}$
+!!{denumerable} ہے، کیونکہ $\Trm[L']$ بھی !!{denumerable} ہے۔
+\end{proof}
+
+\begin{ex}[سکولم کا پیراڈوکس]
+زرمیلو--فرینکل سیٹ تھیوری~$\Log{ZFC}$ اتنی طاقتور ہے کہ ریاضی کی لگ بھگ ہر بات اس میں کہی جا سکتی ہے، اور ان میں سیٹوں کے سائز کی
+باتیں بھی ہیں۔ مثلاً، $\Log{ZFC}$ یہ ثابت کر سکتی ہے کہ ریئل نمبروں کا سیٹ~$\Real$ !!{nonenumerable} ہے، وہ کانٹور کی یہ تھیورم
+ثابت کر سکتی ہے کہ کسی بھی سیٹ کا پاور سیٹ خود اس سیٹ سے بڑا ہوتا ہے، وغیرہ۔ اگر $\Log{ZFC}$ تضاد سے پاک ہے، تو اس کے سارے ماڈل
+لامتناہی ہیں۔ اتنا ہی نہیں، ان سب میں ایسے !!{element}s ہیں جن کے بارے میں تھیوری کہتی ہے کہ وہ !!{nonenumerable} ہیں۔ جیسے وہ ممبر
+جو~$\Log{ZFC}$ کی اس تھیورم کو سچ کرتا ہے کہ نیچرل نمبروں کا ایک پاور سیٹ ہوتا ہے۔ لیکن لووینہائم--سکولم تھیورم سے $\Log{ZFC}$ کے
+!!{enumerable} ماڈل بھی ہیں: ایسے ماڈل جن میں ``!!{nonenumerable}'' سیٹ ہیں، مگر جو خود !!{enumerable} ہیں۔
+\end{ex}
+
+\end{document}

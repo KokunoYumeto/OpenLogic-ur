@@ -1,0 +1,221 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: proofs-in-nd
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{inc}{art}{pnd}
+\olsection{نیچرل ڈیڈکشن میں \usetoken{P}{derivation}، نمبروں کی شکل میں}
+
+\begin{explain}
+!![obl]{derivation}s کو علمِ حساب میں لانا ہے، تو انہیں نمبروں سے دکھانا ہوگا۔ اب !!{derivation}s !![obl]{formula}s کے درخت ہیں، اور ان میں جہاں جہاں اصول لگتا ہے وہاں ایک یا دو لیبل بھی لکھے ہوتے ہیں۔ اس لیے سب سے سیدھا راستہ یہ ہے کہ انہیں ریکرسیو انداز سے دکھایا جائے: !!{derivation} کو ہم ایک ٹپل سے دکھاتے ہیں، جس کے حصے
+یہ ہیں: آخری اصول کی بنیادوں تک لے جانے والی سیدھی ذیلی !![obl]{derivation}s (یعنی اندر کی چھوٹی !![obl]{derivation}s) کی تعداد، ان ذیلی !![obl]{derivation}s کے کوڈ، آخری !!{formula}، آخری اصول پر لگا نمٹانے کا لیبل، اور ایک نمبر جو بتاتا ہے کہ آخری اصول کس قسم کا ہے۔
+\end{explain}
+
+\begin{defn}
+  اگر $\delta$ نیچرل ڈیڈکشن کی !!a{derivation} ہے، تو $\Gn{\delta}$ کی تعریف انڈکشن سے ایسے دی جاتی ہے:
+  \begin{enumerate}
+  \item 
+    اگر $\delta$ میں صرف مفروضہ~$!A$ ہے، تو $\Gn{\delta}$ کی ویلیو $\tuple{0, \Gn{!A}, n}$ ہے۔ مفروضہ !!{undischarged} ہو تو نمبر~$n$ کی ویلیو~$0$ ہے، ورنہ اس کا لیبل، جو ایک نمبر ہوتا ہے۔
+  \item 
+    اگر $\delta$ کے آخر میں ایسا اصول لگا ہے جس کی صفر، ایک، دو یا تین بنیادیں ہیں، تو $\Gn{\delta}$ یہ ہے (بنیادوں کی تعداد کی اسی ترتیب میں):
+    \begin{align*}
+      & \tuple{0, \Gn{!A}, n, k}, \\
+      & \tuple{1, \Gn{\delta_1}, \Gn{!A}, n, k}, \\
+      & \tuple{2, \Gn{\delta_1}, \Gn{\delta_2}, \Gn{!A}, n, k}, \text{ یا }\\
+      & \tuple{3, \Gn{\delta_1}, \Gn{\delta_2}, \Gn{\delta_3}, \Gn{!A}, n,
+        k},
+    \end{align*}
+    یہاں $\delta_1$، $\delta_2$، $\delta_3$ وہ ذیلی !!{derivation}s ہیں جن کے آخر میں $\delta$ کے آخری اصول کی بنیادیں ہیں؛ $!A$ اس آخری اصول کا نتیجہ ہے؛ $n$ اس پر لگا نمٹانے کا لیبل ہے (اور اگر وہ اصول کوئی مفروضہ نہیں نمٹاتا، تو $0$)؛ اور $k$~نیچے کی ٹیبل سے ملتا ہے، اس حساب سے کہ آخر میں کون سا اصول لگا۔
+  
+    \begin{tabular}{lccccccc}
+      \text{اصول:} & \Intro{\land} & \Elim{\land} & \Intro{\lor} & \Elim{\lor} \\
+      $k$: & 1 & 2 & 3 & 4  \\[1.5ex]
+      \text{اصول:} &  \Intro{\lif} & \Elim{\lif} & \Intro{\lnot} & \Elim{\lnot} \\
+      $k$: & 5 & 6 & 7 & 8 \\[1.5ex]
+      \text{اصول:}  &  \FalseInt & \FalseCl & \Intro{\lforall} & \Elim{\lforall} \\
+      $k$: & 9 & 10 & 11 & 12 \\[1.5ex]
+      \text{اصول:} & \Intro{\lexists} & \Elim{\lexists} & \Intro{\eq} & \Elim{\eq} \\
+      $k$: & 13 & 14 & 15 & 16 
+    \end{tabular}
+  \end{enumerate}
+\end{defn}
+
+\begin{ex}
+  یہ بہت سیدھی سادی !!{derivation} دیکھیے:
+  \begin{prooftree}
+    \AxiomC{$\Discharge{!A \land !B}{1}$}
+    \RightLabel{\Elim{\land}}
+    \UnaryInfC{$!A$}
+    \DischargeRule{\Intro{\lif}}{1}
+    \UnaryInfC{$(!A \land !B) \lif !A$}
+  \end{prooftree}
+  یہاں مفروضے کا گوڈل نمبر $d_0 = \tuple{0, \Gn{!A \land !B}, 1}$ ہوگا۔ جو !!{derivation}~$\Elim{\land}$ کے نتیجے پر ختم ہوتی ہے، اس کا گوڈل نمبر $d_1 = \tuple{1, d_0, \Gn{!A}, 0, 2}$ ہوگا ($1$ اس لیے کہ $\Elim{\land}$ کی ایک بنیاد ہے، پھر نتیجے~$!A$ کا گوڈل نمبر، $0$ اس لیے کہ کوئی مفروضہ نہیں نمٹا،
+  اور $2$ وہ نمبر ہے جو $\Elim{\land}$ کا کوڈ ہے)۔ تب پوری !![obl]{derivation} کا گوڈل نمبر $\tuple{1, d_1, \Gn{((!A \land !B) \lif !A)}, 1, 5}$ ہے، یعنی
+  \[
+  \tuple{1, \tuple{1, \tuple{0, \Gn{(!A \land !B)}, 1}, \Gn{!A}, 0, 2},
+    \Gn{((!A \land !B) \lif !A)}, 1, 5}.
+  \]
+\end{ex}
+
+\begin{explain}
+!![obl]{derivation}s کو نمبروں سے دکھانے کا طریقہ طے ہو گیا۔ اب ہمیں یہ بھی دکھانا ہے کہ ایسی !![obl]{derivation}s کے گوڈل نمبروں کے ساتھ ہم پریمیٹیو ریکرسیو انداز سے کام کر سکتے ہیں، اور ان کی اہم خاصیتیں اور ریلیشن بیان کر سکتے ہیں۔ کچھ آپریشن سیدھے سادے ہیں: مثلاً، !!{derivation} کا گوڈل نمبر~$d$ دیا ہو، تو $\fn{EndFmla}(d) =
+(d)_{(d)_0+1}$ ہمیں اس کے آخری !![obl]{formula} کا گوڈل نمبر دے دیتا ہے، $\fn{DischargeLabel}(d) = (d)_{(d)_0 + 2}$ نمٹانے کا لیبل دے دیتا ہے، اور $\fn{LastRule}(d) = (d)_{(d)_0 + 3}$ وہ نمبر جو آخری اصول کی قسم بتاتا ہے۔ کچھ اور باتیں اس سے کہیں مشکل ہیں۔ لیکن ان کا خاکہ تو ہم کھینچ ہی دیں گے۔ ہماری منزل یہ دکھانا ہے کہ
+``$\delta$ ایک ایسی !!{derivation} ہے جو~$\Gamma$ سے~$!A$ تک پہنچتی ہے''، یہ $\delta$ اور~$!A$ کے گوڈل نمبروں کے درمیان ایک پریمیٹیو ریکرسیو ریلیشن ہے۔
+\end{explain}
+
+\begin{prop}
+  یہ ریلیشن پریمیٹیو ریکرسیو ہیں:
+  \begin{enumerate}
+  \item !![obl]{derivation}~$\delta$ میں $!A$ لیبل~$n$ والے مفروضے کے طور پر آتا ہے۔
+  \item $\delta$ میں لیبل~$n$ والے سارے مفروضے~$!A$ ہی ہیں (یعنی~$\delta$ میں لیبل~$n$ سے ہم مفروضے~$!A$ کو نمٹا سکتے ہیں)۔
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  ہمیں دکھانا ہے کہ !![obl]{formula}s کے گوڈل نمبروں اور !![obl]{derivation}s کے گوڈل نمبروں کے درمیان ان سے جڑے ریلیشن پریمیٹیو ریکرسیو ہیں۔
+  \begin{enumerate}
+  \item ہم دکھانا چاہتے ہیں کہ $\fn{Assum}(x, d, n)$ پریمیٹیو ریکرسیو ہے۔ وہ تب صحیح ہے جب $x$ گوڈل نمبر~$d$ والی !![obl]{derivation} کے کسی ایسے مفروضے کا گوڈل نمبر ہو جس کا لیبل~$n$ ہے۔ یہ بات تب ہوتی ہے جب گوڈل نمبر~$\tuple{0, x, n}$ والی !!{derivation}~$d$ کی ذیلی !!{derivation} ہو۔ غور کیجیے کہ
+    !![obl]{derivation}s کے کوڈ کا ہمارا طریقہ درختوں کے اسی کوڈ کا ایک خاص کیس ہے جو \olref[cmp][rec][tre]{sec} میں آیا تھا۔ اس لیے پریمیٹیو ریکرسیو فنکشن $\fn{SubtreeSeq}(d)$ ہمیں~$d$ کی ساری ذیلی !![obl]{derivation}s کے گوڈل نمبروں کا ایک سیکوئنس دے دیتا ہے (جس کی لمبائی زیادہ سے زیادہ $d$ ہے)۔ تو تعریف یوں دی جا
+سکتی ہے:
+    \[
+    \fn{Assum}(x, d, n) \defiff \bexists{i<d}{(\fn{SubtreeSeq}(d))_i =
+      \tuple{0, x, n}}.
+    \]
+  \item ہم دکھانا چاہتے ہیں کہ $\fn{Discharge}(x, d, n)$ پریمیٹیو ریکرسیو ہے۔ وہ تب صحیح ہے جب گوڈل نمبر~$d$ والی !![obl]{derivation} میں لیبل~$n$ والے سارے مفروضے وہی !!{formula} ہوں جس کا گوڈل نمبر~$x$ ہے۔ لیکن یہ ریلیشن تبھی اور صرف تبھی صحیح ہے جب $\bforall{y<d}{(\fn{Assum}(y, d, n) \lif y
+      = x)}$۔
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:followsby}
+  خاصیت $\fn{Correct}(d)$، جو تبھی اور صرف تبھی صحیح ہے جب گوڈل نمبر~$d$ والی !!{derivation}~$\delta$ کا آخری اصول صحیح لگا ہو، پریمیٹیو ریکرسیو ہے۔
+\end{prop}
+
+\begin{proof}
+  یہاں ہمیں دکھانا ہے کہ نتیجہ نکالنے کے ہر اصول~$R$ کے لیے ریلیشن $\fn{FollowsBy}_R(d)$ پریمیٹیو ریکرسیو ہے۔ $\fn{FollowsBy}_R(d)$ تبھی اور صرف تبھی صحیح ہے جب $d$ کسی !!{derivation}~$\delta$ کا گوڈل نمبر ہو، اور~$\delta$ کا آخری !!{formula}~$\delta$ کی سیدھی ذیلی !![obl]{derivation}s سے اصول~$R$ کو صحیح طریقے سے لگانے پر نکلتا
+ہو۔
+
+  ایک سیدھا سادا کیس اصول \Intro{\land} کا ہے۔ اگر $\delta$ کے آخر میں $\Intro{\land}$ صحیح لگا ہے، تو وہ ایسی نظر آتی ہے:
+  \begin{prooftree}
+    \AxiomC{}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A$}
+    
+    \AxiomC{}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!B$}
+
+    \RightLabel{\Intro\land}
+    \BinaryInfC{$!A \land !B$}
+  \end{prooftree}
+  تب~$\delta$ کا گوڈل نمبر~$d$ یہ ہے: $\tuple{2, d_1, d_2, \Gn{(!A \land !B)}, 0, k}$، جہاں $\fn{EndFmla}(d_1) = \Gn{!A}$، $\fn{EndFmla}(d_2) = \Gn{!B}$، $n=0$ اور $k=1$۔ تو $\fn{FollowsBy}_{\Intro\land}(d)$ کی تعریف یوں دی جا سکتی ہے:
+  \begin{multline*}
+    (d)_0 = 2 \land \fn{DischargeLabel}(d) = 0 \land \fn{LastRule}(d) = 1 \land {}\\
+    \fn{EndFmla}(d) = {}\\
+    \Gn{(} \concat \fn{EndFmla}((d)_1) \concat \Gn{\land}
+    \concat \fn{EndFmla}((d)_2) \concat \Gn{)}.
+  \end{multline*}
+
+  ایک اور سیدھی سادی مثال اصول $\Intro\eq$ ہے۔ اس کی کوئی بنیاد نہیں ہے، اس لیے مفروضوں کی طرح یہاں بھی $(d)_0 = 0$ ہے۔ اس میں نمٹانے کا لیبل بھی نہیں ہے، یعنی $n=0$۔ لیکن $!A$ کو کسی بند ٹرم~$t$ کے لیے $\eq[t][t]$ کی شکل کا ہونا چاہیے۔ یہاں پریمیٹیو ریکرسیو تعریف یہ ہے:
+  \begin{multline*}
+    (d)_0 = 0 \land \fn{DischargeLabel}(d) = 0 \land {}\\
+    \bexists{t<d}{(\fn{ClTerm}(t) \land 
+      \fn{EndFmla}(d) = {}\\
+      \Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)})}.
+  \end{multline*}
+
+  اب ایک زیادہ پیچیدہ مثال۔ $\fn{FollowsBy}_{\Intro{\lif}}(d)$ تبھی اور صرف تبھی صحیح ہے جب~$\delta$ کا آخری !!{formula} $(!A \lif !B)$ کی شکل کا ہو، جہاں $\delta_1$ کا آخری !!{formula}~$!B$ ہے، اور~$\delta$ میں لیبل~$n$ والا ہر مفروضہ~$!A$ کی شکل کا ہو۔ اسے ہم پریمیٹیو ریکرسیو انداز سے ایسے کہہ سکتے ہیں:
+  \begin{multline*}
+    (d)_0 = 1 \land {}\\
+    \bexists{a<d}{(\fn{Discharge}(a, (d)_1, \fn{DischargeLabel}(d)) \land {}}\\
+      \fn{EndFmla}(d) = (\Gn{(} \concat a \concat \Gn{\lif}
+      \concat \fn{EndFmla}((d)_1) \concat \Gn{)}))
+  \end{multline*}
+  ($a$ کو~$!A$ کا گوڈل نمبر سمجھیے۔)
+
+  ایک اور مثال کے طور پر \Intro{\lexists} کو دیکھیے۔ یہاں~$\delta$ کا آخری اصول صحیح لگا ہے، تبھی اور صرف تبھی جب ایسا !!{formula}~$!A$، ایسی بند ٹرم~$t$ اور ایسا !!{variable}~$x$ ہو کہ $\Subst{!A}{t}{x}$ !!{derivation}~$\delta_1$ کا آخری !!{formula} ہو اور $\lexists[x][!A]$ آخری اصول کا نتیجہ۔ تو
+  $\fn{FollowsBy}_{\Intro{\lexists}}(d)$ تبھی اور صرف تبھی صحیح ہے جب
+  \begin{multline*}
+    (d)_0 = 1 \land \fn{DischargeLabel}(d) = 0 \land {} \\
+    \bexists{a < d}{\bexists{x<d}{\bexists{t<d}{
+          (\fn{ClTerm}(t) \land \fn{Var}(x)  \land {}}}}\\
+    \fn{Subst}(a,t,x) = \fn{EndFmla}((d)_1) \land
+    \fn{EndFmla}(d) = (\Gn{\lexists} \concat x \concat a)).
+  \end{multline*}
+
+  پھر $\fn{Correct}(d)$ کی تعریف ایسے دی جاتی ہے:
+  \begin{multline*}
+    \fn{Sent}(\fn{EndFmla}(d)) \land {}\\
+    (\fn{LastRule}(d) = 1 \land
+    \fn{FollowsBy}_{\Intro\land}(d)) \lor \dots \lor {}\\
+    (\fn{LastRule}(d) = 16 \land \fn{FollowsBy}_{\Elim\eq}(d)) \lor {}\\
+    \bexists{n<d}{\bexists{x<d}{(d = \tuple{0, x, n})}}.
+  \end{multline*}
+  پہلی لائن یہ یقینی بناتی ہے کہ~$d$ کا آخری !!{formula} جملہ ہے۔ آخری لائن اس کیس کے لیے ہے جس میں $d$ بس ایک مفروضہ ہے۔
+\end{proof}
+
+\begin{prob}
+  \olref[inc][art][pnd]{prop:followsby} کی طرح ان خاصیتوں کی تعریفیں دیجیے:
+  \begin{enumerate}
+  \item $\fn{FollowsBy}_{\Elim{\lif}}(d)$،
+  \item $\fn{FollowsBy}_{\Elim{\eq}}(d)$،
+  \item $\fn{FollowsBy}_{\Elim{\lor}}(d)$،
+  \item $\fn{FollowsBy}_{\Intro{\lforall}}(d)$۔
+  \end{enumerate}
+  آخری والے کے لیے آپ کو یہ بھی دکھانا ہوگا کہ پریمیٹیو ریکرسیو انداز سے جانچا جا سکتا ہے کہ گوڈل نمبر~$d$ والی !![obl]{derivation} کا آخری اصول آئیگن ویری ایبل کی شرط پوری کرتا ہے یا نہیں، یعنی کہ اصول $\Intro{\lforall}$ کا آئیگن ویری ایبل~$a$ نہ تو~$d$ کے آخری !![obl]{formula} میں آتا ہے اور نہ~$d$ کے کسی چالو مفروضے میں۔ اس کے لیے
+  آپ \olref[inc][art][pnd]{prop:openassum} والے پریمیٹیو ریکرسیو پریڈیکیٹ $\fn{OpenAssum}$ سے کام لے سکتے ہیں۔
+\end{prob}
+
+\begin{prop}
+  \ollabel{prop:deriv}
+  ریلیشن $\fn{Deriv}(d)$، جو تب صحیح ہے جب $d$ کسی صحیح !!{derivation}~$\delta$ کا گوڈل نمبر ہو، پریمیٹیو ریکرسیو ہے۔
+\end{prop}
+
+\begin{proof}
+  !!^a{derivation}~$\delta$ صحیح ہے، اگر اس میں ہر جگہ اصول صحیح طریقے سے لگا ہو، یعنی اگر اس کی ہر ذیلی !![obl]{derivation} کے آخر میں اصول صحیح لگا ہو۔ تو $\fn{Deriv}(d)$ تبھی اور صرف تبھی صحیح ہے جب
+  \[
+  \bforall{i<\len{\fn{SubtreeSeq}(d)}}{\fn{Correct}((\fn{SubtreeSeq}(d))_i)}.
+  \]
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:openassum} ریلیشن $\fn{OpenAssum}(z, d)$، جو تب صحیح ہے جب $z$ گوڈل نمبر~$d$ والی !!{derivation}~$\delta$ کے کسی !!{undischarged} مفروضے~$!A$ کا گوڈل نمبر ہو، پریمیٹیو ریکرسیو ہے۔
+\end{prop}
+
+\begin{proof}
+  مفروضہ کسی جگہ پر !!{discharged} ہے، اگر اس جگہ اس کا لیبل~$n$ ہو اور وہ~$\delta$ کی کسی ایسی ذیلی !![obl]{derivation} میں ہو جس کے آخر میں نمٹانے کے لیبل~$n$ کا اصول لگا ہے۔ تو $!A$ کو~$\delta$ کا !!{undischarged} مفروضہ کہیں گے، اگر وہ~$\delta$ میں کم سے کم ایک جگہ !!{discharged} نہ ہو۔ یہاں سنبھل کر چلنا ہوگا: ہو سکتا ہے کہ $\delta$ میں~$!A$
+  کہیں !!{discharged} ہو اور کہیں !!{undischarged}۔
+
+  ایک سیکوئنس $\delta_0$، \dots، $\delta_k$ دیکھیے جس میں $\delta_0 = \delta$ ہے، $\delta_k$ (کسی~$n$ کے لیے) مفروضہ $\Discharge{!A}{n}$ ہے، اور $\delta_{i+1}$ ذیلی ڈیریویشن~$\delta_i$ کی سیدھی ذیلی !!{derivation} ہے۔ اگر ایسا کوئی سیکوئنس ہے جس میں ایک بھی $\delta_i$ کے آخر میں نمٹانے کے لیبل~$n$ کا اصول نہیں لگا،  تو $!A$ سچ مچ~$\delta$ کا !!{undischarged} مفروضہ ہے۔
+
+  پریمیٹیو ریکرسیو فنکشن $\fn{SubtreeSeq}(d)$ ہمیں~$\delta$ کی ساری ذیلی !![obl]{derivation}s کے گوڈل نمبروں کا ایک سیکوئنس دیتا ہے۔~$\delta$ کی ذیلی !![obl]{derivation}s کے گوڈل نمبروں کا ہر سیکوئنس اسی کا ذیلی سیکوئنس ہے۔ ذیلی سیکوئنس ہونا ایک پریمیٹیو ریکرسیو ریلیشن ہے: $\fn{Subseq}(s, s')$ تبھی اور صرف تبھی صحیح
+  ہے جب $\bforall{i<\len{s}}{\lexists[j<\len{s'}][(s)_i = (s')_j]}$۔ سیدھی ذیلی !!{derivation} ہونا بھی ایسا ہی ہے: $\fn{Subderiv}(d, d')$ تبھی اور صرف تبھی جب $\bexists{j<(d')_0}{d = (d')_j}$۔ تو $\fn{OpenAssum}(z, d)$ کی تعریف یوں دی جا سکتی ہے:
+  \begin{multline*}
+    \bexists{s<\fn{SubtreeSeq}(d)}{(\fn{Subseq}(s, \fn{SubtreeSeq}(d))
+      \land (s)_0 = d \land {}} \\
+    \bexists{n<d}{((s)_{\len{s} \tsub 1} = \tuple{0, z, n} \land {}}\\
+      \bforall{i<(\len{s} \tsub 1)}{(\fn{Subderiv}((s)_{i+1}, (s)_i) \land {}}\\
+      \fn{DischargeLabel}((s)_i) \neq n))).
+  \end{multline*}
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:prf-prim-rec}
+  مان لیجیے $\Gamma$ !![obl]{sentence}s کا پریمیٹیو ریکرسیو سیٹ ہے۔ تب ریلیشن $\Prf[\Gamma](x, y)$ پریمیٹیو ریکرسیو ہے۔ وہ یہ کہتا ہے: ``$x$ فارمولے~$!A$ کی ایسی !!{derivation}~$\delta$ کا کوڈ ہے جس کے سارے !!{undischarged} مفروضے~$\Gamma$ میں ہیں، اور $y$ فارمولے~$!A$ کا گوڈل نمبر ہے''۔
+\end{prop}
+
+\begin{proof}
+  مان لیجیے پریمیٹیو ریکرسیو پریڈیکیٹ~$R_\Gamma(y)$ بتاتا ہے کہ ``$y \in \Gamma$'' کب صحیح ہے۔ $\Prf[\Gamma](x, y)$ تبھی اور صرف تبھی صحیح ہے جب $y$ کسی جملے~$!A$ کا گوڈل نمبر ہو اور $x$~نیچرل ڈیڈکشن کی ایسی !![obl]{derivation} کا کوڈ ہو جس کا آخری !!{formula}~$!A$ ہے اور جس کے سارے !!{undischarged}
+  مفروضے~$\Gamma$ میں ہیں۔ ہمیں دکھانا ہے کہ یہ ریلیشن پریمیٹیو ریکرسیو ہے۔
+
+  \olref{prop:deriv} سے خاصیت $\fn{Deriv}(x)$، جو تبھی اور صرف تبھی صحیح ہے جب $x$ نیچرل ڈیڈکشن کی کسی صحیح !!{derivation}~$\delta$ کا گوڈل نمبر ہو، پریمیٹیو ریکرسیو ہے۔ اس طرح $\Prf[\Gamma](x, y)$ کی تعریف یوں دی جا سکتی ہے:
+  \begin{align*}
+    & \fn{Deriv}(x) \land \fn{EndFmla}(x) = y \land {} \\
+    & \bforall{z < x}{(\fn{OpenAssum}(z, x) \lif R_\Gamma(z))}.
+  \end{align*}
+\end{proof}
+
+\end{document}

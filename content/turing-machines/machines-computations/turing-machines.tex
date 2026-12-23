@@ -1,0 +1,44 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: turing-machines
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{tur}{mac}{tur}
+\olsection{ٹیورنگ مشین کیا ہے، ٹھیک ٹھیک}
+
+\begin{explain}
+ٹیورنگ مشین کسے کہتے ہیں، اس کی باقاعدہ تعریف دیکھنے میں ایبسٹریکٹ لگتی ہے، لیکن اصل میں سیدھی ہے: ٹیورنگ مشین کا کام طے کرنے کے لیے جو کچھ جاننا ضروری ہے، وہ سب اس میں ریاضی کی ایک ہی چیز میں باندھ دیا گیا ہے۔ یعنی: (1) مشین کن کن سٹیٹوں میں ہو سکتی ہے، (2) ٹیپ پر کون کون سے سمبل آ سکتے ہیں، (3) مشین کو کس سٹیٹ سے شروع کرنا ہے، اور (4)
+مشین کی ہدایتوں کا سیٹ کیا ہے۔
+\end{explain}
+
+\begin{defn}[ٹیورنگ مشین]
+\emph{ٹیورنگ مشین} $M$ ایک ٹپل $\langle Q, \Sigma, q_0, \delta\rangle$ ہے، جس میں یہ چیزیں ہیں:
+\begin{enumerate}
+\item \emph{سٹیٹوں} کا ایک فائنائٹ سیٹ~$Q$،
+\item فائنائٹ \emph{حروفِ تہجی} $\Sigma$، جن میں $\TMendtape$ اور $\TMblank$ ضرور ہوں،
+\item ایک \emph{ابتدائی سٹیٹ}~$q_0 \in Q$،
+\item \emph{ہدایتوں کا ایک} فائنائٹ \emph{سیٹ} (instruction set)~$\delta\colon Q \times \Sigma \pto Q \times \Sigma \times \{\TMleft, \TMright, \TMstay\}$۔
+\end{enumerate}
+پارشل فنکشن~$\delta$ کو~$M$ کا \emph{ٹرانزیشن فنکشن} (transition function) بھی کہتے ہیں۔
+\end{defn}
+
+\begin{explain}
+ہم مانتے ہیں کہ ٹیپ صرف ایک طرف لامتناہی ہے۔ اس لیے ٹیپ کے بائیں سرے کے نشان (end marker) کے طور پر ایک خاص سمبل~$\TMendtape$ رکھ دینا کام آتا ہے۔ اس سے ٹیورنگ مشین کے پروگراموں کو آسانی سے پتا چل جاتا ہے کہ وہ ٹیپ سے باہر گرنے کے ``خطرے میں'' ہیں۔ ہم یہ بھی مان سکتے تھے کہ اس سمبل کے اوپر کبھی کچھ اور نہیں لکھا جاتا، یعنی
+اگر $\delta(q,\TMendtape)$ کی ویلیو ہے، تو $\delta(q,\TMendtape) = \tuple{q', \TMendtape, x}$ ہوتا ہے۔ کچھ کتابیں ایسا کرتی ہیں، ہم نہیں کرتے۔ آپ ٹیورنگ مشین بناتے وقت بس اتنا دھیان رکھ سکتے ہیں کہ وہ~$\TMendtape$ کے اوپر کبھی نہ لکھے۔ اور پھر کچھ جگہیں ایسی بھی ہیں جہاں اس کی اجازت دینے سے تھوڑی سہولت مل جاتی ہے۔
+\end{explain}
+
+\begin{ex}
+\emph{جفت جانچنے والی مشین:} باقاعدہ دیکھیں، تو جفت جانچنے والی مشین چار چیزوں کا ٹپل $\tuple{Q, \Sigma, q_0, \delta}$ ہے، جہاں
+\begin{align*}
+Q & = \{ q_0, q_1 \} \\
+\Sigma & = \{ \TMendtape, \TMblank, \TMstroke \}, \\
+\delta(q_0, \TMstroke) & = \tuple{q_1, \TMstroke, \TMright},\\
+\delta(q_1, \TMstroke) & = \tuple{q_0, \TMstroke, \TMright},\\
+\delta(q_1, \TMblank)  & = \tuple{q_1, \TMblank, \TMright}.
+\end{align*}
+\end{ex}
+
+\end{document}

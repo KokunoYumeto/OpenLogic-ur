@@ -1,0 +1,90 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: main-operator
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{syn}{mai}
+
+\olsection{فارمولے کا مرکزی آپریٹر}
+
+\begin{explain}
+!![obl]{formula}~$!A$ کو بنانے میں جو آپریٹر سب سے آخر میں لگا، اس کی بات کرنا اکثر کام آتا ہے۔ اس آپریٹر
+کو~$!A$ کا \emph{مرکزی آپریٹر} (main operator) کہتے ہیں۔ موٹے طور پر، یہ $!A$ کا ``سب سے باہر والا'' آپریٹر ہے۔
+مثلاً، $\lnot !A$ کا مرکزی آپریٹر $\lnot$ ہے، $(!A \lor !B)$ کا مرکزی آپریٹر $\lor$ ہے، وغیرہ۔
+\end{explain}
+
+
+\begin{defn}[مرکزی آپریٹر]
+\ollabel{def:main-op}
+!![obl]{formula}~$!A$ کا \emph{!!{main operator}} اس طرح طے ہوتا ہے:
+\begin{enumerate}
+\item \indcase*{!A}{!A}{$\indfrm$ کا کوئی !!{main operator} نہیں ہے۔}
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\indfrm$ کا !!{main operator}~$\lnot$
+  ہے۔}}{}
+
+\tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\indfrm$ کا !!{main operator}~$\land$
+  ہے۔}}{}
+
+\tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\indfrm$ کا !!{main operator}~$\lor$
+  ہے۔}}{}
+
+\tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\indfrm$ کا !!{main operator}~$\lif$
+  ہے۔}}{}
+
+\tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\indfrm$ کا !!{main operator}~$\liff$
+  ہے۔}}{}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{$\indfrm$ کا !!{main operator}~$\lforall$
+  ہے۔}}{}
+
+\tagitem{prvEx}{\indcase{!A}{\lexists[x][!B]}{$\indfrm$ کا !!{main operator}~$\lexists$
+  ہے۔}}{}
+\end{enumerate}
+\end{defn}
+
+ہر کیس میں !!{main operator} سے ہمارا مطلب فارمولے کی ٹھیک اس \emph{جگہ} والے آپریٹر سے ہے جو دکھائی گئی ہے۔ مثلاً،
+فارمولے $((!D \lif !E) \lif (!E \lif !D))$ کی شکل $(!B \lif !C)$ ہے، جہاں $!B$ ہے $(!D \lif !E)$ اور $!C$ ہے $(!E
+\lif !D)$۔ اس لیے اس کا !!{main operator} بائیں سے دوسرا $\lif$ ہے۔
+
+\begin{explain}
+یہ ایک فنکشن کی \emph{ریکرسیو} تعریف ہے۔ یہ فنکشن ہر اس !![obl]{formula} کو، جو ایٹمک نہ ہو، اس کے
+!![obl]{main operator} کی جگہ پر لے جاتا ہے۔ !![obl]{formula}s کی تعریف انڈکشن سے دی گئی ہے، اس لیے ہر !!{formula}~$!A$
+\olref{def:main-op} کے کسی ایک کیس میں آتا ہے۔ اس سے یقینی ہو جاتا ہے کہ جو !!{formula}~$!A$ ایٹمک نہیں ہے، اس کا کوئی
+!!{main operator} ہوتا ہے۔ پھر، ہر !!{formula} ان شرطوں میں سے ایک ہی پوری کرتا ہے، اور جن چھوٹے !![obl]{formula}s سے
+$!A$ بنا ہے، وہ ہر کیس میں ایک ہی طرح سے طے ہوتے ہیں۔ اس لیے~$!A$ میں !![obl]{main operator} کی جگہ ایک ہی ہے، اور اس
+طرح ہم نے سچ مچ ایک فنکشن طے کیا ہے۔
+\end{explain}
+
+!![obl]{formula} کا !!{main operator} کون سا سمبل ہے، اس کے حساب سے ہم !![obl]{formula}s کو \olref{tab:main-op} والے
+نام دیتے ہیں۔\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+{ لیکن یاد کیجیے کہ تعریف سے بنے آپریٹر قاعدے سے !![obl]{formula}s میں آتے ہی نہیں۔ وہ بس مختصر طور پر لکھنے کے لیے
+ہیں، اس لیے قاعدے سے وہ کسی فارمولے کا مرکزی آپریٹر نہیں ہو سکتے۔ یہی وجہ ہے کہ سارے !![obl]{formula}s کے بارے میں
+ثبوت دیتے وقت انہیں الگ سے نہیں دیکھنا پڑتا۔}
+
+\begin{table}[!h]
+\centering
+\begin{tabular}{c | c | c}
+!!{main operator} & !!{formula} کس طرح کا ہے & مثال\\
+\hline
+کوئی نہیں & ایٹمک !!{formula} &
+\iftag{prvFalse}{$\lfalse$،}{}
+\iftag{prvTrue}{$\ltrue$،}{}
+$\Atom{R}{t_1, \dots, t_n}$،
+$\eq[t_1][t_2]$\\
+$\lnot$ & نفی & $\lnot !A$ \\
+$\land$ & ``اور'' والا فارمولا & $(!A \land !B$) \\
+$\lor$ & ``یا'' والا فارمولا & $(!A \lor !B$) \\
+$\lif$ & !!{conditional} & $(!A \lif !B$) \\
+$\liff$ & !!{biconditional} & $(!A \liff !B)$ \\
+$\lforall[][]$ & ``ہر'' والا !!{formula} (universal) & $\lforall[x][!A]$ \\
+$\lexists[][]$ & ``کوئی'' والا !!{formula} (existential) & $\lexists[x][!A]$
+\end{tabular}
+\caption{مرکزی آپریٹر اور !![obl]{formula}s کے نام}
+\ollabel{tab:main-op}
+\end{table}
+
+\end{document}

@@ -1,0 +1,41 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: valuations-sat
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mvl}{syn}{val}
+
+\olsection{\usetoken{P}{valuation} اور پورا اترنا}
+
+\begin{defn}[!!^{valuation}s]
+مان لیجیے $V$ سچ جھوٹ کی ویلیوز کا ایک سیٹ ہے۔ $\Lang{L}$ کی~$V$ میں \emph{!!{valuation}} ایسا فنکشن~$\pAssign{v}$ ہے
+جو زبان کے ہر !![obl]{propositional variable} کو~$V$ کا !!a{element} دیتا ہے، یعنی $\pAssign{v} \colon \PVar \to V$۔
+\end{defn}
+
+\begin{defn}\ollabel{defn:pValue}
+  مان لیجیے کئی ویلیوز والی لاجک~$\Log L$ کی ویلیوز کے سیٹ~$V$ میں !!a{valuation}~$\pAssign{v}$ دی ہے۔ تب
+  !![obl]{formula}s کی ویلیو بتانے والا فنکشن $\pValue{v} \colon \Frm[L] \to V$ قدم بہ قدم اس طرح بنتا ہے:
+  \begin{enumerate}
+    \item $\pValue{v}(\Obj p_n) = \pAssign{v}(\Obj p_n)$؛
+    \item اگر $\star$ بغیر جگہ والا ($0$-place) آپریٹر ہے، تو $\pValue{v}(\star)  = \tf{\star}[\Log L]$؛
+    \item اگر $\star$ میں $n$ جگہیں ہیں، تو
+    \[
+      \pValue{v}(\star(!A_1, \dots, !A_n)) = \tf{\star}[\Log L]
+      (\pValue{v}(!A_1), \dots, \pValue{v}(!A_n)).
+    \]
+  \end{enumerate}
+\end{defn}
+
+\begin{defn}[پورا اترنا]
+\ollabel{defn:satisfaction} !!^{formula}~$!A$ !![obl]{valuation}~$\pAssign{v}$ پر تبھی اور صرف تبھی \emph{پورا اترتا}
+  (satisfied) ہے، $\pSat{v}{!A}[\Log L]$، جب $\pValue{v}(!A)[\Log L] \in V^+$، جہاں $V^+$ لاجک~$\Log L$ کی سچ گنی
+  جانے والی ویلیوز کا سیٹ ہے۔
+
+  $\pSat/{v}{!A}[\Log L]$ لکھنے کا مطلب ہے ``$\pSat{v}{!A}[\Log L]$ نہیں''۔ اگر $\Gamma$ !![obl]{formula}s کا سیٹ
+  ہے، تو $\pSat{v}{\Gamma}[\Log L]$ تبھی اور صرف تبھی جب ہر~$!A \in \Gamma$ کے لیے $\pSat{v}{!A}[\Log L]$۔
+\end{defn}
+
+\end{document}

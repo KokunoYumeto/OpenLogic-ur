@@ -1,0 +1,120 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{his}{set}{hilbertcurve}
+
+\olsection{الگ سے: ہلبرٹ کے جگہ بھرنے والے خم}
+
+\olref[pathology]{sec} میں ہم نے بتایا تھا کہ کانٹور نے جب ثابت کیا کہ لائن اور چوکور میں نقطے بالکل برابر ہیں (\olref[his][set][cantorplane]{thm:cantorplane})، تو اس سے پیآنو کے ذہن میں سوال
+اٹھا: کیا جگہ بھرنے والا کوئی \emph{خم} ہو سکتا ہے؟ 1890 میں انہیں جواب مل گیا: ہاں۔ اس سیکشن میں ہم (موٹے طور پر، اشاروں اشاروں میں) سمجھاتے ہیں کہ ہلبرٹ کا جگہ بھرنے والا خم کیسے بنایا جائے (ایک
+ذرا سے ردوبدل کے ساتھ)۔\footnote{زیادہ پختہ انداز سے سمجھنا ہو، تو \cite{Rose2010} دیکھیے۔ ردوبدل بس اتنا ہے کہ نیچے کے خموں میں لال حصے جوڑ دیے گئے ہیں۔ اس سے یہ جانچنا تھوڑا آسان ہو جاتا ہے کہ
+خم کنٹینیوئس ہے۔}
+
+ہمیں ایک فنکشن $h$ کی تعریف دینی ہے، جو فنکشنوں کے سیکوئنس $h_1$، $h_2$، $h_3$، \dots\@ کی لمٹ ہو۔ پہلے ہم بتاتے ہیں کہ یہ بنتا کیسے ہے۔ پھر دکھاتے ہیں کہ یہ جگہ بھر دیتا ہے۔ پھر دکھاتے ہیں کہ یہ
+خم ہے۔
+
+$h$ کی رینج ہم اکائی چوکور $\unitsquare$ لیں گے۔ $h$ کا ہمارا پہلا اندازہ، یعنی $h_1$، یہ ہے:
+\begin{center}
+	\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 40pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[oldiagcolorC, thick] (20pt, 0)--(20pt, 20pt);
+	\draw[oldiagcolorC, thick] (60pt, 0)--(60pt, 20pt);		
+	\begin{scope}[xshift=20pt, yshift=20pt]
+	\draw [black, thick, l-system={Hilbert curve, step=40pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+حساب رکھنے کے لیے ہم نے چوکور پر $2 \times 2$ کی ایک جالی ڈال دی ہے۔ سوچ سکتے ہیں کہ خم نیچے بائیں طرف والے خانے سے چلتا ہے، اوپر بائیں طرف والے میں جاتا ہے، پھر اوپر دائیں طرف والے میں، اور آخر میں نیچے
+دائیں طرف والے میں۔ اگلا مرحلہ، یعنی $h_2$، یہ ہے:
+\begin{center}
+	\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 20pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[oldiagcolorC, thick] (0pt, 10pt)--(10pt, 10pt);
+	\draw[oldiagcolorC, thick] (70pt, 10pt)--(80pt, 10pt);
+	\draw[thick, oldiagcolorE] (10pt, 30pt)--(10pt, 50pt); 
+	\draw[thick, oldiagcolorE] (30pt, 50pt)--(50pt, 50pt); 
+	\draw[thick, oldiagcolorE] (70pt, 50pt)--(70pt, 30pt); \begin{scope}[xshift=10pt, yshift=30pt]
+	\draw [thick, rotate=270,black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=10pt, yshift=50pt]
+	\draw [thick, black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=50pt, yshift=50pt]
+	\draw [thick, black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=70pt, yshift=10pt]
+	\draw [thick, rotate=90,black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+الگ الگ رنگوں سے یہ سمجھنے میں مدد ملے گی کہ $h_2$ کیسے بنا۔ پہلے ہم $h_1$ کے اس حصے کی، جو !!{colorC} نہیں ہے، چھوٹی کی ہوئی کاپیاں اپنے چوکور میں چار جگہ رکھتے ہیں: نیچے بائیں طرف، اوپر بائیں طرف، اوپر
+دائیں طرف اور نیچے دائیں طرف (یہ کالے رنگ میں بنی ہیں)۔ پھر ہم ان چاروں ٹکڑوں کو آپس میں جوڑتے ہیں (!![f]{colorE} لائنوں سے)۔ آخر میں ہم اپنی شکل کو چوکور کے کنارے سے جوڑ دیتے ہیں (!![f]{colorC}
+لائنوں سے)۔
+
+اب $h_3$۔ $h_2$ اس طرح بنا تھا: $h_1$ کے اس حصے کی، جو لال نہیں ہے، چار چھوٹی کی ہوئی کاپیاں لیں اور انہیں آپس میں جوڑا۔ اسی طرح $h_3$ بنتا ہے $h_2$ کے اس حصے کی، جو لال نہیں ہے، چار چھوٹی کی ہوئی
+کاپیوں سے (جو کالے رنگ میں ہیں)؛ پھر انہیں آپس میں جوڑا جاتا ہے (!![f]{colorE} لائنوں سے)، اور آخر میں چوکور کے کنارے سے (!![f]{colorC} لائنوں سے)۔
+\begin{center}
+	\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 10pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[thick, oldiagcolorC](5pt, 0pt)--(5pt, 5pt); 
+	\draw[thick, oldiagcolorC] (75pt, 0pt)--(75pt, 5pt); 
+	\draw[thick, oldiagcolorE] (75pt, 45pt)--(75pt, 35pt);
+	\draw[thick, oldiagcolorE] (5pt, 35pt)--(5pt, 45pt); 
+	\draw[thick, oldiagcolorE] (35pt, 45pt)--(45pt, 45pt); 
+	\draw[thick, oldiagcolorE] (75pt, 45pt)--(75pt, 35pt); \begin{scope}[xshift=5pt, yshift=35pt]
+	\draw [rotate=270, thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=5pt, yshift=45pt]
+	\draw [thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=45pt, yshift=45pt]
+	\draw [thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=75pt, yshift=5pt]
+	\draw [thick, rotate=90,black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+اب ہمیں وہ طریقہ نظر آ جاتا ہے جس سے ہر بار $h_n$ سے $h_{n+1}$ بنتا ہے۔ آخر میں \emph{خود} خم $h$ کی تعریف ہم ایک کے بعد ایک آنے والے ان فنکشنوں $h_1$، $h_2$، \dots\@ کی نقطہ بہ نقطہ لمٹ لے کر
+دیتے ہیں۔ یعنی ہر $x \in \unitsquare$ کے لیے:
+\begin{align*}
+	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
+\end{align*}
+اب ہم دکھاتے ہیں کہ یہ خم جگہ بھر دیتا ہے۔ خم $h_n$ بناتے وقت ہم $\unitsquare$ پر $2^n \times 2^n$ کی جالی ڈالتے ہیں۔ فیثاغورث کی تھیورم سے، ہر خانے میں کونے سے کونے تک جانے والی ترچھی لائن اتنی لمبی
+ہے:
+\[
+\sqrt{\left(\nicefrac{1}{2^{n}}\right)^2+\left(\nicefrac{1}{2^{n}}\right)^2} = 2^{(\frac{1}{2}-n)}
+\]
+اور صاف ہے کہ $h_n$ ہر خانے سے ہو کر جاتا ہے۔ تو $\unitsquare$ کا ہر نقطہ $h_n$ کے کسی نہ کسی نقطے سے \emph{زیادہ سے زیادہ} $2^{(\frac{1}{2}-n)}$ دور ہے۔ اب، $h$ کی تعریف یہ ہے کہ وہ فنکشنوں
+$h_1$، $h_2$، $h_3$، \dots\@ کی لمٹ ہے۔ تو کوئی بھی نقطہ $h$ سے زیادہ سے زیادہ اتنا دور ہو سکتا ہے:
+\[
+\lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+\]
+یعنی $\unitsquare$ کا ہر نقطہ~$h$ سے $0$ فاصلے پر ہے۔ دوسرے لفظوں میں، $\unitsquare$ کا ہر نقطہ خم \emph{پر} ہی ہے۔ تو $h$ جگہ بھر دیتا ہے!{}
+
+اب یہ دکھانا باقی ہے کہ $h$ سچ مچ ایک \emph{خم} ہے۔ اس کے لیے ہمیں بتانا ہوگا کہ خم کہتے کسے ہیں۔ آج کی تعریف اس تعریف پر بنی ہے جو جارڈن نے 1887 میں دی تھی (یعنی جگہ بھرنے والا پہلا خم آنے
+سے بس کچھ ہی سال پہلے):
+
+\begin{defn}
+خم وہ کنٹینیوئس فنکشن ہے جو $\unitline$ سے $\Real^2$ میں جاتا ہے۔
+\end{defn}
+
+یہ بات آسانی سے ذہن میں بیٹھ جاتی ہے: خم کو آپ یوں سمجھ سکتے ہیں کہ وہ ایک طے شدہ لائن کو ``بغیر کہیں توڑے'' سطح $\Real^2$ پر بچھا دیتا ہے۔ ہمارا فنکشن $h$ سچ مچ $\unitline$ سے $\Real^2$ میں جاتا ہے۔ تو ہمیں
+بس یہ دکھانا ہے کہ $h$ کنٹینیوئس ہے۔ کنٹینیوئس ہونے کی تعریف ہم نے \olref[limits]{sec} میں $\epsilon$/$\delta$ والے طریقے سے دی تھی۔ بول چال کی زبان میں، ہمیں یہ ثابت کرنا ہے: \emph{اگر آپ
+$\unitsquare$ میں کوئی نقطہ $p$ بتائیں، اور ساتھ میں $\epsilon$ بھی، یعنی جتنی باریکی آپ چاہتے ہیں، تو ہم $\unitline$ کا ایک ایسا کھلا ٹکڑا ڈھونڈ سکتے ہیں کہ اس کھلے ٹکڑے میں سے چاہے کوئی بھی $x$ لیں،
+$h(x)$ نقطے $p$ سے $\epsilon$ کے اندر اندر رہے۔}
+
+تو مان لیجیے کہ آپ نے $p$ اور $\epsilon$ بتا دیے۔ اصل میں یہ $\unitsquare$ پر ایک دائرہ کھینچنا ہے، جس کا مرکز $p$ اور نصف قطر $\epsilon$ ہے۔ (ہو سکتا ہے دائرہ $\unitsquare$ کے کنارے سے باہر چھلک جائے،
+لیکن اس سے فرق نہیں پڑتا۔) اب یاد کیجیے کہ فنکشن $h_n$ کے بارے میں بتاتے وقت ہم نے $\unitsquare$ پر $2^n \times 2^n$ کی جالی کھینچی تھی۔ ظاہر ہے کہ $\epsilon$ چاہے جتنا بھی چھوٹا ہو، ایسا کوئی $n$ ہے کہ
+$\unitsquare$ پر $2^n \times 2^n$ والی جالی کا کوئی ایک خانہ پورا کا پورا اس دائرے کے اندر آ جائے جس کا مرکز $p$ اور نصف قطر $\epsilon$ ہے۔
+
+تو وہی $n$ لیجیے، اور مان لیجیے $I$ اکائی لائن $\unitline$ کا وہ سب سے بڑا کھلا حصہ ہے جسے $h_n$ پورا کا پورا اس خانے میں لے جاتا ہے۔ (صاف ہے کہ ایسا حصہ $(a,b)$ ہے، کیونکہ ہم پہلے ہی دیکھ چکے ہیں کہ $h_n$
+$2^n\times 2^n$ والی جالی کے ہر خانے سے ہو کر جاتا ہے۔) اب اتنا دکھانا کافی ہے کہ جب بھی $x \in I$ ہو، تو نقطہ $h(x)$ اسی خانے میں پڑتا ہے۔ اور \emph{یہ} دکھانے کے لیے اتنا دکھانا کافی ہے کہ $m > n$ کوئی
+بھی ہو، $h_m(x)$ اسی خانے میں پڑتا ہے۔ لیکن یہ تو ظاہر ہے۔ دیکھیے کہ $m > n$ کے لیے $h_m$ کے ساتھ کیا ہوتا ہے: اکائی لائن کا ٹھیک ``وہی حصہ'' اسی خانے میں جاتا ہے؛ بس اس جگہ میں وہ اور زیادہ کھنچتا،
+اور زیادہ بل کھاتا ہوا بچھتا جاتا ہے۔ 
+
+\end{document}

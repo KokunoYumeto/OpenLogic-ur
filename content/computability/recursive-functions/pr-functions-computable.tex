@@ -1,0 +1,36 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: pr-functions-computable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{cmp}{rec}{cmp}
+\olsection{پریمیٹیو ریکرسیو فنکشن کمپیوٹیبل ہوتے ہیں}
+
+مان لیجیے کوئی فنکشن $h$ پریمیٹیو ریکرژن سے ایسے بنا ہے
+\begin{eqnarray*}
+h(\vec x, 0)     & = & f(\vec x) \\
+h(\vec x, y + 1) & = & g(\vec x, y, h(\vec x, y))
+\end{eqnarray*}
+اور مان لیجیے فنکشن $f$ اور $g$ کمپیوٹیبل ہیں۔ ($x_0$، \dots، $x_{k-1}$ کو مختصر طور پر ہم $\vec x$ لکھتے ہیں۔) تب
+ظاہر ہے کہ $h(\vec x, 0)$ کا حساب لگ سکتا ہے، کیونکہ وہ بس $f(\vec x)$ ہے، اور $f$ کو ہم نے کمپیوٹیبل مانا
+ہے۔ اب $h(\vec x, 1)$ کا بھی حساب لگ سکتا ہے، کیونکہ $1 = 0 + 1$ ہے، اور اس لیے $h(\vec x, 1)$ بس یہ ہے:
+\begin{align*}
+ h(\vec x, 1) & = g(\vec x, 0, h(\vec x, 0)) =  g(\vec x, 0, f(\vec x)).
+\intertext{اسی طرح ہم آگے چل سکتے ہیں اور نکال سکتے ہیں:}
+h(\vec x, 2) & = g(\vec x, 1, h(\vec x, 1)) = g(\vec x, 1, g(\vec x, 0, f(\vec x)))\\
+h(\vec x, 3) & = g(\vec x, 2, h(\vec x, 2)) = g(\vec x, 2, g(\vec x, 1, g(\vec x, 0, f(\vec x))))\\
+h(\vec x, 4) & = g(\vec x, 3, h(\vec x, 3)) = g(\vec x, 3, g(\vec x, 2, g(\vec x, 1, g(\vec x, 0, f(\vec x)))))\\
+& \vdots
+\end{align*}
+تو $y$ کوئی بھی ہو، $h(\vec x, y)$ نکالنے کے لیے ایک کے بعد ایک $h(\vec x, 0)$، $h(\vec x, 1)$، \dots\ نکالتے جائیے، جب تک آپ $h(\vec x, y)$ تک نہ پہنچ جائیں۔
+
+اس طرح، اگر فنکشن $f$ اور $g$ کمپیوٹیبل ہیں، تو پریمیٹیو ریکرسیو تعریف سے بنا ہوا نیا فنکشن بھی کمپیوٹیبل ہوتا ہے۔
+اور فنکشنوں کی کمپوزیشن سے بھی کمپیوٹیبل فنکشن ہی ملتا ہے، اگر فنکشن $f$ اور سارے $g_i$ کمپیوٹیبل ہوں۔
+
+بنیادی فنکشن $\Zero$، $\Succ$ اور $\Proj{n}{i}$ کمپیوٹیبل ہیں، اور کمپیوٹیبل فنکشنوں پر کمپوزیشن اور پریمیٹیو
+ریکرژن کرنے سے کمپیوٹیبل فنکشن ہی ملتے ہیں۔ اس کا مطلب ہے کہ ہر پریمیٹیو ریکرسیو فنکشن کمپیوٹیبل ہے۔
+
+\end{document}

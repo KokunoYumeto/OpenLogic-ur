@@ -1,0 +1,119 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: pairs-and-products
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sfr}{set}{pai}
+\olsection{جوڑے، ٹپل اور کارٹیشین پروڈکٹ}
+
+\begin{explain}
+پہچان کے اصول کی وجہ سے سیٹ کے !![obl]{element}s کی کوئی ترتیب نہیں ہوتی۔ اس لیے جب ترتیب بھی دکھانی ہو، تو ہم \emph{ترتیب والے جوڑے} (مرتب جوڑا، ordered pair) $\tuple{x, y}$ لیتے ہیں۔ بغیر ترتیب کے جوڑے
+$\{x, y\}$ میں یہ معنی نہیں رکھتا کہ پہلے کون ہے: $\{x, y\} = \{y, x\}$۔ ترتیب والے جوڑے میں یہ
+معنی رکھتا ہے: اگر $x \neq y$، تو $\tuple{x, y} \neq \tuple{y, x}$۔
+
+سیٹ تھیوری میں ہم ترتیب والے جوڑے کو کیا سمجھیں؟ سب سے ضروری بات جو ہم بچائے رکھنا چاہتے ہیں، یہ ہے:
+ترتیب والے دو جوڑے تبھی اور صرف تبھی ایک ہی ہیں جب دونوں کا پہلا ممبر ایک ہی ہو اور دوسرا ممبر بھی ایک ہی
+ہو، یعنی:
+\[
+  \tuple{a, b}= \tuple{c, d}\text{ تبھی اور صرف تبھی جب }a = c \text{ اور }b=d.
+\]
+سیٹ تھیوری میں ترتیب والے جوڑے کی تعریف کے لیے ہم وینر اور کوراتووسکی کا طریقہ لے سکتے ہیں۔
+\end{explain}
+
+\begin{defn}[ترتیب والا جوڑا]\ollabel{wienerkuratowski}
+	$\tuple{a, b} = \{\{a\}, \{a, b\}\}$۔
+\end{defn}
+
+\begin{prob}
+	\olref[sfr][set][pai]{wienerkuratowski} کی مدد سے ثابت کیجیے کہ $\tuple{a, b}= \tuple{c, d}$
+	تبھی اور صرف تبھی جب $a = c$ اور $b=d$، دونوں ہوں۔
+\end{prob}
+
+\begin{explain}
+ترتیب والے جوڑے کی تعریف طے ہو گئی، تو اس سے ہم اور بھی سیٹ بنا سکتے ہیں۔ مثلاً، کبھی کبھی ہمیں دو سے
+زیادہ چیزیں بھی ترتیب سے چاہیے ہوتی ہیں: \emph{تِکڑیاں} (triple) $\tuple{x, y, z}$،
+\emph{چار چار چیزیں} (quadruple) $\tuple{x, y, z, u}$، اور اسی طرح آگے۔ تِکڑی کو ہم ایک خاص طرح کا ترتیب
+والا جوڑا مان سکتے ہیں، جس کا پہلا ممبر خود ایک ترتیب والا جوڑا ہے: $\tuple{x, y, z}$ کا مطلب ہے
+$\tuple{\tuple{x, y},z}$۔ ترتیب سے لگی چار چیزوں کے ساتھ بھی یہی بات ہے: $\tuple{x,y,z,u}$ کا مطلب ہے
+$\tuple{\tuple{\tuple{x,y},z},u}$، اور اسی طرح آگے۔ چیزیں چاہے جتنی ہوں، ترتیب سے لگی $n$ چیزوں $\tuple{x_1, \dots,
+x_n}$ کو ہم \emph{$n$-ٹپل} (ordered $n$-tuple) کہتے ہیں۔
+
+ترتیب والے جوڑوں کے، یا دوسرے $n$-ٹپلوں کے، کچھ سیٹ ہمارے کام آئیں گے۔
+\end{explain}
+
+\begin{defn}[کارٹیشین پروڈکٹ]
+دو سیٹ $A$ اور $B$ دیے ہوں، تو ان کا \emph{کارٹیشین پروڈکٹ} (کارتیزی حاصل ضرب، Cartesian product) $A
+\times B$ ان سارے ترتیب والے جوڑوں کا سیٹ ہے جن کا پہلا ممبر $A$ میں سے ہو اور دوسرا $B$ میں سے:
+\[
+  A \times B = \Setabs{\tuple{x, y}}{x \in A \text{ اور } y \in B}.
+\]
+\end{defn}
+
+\begin{ex}
+اگر $A = \{0, 1\}$ اور $B = \{1, a, b\}$، تو ان کا پروڈکٹ یہ ہے:
+\[
+A \times B = \{ \tuple{0, 1}, \tuple{0, a}, \tuple{0, b},
+    \tuple{1, 1}, \tuple{1, a}, \tuple{1, b} \}.
+\]
+\end{ex}
+
+\begin{ex}
+کوئی سیٹ $A$ لیں، تو $A$ کا خود اپنے ساتھ پروڈکٹ $A \times A$ ہے، جسے~$A^2$ بھی لکھتے ہیں۔ یہ ان
+\emph{سارے} جوڑوں $\tuple{x, y}$ کا سیٹ ہے جن کے لیے $x, y \in A$۔ ساری تِکڑیوں $\tuple{x, y,
+z}$ کا سیٹ $A^3$ ہے، اور اسی طرح آگے۔ اس کی ریکرسیو تعریف (recursive definition) بھی دی جا سکتی ہے،
+جس میں ہر قدم پچھلے قدم سے بنتا ہے:
+\begin{align*}
+  A^1 & = A\\
+  A^{k+1} & = A^k \times A
+\end{align*}
+\end{ex}
+
+\begin{prob}
+سیٹ $\{1, 2, 3\}^3$ کے سارے !!{element}s لکھیے۔
+\end{prob}
+
+\begin{prop}\ollabel{cardnmprod}
+اگر سیٹ $A$ میں $n$ !!{element}s ہیں اور سیٹ $B$ میں $m$ !!{element}s، تو $A \times B$ میں $n\cdot m$
+!!{element}s ہیں۔
+\end{prop}
+
+\begin{proof}
+سیٹ $A$ کے ہر !![obl]{element}~$x$ کے لیے ایسے $m$ !!{element}s ہیں جن کی شکل $\tuple{x, y} \in A \times B$ ہے۔ مان
+لیجیے $B_x = \Setabs{\tuple{x, y}}{y \in B}$۔ جب بھی $x_1 \neq x_2$ ہو، تو $\tuple{x_1, y} \neq
+\tuple{x_2, y}$، اس لیے $B_{x_1} \cap B_{x_2} = \emptyset$۔ اب اگر $A = \{x_1, \dots, x_n\}$، تو
+$A \times B = B_{x_1} \cup \dots \cup B_{x_n}$، اور اس لیے اس میں $n\cdot m$ !!{element}s ہیں۔
+
+اسے آنکھوں کے سامنے لانے کے لیے $A \times B$ کے !![obl]{element}s کو ایک جالی میں ترتیب سے رکھیے:
+\[
+\begin{array}{rcccc}
+  B_{x_1} = & \{\tuple{x_1, y_1} & \tuple{x_1, y_2} & \dots & \tuple{x_1, y_m}\}\\
+  B_{x_2} = & \{\tuple{x_2, y_1} & \tuple{x_2, y_2} & \dots & \tuple{x_2, y_m}\}\\
+  \vdots & & \vdots\\
+  B_{x_n} = & \{\tuple{x_n, y_1} & \tuple{x_n, y_2} & \dots & \tuple{x_n, y_m}\}
+\end{array}
+\]
+سارے $x_i$ الگ الگ ہیں اور سارے $y_j$ بھی الگ الگ ہیں۔ اس لیے اس جالی میں کوئی بھی جوڑا دو بار نہیں آتا،
+اور کل جوڑے $n\cdot m$ ہیں۔
+\end{proof}
+
+\begin{prob}
+$k$ پر انڈکشن (امالہ، induction) سے، یعنی پہلے 1 کے لیے اور پھر ایک ایک قدم آگے بڑھتے ہوئے، دکھائیے
+کہ ہر $k \ge 1$ کے لیے یہ صحیح ہے: اگر سیٹ $A$ میں $n$ !!{element}s ہیں، تو $A^k$
+میں $n^k$ !!{element}s ہیں۔
+\end{prob}
+
+\begin{ex}
+$A$ کوئی سیٹ ہو، تو $A$ کے !![obl]{element}s کے کسی بھی سیکوئنس کو~$A$ سے بنا ہوا \emph{لفظ} (word) کہتے
+ہیں۔ سیکوئنس کو ہم $A$ کے !![obl]{element}s کا $n$-ٹپل مان سکتے ہیں۔ مثلاً، اگر $A = \{a, b, c\}$، تو
+سیکوئنس ``$bac$'' کو ہم تِکڑی~$\tuple{b, a, c}$ مان سکتے ہیں۔ لفظ، یعنی سمبلوں کے سیکوئنس،
+کمپیوٹر سائنس میں بے حد اہم ہیں۔ ہم طے کر لیتے ہیں کہ $A$ کے ہر !![obl]{element} کو لمبائی~$1$ کا
+سیکوئنس گنیں گے، اور خالی سیٹ $\emptyset$ کو لمبائی~$0$ کا۔ تب $A$ سے بنے \emph{سارے} لفظوں کا سیٹ یہ ہے:
+\[
+A^* = \{\emptyset\} \cup A \cup A^2 \cup A^3 \cup \dots
+\]
+\end{ex}
+
+\end{document}

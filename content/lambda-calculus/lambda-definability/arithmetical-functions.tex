@@ -1,0 +1,128 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: arithmetical-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{lam}{rep}{arf}
+\olsection{علمِ حساب کے فنکشن جو لیمبڈا میں لکھے جا سکتے ہیں}
+
+\begin{prop}
+  \ollabel{prop:succ-ld}
+  اگلا نمبر دینے والا فنکشن~$\Succ$ !!{lambda definable} ہے۔
+\end{prop}
+
+\begin{proof}
+اگلا نمبر دینے والا فنکشن اس ٹرم سے لیمبڈا میں لکھا جاتا ہے:
+\begin{align*}
+  \fn{Succ} & \ident \lambd[a][\lambd[fx][f ({a} f x)]].
+  \intertext{یہ مختصر شکل ہے؛ لکھنے کے ہمارے طے شدہ طریقے سے پوری ٹرم یہ ہے:}
+  \fn{Succ} & \ident \lambd[a][\lambd[f][\lambd[x][(f (({a} f) x))]]].
+  \intertext{$\fn{Succ}$ ایسا فنکشن ہے جو انپٹ میں کوئی نمبر~$a$ لیتا ہے اور ایک دوسرا فنکشن دیتا ہے، $\lambd[fx][f ({a} f x)]$۔ یہ فنکشن خود چرچ نیومرل نہیں ہے۔ لیکن اگر انپٹ $a$ چرچ نیومرل ہو، تو یہ ریڈیوس ہو کر چرچ نیومرل بن جاتا ہے۔ دیکھیے:}
+   (\lambd[a][\lambd[fx][f ({a} f x)]])\,\num{n} & \redone
+   \lambd[fx][f ({\num{n}} f x)].
+   \intertext{اندر بیٹھی ٹرم $\num{n}fx$ ایک ریڈیکس ہے، کیونکہ $\num{n}$ ٹرم $\lambd[fx][f^nx]$ ہے۔ تو $\num{n}fx \redone f^nx$، اور اس لیے پوری ٹرم کے لیے ہمیں ملتا ہے}
+   \fn{Succ}\, \num n & \red \lambd[fx][f(f^n(x))],
+\end{align*}
+یعنی $\num{n+1}$۔
+\end{proof}
+
+\begin{ex}
+  دیکھتے ہیں کہ $\fn{Succ}$ کو~$\num{0}$ پر، یعنی $\lambd[fx][x]$ پر، لگانے سے کیا ہوتا ہے۔ ٹرموں کو ہم پورا پورا
+  لکھیں گے:
+  \begin{align*}
+    \fn{Succ}\, \num{0} & \ident (\lambd[a][\lambd[f][\lambd[x][(f (({a} f) x))]]])(\lambd[f][\lambd[x][x]])\\
+    & \redone \lambd[f][\lambd[x][(f (({(\lambd[f][\lambd[x][x]])} f) x))]] \\
+    & \redone \lambd[f][\lambd[x][(f ({(\lambd[x][x])} x))]] \\
+    & \redone \lambd[f][\lambd[x][(f x)]] \ident \num{1}\\
+  \end{align*}
+\end{ex}
+
+\begin{prob}
+  اگلا نمبر دینے والا فنکشن اس ٹرم سے بھی لیمبڈا میں لکھا جاتا ہے:
+  \begin{align*}
+    \fn{Succ}' & \ident \lambd[{n}][\lambd[fx][{n} f (f x)]]
+  \end{align*}
+  سمجھائیے کہ کیوں۔
+\end{prob}
+
+\begin{prop}
+  \ollabel{prop:add-ld}
+  جمع کا فنکشن~$\Add$ !!{lambda definable} ہے۔
+\end{prop}
+
+\begin{proof}
+جمع کا فنکشن ان ٹرموں سے لیمبڈا میں لکھا جاتا ہے:
+\begin{align*}
+  \fn{Add} & \ident \lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]]
+\intertext{یا پھر اس طرح:}
+  \fn{Add}' & \ident \lambd[{a}{b}][{a}\, \fn{Succ} \, {b}].
+\intertext{جمع کی پہلی ٹرم ایسے کام کرتی ہے: $\fn{Add}$ پہلے دو نمبر ${a}$ اور ${b}$ لیتا ہے۔ اس سے ایک فنکشن ملتا ہے جو $f$ اور $x$ لیتا ہے اور $af(bfx)$ لوٹاتا ہے۔ اگر $a$ اور $b$ چرچ نیومرل $\num{n}$ اور $\num{m}$ ہوں، تو یہ ریڈیوس ہو کر $f^{n+m}(x)$ بنتا ہے، جو ہوبہو $f^{n}(f^{m}(x))$ ہے۔ یا آہستہ آہستہ دیکھیں، تو:}
+  (\lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]])\num n\,\num m & \redone
+  \lambd[fx][\num{n}\, f (\num {m}\, f x)] \\
+  & \redone \lambd[fx][\num{n}\, f (f^m x)] \\
+  & \redone \lambd[fx][f^n (f^m x)] \ident \num {n+m}.
+\intertext{جمع کی دوسری ٹرم $\fn{Add'}$ الگ انداز سے کام کرتی ہے۔ اسے دو چرچ نیومرلوں $\num{n}$ اور $\num{m}$ پر لگائیں، تو}
+\fn{Add}' \num n \,\num m
+& \redone \num{n}\, \fn{Succ}\, \num{m}.
+\intertext{لیکن $\num{n} f x$ ہمیشہ ریڈیوس ہو کر $f^n(x)$ بنتا ہے۔ تو}
+  \num{n}\,  \fn{Succ}\, \num{m} & \red \fn{Succ}^n(\num{m}).
+\end{align*}
+$\fn{Succ}$ سے اگلا نمبر دینے والا فنکشن لیمبڈا میں لکھا جاتا ہے، اور اس فنکشن کو~$m$ پر $n$ بار لگانے سے $n+m$ ملتا ہے۔ اس لیے یہ بھی آگے ریڈیوس ہو کر~$\num{n+m}$ بن جاتا ہے۔
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:mult-ld}
+  ضرب بھی !!{lambda definable} ہے، اور اس کی ٹرم یہ ہے:
+  \[
+  \fn{Mult} \ident \lambd[ab][\lambd[fx][a (b f) x]]
+  \]
+\end{prop}
+
+\begin{proof}
+  یہ کام کیسے کرتا ہے، یہ دیکھنے کے لیے مان لیجیے کہ ہم $\fn{Mult}$ کو چرچ نیومرلوں $\num{n}$ اور $\num{m}$ پر لگاتے
+  ہیں: $\fn{Mult} \, \num{n} \, \num{m}$ ریڈیوس ہو کر $\lambd[fx][\num{n}(\num{m}\, f)x]$ بنتا ہے۔ ٹرم $\num{m} f$
+  ایک ایسا فنکشن ہے جو اپنے انپٹ پر $f$ کو $m$ بار لگاتا ہے۔ اس لیے $\num{n} (\num{m} f) x$ ``$f$ کو $m$ بار لگاؤ''
+  والے اسی فنکشن کو~$x$ پر $n$ بار لگاتا ہے۔ دوسرے لفظوں میں، ہم $x$ پر $f$ کو $n\cdot m$ بار لگاتے ہیں۔ لیکن اس سے
+  جو نارمل ٹرم ملتی ہے، وہ تو چرچ نیومرل $\num{nm}$ ہی ہے۔
+\end{proof}
+
+\begin{editorial}
+اصل میں $\eta$-ریڈکشن سے اس ٹرم کو اور بھی سادہ کیا جا سکتا ہے:
+\[
+  \fn{Mult} \ident \lambd[ab][\lambd[f][a (b f)]].
+\]
+
+لیکن تب پہلے $\eta$-ریڈکشن سمجھانی پڑے گی۔
+\end{editorial}
+
+\begin{prop}\ollabel{prop:mult-exp-ld}
+ضرب اور پاور ان ٹرموں سے لیمبڈا میں لکھے جا سکتے ہیں:
+\begin{align*}
+  \fn{Mult}' & \ident \lambd[ab][a (\fn{Add}\, b) \num{0}] \text{ اور}\\
+  \fn{Exp}'  & \ident \lambd[be][e (\fn{Mult}\, b) \num{1}].
+\end{align*}
+\end{prop}
+
+\begin{proof}
+  اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+\begin{prob}
+  سمجھائیے کہ \olref{prop:mult-exp-ld} میں ضرب اور پاور کی جو تعریفیں دی گئی ہیں، وہ کام کیوں کرتی ہیں۔
+\end{prob}
+
+\begin{editorial}
+پاور کی ایک $\lambd$-ٹرم اتنی سیدھی ہے کہ حیرانی ہوتی ہے:
+\[
+  \fn{Exp} \ident \lambd[be][e b].
+\]
+پہلا انپٹ $b$ بنیاد ہے اور دوسرا~$e$ پاور۔ یوں سمجھیے کہ نمبروں کو ہم نے جس طرح لکھا ہے، اس میں $e b$ ہی $b^e$ ہے۔ لیکن
+$\eta$-ریڈکشن کے بغیر یہ پاور~$0$ کے لیے کام نہیں کرتی۔
+\end{editorial}
+
+چرچ نیومرلوں پر پچھلا نمبر نکالنا اور گھٹانا اتنا آسان نہیں ہے جتنا لگتا ہے: اس کے لیے دو چیزوں کے جوڑے بھی ٹرموں میں لکھنے پڑتے ہیں۔
+
+\end{document}

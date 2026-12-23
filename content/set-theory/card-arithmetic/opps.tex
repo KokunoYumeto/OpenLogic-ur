@@ -1,0 +1,146 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{card-arithmetic}{opps}
+\olsection{بنیادی آپریشنوں کی تعریف}
+
+یہاں ہمیں ترتیب کا حساب نہیں رکھنا پڑتا، اس لیے کارڈینلوں کے علمِ حساب کی تعریف دینا آرڈینلوں کے علمِ حساب سے کافی آسان ہے۔ جمع، ضرب
+اور پاور، تینوں کی تعریف ہم ایک ساتھ دیں گے۔
+
+\begin{defn}
+جب $\cardfont{a}$ اور $\cardfont{b}$ کارڈینل ہوں:
+\begin{align*}
+	\cardfont{a} \cardplus \cardfont{b} &\defis 
+	\card{\cardfont{a} \disjointsum \cardfont{b}}\\
+	\cardfont{a} \cardtimes \cardfont{b} &\defis 
+	\card{\cardfont{a} \times \cardfont{b}}\\
+	\cardexpo{\cardfont{a}}{\cardfont{b}} &\defis 
+	\card{\funfromto{\cardfont{b}}{\cardfont{a}}}
+\end{align*}
+یہاں $\funfromto{X}{Y} = \Setabs{f}{f \text{ ایک فنکشن ہے: } X \to Y}$۔ (یہ دکھانا آسان ہے کہ سیٹ $X$ اور $Y$ کوئی
+بھی ہوں، سیٹ $\funfromto{X}{Y}$ ہوتا ہے؛ یہ ہم آپ پر چھوڑتے ہیں۔)
+\end{defn}
+
+\begin{prob}
+$\Zminus$ میں ثابت کیجیے کہ سیٹ $X$ اور~$Y$ کوئی بھی ہوں، سیٹ $\funfromto{X}{Y}$ ہوتا ہے۔ $\ZF$ میں کام کرتے ہوئے، $\setrank{X}$
+اور $\setrank{Y}$ سے $\setrank{\funfromto{X}{Y}}$ کا حساب لگائیے، اسی انداز سے جیسے
+\olref[sth][ord-arithmetic][using-addition]{rankcomputation} میں۔
+\end{prob}
+
+اس تعریف کو ذرا سمجھا دیں، تو شاید اچھا رہے۔ جمع کی بات کریں، تو اس میں وہ ڈسجوائنٹ جمع $\disjointsum$ کام آتی ہے جس کی تعریف
+\olref[ord-arithmetic][add]{defdissum} میں ہے؛ اور آسانی سے دیکھ سکتے ہیں کہ فائنائٹ معاملوں میں اس تعریف سے صحیح جواب نکلتا ہے۔ ضرب کی
+بات کریں، تو \olref[sfr][set][pai]{cardnmprod} بتاتی ہے کہ اگر $A$ کے $n$ ممبر ہیں اور $B$ کے $m$، تو $A \times B$ کے
+$n \cdot m$ ممبر ہیں۔ تو ہماری تعریف بس اسی خیال کو لامتناہی کے پار والی ضرب تک لے جاتی ہے۔ پاور میں بھی ایسا ہی ہے: فائنائٹ والے
+خیال کو ہم بس لامتناہی کے پار لے جا رہے ہیں۔ اصل میں کچھ معنوں میں تو لامتناہی کے پار کارڈینلوں کا علمِ حساب ``عام'' علمِ حساب جیسا کہیں زیادہ
+لگتا ہے، اور لامتناہی کے پار آرڈینلوں کا علمِ حساب اتنا نہیں:
+
+\begin{prop}\ollabel{cardplustimescommute}
+$\cardplus$ اور $\cardtimes$ کمیوٹیٹیو بھی ہیں اور ایسوسی ایٹیو بھی۔
+\end{prop}
+
+\begin{proof}
+کمیوٹیٹیو ہونے کے لیے، \olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} کے حساب سے اتنا دیکھ لینا کافی ہے کہ
+$\cardeq{(\cardfont{a} \disjointsum \cardfont{b})}{(\cardfont{b} \disjointsum \cardfont{a})}$ اور
+$\cardeq{(\cardfont{a} \times \cardfont{b})}{(\cardfont{b} \times \cardfont{a})}$۔ ایسوسی ایٹیو ہونا ہم آپ پر
+چھوڑتے ہیں۔
+\end{proof}
+
+\begin{prob}
+ثابت کیجیے کہ $\cardplus$ اور $\cardtimes$ ایسوسی ایٹیو ہیں۔
+\end{prob}
+
+\begin{prop}\ollabel{cardopsmonotone}
+مان لیجیے $\cardfont{a}, \cardfont{b}, \cardfont{c}$ کارڈینل ہیں۔
+\begin{enumerate}
+	\item\ollabel{cardopsmonotone1} اگر $\cardfont{b} \leq \cardfont{c}$، تو $\cardfont{a} \cardplus
+	\cardfont{b} \leq \cardfont{a} \cardplus \cardfont{c}$ اور $\cardfont{a} \cardtimes \cardfont{b} \leq
+	\cardfont{a} \cardtimes \cardfont{c}$۔
+	\item\ollabel{cardopsmonotone2} اگر $2 \leq \cardfont{b} \leq \cardfont{a}$، تو $\cardfont{a} \cardplus
+	\cardfont{b} \leq \cardfont{a} \cardtimes \cardfont{b}$۔
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+\olref{cardopsmonotone1} کے لیے مان لیجیے $\cardfont{b} \leq \cardfont{c}$۔ کارڈینل آرڈینل ہی ہیں، اس لیے
+$\cardfont{b} \subseteq \cardfont{c}$، اور اس طرح $\cardfont{a} \disjointsum \cardfont{b} \subseteq
+\cardfont{a} \disjointsum \cardfont{c}$ اور $\cardfont{a} \times \cardfont{b} \subseteq \cardfont{a} \times
+\cardfont{c}$۔ تو \olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} سے دعویٰ مل جاتا ہے۔
+
+\olref{cardopsmonotone2} کے لیے مان لیجیے $2 \leq \cardfont{b} \leq \cardfont{a}$۔ \olref{cardopsmonotone1}
+سے $\cardfont{a} \cardplus \cardfont{b} \leq \cardfont{a} \cardplus \cardfont{a}$۔ $2 = \{0, 1\}$ ہے، اس لیے
+$\cardfont{a} \disjointsum \cardfont{a} = \cardfont{a} \times 2$، اور اس طرح $\cardfont{a} \cardplus
+\cardfont{a} = \cardfont{a} \cardtimes 2$۔ آخر میں، پھر سے \olref{cardopsmonotone1} سے $\cardfont{a}
+\cardtimes 2 \leq \cardfont{a} \cardtimes \cardfont{b}$۔
+\end{proof}
+
+\begin{prop}
+$A$ تبھی اور صرف تبھی لامتناہی ہے جب $\card{A} \cardplus 1 = 1 \cardplus \card{A} = \card{A}$۔
+\end{prop}
+
+\begin{proof}
+جیسے \olref[cardinals][classing]{generalinfinitycharacter} میں، ویسے ہی
+\olref[ord-arithmetic][using-addition]{ordinfinitycharacter} اور
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} سے۔
+\end{proof}
+
+اس سے سمجھ میں آتا ہے کہ آرڈینلوں کی جمع اور ضرب کے لیے اور کارڈینلوں کی جمع اور ضرب کے لیے ہمیں الگ الگ سمبل کیوں چاہییں: یہ سچ مچ
+\emph{الگ الگ} آپریشن ہیں۔ اگلے دو نتیجے دکھاتے ہیں کہ آرڈینلوں کی پاور اور کارڈینلوں کی پاور بھی الگ الگ آپریشن ہیں۔ (یاد کیجیے کہ
+\olref[z][infinity-again]{defnomega} سے $2 = \{0, 1\}$ ملتا ہے):
+
+\begin{lem}\ollabel{lem:SizePowerset2Exp}
+$A$ کوئی بھی ہو، $\card{\Pow{A}} = \cardexpo{2}{\card{A}}$۔
+\end{lem}
+
+\begin{proof}
+ہر ایک ذیلی سیٹ $B \subseteq A$ کے لیے $\chi_B \in \funfromto{A}{2}$ کی تعریف ایسے رکھیے:
+\begin{align*}
+	\chi_{B}(x) &\defis
+	\begin{cases}
+		1 & \text{اگر $x\in B$}\\
+		0 & \text{ورنہ۔}
+	\end{cases}
+\end{align*}
+اب مان لیجیے $f(B) = \chi_B$؛ اس سے ایک !!{bijection} $f \colon \Pow{A} \to \funfromto{A}{2}$ ملتا ہے۔ تو
+$\cardeq{\Pow{A}}{\funfromto{A}{2}}$۔ اس لیے $\cardeq{\Pow{A}}{\funfromto{\card{A}}{2}}$، اور اس طرح
+$\card{\Pow{A}} = \card{\funfromto{\card{A}}{2}} = 2^{\card{A}}$۔
+\end{proof}
+
+یہ جھٹ پٹ ثبوت اصل میں \olref[sfr][siz][red-alt]{sec} کی ساری بات کو اپنے اندر سمیٹ لیتا ہے۔ وہاں ہم نے دکھایا تھا کہ
+$\Pow{\omega}$ کے اَن کاؤنٹیبل ہونے کے سوال کو 0 اور 1 کی لامتناہی سٹرنگوں کے سیٹ $\Bin^\omega$ کے اَن کاؤنٹیبل ہونے کے سوال میں کیسے
+``بدلا'' جائے۔ اصل میں $\Bin^{\omega}$ بس $\funfromto{\omega}{2}$ ہی ہے؛ اور ابھی کے ثبوت نے دکھایا کہ جو دلیل ہم نے
+\olref[sfr][siz][red-alt]{sec} میں دی تھی، وہ~$\omega$ کی جگہ کوئی بھی سیٹ~$A$ رکھنے پر بھی چلے گی۔ اسی نتیجے سے کارڈینلوں کی پاور کے
+بارے میں ایک بات جھٹ سے مل جاتی ہے:
+
+\begin{cor}\ollabel{cantorcor}
+ہر کارڈینل~$\cardfont{a}$ کے لیے $\cardfont{a} < \cardexpo{2}{\cardfont{a}}$۔
+\end{cor}
+
+\begin{proof}
+کانٹور کی تھیورم (\olref[sfr][siz][car]{thm:cantor}) اور \olref{lem:SizePowerset2Exp} سے۔
+\end{proof}
+\noindent
+تو $\omega < \cardexpo{2}{\omega}$۔ لیکن غور کیجیے: یہ \emph{کارڈینلوں} کی پاور کے بارے میں نتیجہ ہے۔ اسے
+\emph{آرڈینلوں} کی پاور کے سامنے رکھ کر دیکھنا چاہیے، کیونکہ وہاں $\omega = \ordexpo{2}{\omega}$ ہے
+(\olref[ord-arithmetic][expo]{sec} دیکھیے)۔
+
+جب کارڈینلوں کی پاور کی بات چل ہی رہی ہے، تو ہم تھوڑا اور ٹھیک ٹھیک یہ بھی کہہ سکتے ہیں کہ $\Real$ ``کس طرح'' !!{nonenumerable} ہے۔
+
+\begin{thm}\ollabel{continuumis2aleph0}
+$\card{\Real} = \cardexpo{2}{\omega}$
+\end{thm}
+
+\begin{proof}[ثبوت کا ڈھانچہ]
+اسے ثابت کرنے کے بہت سے طریقے ہیں۔ سب سے سیدھا یہ ہے: پہلے دکھایا جائے کہ $\cardle{\Pow{\omega}}{\Real}$ اور
+$\cardle{\Real}{\Pow{\omega}}$۔ پھر شروڈر--برنسٹین سے $\cardeq{\Real}{\Pow{\omega}}$ ملے گا، اور
+\olref[card-arithmetic][opps]{lem:SizePowerset2Exp} سے $\card{\Real} = \cardexpo{2}{\omega}$۔ ون ون فنکشن $f
+\colon \Pow{\omega} \to \Real$ اور $g \colon \Real \to \Pow{\omega}$ کی تعریف دینا ہم آپ پر چھوڑتے ہیں (اس سوال سے
+بہت کچھ سمجھ میں آتا ہے)۔
+\end{proof}
+
+\begin{prob}
+\olref[sth][card-arithmetic][opps]{continuumis2aleph0} کا ثبوت پورا کیجیے، یہ دکھا کر کہ
+$\cardle{\Pow{\omega}}{\Real}$ اور $\cardle{\Real}{\Pow{\omega}}$۔
+\end{prob}
+
+\end{document}

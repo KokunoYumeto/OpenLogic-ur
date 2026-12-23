@@ -1,0 +1,101 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{spine}{rank}
+\olsection{رینک}
+
+اب ہم نے مرحلوں کی تعریف ان سارے $V_\alpha$ سے دے دی ہے، اور ہمیں پتا ہے کہ ہر سیٹ کسی نہ کسی مرحلے کا ذیلی سیٹ ہے۔ تو اب ہم سیٹ کی
+\emph{رینک} (rank) کی تعریف دے سکتے ہیں۔ موٹے طور پر، $A$ کی رینک وہ پہلا لمحہ ہے جب $A$ بنتا ہے۔ زیادہ ٹھیک ٹھیک کہیں، تو:
+
+\begin{defn}\ollabel{defnsetrank}
+ہر سیٹ $A$ کے لیے، $\setrank{A}$ وہ سب سے چھوٹا آرڈینل $\alpha$ ہے جس کے لیے $A \subseteq V_\alpha$ ہو۔
+\end{defn}
+\begin{prop}\ollabel{ranksexist}
+	$A$ کوئی بھی ہو، $\setrank{A}$ ہوتی ہے۔
+\end{prop}
+\begin{proof}
+	اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+\begin{prob}
+	\olref[sth][spine][rank]{ranksexist} ثابت کیجیے۔
+\end{prob}
+\noindent
+رینکیں ویل آرڈرڈ ہیں، اور اس سے ہم کچھ اہم نتیجے ثابت کر سکتے ہیں:
+\begin{prop}\ollabel{valphalowerrank}
+ہر آرڈینل $\alpha$ کے لیے $V_\alpha = \Setabs{x}{\setrank{x} \in \alpha}$۔
+\end{prop}
+
+\begin{proof}
+اگر $\setrank{x} \in \alpha$، تو $x \subseteq V_{\setrank{x}} \in V_\alpha$، اس لیے $x \in V_\alpha$، کیونکہ
+$V_\alpha$ زوردار ہے (یہاں \olref[Valphabasic]{Valphabasicprops} کئی بار لگتا ہے)۔ اب الٹی سمت: اگر $x \in V_\alpha$،
+تو $x \subseteq V_\alpha$، اس لیے $\setrank{x} \leq \alpha$؛ اب لامتناہی کے پار سیدھی انڈکشن سے پتا چلتا ہے کہ $x \notin
+V_\alpha$۔
+\end{proof}
+\begin{prob}
+	\olref[sth][spine][rank]{valphalowerrank} میں لامتناہی کے پار جس سیدھی انڈکشن کا ذکر ہے، اسے پورا کیجیے۔
+\end{prob}
+
+\begin{prop}\ollabel{rankmemberslower}
+اگر $B \in A$، تو $\setrank{B} \in \setrank{A}$۔
+\end{prop}
+
+\begin{proof}
+\olref{valphalowerrank} سے $A \subseteq V_{\setrank{A}} = \Setabs{x}{\setrank{x} \in \setrank{A}}$۔
+\end{proof}
+\noindent
+اس بات سے ہم ایک ایسا نتیجہ ثابت کر سکتے ہیں جس کی مدد سے ایک طرح کی انڈکشن سے \emph{سارے سیٹوں} کے بارے میں باتیں ثابت کی جا سکتی
+ہیں:
+
+\begin{thm}[$\in$-انڈکشن کا سانچہ]
+فارمولا $\phi$ کوئی بھی ہو:
+\[
+	\forall A((\forall x \in A)\phi(x) \lif \phi(A)) \lif \forall A \phi(A).
+\]
+\end{thm}
+
+\begin{proof}
+ہم کانٹراپازیٹیو ثابت کریں گے۔ تو مان لیجیے $\lnot \forall A \phi(A)$۔ لامتناہی کے پار انڈکشن
+(\olref[ordinals][basic]{ordinductionschema}) سے، جن سیٹوں پر $\phi$ جھوٹ ہے، ان میں کوئی ایسا ہے جس کی رینک سب سے چھوٹی ہو؛ یعنی
+کوئی ایسا $A$ کہ $\lnot \phi(A)$ اور $\forall x(\setrank{x} \in \setrank{A} \lif \phi(x))$۔ اب اگر $x \in A$، تو
+\olref{rankmemberslower} سے $\setrank{x} \in \setrank{A}$، اور اس لیے $\phi(x)$؛ یعنی $(\forall x \in A)\phi(x)
+\land \lnot \phi(A)$۔
+\end{proof}\noindent اس زوردار نتیجے کو موٹے طور پر یوں سمجھا جا سکتا ہے۔ $\phi$ کو تبھی اور صرف تبھی \emph{خاندانی}
+(hereditary) کہیے جب یہ بات سچ ہو: جب بھی کسی سیٹ کے ہر !![obl]{element} پر $\phi$ سچ ہو، تب خود اس سیٹ پر بھی $\phi$ سچ
+ہو۔ تب $\in$-انڈکشن آپ کو یہ بتاتی ہے: اگر $\phi$ خاندانی ہے، تو ہر سیٹ پر $\phi$ سچ ہے۔
+
+رینک کی بات (فی الحال) سمیٹنے کے لیے ہم کچھ ایسے دعوے ثابت کریں گے جن کی جھلک پہلے کئی بار مل چکی ہے۔
+
+\begin{prop}\ollabel{ranksupstrict}
+$\setrank{A} = \supstrict_{x \in A}\setrank{x}$۔
+\end{prop}
+
+\begin{proof}
+مان لیجیے $\alpha = \supstrict_{x \in A}\setrank{x}$۔ \olref{rankmemberslower} سے $\alpha \leq \setrank{A}$۔
+لیکن اگر $x \in A$، تو $\setrank{x} \in \alpha$، اور اس طرح \olref{valphalowerrank} سے $x \in V_\alpha$، اور اس لیے
+$A \subseteq V_\alpha$، یعنی $\setrank{A} \leq \alpha$۔ اس لیے $\setrank{A} = \alpha$۔
+\end{proof}
+
+\begin{cor}\ollabel{ordsetrankalpha}
+ہر آرڈینل $\alpha$ کے لیے $\setrank{\alpha} = \alpha$۔
+\end{cor}
+
+\begin{proof}
+لامتناہی کے پار انڈکشن کے لیے مان لیجیے کہ ہر $\beta \in \alpha$ کے لیے $\setrank{\beta} = \beta$ ہے۔ اب
+\olref{ranksupstrict} سے $\setrank{\alpha} = \supstrict_{\beta \in \alpha}\setrank{\beta} =
+\supstrict_{\beta \in \alpha}\beta = \alpha$۔
+\end{proof}
+
+آخر میں، اس نتیجے کا ایک چھوٹا سا ثبوت جس کا وعدہ \olref[foundation]{sec} کے اختتام میں کیا تھا، یعنی یہ کہ $\ZFminus$ میں کنڈیشنل
+$\emph{قاعدہ} \Rightarrow \emph{بنیاد}$ ثابت ہوتا ہے۔ (غور کیجیے کہ ``رینک'' کی بات اور \olref{rankmemberslower} اس ثبوت میں ہمارے کام آ سکتے ہیں۔ وجہ، جیسا اس حصے کی شروعات میں کہا تھا، یہ ہے کہ انہیں $\ZFminus + \text{قاعدہ}$ سے ہی رکھا جا
+سکتا ہے۔)
+
+\begin{prop}[$\ZFminus + \text{قاعدہ}$ میں کام کرتے ہوئے]\ollabel{zfminusregularityfoundation} بنیاد کا ایکسیوم سچ ہے۔
+\end{prop}
+
+\begin{proof}
+کوئی بھی $A \neq \emptyset$ لیجیے، اور ایسا کوئی $B \in A$ جس کی رینک سب سے چھوٹی ہو۔ اگر $c \in B$، تو
+\olref{rankmemberslower} سے $\setrank{c} \in \setrank{B}$، اور اس لیے $c \notin A$، کیونکہ $B$ کو ہم نے چنا ہی ایسے ہے۔
+\end{proof}
+
+\end{document}

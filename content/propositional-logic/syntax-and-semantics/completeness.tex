@@ -1,0 +1,109 @@
+% Part: propositional-logic
+% Chapter: propositional-logic 
+% Section: completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pl}{prp}{com}
+
+\olsection{پروپوزیشنل لاجک کی کمپلیٹنس}
+
+\begin{defn}
+\ollabel{def:MaxCon}
+!![obl]{formula}s کا سیٹ $\Gamma$ \emph{میکسیمل اور تضاد سے پاک} (maximally consistent) ہے، اگر وہ تضاد سے پاک ہو، اور جب بھی
+$\Delta$ ایسا تضاد سے پاک سیٹ ہو کہ $\Gamma \subseteq \Delta$، تب $\Gamma = \Delta$ ہو۔
+\end{defn}
+
+\begin{lem}[سچ کا لیما]
+  \ollabel{lem:truth}
+مان لیجیے $\Gamma$ میکسیمل اور تضاد سے پاک ہے۔ تب:
+\begin{enumerate}
+\item \ollabel{lem:truth-1} $!A \in \Gamma$ تبھی اور صرف تبھی جب $\lnot !A
+  \notin \Gamma$؛
+\item \ollabel{lem:truth-2} $\Gamma \Proves !A$ تبھی اور صرف تبھی جب $!A \in \Gamma$؛ 
+\item \ollabel{lem:truth-3} $!A \lif !B \in \Gamma$ تبھی اور صرف تبھی جب
+  $!A \notin \Gamma$ ہو یا $!B \in \Gamma$۔
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+\begin{enumerate}
+\item مان لیجیے $!A \in \Gamma$۔ اگر $\lnot !A \in \Gamma$ بھی ہو، تو
+  $\Gamma$ تضاد والا ہے۔ اور اگر $\Gamma$ میں نہ $!A$ ہو، نہ $\lnot!A$، تو
+  \olref[pl][axd][prv]{prop:provability-exhaustive} سے $\Gamma\cup\{!A\}$ اور
+  $\Gamma \cup \{\lnot !A\}$ میں سے ایک تضاد سے پاک ہے، یعنی $\Gamma$ میکسیمل
+  نہیں ہے۔ دوسری سمت بھی اسی طرح ثابت ہوتی ہے۔
+\item اگر $!A \in \Gamma$، تو ظاہر ہے، $\Gamma \Proves !A$۔ اب دوسری سمت: مان لیجیے $\Gamma \Proves !A$۔ اگر $!A \notin \Gamma$، تو \olref{lem:truth-1} سے
+  $\lnot !A \in \Gamma$۔ تب $\Gamma \Proves !A$ بھی ہے اور $\Gamma \Proves \lnot !A$
+  بھی، اور یہ تضاد ہے۔
+\item یہ سوال آپ کے لیے ہے۔
+\end{enumerate}
+\end{proof}
+
+\olref{lem:truth}\olref{lem:truth-2} میں دائیں سے بائیں والی بات دکھاتی ہے کہ $\Gamma$ \emph{ڈیڈکشن کے تحت بند}
+(deductively closed) ہے، یعنی ہر~$!A$ کے لیے، اگر $\Gamma \Proves !A$، تو $!A \in \Gamma$۔
+
+\begin{prob}
+  \olref{lem:truth} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+\begin{thm}[کمپلیٹنس] 
+\ollabel{thm:completeness} 
+اگر $\Gamma$ تضاد سے پاک ہے، تو $\Gamma$ پورا اتر سکتا ہے۔
+\end{thm}
+
+\begin{proof}
+مان لیجیے $!A_0$، $!A_1$،~\dots{} زبان کے سارے !![obl]{formula}s کی ایک لسٹ ہے، جس میں کوئی چھُوٹا نہیں ہے۔ اب ہم !![obl]{formula}s
+کے سیٹوں کا ایک بڑھتا ہوا سیکوئنس $\Gamma_0$، $\Gamma_1$،~\dots{} ریکرژن سے طے کرتے ہیں، اس طرح:
+\begin{align*}
+\Gamma_0 & = \Gamma\\
+\Gamma_{n+1} &  =
+\begin{cases}
+  \Gamma_n \cup \{!A_n\} & \text{اگر $\Gamma_n \cup \{!A_n\}$ تضاد سے پاک ہو؛}\\
+  \Gamma_n \cup \{\lnot !A_n\} & \text{ورنہ۔}
+\end{cases}
+\end{align*}
+پھر یہ طے کیجیے:
+\[
+\Gamma^* = \bigcup_{0\le n}\Gamma_n.
+\]
+اب آگے ثبوت میں ہم ایک ایک کر کے یہ باتیں ثابت کرتے ہیں:
+\begin{enumerate}
+\item ہر $n$ کے لیے سیٹ $\Gamma_n$ تضاد سے پاک ہے ($n$ پر انڈکشن سے،
+  \olref[pl][axd][prv]{prop:provability-exhaustive} کی مدد سے)؛
+\item $\Gamma^*$ تضاد سے پاک ہے؛
+\item $\Gamma^*$ میکسیمل ہے۔
+\end{enumerate}
+پھر ویلیوایشن $v$ یوں طے کیجیے: $v(p_i) = \True$ تبھی اور صرف تبھی جب $p_i \in \Gamma^*$۔ اب $!A$ پر انڈکشن سے دکھایا جاتا
+ہے کہ زیادہ پیچیدہ !![obl]{sentence}s کے لیے بھی $\Gamma^*$ میں ہونا اور $v$ کے حساب سے سچ ہونا، دونوں ایک ہی بات ہیں:
+$\overline{v}(!A) = \True$ تبھی اور صرف تبھی جب $!A \in \Gamma^*$۔ خاص طور پر، $\Gamma^*$ ویلیوایشن $v$ پر پورا اترتا ہے۔ اور
+$\Gamma \subseteq \Gamma^*$ ہے، اس لیے $\Gamma$ بھی پورا اتر سکتا ہے، جو ہمیں چاہیے تھا۔
+\end{proof}
+
+\begin{cor}
+اگر $\Gamma \Entails !A$، تو $\Gamma \Proves !A$۔
+\end{cor}
+
+\begin{proof}
+اگر $\Gamma\Proves/ !A$، تو \olref[pl][axd][prv]{prop:prov-incons} سے $\Gamma \cup \{\lnot !A\}$ تضاد سے پاک ہے۔ اس لیے
+کمپلیٹنس تھیورم سے $\Gamma \cup \{\lnot !A\}$ پورا اتر سکتا ہے، اور $\Gamma \Entails/ !A$۔
+\end{proof}
+
+\begin{prop}[کمپیکٹنس تھیورم]
+\ollabel{prop:compactness}
+$\Gamma$ تبھی اور صرف تبھی پورا اتر سکتا ہے جب $\Gamma$ کا ہر \emph{فائنائٹ} ذیلی سیٹ $\Gamma_0$ پورا اتر سکے۔
+\end{prop}
+
+\begin{proof}
+$\Gamma$ تبھی اور صرف تبھی کہیں پورا نہیں اتر سکتا جب وہ تضاد والا ہو۔ اور وہ تبھی اور صرف تبھی تضاد والا ہے جب $\Gamma$ کا کوئی
+  فائنائٹ ذیلی سیٹ $\Gamma_0$ تضاد والا ہو۔ اور یہ تبھی اور صرف تبھی ہوتا ہے جب $\Gamma$ کا کوئی فائنائٹ ذیلی سیٹ $\Gamma_0$ کہیں پورا
+  نہ اتر سکے۔
+\end{proof}
+
+\begin{cor}
+$\Gamma \Entails !A$ تبھی اور صرف تبھی جب $\Gamma$ کے کسی فائنائٹ ذیلی سیٹ $\Gamma_0$ کے لیے $\Gamma_0 \Entails !A$ ہو۔
+\end{cor}
+
+\end{document}

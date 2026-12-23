@@ -1,0 +1,65 @@
+% Part: first-order-logic
+% Chapter: models-theories
+% Section: size-of-structures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{mat}{siz}
+
+\olsection{سٹرکچر کتنا بڑا ہے، یہ جملوں سے کہنا}
+
+\begin{explain}
+سٹرکچروں کی کچھ خاصیتیں ہم زبان کے ان سمبلوں کے بغیر بھی بیان کر سکتے ہیں جو لاجک سے باہر کے ہیں۔ مثلاً، ایسے !!{sentence}s
+ہیں جو !![obl]{structure} میں تبھی اور صرف تبھی سچ ہیں جب !![obl]{structure} کے !![obl]{domain} میں کم سے کم~$n$،
+زیادہ سے زیادہ~$n$، یا ٹھیک~$n$ !!{element}s ہوں، جہاں~$n$ کوئی ایک طے شدہ نمبر ہے۔
+\end{explain}
+
+\begin{prop}
+یہ !!{sentence}
+\begin{multline*}
+  !A_{\ge n} \ident \lexists[x_1][\lexists[x_2][\dots\lexists[x_n][{}]]]\\
+  \begin{aligned}
+  (\eq/[x_1][x_2] \land {}
+  \eq/[x_1][x_3] \land \eq/[x_1][x_4] \land \dots \land \eq/[x_1][x_n] \land {}\\
+\eq/[x_2][x_3] \land \eq/[x_2][x_4] \land \dots \land {} \eq/[x_2][x_n] \land {} \\
+\vdots\\
+\eq/[x_{n-1}][x_n])
+\end{aligned}
+\end{multline*}
+!![obl]{structure}~$\Struct M$ میں تبھی اور صرف تبھی سچ ہے جب $\Domain M$ میں کم سے کم $n$ !!{element}s ہوں۔ اس لیے
+$\Sat{M}{\lnot !A_{\ge n+1}}$ تبھی اور صرف تبھی جب $\Domain M$ میں زیادہ سے زیادہ~$n$ !!{element}s ہوں۔
+
+\end{prop}
+
+\begin{prop}
+یہ !!{sentence}
+\begin{multline*}
+!A_{= n} \ident \lexists[x_1][\lexists[x_2][\dots\lexists[x_n][{}]]] \\
+\begin{aligned}
+  (\eq/[x_1][x_2] \land {}
+  \eq/[x_1][x_3] \land \eq/[x_1][x_4] \land \dots \land \eq/[x_1][x_n] \land {}\\
+\eq/[x_2][x_3] \land \eq/[x_2][x_4] \land \dots \land {} \eq/[x_2][x_n] \land {} \\
+\vdots\\
+\eq/[x_{n-1}][x_n] \land {} \\
+\lforall[y][(\eq[y][x_1] \lor \dots \lor \eq[y][x_n]]))
+\end{aligned}
+\end{multline*}
+!![obl]{structure}~$\Struct M$ میں تبھی اور صرف تبھی سچ ہے جب $\Domain M$ میں ٹھیک $n$ !!{element}s ہوں۔
+\end{prop}
+
+\begin{prop}
+!!{structure} تبھی اور صرف تبھی لامتناہی ہے جب وہ اس سیٹ کا ماڈل ہو:
+\[
+\{!A_{\ge 1}, !A_{\ge 2}, !A_{\ge 3}, \dots \}.
+\]
+\end{prop}
+
+ایسا کوئی اکیلا جملہ نہیں ہے جس میں صرف لاجک کے سمبل ہوں اور جو~$\Struct M$ میں تبھی اور صرف تبھی سچ ہو جب $\Domain M$
+لامتناہی ہو۔ لیکن لاجک سے باہر کے !!{predicate}s لے کر ایسے !!{sentence}s ضرور دیے جا سکتے ہیں جن کے صرف لامتناہی ماڈل ہیں
+(حالانکہ ہر لامتناہی !!{structure} ان کا ماڈل نہیں ہوتا)۔ سٹرکچر کا فائنائٹ ہونا، اور سٹرکچر کا !!{nonenumerable}
+ہونا، یہ دو خاصیتیں تو !![obl]{sentence}s کے لامتناہی سیٹ سے بھی بیان نہیں کی جا سکتیں۔ یہ باتیں کمپیکٹنس تھیورم اور
+لووینہائم–سکولم تھیورم سے نکلتی ہیں۔
+
+\end{document}

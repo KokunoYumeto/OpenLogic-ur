@@ -1,0 +1,162 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: filtrations-def
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{fil}{fil}
+
+\olsection{فلٹریشن کسے کہتے ہیں}
+
+ہم $\Gamma$ کے ذریعے $\mModel{M}$ کے کسی ``واحد'' فلٹریشن کی تعریف نہیں دیں گے۔ ہم یہ طے کریں گے کہ کوئی
+ماڈل~$\mModel{M^*}$ ماڈل~$\mModel{M}$ کی فلٹریشن کب گنا جائے۔ ساری فلٹریشنوں میں دنیاؤں کا سیٹ~$W^*$ ایک ہی ہوتا ہے،
+اور ویلیوایشن~$V^*$ بھی ایک ہی۔ لیکن الگ الگ فلٹریشنوں کے پہنچ کے ریلیشن~$R^*$ الگ الگ ہو سکتے ہیں۔ پھر بھی، فلٹریشن گنے
+جانے کے لیے $R^*$ کو کچھ شرطیں پوری کرنی ہوتی ہیں۔ یہ ٹھیک وہی شرطیں ہیں جو ہمیں مرکزی نتیجہ ثابت کرنے کے لیے چاہیے ہوں گی،
+یعنی یہ کہ $\mSat{M}{!A}[w]$ تبھی اور صرف تبھی جب $\mSat{M^*}{!A}[{[w]}]$، بشرطیکہ $!A \in \Gamma$ ہو۔
+
+\begin{defn}\ollabel{defn:filtration}
+  مان لیجیے $\Gamma$ ذیلی فارمولوں کے تحت بند ہے اور $\mModel{M} = \tuple{W, R, V}$۔ \emph{$\Gamma$ کے ذریعے $\mModel{M}$
+  کی فلٹریشن} ہر وہ ماڈل $\mModel{M^*} = \tuple{W^*,R^*,V^*}$ ہے جس میں:
+  \begin{enumerate}
+  \item $W^* = \Setabs{[w]}{w \in W}$؛
+  \item \ollabel{defn:filtration-R}
+    ہر $u,v \in W$ کے لیے:
+    \begin{enumerate}
+    \item \ollabel{defn:filtration-R1}
+      اگر $Ruv$، تو $R^*[u][v]$؛
+    \tagitem{prvBox}{\ollabel{defn:filtration-R2}
+      اگر $R^*[u][v]$، تو ہر $\Box !A \in \Gamma$ کے لیے: اگر
+      $\mSat{M}{\Box!A}[u]$، تو $\mSat{M}{!A}[v]$}{}؛
+    \tagitem{prvDiamond}{\ollabel{defn:filtration-R3}
+      اگر $R^*[u][v]$، تو ہر $\Diamond !A \in \Gamma$ کے لیے: اگر
+      $\mSat{M}{!A}[v]$، تو $\mSat{M}{\Diamond!A}[u]$۔}{}
+    \end{enumerate}
+  \item $V^*(p) = \Setabs{[u]}{u \in V(p)}$۔
+  \end{enumerate}
+\end{defn}
+
+ذرا ٹھہر کر سوچنا چاہیے کہ $V^*(p)$ ہے کیا: یہ ان ساری دنیاؤں~$w$ کی ایکویولینس کلاسوں~$[w]$ کا سیٹ ہے
+جہاں~$\mModel{M}$ میں $p$ سچ ہے۔ ایک طرف، اگر $w \in V(p)$، تو اس تعریف سے $[w] \in V^*(p)$۔ لیکن ضروری نہیں کہ اگر
+$[w] \in V^*(p)$ ہو، تو $w \in V(p)$ بھی ہو۔ اگر $[w] \in V^*(p)$ ہو، تو یقینی بس اتنا ہے کہ \emph{کسی}~$u \in V(p)$ کے
+لیے $[w] = [u]$ ہے۔ اور ظاہر ہے، $[w] = [u]$ کا مطلب یہی ہے کہ $w \equiv u$۔ تو جب $[w] \in V^*(p)$ ہو، تب ہم (بس) اتنا کہہ
+سکتے ہیں کہ کسی $u \in V(p)$ کے لیے $w \equiv u$ ہے۔
+
+\begin{thm}\ollabel{thm:filtrations}
+  اگر $\mModel{M^*}$ سیٹ $\Gamma$ کے ذریعے $\mModel{M}$ کی فلٹریشن ہے، تو ہر $!A \in \Gamma$ اور ہر $w \in W$ کے لیے
+  $\mSat{M}{!A}[w]$ تبھی اور صرف تبھی جب $\mSat{M^*}{!A}[{[w]}]$۔
+\end{thm}
+
+\begin{proof}
+  $!A$ پر انڈکشن سے، اور اس بات کی مدد سے کہ $\Gamma$ ذیلی فارمولوں کے تحت بند ہے۔ $!A \in \Gamma$ ہے اور $\Gamma$
+  ذیلی !![obl]{formula}s کے تحت بند ہے، اس لیے~$!A$ کے سارے ذیلی !!{formula}s بھی~$\Gamma$ میں ہیں۔ اس طرح انڈکشن کے ہر قدم میں
+  انڈکشن کا مفروضہ~$!A$ کے ذیلی !![obl]{formula}s پر لاگو ہوتا ہے۔
+  \begin{enumerate}
+    \tagitem{prvFalse}{\indcase{!A}{\lfalse}{نہ
+        $\mSat{M}{\indfrm}[w]$ ہے، نہ $\mSat{M^*}{\indfrm}[{[w]}]$۔}}{}
+    \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M}{\indfrm}[w]$ بھی ہے اور $\mSat{M^*}{\indfrm}[{[w]}]$ بھی۔}}{}
+    \item \indcase{!A}{p}{دائیں سے بائیں والی سمت فوراً مل جاتی ہے: اگر
+      $\mSat{M}{\indfrm}[w]$، تو $w \in V(p)$، اور اس سے $[w]
+      \in V^*(p)$ ملتا ہے، یعنی $\mSat{M^*}{\indfrm}[{[w]}]$۔ اب دوسری سمت:
+      مان لیجیے $\mSat{M^*}{\indfrm}[{[w]}]$، یعنی $[w] \in
+      V^*(p)$۔ تب کسی $v \in V(p)$ کے لیے $w \equiv v$۔ اور ظاہر ہے، تب $\mSat{M}{p}[v]$ بھی ہے۔ کیونکہ $w \equiv v$، اس لیے $w$ اور $v$ میں~$\Gamma$ کے بالکل ایک ہی !!{formula}s سچ ہیں۔ ہم نے مانا ہے کہ $p
+      \in \Gamma$، اور $\mSat{M}{p}[v]$ ہے، اس لیے $\mSat{M}{\indfrm}[w]$۔}
+
+    \tagitem{prvNot}{\indcase{!A}{\lnot !B}
+         {\iftag{probNot}{یہ سوال آپ کے لیے ہے۔}
+         {$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب $\mSat/{M}{!B}[w]$۔
+          انڈکشن کے مفروضے سے، $\mSat/{M}{!B}[w]$ تبھی اور صرف تبھی جب
+          $\mSat/{M^*}{!B}[{[w]}]$۔ اور آخر میں، $\mSat/{M^*}{!B}[{[w]}]$
+          تبھی اور صرف تبھی جب $\mSat{M^*}{\indfrm}[{[w]}]$۔}}}{}
+
+    \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}
+          {\iftag{probAnd}{یہ سوال آپ کے لیے ہے۔}
+          {$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب $\mSat{M}{!B}[w]$ اور
+          $\mSat{M}{!C}[w]$، دونوں ہوں۔ انڈکشن کے مفروضے سے، $\mSat{M}{!B}[w]$
+          تبھی اور صرف تبھی جب $\mSat{M^*}{!B}[{[w]}]$، اور $\mSat{M}{!C}[w]$ تبھی اور صرف تبھی جب
+          $\mSat{M^*}{!C}[{[w]}]$۔ اور $\mSat{M^*}{\indfrm}[{[w]}]$
+          تبھی اور صرف تبھی جب $\mSat{M^*}{!B}[{[w]}]$ اور
+          $\mSat{M^*}{!C}[{[w]}]$، دونوں ہوں۔}}}{}
+
+    \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}
+          {\iftag{probOr}{یہ سوال آپ کے لیے ہے۔}
+          {$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب $\mSat{M}{!B}[w]$ یا
+          $\mSat{M}{!C}[w]$ ہو۔ انڈکشن کے مفروضے سے، $\mSat{M}{!B}[w]$
+          تبھی اور صرف تبھی جب $\mSat{M^*}{!B}[{[w]}]$، اور $\mSat{M}{!C}[w]$ تبھی اور صرف تبھی جب
+          $\mSat{M^*}{!C}[{[w]}]$۔ اور $\mSat{M^*}{\indfrm}[{[w]}]$
+          تبھی اور صرف تبھی جب $\mSat{M^*}{!B}[{[w]}]$ یا
+          $\mSat{M^*}{!C}[{[w]}]$ ہو۔}}}{}
+
+    \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}
+          {\iftag{probIf}{یہ سوال آپ کے لیے ہے۔}
+          {$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب $\mSat/{M}{!B}[w]$ یا
+          $\mSat{M}{!C}[w]$ ہو۔ انڈکشن کے مفروضے سے، $\mSat{M}{!B}[w]$
+          تبھی اور صرف تبھی جب $\mSat{M^*}{!B}[{[w]}]$، اور $\mSat{M}{!C}[w]$ تبھی اور صرف تبھی جب
+          $\mSat{M^*}{!C}[{[w]}]$۔ اور $\mSat{M^*}{\indfrm}[{[w]}]$
+          تبھی اور صرف تبھی جب $\mSat/{M^*}{!B}[{[w]}]$ یا
+          $\mSat{M^*}{!C}[{[w]}]$ ہو۔}}}{}
+
+    \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}
+          {\iftag{probIff}{یہ سوال آپ کے لیے ہے۔}
+          {$\mSat{M}{\indfrm}[w]$ تبھی اور صرف تبھی جب یا تو $\mSat{M}{!B}[w]$ اور
+          $\mSat{M}{!C}[w]$، دونوں ہوں، یا $\mSat/{M}{!B}[w]$ اور
+          $\mSat/{M}{!C}[w]$، دونوں ہوں۔ انڈکشن کے مفروضے سے، $\mSat{M}{!B}[w]$
+          تبھی اور صرف تبھی جب $\mSat{M^*}{!B}[{[w]}]$، اور $\mSat{M}{!C}[w]$ تبھی اور صرف تبھی جب
+          $\mSat{M^*}{!C}[{[w]}]$۔ اور $\mSat{M^*}{\indfrm}[{[w]}]$
+          تبھی اور صرف تبھی جب یا تو $\mSat{M^*}{!B}[{[w]}]$ اور
+          $\mSat{M^*}{!C}[{[w]}]$، دونوں ہوں، یا $\mSat/{M^*}{!B}[{[w]}]$ اور
+          $\mSat/{M^*}{!C}[{[w]}]$، دونوں ہوں۔}}}{}
+
+    \tagitem{prvBox}{\indcase{!A}{\Box !B}
+          {\iftag{probBox}{یہ سوال آپ کے لیے ہے۔}
+          {مان لیجیے $\mSat{M}{\indfrm}[w]$۔ ہمیں دکھانا ہے کہ
+          $\mSat{M^*}{\indfrm}[{[w]}]$، تو کوئی بھی ایسی دنیا $v$ لیجیے جس کے لیے
+          $R^*[w][v]$ ہو۔
+          \olref{defn:filtration}\olref{defn:filtration-R2} سے ہمیں
+          $\mSat{M}{!B}[v]$ ملتا ہے، اور انڈکشن کے مفروضے سے
+          $\mSat{M^*}{!B}[{[v]}]$۔ $v$ کوئی بھی دنیا ہو سکتی تھی، اس لیے
+          $\mSat{M^*}{\indfrm}[{[w]}]$۔
+
+          اب دوسری سمت: مان لیجیے $\mSat{M^*}{\indfrm}[{[w]}]$، اور کوئی بھی ایسی دنیا $v$ لیجیے جس کے لیے $Rwv$ ہو۔
+          \olref{defn:filtration}\olref{defn:filtration-R1} سے
+          $R^*[w][v]$ ہے، اس لیے $\mSat{M^*}{!B}[{[v]}]$؛ انڈکشن کے
+          مفروضے سے $\mSat{M}{!B}[v]$، اور $v$ کوئی بھی دنیا ہو سکتی تھی، اس لیے
+          $\mSat{M}{\indfrm}[w]$۔}}}{}
+
+    \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}
+          {\iftag{probDiamond}{یہ سوال آپ کے لیے ہے۔}
+          {مان لیجیے $\mSat{M}{\indfrm}[w]$۔ تب کسی $v \in W$ کے لیے
+          $Rwv$ اور $\mSat{M}{!B}[v]$، دونوں ہیں۔ انڈکشن کے مفروضے سے
+          $\mSat{M^*}{!B}[{[v]}]$، اور
+          \olref{defn:filtration}\olref{defn:filtration-R1} سے
+          $R^*[w][v]$۔ اس طرح $\mSat{M^*}{\indfrm}[{[w]}]$۔
+
+          اب مان لیجیے $\mSat{M^*}{\indfrm}[{[w]}]$۔ تب کسی ایسی $[v] \in W^*$ کے لیے، جس کے لیے $R^*[w][v]$ ہے، $\mSat{M^*}{!B}[{[v]}]$ ہے۔
+          انڈکشن کے مفروضے سے $\mSat{M}{!B}[v]$۔ اور
+          \olref{defn:filtration}\olref{defn:filtration-R3} سے ہمیں
+          $\mSat{M}{\indfrm}[w]$ ملتا ہے۔}}}{}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[nml][fil][fil]{thm:filtrations} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+جو بات ماڈل کی دنیاؤں میں سچ ہونے پر لاگو ہے، وہی پورے ماڈل میں سچ ہونے پر بھی لاگو ہے، اور ماڈلوں کی کسی کلاس میں ویلیڈ
+ہونے پر بھی۔
+
+\begin{cor}
+  مان لیجیے $\Gamma$ ذیلی فارمولوں کے تحت بند ہے۔ تب:
+  \begin{enumerate}
+  \item اگر $\mModel{M^*}$ سیٹ $\Gamma$ کے ذریعے $\mModel{M}$ کی فلٹریشن ہے، تو ہر $!A \in \Gamma$ کے لیے:
+    $\mSat{M}{!A}$ تبھی اور صرف تبھی جب $\mSat{M^*}{!A}$۔
+  \item اگر $\mClass{C}$ ماڈلوں کی ایک کلاس ہے اور $\Gamma(\mClass{C})$ ان ساری فلٹریشنوں کی کلاس جو $\Gamma$ کے ذریعے
+    $\mClass{C}$ کے ماڈلوں سے بنتی ہیں، تو کوئی بھی !!{formula}~$!A \in \Gamma$ کلاس $\mClass{C}$ میں تبھی اور صرف تبھی ویلیڈ
+    ہے جب وہ $\Gamma(\mClass{C})$ میں ویلیڈ ہو۔
+  \end{enumerate}
+\end{cor}
+
+
+
+\end{document}

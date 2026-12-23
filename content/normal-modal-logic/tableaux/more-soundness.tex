@@ -1,0 +1,220 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: more-soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{tab}{msn}
+
+\olsection{نئے اصول بھی بھروسہ مند ہیں}
+
+کسی اصول کو ہم ماڈلوں کی کسی کلاس کے لیے بھروسہ مند کہتے ہیں، اگر یہ بات صحیح ہو: جب بھی !![obl]{tableau} کی کوئی شاخ اس کلاس
+کے کسی ماڈل میں پوری اتر سکتی ہے، تب اصول لگانے سے جو شاخ بنتی ہے، وہ بھی اس کلاس کے کسی ماڈل میں پوری اتر سکتی ہے۔
+
+\begin{prop}
+  \ollabel{prop:soundness-T}
+  \iftag{prvBox}{\Ax{T}$\Box$}{}
+  \iftag{notprvBox,notprvDiamond}{}{ اور }
+  \iftag{prvDiamond}{\Ax{T}$\Diamond$}{}
+  ریفلیکسیو ماڈلوں کے لیے
+  \iftag{notprvBox,notprvDiamond}{بھروسہ مند ہے}{بھروسہ مند ہیں}۔
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{شاخ کو $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$ پر T$\Box$
+  لگا کر آگے بڑھایا گیا ہے:
+  \iftag{probBox}{یہ سوال آپ کے لیے ہے۔}{اس سے شاخ پر ایک نیا !!{signed
+      formula}~$\sFmla{\True}{!B}[\sigma]$ آتا ہے۔ مان لیجیے
+    $\mSat{M}{\Gamma}[f]$، اور اس لیے خاص طور پر $\mSat{M}{\Box
+      !B}[f(\sigma)]$۔ $R$ ریفلیکسیو ہے، اس لیے ہم جانتے ہیں کہ
+    $Rf(\sigma)f(\sigma)$ ہے۔ تو $\mSat{M}{!B}[f(\sigma)]$، یعنی
+    $\mModel{M}, f$ کے حساب سے $\sFmla{\True}{!B}[\sigma]$ پورا اترتا ہے۔}}{}
+\tagitem{prvDiamond}{شاخ کو $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$ پر T$\Diamond$
+  لگا کر آگے بڑھایا گیا ہے:
+  \iftag{probDiamond}{یہ سوال آپ کے لیے ہے۔}{اس سے شاخ پر ایک نیا !!{signed
+      formula}~$\sFmla{\False}{!B}[\sigma]$ آتا ہے۔ مان لیجیے
+    $\mSat{M}{\Gamma}[f]$، اور اس لیے خاص طور پر $\mSat/{M}{\Diamond
+      !B}[f(\sigma)]$۔ $R$ ریفلیکسیو ہے، اس لیے ہم جانتے ہیں کہ
+    $Rf(\sigma)f(\sigma)$ ہے۔ تو $\mSat/{M}{!B}[f(\sigma)]$، یعنی
+    $\mModel{M}, f$ کے حساب سے $\sFmla{\False}{!B}[\sigma]$ پورا اترتا ہے۔}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  \olref[nml][tab][msn]{prop:soundness-T} کا ثبوت پورا کیجیے۔
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-D}
+  \iftag{prvBox}{\Ax{D}$\Box$}{}
+  \iftag{notprvBox,notprvDiamond}{}{ اور }
+  \iftag{prvDiamond}{\Ax{D}$\Diamond$}{}
+  سیریل ماڈلوں کے لیے
+  \iftag{notprvBox,notprvDiamond}{بھروسہ مند ہے}{بھروسہ مند ہیں}۔
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{شاخ کو $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$ پر D$\Box$
+  لگا کر آگے بڑھایا گیا ہے:
+  \iftag{probBox}{یہ سوال آپ کے لیے ہے۔}{اس سے شاخ پر ایک نیا !!{signed
+      formula}~$\sFmla{\True}{\Diamond !B}[\sigma]$ آتا ہے۔ مان لیجیے
+    $\mSat{M}{\Gamma}[f]$، اور اس لیے خاص طور پر
+    $\mSat{M}{\Box !B}[f(\sigma)]$۔ $R$ سیریل ہے، اس لیے ایسی کوئی $w \in W$ ہے جس کے لیے $Rf(\sigma)w$ ہے۔ تب $\mSat{M}{!B}[w]$ ہے، اور اس لیے
+    $\mSat{M}{\Diamond !B}[f(\sigma)]$ بھی۔ تو $\mModel{M}, f$ کے حساب سے
+    $\sFmla{\True}{\Diamond!B}[\sigma]$ پورا اترتا ہے۔}}{}
+\tagitem{prvDiamond}{شاخ کو $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$ پر D$\Diamond$
+  لگا کر آگے بڑھایا گیا ہے:
+  \iftag{probDiamond}{یہ سوال آپ کے لیے ہے۔}{اس سے شاخ پر ایک نیا !!{signed
+      formula}~$\sFmla{\False}{\Box !B}[\sigma]$ آتا ہے۔ مان لیجیے
+    $\mSat{M}{\Gamma}[f]$، اور اس لیے خاص طور پر
+    $\mSat/{M}{\Diamond !B}[f(\sigma)]$۔ $R$ سیریل ہے، اس لیے ایسی کوئی $w \in W$ ہے جس کے لیے $Rf(\sigma)w$ ہے۔ تب $\mSat/{M}{!B}[w]$ ہے، اور اس لیے
+    $\mSat/{M}{\Box !B}[f(\sigma)]$ بھی۔ تو $\mModel{M}, f$ کے حساب سے
+    $\sFmla{\False}{\Box!B}[\sigma]$ پورا اترتا ہے۔}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  \olref[nml][tab][msn]{prop:soundness-D} کا ثبوت پورا کیجیے۔
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-B}
+  \iftag{prvBox}{\Ax{B}$\Box$}{}
+  \iftag{notprvBox,notprvDiamond}{}{ اور }
+  \iftag{prvDiamond}{\Ax{B}$\Diamond$}{}
+  سمیٹرک ماڈلوں کے لیے
+  \iftag{notprvBox,notprvDiamond}{بھروسہ مند ہے}{بھروسہ مند ہیں}۔
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{شاخ کو $\sFmla{\True}{\Box !B}[\sigma.n] \in \Gamma$ پر B$\Box$
+  لگا کر آگے بڑھایا گیا ہے:
+  \iftag{probBox}{یہ سوال آپ کے لیے ہے۔}{اس سے شاخ پر ایک نیا !!{signed
+      formula}~$\sFmla{\True}{!B}[\sigma]$ آتا ہے۔ مان لیجیے
+    $\mSat{M}{\Gamma}[f]$، اور اس لیے خاص طور پر $\mSat{M}{\Box
+      !B}[f(\sigma.n)]$۔ $f$ ماڈل~$\mModel{M}$ میں شاخ کے پریفکسوں کا
+    مطلب ہے، اس لیے ہم جانتے ہیں کہ
+    $Rf(\sigma)f(\sigma.n)$ ہے۔ $R$ سمیٹرک ہے، اس لیے
+    $Rf(\sigma.n)f(\sigma)$ بھی ہے۔ اور $\mSat{M}{\Box !B}[f(\sigma.n)]$ ہے،
+    اس لیے $\mSat{M}{!B}[f(\sigma)]$۔ تو $\mModel{M}, f$ کے حساب سے
+    $\sFmla{\True}{!B}[\sigma]$ پورا اترتا ہے۔}}{}
+\tagitem{prvDiamond}{شاخ کو $\sFmla{\False}{\Diamond !B}[\sigma.n] \in \Gamma$ پر B$\Diamond$
+  لگا کر آگے بڑھایا گیا ہے:
+  \iftag{probDiamond}{یہ سوال آپ کے لیے ہے۔}{اس سے شاخ پر ایک نیا !!{signed
+      formula}~$\sFmla{\False}{!B}[\sigma]$ آتا ہے۔ مان لیجیے
+    $\mSat{M}{\Gamma}[f]$، اور اس لیے خاص طور پر $\mSat/{M}{\Diamond
+      !B}[f(\sigma.n)]$۔ $f$ ماڈل~$\mModel{M}$ میں شاخ کے پریفکسوں کا
+    مطلب ہے، اس لیے ہم جانتے ہیں کہ
+    $Rf(\sigma)f(\sigma.n)$ ہے۔ $R$ سمیٹرک ہے، اس لیے
+    $Rf(\sigma.n)f(\sigma)$ بھی ہے۔ اور $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$ ہے،
+    اس لیے $\mSat/{M}{!B}[f(\sigma)]$۔ تو $\mModel{M}, f$ کے حساب سے
+    $\sFmla{\False}{!B}[\sigma]$ پورا اترتا ہے۔}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  \olref[nml][tab][msn]{prop:soundness-B} کا ثبوت پورا کیجیے۔
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-4}
+  \iftag{prvBox}{\Ax{4}$\Box$}{}
+  \iftag{notprvBox,notprvDiamond}{}{ اور }
+  \iftag{prvDiamond}{\Ax{4}$\Diamond$}{}
+  ٹرانزیٹیو ماڈلوں کے لیے
+  \iftag{notprvBox,notprvDiamond}{بھروسہ مند ہے}{بھروسہ مند ہیں}۔
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{شاخ کو $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$ پر 4$\Box$
+  لگا کر آگے بڑھایا گیا ہے:
+  \iftag{probBox}{یہ سوال آپ کے لیے ہے۔}{اس سے شاخ پر ایک نیا !!{signed
+      formula}~$\sFmla{\True}{\Box!B}[\sigma.n]$ آتا ہے۔ مان لیجیے
+    $\mSat{M}{\Gamma}[f]$، اور اس لیے خاص طور پر
+    $\mSat{M}{\Box !B}[f(\sigma)]$۔ $f$ ماڈل~$\mModel{M}$ میں شاخ کے
+    پریفکسوں کا مطلب ہے، اور $\sigma.n$ پہلے سے استعمال ہو چکا
+    ہونا چاہیے، اس لیے ہم جانتے ہیں کہ $Rf(\sigma)f(\sigma.n)$ ہے۔ اب کوئی بھی ایسی
+    دنیا $w$ لیجیے جس کے لیے $Rf(\sigma.n)w$ ہے۔ $R$ ٹرانزیٹیو ہے، اس لیے
+    $Rf(\sigma)w$۔ اور $\mSat{M}{\Box !B}[f(\sigma)]$ ہے، اس لیے
+    $\mSat{M}{!B}[w]$۔ اس طرح $\mSat{M}{\Box !B}[f(\sigma.n)]$ ہے، اور
+    $\mModel{M}, f$ کے حساب سے $\sFmla{\True}{\Box !B}[\sigma.n]$ پورا اترتا ہے۔}}{}
+\tagitem{prvDiamond}{شاخ کو $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$ پر 4$\Diamond$
+  لگا کر آگے بڑھایا گیا ہے:
+  \iftag{probDiamond}{یہ سوال آپ کے لیے ہے۔}{اس سے شاخ پر ایک نیا !!{signed
+      formula}~$\sFmla{\False}{\Diamond!B}[\sigma.n]$ آتا ہے۔ مان لیجیے
+    $\mSat{M}{\Gamma}[f]$، اور اس لیے خاص طور پر
+    $\mSat/{M}{\Diamond !B}[f(\sigma)]$۔ $f$ ماڈل~$\mModel{M}$ میں شاخ کے
+    پریفکسوں کا مطلب ہے، اور $\sigma.n$ پہلے سے استعمال ہو چکا
+    ہونا چاہیے، اس لیے ہم جانتے ہیں کہ $Rf(\sigma)f(\sigma.n)$ ہے۔ اب کوئی بھی ایسی
+    دنیا $w$ لیجیے جس کے لیے $Rf(\sigma.n)w$ ہے۔ $R$ ٹرانزیٹیو ہے، اس لیے
+    $Rf(\sigma)w$۔ اور $\mSat/{M}{\Diamond !B}[f(\sigma)]$ ہے، اس لیے
+    $\mSat/{M}{!B}[w]$۔ اس طرح $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$ ہے، اور
+    $\mModel{M}, f$ کے حساب سے $\sFmla{\False}{\Diamond !B}[\sigma.n]$ پورا اترتا ہے۔}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  \olref[nml][tab][msn]{prop:soundness-4} کا ثبوت پورا کیجیے۔
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-4r}
+  \iftag{prvBox}{\Ax{4r}$\Box$}{}
+  \iftag{notprvBox,notprvDiamond}{}{ اور }
+  \iftag{prvDiamond}{\Ax{4r}$\Diamond$}{}
+  اقلیدسی ماڈلوں کے لیے
+  \iftag{notprvBox,notprvDiamond}{بھروسہ مند ہے}{بھروسہ مند ہیں}۔
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{شاخ کو $\sFmla{\True}{\Box !B}[\sigma.n] \in \Gamma$ پر 4r$\Box$
+  لگا کر آگے بڑھایا گیا ہے:
+  \iftag{probBox}{یہ سوال آپ کے لیے ہے۔}{اس سے شاخ پر ایک نیا !!{signed
+      formula}~$\sFmla{\True}{\Box!B}[\sigma]$ آتا ہے۔ مان لیجیے
+    $\mSat{M}{\Gamma}[f]$، اور اس لیے خاص طور پر $\mSat{M}{\Box
+      !B}[f(\sigma.n)]$۔ $f$ ماڈل~$\mModel{M}$ میں شاخ کے پریفکسوں کا
+    مطلب ہے، اس لیے ہم جانتے ہیں کہ
+    $Rf(\sigma)f(\sigma.n)$ ہے۔ اب کوئی بھی ایسی دنیا $w$ لیجیے جس کے لیے $Rf(\sigma)w$ ہے۔ $R$ اقلیدسی ہے، اس لیے $Rf(\sigma.n)w$۔ اور
+    $\mSat{M}{\Box !B}[f(\sigma).n]$ ہے، اس لیے $\mSat{M}{!B}[w]$۔ اس طرح
+    $\mSat{M}{\Box !B}[f(\sigma)]$ ہے، اور $\mModel{M}, f$ کے حساب سے
+    $\sFmla{\True}{\Box !B}[\sigma]$ پورا اترتا ہے۔}}{}
+\tagitem{prvDiamond}{شاخ کو $\sFmla{\False}{\Diamond !B}[\sigma.n] \in \Gamma$ پر 4r$\Diamond$
+  لگا کر آگے بڑھایا گیا ہے:
+  \iftag{probDiamond}{یہ سوال آپ کے لیے ہے۔}{اس سے شاخ پر ایک نیا !!{signed
+      formula}~$\sFmla{\True}{\Box!B}[\sigma]$ آتا ہے۔ مان لیجیے
+    $\mSat{M}{\Gamma}[f]$، اور اس لیے خاص طور پر $\mSat/{M}{\Diamond
+      !B}[f(\sigma.n)]$۔ $f$ ماڈل~$\mModel{M}$ میں شاخ کے پریفکسوں کا
+    مطلب ہے، اس لیے ہم جانتے ہیں کہ
+    $Rf(\sigma)f(\sigma.n)$ ہے۔ اب کوئی بھی ایسی دنیا $w$ لیجیے جس کے لیے $Rf(\sigma)w$ ہے۔ $R$ اقلیدسی ہے، اس لیے $Rf(\sigma.n)w$۔ اور
+    $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$ ہے، اس لیے $\mSat/{M}{!B}[w]$۔ اس طرح
+    $\mSat/{M}{\Diamond !B}[f(\sigma)]$ ہے، اور $\mModel{M}, f$ کے حساب سے
+    $\sFmla{\False}{\Diamond !B}[\sigma]$ پورا اترتا ہے۔}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  \olref[nml][tab][msn]{prop:soundness-4r} کا ثبوت پورا کیجیے۔
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:soundness-logics} \olref[mru]{tab:logics-rules} میں دیے گئے !!{tableau} سسٹم ماڈلوں کی اپنی اپنی کلاس کے لیے بھروسہ مند ہیں۔
+\end{cor}
+
+\end{document}

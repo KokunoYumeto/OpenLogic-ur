@@ -1,0 +1,26 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: computably-axiomatizable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{inc}{tcp}{cax}
+
+\olsection{\printtoken{S}{axiomatizable} تھیوریاں}
+
+ہم کہتے ہیں کہ تھیوری $\Th{T}$ \emph{!!{axiomatizable}} ہے، اگر اس کے ایکسیوموں کا کوئی کمپیوٹیبل سیٹ~$A$ ہو۔ ($A$ تھیوری $\Th{T}$ کے ایکسیوموں کا سیٹ ہے، اس کا مطلب ہے کہ $T = \Setabs{!A}{A \Proves !A}$۔) نیچرل نمبروں کے لیے جو بھی ``ڈھنگ کے'' ایکسیوم دیے جائیں، ان میں یہ خاصیت ہوگی۔ خاص طور پر، جس بھی تھیوری کے ایکسیوموں کا سیٹ فائنائٹ ہو، وہ !!{axiomatizable} ہے۔
+
+\begin{lem}
+مان لیجیے $\Th{T}$ !!{axiomatizable} ہے۔ تب $\Th{T}$ !!{computably enumerable} ہے۔
+\end{lem}
+
+\begin{proof}
+مان لیجیے $A$ تھیوری $\Th{T}$ کے ایکسیوموں کا ایک کمپیوٹیبل سیٹ ہے۔ $!A \in T$ ہے یا نہیں، یہ پتا کرنے کے لیے بس ایکسیوموں سے $!A$ کی !!a{derivation} ڈھونڈتے جائیے۔
+
+یہی بات تھوڑا دوسرے انداز سے: جملہ $!A$ تھیوری $\Th{T}$ میں تبھی اور صرف تبھی ہے جب $A$ میں ایکسیوموں کی ایک ایسی فائنائٹ لسٹ $!B_1$، \dots، $!B_k$ ہو جس کے لیے فرسٹ آرڈر لاجک میں $(!B_1 \land \dots \land !B_k) \lif !A$ کی !!a{derivation} ہے۔ لیکن ہمیں پہلے سے پتا ہے کہ جس بھی سیٹ کی تعریف کی شکل ``ایسا کوئی \dots{} ہے کہ \dots'' ہو، وہ !!{c.e.} ہوتا ہے، بشرطیکہ دوسرا ``\dots''
+کمپیوٹیبل ہو۔
+\end{proof}
+
+\end{document}

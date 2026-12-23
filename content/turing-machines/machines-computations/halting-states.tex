@@ -1,0 +1,60 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: halting-states
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{tur}{mac}{hal}
+\olsection{جس سٹیٹ میں مشین رک جائے}
+
+\begin{explain}
+ہماری تعریف میں مشینیں تبھی رکتی ہیں جب کرنے کو کوئی ہدایت نہ بچے۔ لیکن ٹیورنگ مشینوں کو عام طور پر ایسے بھی دکھایا جاتا ہے کہ ان میں رکنے کے لیے ہی ایک الگ \emph{رکنے والی سٹیٹ} (halting state)~$h$ ہو، یعنی $h \in Q$۔
+
+رکنے والی سٹیٹ کے پیچھے کی سوچ سیدھی ہے: جب مشین اپنا کام پورا کر لے (وہ انپٹ منظور کرنے کو تیار ہو، یا آؤٹ پٹ لکھ چکی ہو)، تو وہ سٹیٹ~$h$ میں چلی جاتی ہے اور وہاں رک جاتی ہے۔ کچھ مشینوں میں رکنے والی دو سٹیٹیں ہوتی ہیں: ایک جو انپٹ منظور کرتی ہے، اور ایک جو نامنظور۔
+\end{explain}
+
+\begin{ex}\emph{رکنے والی سٹیٹ}۔
+یہ بات صاف کرنے کے لیے پہلے جفت جانچنے والی مشین میں تھوڑی تبدیلی کرتے ہیں۔ لکیروں کی تعداد جفت ہونے پر مشین سٹیٹ~$q_0$ میں رکے، اس کی جگہ ہم ایک ہدایت جوڑ سکتے ہیں جو مشین کو رکنے والی سٹیٹ میں بھیج دے۔
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial, state]         (A)                     {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below of=A] {$h$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (B)
+  	    edge node {\TMtrans{\TMblank}{\TMblank}{N}} (C)
+        (B) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{R}} (B)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (A);
+\end{tikzpicture}
+\]
+
+مثال کو تھوڑا اور بڑھاتے ہیں۔ جب مشین کو پتا چلتا ہے کہ انپٹ میں لکیروں کی تعداد طاق ہے، تب وہ کبھی نہیں رکتی۔ ہم مشین میں ایک \emph{نامنظور} کرنے والی سٹیٹ بھی ڈال سکتے ہیں: چکر کٹوانے والی ہدایت کو ہٹا کر اس کی جگہ ایک ہدایت رکھ دیجیے جو نامنظور کرنے والی سٹیٹ~$r$ میں لے جائے۔
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)                     {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below of=A] {$h$};
+  \node[state]         (D) [below of=B] {$r$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (B)
+  	    edge node {\TMtrans{\TMblank}{\TMblank}{N}} (C)
+        (B) edge node {\TMtrans{\TMblank}{\TMblank}{N}} (D)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (A);
+\end{tikzpicture}
+\]
+\end{ex}
+
+\begin{explain}
+ایسی جگہوں پر رکنے کے لیے الگ سے ایک سٹیٹ رکھنا فائدے کا ہو سکتا ہے، کیونکہ تب صاف نظر آتا ہے کہ مشین کن انپٹ کو منظور کرتی ہے اور کنہیں نامنظور۔ لیکن یہ دھیان رکھنا ضروری ہے کہ الگ سے رکنے والی سٹیٹ شامل کرنے سے حساب لگانے کی طاقت ذرا بھی نہیں بڑھتی۔ اسی طرح، رکنے کی تھوڑی ڈھیلی ڈھالی تعریف کے بھی اپنے فائدے ہیں۔ اس باب میں رکنے کی جو تعریف اب تک
+چلی ہے، اس سے \emph{رکنے کے مسئلے} والا ثبوت سمجھ میں بھی آتا ہے اور دکھانا بھی آسان رہتا ہے۔ اس لیے ہم اپنی پہلی والی تعریف پر ہی چلیں گے۔
+\end{explain}
+
+\end{document}

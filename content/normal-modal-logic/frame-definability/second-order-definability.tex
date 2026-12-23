@@ -1,0 +1,132 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: second-order-definability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{frd}{st}
+
+\olsection{فریموں کی سیکنڈ آرڈر تعریف}
+
+فریموں کی کسی خاصیت کی تعریف موڈل فارمولوں سے دی جا سکے، تو ضروری نہیں کہ اس کی فرسٹ آرڈر تعریف بھی دی جا سکے۔
+لیکن اگر ہم ایک جگہ والے پریڈیکیٹوں پر بھی ``ہر'' اور ``کوئی'' لگانے دیں (انہیں مونیڈک سیکنڈ آرڈر کوانٹیفائر کہتے
+ہیں)، تو فریموں کی ان ساری خاصیتوں کی تعریف مل جاتی ہے جن کی تعریف موڈل فارمولے دے سکتے ہیں۔ ترکیب یہ ہے: موڈل
+!!{formula} کسی دنیا میں کن شرطوں پر سچ ہے، اس کا فرسٹ آرڈر !![obl]{formula}s سے ایک پکا تعلق ہے، اور ہم اسی تعلق سے کام لیتے ہیں۔ اسے موڈل فارمولوں کا فرسٹ آرڈر فارمولوں میں سٹینڈرڈ ترجمہ (standard translation) کہتے ہیں۔
+جس زبان میں یہ ترجمہ ہوتا ہے، اس میں پہنچ کے ریلیشن کے لیے دو جگہوں والا ایک !!{predicate}~$Q$ تو ہے ہی، ساتھ میں~$!A$ میں
+آنے والے ہر !![obl]{propositional variable}~$\Obj p_i$ کے لیے ایک جگہ والا !!{predicate}~$P_i$ بھی ہے۔
+
+\begin{defn}
+  \emph{سٹینڈرڈ ترجمہ}~$\ST_x(!A)$ انڈکشن سے اس طرح طے ہوتا ہے:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \lfalse$۔}}{}
+  \tagitem{prvTrue}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \ltrue$۔}}{}
+  \item \indcase{!A}{\Obj p_i}{$\ST_x(\indfrm) = \Atom{P_i}{x}$۔}
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\ST_x(\indfrm) = \lnot \ST_x(!B)$۔}}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \land \ST_x(!C))$۔}}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \lor \ST_x(!C))$۔}}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \lif \ST_x(!C))$۔}}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \liff \ST_x(!C))$۔}}{}
+  \tagitem{prvBox}{\indcase{!A}{\Box !B}{$\ST_x(\indfrm) =
+      \lforall[y][(\Atom{Q}{x,y} \lif \ST_y(!B))]$۔}}{}
+  \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{$\ST_x(\indfrm) =
+      \lexists[y][(\Atom{Q}{x,y} \land \ST_y(!B))]$۔}}{}
+  \end{enumerate}
+\end{defn}
+
+مثلاً، $\ST_x(\Box p \lif p)$ یہ فارمولا ہے: $\lforall[y][(\Atom{Q}{x,y}
+  \lif \Atom{P}{y})] \lif \Atom{P}{x}$۔ $\ST_x(!A)$ کی زبان کے کسی بھی !![obl]{structure} میں یہ چیزیں ہونی چاہییں:
+ایک ڈومین، $Q$ کو دیا گیا دو جگہوں والا ایک ریلیشن، اور ایک جگہ والے !![obl]{predicate}s~$P_i$ کو دیے گئے ڈومین کے
+ذیلی سیٹ۔ دوسرے لفظوں میں، ایسا !!{structure} ٹھیک انہی حصوں سے بنتا ہے جن سے~$!A$ کا ماڈل: ڈومین دنیاؤں کا سیٹ ہے،
+$Q$ کو دیا گیا دو جگہوں والا ریلیشن پہنچ کا ریلیشن ہے، اور $P_i$ کو دیے گئے ذیلی سیٹ وہی~$V(\Obj p_i)$ ہیں۔ تو آپ کو
+حیرانی نہیں ہوگی کہ $!A$ کا کسی موڈل ماڈل میں پورا اترنا، اور $\ST_x(!A)$ کا اس سے میل کھاتے !![obl]{structure} میں
+پورا اترنا، دونوں ایک ہی بات ٹھہرتے ہیں:
+
+\begin{prop}\ollabel{prop:st}
+  مان لیجیے $\mModel{M} = \tuple{W, R, V}$، اور $\Struct{M'}$ وہ فرسٹ آرڈر !!{structure} ہے جس میں
+  $\Domain{M'} = W$، $\Assign{Q}{M'} = R$ اور $\Assign{P_i}{M'} = V(\Obj p_i)$ ہے، اور $s(x) = w$۔ تب
+  \[
+  \mSat{M}{!A}[w] \text{ تبھی اور صرف تبھی جب } \Sat{M'}{\ST_x(!A)}[s]
+  \]
+\end{prop}
+
+\begin{proof}
+  $!A$ پر انڈکشن سے۔
+\end{proof}
+
+\begin{prop}
+  مان لیجیے $!A$ ایک موڈل !!{formula} ہے اور $\mModel{F} = \tuple{W, R}$ ایک فریم۔ مان لیجیے $\Struct{F'}$ وہ
+  فرسٹ آرڈر !!{structure} ہے جس میں $\Domain{F'} = W$ اور $\Assign{Q}{F'} = R$ ہے، اور $!A'$ یہ سیکنڈ آرڈر
+  فارمولا ہے:
+  \[
+  \lforall[X_1][\dots\lforall[X_n][\lforall[x][
+        \SSubst{\ST_x(!A)}{\subst{X_1}{P_1}, \dots,
+          \subst{X_n}{P_n}}]]],
+  \]
+  یہاں $P_1$، \dots، $P_n$ وہ سارے ایک جگہ والے !!{predicate}s ہیں جو~$\ST_x(!A)$ میں آتے ہیں۔ تب
+  \[
+  \mModel{F} \Entails !A \text{ تبھی اور صرف تبھی جب } \Sat{F'}{!A'}
+  \]
+\end{prop}
+
+\begin{proof}
+  $\Sat{F'}{!A'}$ تبھی اور صرف تبھی جب یہ صحیح ہو: ہر اس !![obl]{structure}~$\mModel{M'}$ کے لیے، جس میں $i = 1$،
+  \dots،~$n$ کے لیے $\Assign{P_i}{M'} \subseteq W$ ہے، اور ہر اس $s$ کے لیے، جس میں $s(x) \in W$ ہے،
+  $\Sat{M'}{\ST_x(!A)}[s]$۔ \olref{prop:st} سے، ایسا تبھی اور صرف تبھی ہوتا ہے جب~$\mModel{F}$ پر بنے ہر
+  ماڈل~$\mModel{M}$ اور ہر دنیا~$w \in W$ کے لیے $\mSat{M}{!A}[w]$ ہو، یعنی جب $\mModel{F} \Entails !A$ ہو۔
+\end{proof}
+
+\begin{defn}
+  مان لیجیے سیکنڈ آرڈر زبان میں دو جگہوں والا ایک ہی !!{predicate}~$P$ ہے۔ فریموں کی کلاس~$\mClass{F}$ کی
+  \emph{سیکنڈ آرڈر تعریف دی جا سکتی ہے} (second-order definable) اگر اس زبان میں ایسا کوئی !!{sentence}~$!A$ ہو،
+  جس کے کوانٹیفائر صرف مونیڈک سیٹ ویری ایبلوں پر چلتے ہوں، اور جس کے لیے یہ صحیح ہو:
+  $\mModel{F} = \tuple{W, R} \in \mClass{F}$ تبھی اور صرف تبھی جب اس !![obl]{structure}~$\Struct{M}$ میں
+  $\Sat{M}{!A}$ ہو جس کا $\Domain{M} = W$ اور $\Assign{P}{M} = R$ ہے۔
+\end{defn}
+
+\begin{cor}
+  اگر فریموں کی کسی کلاس کی تعریف کوئی !!{formula}~$!A$ دیتا ہے، تو ان فریموں کے پہنچ کے ریلیشنوں کی کلاس کی
+  تعریف کوئی مونیڈک سیکنڈ آرڈر جملہ دے دیتا ہے۔
+\end{cor}
+
+\begin{proof}
+  پچھلے ثبوت کے مونیڈک سیکنڈ آرڈر جملے~$!A'$ میں یہ خاصیت ہے۔
+\end{proof}
+
+مثال کے طور پر، !![obl]{formula}~$\Box p \lif p$ کو پھر سے دیکھیے۔ وہ ریفلیکسیو ہونے کی تعریف دیتا ہے۔ ظاہر ہے، ریفلیکسیو
+ہونے کی فرسٹ آرڈر تعریف تو !!{sentence}~$\lforall[x][\Atom{Q}{x,x}]$ دے ہی دیتا ہے۔ لیکن اس کی تعریف یہ
+مونیڈک سیکنڈ آرڈر !!{sentence} بھی دیتا ہے:
+\[
+\lforall[X][\lforall[x][(\lforall[y][(\Atom{Q}{x,y} \lif \Atom{X}{y})]
+    \lif \Atom{X}{x})]].
+\]
+ظاہر ہے، اس کا مطلب یہی ہوا کہ یہ دونوں جملے ایکویولینٹ (equivalent) ہیں۔ اس بات کا یقین آپ براہ راست بھی کر سکتے ہیں۔ پہلے
+مان لیجیے کہ سیکنڈ آرڈر جملہ کسی !![obl]{structure}~$\Struct{M}$ میں سچ ہے۔ $x$ اور $X$ دونوں پر ``ہر'' لگا ہے،
+اس لیے باقی حصہ ہر $x \in W$ اور ہر سیٹ~$X \subseteq W$ کے لیے لازماً صحیح ہوگا، اور اس لیے سیٹ $\Setabs{z}{Rxz}$ کے لیے
+بھی، جہاں $R = \Assign{Q}{M}$ ہے۔ تو جس بھی~$s$ کے لیے $s(x) \in W$ اور $s(X) = \Setabs{z}{Rxz}$ ہو، اس کے لیے ہمیں
+$\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
+    \Atom{X}{y})] \lif \Atom{X}{x}}$ ملتا ہے۔ لیکن $s(X)$ کو ہم نے جس طرح چنا ہے، اس سے اس کا مطلب ہوا
+$\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
+    \Atom{Q}{x,y})] \lif \Atom{Q}{x,x}}[s]$، اور یہ $\Atom{Q}{x,x}$ کے ایکویولینٹ ہے، کیونکہ کنڈیشنل کا پہلا حصہ
+ویلیڈ ہے۔ اور $s(x)$ کچھ بھی ہو سکتا ہے، اس لیے $\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$۔
+
+اب مان لیجیے کہ $\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$، اور دکھاتے ہیں کہ
+$\Sat{M}{\lforall[X][\lforall[x][(\lforall[y][(\Atom{Q}{x,y} \lif
+        \Atom{X}{y})] \lif \Atom{X}{x})]]}$۔ کوئی بھی اسائنمنٹ~$s$ لیجیے، اور مان لیجیے
+$\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
+    \Atom{X}{y})]}[s]$۔ مان لیجیے $s'$ وہ اسائنمنٹ ہے جو~$s$ سے اگر کہیں الگ
+ہے، تو صرف $y$ پر، اور جس میں $s'(y) = s(x)$ ہے۔ تب
+$\Sat{M}{\Atom{Q}{x,y} \lif \Atom{X}{y}}[s']$، یعنی $\Sat{M}{\Atom{Q}{x,x} \lif \Atom{X}{x}}[s]$۔ اور
+$\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$ ہے، اس لیے پہلا حصہ سچ ہے، اور ہمیں $\Sat{M}{\Atom{X}{x}}[s]$ ملتا ہے۔ یہی تو
+ہمیں دکھانا تھا۔
+
+فریموں کی کچھ کلاسیں ایسی ہیں جن کی تعریف موڈل فارمولے دے دیتے ہیں، مگر جن کی فرسٹ آرڈر تعریف نہیں دی جا سکتی۔
+اس لیے~$!A'$ کی شکل کا مونیڈک سیکنڈ آرڈر !!{sentence} ہمیشہ کسی فرسٹ آرڈر !![obl]{sentence} کے ایکویولینٹ نہیں
+ہوتا۔ اور ایسا کوئی طے شدہ طریقہ (effective method) نہیں ہے جو فیصلہ کر دے کہ ان میں سے کون سے ایکویولینٹ ہوتے ہیں۔
+
+\end{document}

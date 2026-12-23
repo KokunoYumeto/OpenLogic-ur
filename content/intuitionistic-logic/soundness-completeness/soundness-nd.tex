@@ -1,0 +1,144 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: soundness-nd
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{int}{sc}{snd}
+
+\olsection{نیچرل ڈیڈکشن بھروسہ مند ہے}
+
+اب ہم ثابت کریں گے کہ نیچرل ڈیڈکشن ریلیشنل ماڈلوں والی سیمینٹکس کے حساب سے بھروسہ مند ہے۔ یعنی ہم دکھائیں گے کہ اگر کوئی
+!!{formula} مفروضوں کے کسی سیٹ سے !!{derivable} ہے، تو وہ !!{formula} مفروضوں کے اس سیٹ کا لاجیکل نتیجہ بھی ہے۔
+
+\begin{thm}[ساؤنڈنس]
+  \ollabel{thm:soundness}
+  اگر $\Gamma \Proves !A$، تو $ \Gamma \Entails !A$۔
+\end{thm}
+
+\begin{proof}
+  ہم ثابت کرتے ہیں کہ اگر $\Gamma \Proves !A$، تو $\Gamma \Entails !A$۔ ثبوت~$\Gamma$ سے~$!A$ کی !![obl]{derivation} پر
+  انڈکشن سے ہے۔
+
+  \begin{enumerate}
+  \item اگر !!{derivation} میں بس مفروضہ~$!A$ ہے اور کچھ نہیں، تو
+    $!A \Proves !A$ ہے، اور ہمیں دکھانا ہے کہ $!A \Entails !A$۔
+    مان لیجیے $\mSat{M}{!A}[w]$۔ تب $\mSat{M}{!A}[w]$ تو ہے ہی۔
+
+  \item !!{derivation} $\Intro{\land}$ پر ختم ہوتی ہے:
+    \iftag{probAnd}{یہ سوال آپ کے لیے ہے۔}{!!{undischarged}
+      مفروضوں~$\Gamma$ سے بنیاد $!B$ کی !!{derivation} ہے، اور
+      !!{undischarged} مفروضوں~$\Delta$ سے بنیاد~$!C$ کی۔ ان سے پتا چلتا ہے کہ $\Gamma \Proves
+      !B$ اور $\Delta \Proves !C$۔ انڈکشن کے مفروضے سے
+      $\Gamma \Entails !B$ اور $\Delta \Entails !C$۔ ہمیں
+      دکھانا ہے کہ $\Gamma \cup \Delta \Entails !A \land !B$، کیونکہ پوری
+      !![obl]{derivation} کے !!{undischarged} مفروضے
+      $\Gamma$ اور ساتھ میں $\Delta$ ہیں۔ تو مان لیجیے $\mSat{M}{\Gamma
+        \cup \Delta}[w]$۔ تب $\mSat{M}{\Gamma}[w]$ بھی ہے۔ $\Gamma
+      \Entails !B$ ہے، اس لیے $\mSat{M}{!B}[w]$۔ اسی طرح $\mSat{M}{!C}[w]$۔ تو
+      $\mSat{M}{!B \land !C}[w]$۔}
+
+  \item !!{derivation} $\Elim{\land}$ پر ختم ہوتی ہے:
+    \iftag{probAnd}{یہ سوال آپ کے لیے ہے۔}{!!{undischarged} مفروضوں $\Gamma$ سے بنیاد $!B
+        \land !C$ کی !!{derivation} ہے، اور اس سے پتا چلتا
+        ہے کہ $\Gamma \Proves !B \land !C$۔ انڈکشن کے مفروضے سے
+        $\Gamma \Entails !B \land !C$۔ ہمیں دکھانا ہے کہ $\Gamma
+        \Entails !B$۔ تو مان لیجیے $\mSat{M}{\Gamma}[w]$۔ $\Gamma
+        \Entails !B \land !C$ ہے، اس لیے $\mSat{M}{!B \land !C}[w]$۔ تب
+        $\mSat{M}{!B}[w]$ بھی ہے۔ اسی طرح، اگر $\Elim\land$ کا نتیجہ~$!C$ ہے، تو
+        $\Gamma \Entails !C$۔}
+
+  \item !!{derivation} $\Intro{\lor}$ پر ختم ہوتی ہے:
+    \iftag{probOr}{یہ سوال آپ کے لیے ہے۔}{مان لیجیے بنیاد $!B$ ہے، اور~$!B$ پر
+      ختم ہونے والی !![obl]{derivation} کے !!{undischarged} مفروضے
+      $\Gamma$ ہیں۔ تب $\Gamma \Proves !B$ ہے، اور انڈکشن کے
+      مفروضے سے $\Gamma \Entails !B$۔ ہمیں دکھانا ہے کہ
+      $\Gamma \Entails !B \lor !C$۔ مان لیجیے $\mSat{M}{\Gamma}[w]$۔
+      $\Gamma \Entails !B$ ہے، اس لیے $\mSat{M}{!B}[w]$۔ لیکن تب $\mSat{M}{!B
+        \lor !C}[w]$ بھی ہے۔ اسی طرح، اگر بنیاد~$!C$ ہے، تو
+      $\Gamma \Entails !C$ ہے۔}
+
+  \item !!{derivation}~$\Elim{\lor}$ پر ختم ہوتی ہے:
+    \iftag{probOr}{یہ سوال آپ کے لیے ہے۔}{بنیادوں پر ختم ہونے والی !!{derivation}s
+      یہ ہیں: !!{undischarged}
+      مفروضوں~$\Gamma$ سے $!B \lor !C$ کی، !!{undischarged} مفروضوں $\Delta_1 \cup \{!B\}$ سے $!D$ کی، اور !!{undischarged} مفروضوں~$\Delta_2 \cup \{!C\}$ سے بھی $!D$ کی۔ تو $\Gamma \Proves
+      !B \lor !C$، $\Delta_1 \cup \{!B\} \Proves !D$، اور $\Delta_2
+      \cup \{!C\} \Proves !D$ ہیں۔ انڈکشن کے مفروضے سے $\Gamma
+      \Entails !B \lor !C$، $\Delta_1 \cup \{!B\} \Entails !D$، اور
+      $\Delta_2 \cup \{!C\} \Entails !D$۔ ہمیں ثابت کرنا ہے کہ
+      $\Gamma \cup \Delta_1 \cup \Delta_2 \Entails !D$۔
+
+    مان لیجیے $\mSat{M}{\Gamma \cup \Delta_1 \cup \Delta_2}[w]$۔ تب
+    $\mSat{M}{\Gamma}[w]$ ہے، اور $\Gamma \Entails !B \lor !C$ ہونے کی وجہ سے
+    $\mSat{M}{!B \lor !C}[w]$ بھی۔ $\mSat{M}{}$ کی تعریف سے یا تو
+    $\mSat{M}{!B}[w]$ ہے یا $\mSat{M}{!C}[w]$۔ تو دو کیس ہیں:
+    (a)~$\mSat{M}{!B}[w]$۔ تب $\mSat{M}{\Delta_1 \cup \{!B\}}[w]$۔
+    $\Delta_1 \cup \{!B\} \Entails !D$ ہے، اس لیے $\mSat{M}{!D}[w]$۔
+    (b)~$\mSat{M}{!C}[w]$۔ تب $\mSat{M}{\Delta_2 \cup \{!C\}}[w]$۔
+    $\Delta_2 \cup !C \Entails !D$ ہے، اس لیے $\mSat{M}{!D}[w]$۔ تو
+    دونوں ہی کیسوں میں $\mSat{M}{!D}[w]$ ہے، اور یہی ہمیں دکھانا تھا۔}
+
+  \item !!{derivation} $\Intro{\lif}$ پر ختم ہوتی ہے اور اس کا نتیجہ~$!B\lif
+    !C$ ہے۔ تب بنیاد~$!C$ ہے، اور بنیاد پر ختم ہونے والی !![obl]{derivation} کے
+    !!{undischarged} مفروضے~$\Gamma \cup
+    \{!B\}$ ہیں۔ تو $\Gamma \cup \{!B\} \Proves !C$ ہے، اور انڈکشن کے
+    مفروضے سے $\Gamma \cup \{!B\} \Entails !C$۔ ہمیں
+    دکھانا ہے کہ $\Gamma \Entails !B \lif !C$۔
+
+    مان لیجیے $\mSat{M}{\Gamma}[w]$۔ ہمیں دکھانا ہے کہ جس جس $w'$ کے لیے $Rww'$ ہے، اس کے لیے یہ صحیح ہے: اگر $\mSat{M}{!B}[w']$، تو
+    $\mSat{M}{!C}[w']$۔ تو مان لیجیے کہ $Rww'$ اور
+    $\mSat{M}{!B}[w']$۔ \olref[sem][rel]{prop:true-monotonic} سے
+    $\mSat{M}{\Gamma}[w']$۔ $\Gamma \cup \{!B\} \Entails !C$ ہے، اس لیے
+    $\mSat{M}{!C}[w']$، اور یہی ہمیں دکھانا تھا۔
+
+  \item !!{derivation} $\Elim{\lif}$ پر ختم ہوتی ہے اور
+    اس کا نتیجہ~$!C$ ہے۔ بنیاد $!B \lif !C$ اور $!B$ ہیں، اور
+    ان کی !!{derivation}s اسی ترتیب میں !!{undischarged} مفروضوں $\Gamma$ اور
+    $\Delta$ سے ہیں۔ تو $\Gamma \Proves !B \lif !C$ اور $\Delta
+    \Proves !B$ ہیں۔ انڈکشن کے مفروضے سے $\Gamma \Entails !B \lif !C$
+    اور $\Delta \Entails !B$۔ ہمیں دکھانا ہے کہ $\Gamma \cup \Delta
+    \Entails !C$۔
+
+    مان لیجیے $\mSat{M}{\Gamma \cup \Delta}[w]$۔
+    $\mSat{M}{\Gamma}[w]$ ہے اور $\Gamma \Entails !B \lif !C$ بھی، اس لیے
+    $\mSat{M}{!B \lif !C}[w]$۔ تعریف سے اس کا مطلب ہے کہ جس جس $w'$ کے لیے $Rww'$ ہے، اس کے لیے یہ صحیح ہے: اگر $\mSat{M}{!B}[w']$، تو
+    $\mSat{M}{!C}[w']$۔ $R$ ریفلیکسیو ہے، اس لیے $Rww'$ والی ان $w'$ میں
+    خود $w$ بھی ہے، یعنی اگر $\mSat{M}{!B}[w]$، تو
+    $\mSat{M}{!C}[w]$۔ $\mSat{M}{\Delta}[w]$ ہے اور $\Delta
+    \Entails !B$ بھی، اس لیے $\mSat{M}{!B}[w]$۔ تو $\mSat{M}{!C}[w]$، اور
+    یہی ہمیں دکھانا تھا۔
+
+  \item !!{derivation} $\FalseInt$ پر ختم ہوتی ہے اور اس کا نتیجہ~$!A$ ہے۔
+    بنیاد $\lfalse$ ہے، اور بنیاد کی !![obl]{derivation} کے !!{undischarged}
+    مفروضے~$\Gamma$ ہیں۔ تب $\Gamma \Proves
+    \lfalse$۔ انڈکشن کے مفروضے سے $\Gamma \Entails \lfalse$۔ ہمیں
+    دکھانا ہے کہ $\Gamma \Entails !A$۔
+
+    یہاں ہم الٹا مان کر چلتے ہیں۔ اگر $\Gamma \Entails/ !A$ ہے، تو ایسا کوئی
+    ماڈل~$\mModel{M}$ اور ایسی کوئی دنیا~$w$ ہے کہ $\mSat{M}{\Gamma}[w]$
+    اور $\mSat/{M}{!A}[w]$۔ $\Gamma \Entails \lfalse$ ہے، اس لیے
+    $\mSat{M}{\lfalse}[w]$۔ لیکن یہ ہو نہیں سکتا، کیونکہ
+    تعریف سے $\mSat/{M}{\lfalse}[w]$ ہے۔ تو $\Gamma \Entails !A$۔
+  \item !!{derivation} $\Intro\lnot$ پر ختم ہوتی ہے: یہ سوال آپ کے لیے ہے۔
+  \item !!{derivation} $\Elim\lnot$ پر ختم ہوتی ہے: یہ بھی۔
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[int][sc][snd]{thm:soundness} کا ثبوت پورا کیجیے۔ $\Intro\lnot$ اور $\Elim\lnot$ والے کیسوں میں
+  \olref[int][sem][rel]{defn:true-at-w} میں دی ہوئی $\mSat{M}{\lnot !A}[w]$ کی تعریف کا استعمال کیجیے، یعنی $\lnot !A$ کو
+  $!A \lif \lfalse$ کی مختصر شکل مت مانیے۔
+\end{prob}
+
+\begin{prob}
+  دکھائیے کہ یہ !!{formula}s انٹیوشنسٹک لاجک میں نہیں نکالے جا سکتے:
+  \begin{enumerate}
+    \item $(!A \lif !B) \lor (!B \lif !A)$
+    \item $(\lnot\lnot !A \lif !A) \lif (!A \lor \lnot !A)$
+    \item $(!A \lif !B \lor !C) \lif \bigl((!A \lif !B)\lor(!A \lif !C)\bigr)$
+  \end{enumerate}
+\end{prob}
+
+\end{document}

@@ -1,0 +1,52 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: normal-modal-logics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{syn}{nor}
+
+\olsection{نارمل موڈل لاجکیں}
+
+!![obl]{formula}s کا جو بھی سیٹ ٹھیک ٹھاک سلیقے سے پیش آئے، اسے موڈل لاجک مانا جا سکتا ہے۔ کچھ موڈل لاجکوں میں ہماری خاص دلچسپی ہے۔
+ایک وجہ یہ ہے کہ ان کے مطلب اور استعمال دلچسپ ہیں، لیکن بڑی وجہ یہ ہے کہ ان کی تھیوری اچھی طرح سمجھی جا چکی ہے۔ انہیں نارمل موڈل لاجکیں کہتے ہیں۔
+
+\begin{defn}\ollabel{defn:modal-logic}
+\emph{موڈل لاجک}~$\Log L$ بنیادی موڈل زبان کے !![obl]{formula}s کا ایسا سیٹ ہے
+\begin{enumerate}
+\item جس میں پروپوزیشنل لاجک کی ساری ٹاٹولوجیاں ہوں،
+\item جو ایک سا بدلنے کے تحت بند ہو (closed under uniform substitution)، یعنی اس کے کسی !![obl]{formula} میں کسی ویری ایبل کی جگہ ہر بار ایک ہی !!{formula} رکھ دیں، تو جو بنے، وہ بھی اسی سیٹ میں ہو، اور
+\item جو موڈس پونینس کے تحت بند ہو، یعنی جب بھی $!A$ اور $(!A \lif
+  !B) \in \Log L$، تب $!B \in \Log L$ بھی۔
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+!![obl]{formula}s کے یہ سیٹ اس تعریف پر پورے اترتے ہیں اور اس لیے موڈل لاجک گنے جاتے ہیں، حالانکہ مانا کہ بہت دلچسپ یہ نہیں ہیں:
+\begin{enumerate}
+\item ساری ٹاٹولوجیوں کا سیٹ
+\item سارے !![obl]{formula}s کا سیٹ (تضاد والی موڈل لاجک)
+\end{enumerate}
+\end{ex}
+
+\begin{defn}\label{defn:normal-modal-logic}
+موڈل لاجک~$\Log L$ تبھی اور صرف تبھی \emph{نارمل} (normal) ہے جب
+\begin{enumerate}
+\item اس میں یہ دونوں ہوں:
+\begin{align}
+\tag{K} \Box(p \lif q) & \lif (\Box p \lif \Box q) \\
+\tag{Dual} \Diamond p & \liff \lnot \Box \lnot p
+\end{align}
+\item اور وہ لازمی بنانے کے اصول (necessitation) کے تحت بند ہو، یعنی جب بھی $!A \in
+  \Log L$، تب $\Box !A \in \Log L$ بھی۔
+\end{enumerate}
+\end{defn}
+
+موڈل لاجک طے کرنے کے دو بڑے طریقے ہمارے سامنے آئیں گے۔ ایک طریقہ ڈیریویشنوں سے چلتا ہے: ان !![obl]{formula}s کا سیٹ لیجیے جو کچھ خاص
+!!{derivation} سسٹموں میں نکالے جا سکتے ہیں۔ دوسرا ماڈلوں سے چلتا ہے: ان !![obl]{formula}s کے سیٹ لیجیے جو ماڈلوں کی کچھ خاص کلاسوں میں ویلیڈ
+ہیں۔ عام پروپوزیشنل لاجک میں (اور فرسٹ آرڈر لاجک میں بھی) یہی حال ہے۔ وہاں بھی ہم !![obl]{formula}s کا ایک سیٹ دو الگ الگ طریقوں سے چن سکتے
+ہیں، جیسے ان ٹاٹولوجیوں کے سیٹ کے طور پر جو سچ جھوٹ کی ویلیو کی ہر اسائنمنٹ میں سچ ہیں، اور ان سارے !![obl]{formula}s کے سیٹ کے طور پر جو کسی !!{derivation} سسٹم میں نکالے جا سکتے ہیں۔ نارمل موڈل لاجکوں میں بھی موڈل لاجک کو ان دونوں طریقوں سے بتایا جا سکتا ہے: ریلیشنل
+ماڈلوں سے، اور ایکسیوموں والے (ہلبرٹ کے انداز کے) !!{derivation} سسٹموں سے۔
+\end{document}

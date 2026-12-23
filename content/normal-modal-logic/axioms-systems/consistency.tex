@@ -1,0 +1,51 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{prf}{con}
+
+\olsection{تضاد سے پاک ہونا}
+
+تضاد سے پاک ہونا !![obl]{formula}s کے سیٹوں کی ایک اہم خاصیت ہے۔ !![obl]{formula}s کا سیٹ تضاد والا ہے اگر اس سے کوئی
+تضاد، جیسے~$\lfalse$، نکالا جا سکے؛ ورنہ وہ تضاد سے پاک ہے۔ اگر سیٹ تضاد والا ہو، تو اس کے سارے !!{formula}s
+کسی ماڈل کی کسی ایک دنیا میں ایک ساتھ سچ نہیں ہو سکتے۔ کمپلیٹنس تھیورم کے لیے ہم اس کا الٹا ثابت کرتے ہیں: ہر
+تضاد سے پاک سیٹ کسی ماڈل کی کسی دنیا میں سچ ہے، اور وہ ماڈل ہے ``کینونیکل ماڈل'' (canonical model)۔
+
+\begin{defn}
+  سیٹ $\Gamma$ سسٹم~$\Sigma$ کے حساب سے \emph{تضاد سے پاک} (consistent) ہے، یا جیسا ہم آگے کہیں گے،
+  $\Sigma$-تضاد سے پاک ہے، تبھی اور صرف تبھی جب $\Gamma \Proves/[\Sigma] \lfalse$ ہو۔
+\end{defn}
+
+مثلاً، سیٹ $\{ \Box(p \lif q), \Box p, \lnot\Box q \}$ پروپوزیشنل لاجک کے حساب سے تو تضاد سے پاک ہے، لیکن
+\Log{K}-تضاد سے پاک نہیں ہے۔ اسی طرح، سیٹ $\{ \Diamond p, \Box\Diamond p \lif q, \lnot q \}$
+\Log{K5}-تضاد سے پاک نہیں ہے۔
+
+\begin{prop}\ollabel{prop:consistencyfacts}
+  مان لیجیے $\Gamma$ !![obl]{formula}s کا ایک سیٹ ہے۔ تب:
+  \begin{enumerate}
+  \item $\Gamma$ تبھی اور صرف تبھی $\Sigma$-تضاد سے پاک ہے جب کم سے کم ایک ایسا !!{formula}~$!A$ ہو کہ
+    $\Gamma \Proves/[\Sigma] !A$۔
+  \item \ollabel{prop:consistencyfacts-b}
+    $\Gamma \Proves[\Sigma] !A$ تبھی اور صرف تبھی جب $\Gamma \cup \{ \lnot!A \}$ ایک $\Sigma$-تضاد سے پاک سیٹ نہ ہو۔
+  \item \ollabel{prop:consistencyfacts-c}
+    اگر $\Gamma$ ایک $\Sigma$-تضاد سے پاک سیٹ ہے، تو ہر !![obl]{formula} $!A$ کے لیے یا تو $\Gamma \cup \{ !A \}$ ایک
+    $\Sigma$-تضاد سے پاک سیٹ ہے، یا $\Gamma \cup \{ \lnot!A \}$ ایک $\Sigma$-تضاد سے پاک سیٹ ہے۔
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  یہ باتیں کلاسیکل پروپوزیشنل لاجک کی مدد سے آسانی سے مل جاتی ہیں۔ ہم \olref{prop:consistencyfacts-c} کی دلیل دیتے
+  ہیں۔ ہم کانٹراپازیٹیو سے چلتے ہیں: مان لیجیے نہ $\Gamma \cup \{ !A \}$ ایک $\Sigma$-تضاد سے پاک سیٹ ہے، نہ
+  $\Gamma \cup \{ \lnot!A \}$۔ تب \olref{prop:consistencyfacts-b} سے $\Gamma, !A \Proves[\Sigma] \lfalse$ بھی ہے
+  اور $\Gamma, \lnot !A \Proves[\Sigma] \lfalse$ بھی۔ ڈیڈکشن تھیورم سے $\Gamma \Proves[\Sigma] !A \to \lfalse$ اور
+  $\Gamma \Proves[\Sigma] \lnot!A \lif \lfalse$۔ لیکن
+  $(!A \lif \lfalse) \lif ((\lnot!A \lif \lfalse) \lif \lfalse)$ ٹاٹولوجی کا نمونہ ہے، اس لیے
+  \olref[prp]{prop:derivabilityfacts}\olref[prp]{prop:derivabilityfacts-ruleT} سے
+  $\Gamma \Proves[\Sigma] \lfalse$۔
+\end{proof}
+
+\end{document}

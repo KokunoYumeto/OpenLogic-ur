@@ -1,0 +1,53 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: completeness-K
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{com}{cmk}
+
+\olsection{\Log{K} کی کمپلیٹنس}
+
+اب کینونیکل ماڈل سے کمپلیٹنس ثابت کرنے کی تیاری پوری ہے۔ کمپلیٹنس اس بات سے ملتی ہے کہ~$\Sigma$ کے کینونیکل ماڈل
+میں ٹھیک وہی !!{formula}s سچ ہیں جو $\Sigma$ سے !!{derivable}s ہیں۔ جن ماڈلوں میں یہ خاصیت ہو، ان کے بارے میں کہتے ہیں کہ
+وہ~$\Sigma$ کو \emph{طے کرتے ہیں} (determine)۔
+
+\begin{defn}
+  ماڈل $\mModel{M}$ کسی نارمل موڈل لاجک~$\Sigma$ کو ٹھیک تبھی \emph{طے کرتا ہے} جب ہر !![obl]{formula}~$!A$ کے لیے
+  یہ صحیح ہو: $\mSat{M}{!A}$ تبھی اور صرف تبھی جب $\Sigma \Proves !A$۔
+\end{defn}
+
+\begin{thm}[کینونیکل ماڈل لاجک کو طے کرتا ہے]\ollabel{thm:determination}
+   $\mSat{M^\Sigma}{!A}$ تبھی اور صرف تبھی جب $\Sigma \Proves !A$۔
+\end{thm}
+
+\begin{proof}
+  اگر $\mSat{M^\Sigma}{!A}$، تو ہر کمپلیٹ $\Sigma$-تضاد سے پاک $\Delta$ کے لیے $\mSat{M^\Sigma}{!A}[\Delta]$۔
+  اس لیے سچ کے لیما سے، ہر کمپلیٹ $\Sigma$-تضاد سے پاک $\Delta$ کے لیے $!A \in \Delta$۔ اور تب
+  \olref[lin]{cor:provability-characterization} سے (جب $\Gamma = \emptyset$ ہو) $\Sigma \Proves !A$۔
+
+  اب دوسری سمت: اگر $\Sigma \Proves !A$، تو \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-closed} سے~$!A$ ہر
+  کمپلیٹ $\Sigma$-تضاد سے پاک $\Delta$ میں ہے۔ اس لیے سچ کے لیما سے ہر~$\Delta \in W^\Sigma$ کے لیے
+  $\mSat{M^\Sigma}{!A}[\Delta]$، یعنی $\mSat{M^\Sigma}{!A}$۔
+\end{proof}
+
+\Log{K} کا کینونیکل ماڈل~\Log{K} کو طے کرتا ہے، اس لیے~\Log{K} کی کمپلیٹنس اس سے سیدھے سیدھے مل جاتی ہے:
+
+\begin{cor}\ollabel{cor:Kcomplete}
+  بنیادی موڈل لاجک \Log{K} سارے ماڈلوں کی کلاس کے حساب سے کوئی نتیجہ نہیں چھوڑتی، یعنی اگر $\Entails !A$، تو
+  $\Log{K} \Proves !A$۔
+\end{cor}
+
+\begin{proof}
+  ہم کانٹراپازیٹیو سے چلتے ہیں: اگر $\Log{K} \Proves/ !A$، تو $\mSat/{M^{\Log{K}}}{!A}$، کیونکہ کینونیکل ماڈل
+  لاجک کو طے کرتا ہے۔ اس لیے $!A$ ویلیڈ نہیں ہے۔
+\end{proof}
+
+اب یہ بات عام صورت میں لیجیے: ایک سسٹم $\Sigma$ ماڈلوں کی کسی کلاس کے حساب سے کوئی نتیجہ نہیں چھوڑتا، جیسے \Log{KTB4}
+ریفلیکسیو، سمیٹرک اور ٹرانزیٹیو ماڈلوں کی کلاس کے حساب سے۔ اس کے لیے صرف اتنا کافی نہیں کہ کینونیکل ماڈل لاجک کو
+طے کرتا ہے۔ ہمیں یہ بھی دکھانا ہوگا کہ سسٹم $\Sigma$ کا کینونیکل ماڈل اس کلاس میں ہے۔ اور کینونیکل ماڈل جس طرح بنایا
+جاتا ہے، اس سے یہ اپنے آپ نظر نہیں آتا۔ اور یہ ہمیشہ سچ ہوتا بھی نہیں!
+
+\end{document}

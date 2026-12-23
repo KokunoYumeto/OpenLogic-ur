@@ -1,0 +1,123 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{card-arithmetic}{simp}
+
+\olsection{جمع اور ضرب کو آسان بنانا}
+
+پتا چلتا ہے کہ لامتناہی کے پار کارڈینلوں کی جمع اور ضرب \emph{بے حد} آسان ہے۔ اس کی وجہ یہ ہے کہ کارڈینل (کچھ خاص) آرڈینل ہیں، اس لیے
+ویل آرڈرڈ ہیں، اور اس لیے ان کے ساتھ ایک خاص انداز سے کام کیا جا سکتا ہے۔ لیکن یہ دکھانا اتنا آسان \emph{نہیں} ہے۔ شروعات کے
+لیے ہمیں ایک تھوڑی شرارتی تعریف چاہیے:
+
+\begin{defn}
+آرڈینلوں کے ترتیب والے جوڑوں (pairs) پر ہم ایک \emph{کینونیکل آرڈر} (canonical، یعنی ایک ہی، سب کے لیے طے شدہ) $\canonord$ کی تعریف ایسے دیتے ہیں: $\tuple{\alpha_1,
+\alpha_2} \canonord \tuple{\beta_1, \beta_2}$ تبھی اور صرف تبھی جب ان میں سے کوئی ایک بات ہو:
+\begin{enumerate}
+	\item $\max(\alpha_1, \alpha_2) < \max(\beta_1, \beta_2)$؛ یا
+	\item $\max(\alpha_1, \alpha_2) = \max(\beta_1, \beta_2)$ اور $\alpha_1 < \beta_1$؛ یا
+	\item $\max(\alpha_1, \alpha_2) = \max(\beta_1, \beta_2)$ اور $\alpha_1 = \beta_1$ اور $\alpha_2 <
+	\beta_2$
+\end{enumerate}
+\end{defn}
+
+\begin{lem}
+ہر آرڈینل $\alpha$ کے لیے $\tuple{\alpha \times \alpha, \canonord}$ ایک ویل آرڈرنگ ہے۔
+\end{lem}
+
+\begin{proof}
+ظاہر ہے کہ $\alpha \times \alpha$ پر $\canonord$ کنیکٹڈ ہے۔ کیونکہ مان لیجیے $\tuple{\alpha_1, \alpha_2}$ اور
+$\tuple{\beta_1, \beta_2}$ میں سے کوئی بھی $\canonord$ کے حساب سے دوسرے سے چھوٹا نہیں ہے۔ تب $\max(\alpha_1, \alpha_2)
+= \max(\beta_1, \beta_2)$ اور $\alpha_1 = \beta_1$ اور $\alpha_2 = \beta_2$، اس لیے $\tuple{\alpha_1, \alpha_2}
+= \tuple{\beta_1,  \beta_2}$۔
+
+ویل آرڈرنگ دکھانے کے لیے مان لیجیے $X \subseteq \alpha\times\alpha$ خالی نہیں ہے۔ $\alpha$ آرڈینل ہے، اس لیے
+$\Setabs{\max(\gamma_1, \gamma_2)}{\tuple{\gamma_1, \gamma_2} \in X}$ کا کوئی سب سے چھوٹا ممبر ہے؛ اسے $\delta$
+کہیے۔ اب $\Setabs{\tuple{\gamma_1,\gamma_2} \in X}{\max(\gamma_1, \gamma_2) = \delta}$ سے وہ سارے جوڑے ہٹا
+دیجیے جن کا پہلا ممبر سب سے چھوٹا نہیں ہے؛ جو بچیں، ان میں جس جوڑے کا دوسرا ممبر سب سے چھوٹا ہے، وہی $\canonord$ کے حساب سے $X$
+کا سب سے چھوٹا ممبر ہے۔
+\end{proof}
+\noindent
+اب ایک ننھی سی، سیدھی سی بات:
+
+\begin{prop}\ollabel{simplecardproduct}
+اگر $\cardeq{\alpha}{\beta}$، تو $\cardeq{\alpha \times \alpha}{\beta \times \beta}$۔
+\end{prop}
+
+\begin{proof}
+بس $f \colon \alpha \to \beta$ سے میپنگ $\tuple{\gamma_1, \gamma_2} \mapsto \tuple{f(\gamma_1),
+f(\gamma_2)}$ بنا لیجیے۔
+\end{proof}
+\noindent
+اور اب ہم اس سب کو کام پر لگائیں گے، اور ایک بے حد اہم لیما ثابت کریں گے:
+\begin{lem}\ollabel{alphatimesalpha}
+ہر لامتناہی آرڈینل $\alpha$ کے لیے $\cardeq{\alpha}{\alpha \times \alpha}$۔
+\end{lem}
+
+\begin{proof}
+الٹا مان کر چلتے ہیں: مان لیجیے $\alpha$ وہ سب سے چھوٹا لامتناہی آرڈینل ہے جس کے لیے یہ جھوٹ ہے۔
+\olref[sfr][siz][zigzag]{natsquaredenumerable} دکھاتی ہے کہ $\cardeq{\omega}{\omega\times\omega}$، اس لیے
+$\omega \in \alpha$۔ اتنا ہی نہیں، $\alpha$ ایک کارڈینل ہے۔ اس کے لیے بھی الٹا مان کر چلتے ہیں: مان لیجیے ایسا نہیں ہے؛ تب
+$\card{\alpha} \in \alpha$، اس لیے $\alpha$ کو ہم نے جیسے چنا ہے، اس سے $\cardeq{\card{\alpha}}{\card{\alpha}
+\times \card{\alpha}}$؛ اور تعریف سے $\cardeq{\card{\alpha}}{\alpha}$؛ اس لیے \olref{simplecardproduct} سے
+$\cardeq{\alpha}{\alpha\times\alpha}$۔
+
+اب ہر ایک $\tuple{\gamma_1, \gamma_2} \in \alpha \times \alpha$ کے لیے یہ حصہ دیکھیے:
+\begin{align*}
+	\text{Seg}(\gamma_1, \gamma_2) &= \Setabs{\tuple{\delta_1, \delta_2} \in \alpha \times \alpha}{\tuple{\delta_1, \delta_2} \canonord \tuple{\gamma_1, \gamma_2}}
+\end{align*}
+$\gamma = \max(\gamma_1, \gamma_2)$ رکھیں، تو غور کیجیے کہ $\tuple{\gamma_1, \gamma_2} \canonord
+\tuple{\gamma+1, \gamma + 1}$۔ تو جب $\gamma$ لامتناہی ہو، تب دیکھیے:
+\begin{align*}
+	\text{Seg}(\gamma_1, \gamma_2) & 
+	\precsim ((\gamma \ordplus 1)\ordtimes (\gamma \ordplus 1))\\
+	&\approx (\gamma \ordtimes \gamma)
+	\text{، \olref[ord-arithmetic][using-addition]{ordinfinitycharacter} اور \olref{simplecardproduct} سے}\\
+	&\approx \gamma \text{، انڈکشن کے مفروضے سے}\\
+	& \prec \alpha\text{، کیونکہ $\alpha$ کارڈینل ہے}
+\end{align*}
+تو $\ordtype{\alpha\times \alpha, \canonord} \leq \alpha$، اور اس لیے $\cardle{\alpha \times
+\alpha}{\alpha}$۔ اور $\cardle{\alpha}{\alpha \times \alpha}$ تو ظاہر ہی ہے، اس لیے شروڈر--برنسٹین سے نتیجہ
+مل جاتا ہے۔
+\end{proof}
+
+آخرکار ہم اس نتیجے پر پہنچے جو سب کچھ آسان کر دیتا ہے:
+
+\begin{thm}\ollabel{cardplustimesmax}
+اگر $\cardfont{a}, \cardfont{b}$ ایسے کارڈینل ہیں جو~$0$ نہیں ہیں، اور ان میں سے کم سے کم ایک لامتناہی ہے، تو:
+\[
+	\cardfont{a}
+\cardtimes \cardfont{b} = \cardfont{a} \cardplus \cardfont{b} =
+\text{max}(\cardfont{a}, \cardfont{b}).
+\]
+\end{thm}
+
+\begin{proof}
+کوئی ایک کیس دیکھنا کافی ہے، تو مان لیجیے $\cardfont{a} = \max(\cardfont{a}, \cardfont{b})$ (دوسرے میں بس نام بدلیں گے)۔ تب
+$\cardfont{a}$ لامتناہی ہے اور $1 \leq \cardfont{b} \leq \cardfont{a}$۔ تو \olref[opps]{cardopsmonotone} اور
+\olref{alphatimesalpha} سے:
+\begin{align*}
+	\cardfont{a} &\leq \cardfont{a} \cardplus \cardfont{b} \leq
+	\cardfont{a} \cardplus \cardfont{a} \leq \cardfont{a} \cardtimes
+	\cardfont{a} = \cardfont{a}\\
+	\cardfont{a} &= \cardfont{a} \cardtimes 1 \leq \cardfont{a} \cardtimes \cardfont{b} \leq
+	\cardfont{a} \cardtimes \cardfont{a} = \cardfont{a}
+\end{align*}
+\end{proof}\noindent اسی طرح، اگر $\cardfont{a}$ لامتناہی ہے، اور ہم $\cardfont{a}$ جتنے سیٹوں کا یونین لیں، جن میں سے ہر
+ایک کا سائز $\leq\cardfont{a}$ ہو، تو یونین کا سائز بھی $\leq\cardfont{a}$ ہے:
+
+\begin{prop}\ollabel{kappaunionkappasize}
+مان لیجیے $\cardfont{a}$ ایک لامتناہی کارڈینل ہے۔ ہر ایک آرڈینل $\beta \in \cardfont{a}$ کے لیے مان لیجیے $X_\beta$ ایسا سیٹ ہے
+کہ $\card{X_\beta} \leq \cardfont{a}$۔ تب $\card{\bigcup_{\beta \in \cardfont{a}} X_\beta} \leq
+\cardfont{a}$۔
+\end{prop}
+
+\begin{proof}
+ہر ایک $\beta \in \cardfont{a}$ کے لیے ایک !!{injection} $f_\beta \colon X_\beta \to \cardfont{a}$ چن
+لیجیے۔\footnote{یہ ``چنے'' کیسے جاتے ہیں؟ \olref[sth][choice][countablechoice]{sec} دیکھیے۔} ایک !!{injection} $g
+\colon \bigcup_{\beta \in \cardfont{a}} X_\beta \to \cardfont{a} \times \cardfont{a}$ کی تعریف ایسے دیجیے: $g(v) = \tuple{\beta, f_\beta(v)}$، جہاں $v \in X_\beta$ ہے اور کسی بھی $\gamma \in \beta$ کے لیے $v
+\notin X_\gamma$۔ اب \olref{cardplustimesmax} سے $\bigcup_{\beta \in \cardfont{a}} X_\beta \preceq
+\cardfont{a} \times \cardfont{a} \approx \cardfont{a}$۔
+\end{proof}
+
+\end{document}

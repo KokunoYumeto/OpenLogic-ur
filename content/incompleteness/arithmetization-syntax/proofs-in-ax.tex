@@ -1,0 +1,147 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: proofs-in-ax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{inc}{art}{pax}
+\olsection{ایکسیوموں والی \usetoken{P}{derivation}، نمبروں کی شکل میں}
+
+\begin{explain}
+ایکسیوموں والی !![obl]{derivation}s کو علمِ حساب میں لانا ہے، تو انہیں بھی نمبروں سے دکھانا ہوگا۔ یہاں !!{derivation}s بس !![obl]{formula}s کے سیکوئنس ہیں، اس لیے سیدھا راستہ یہی ہے کہ ہر !![obl]{derivation} کا کوڈ اس کے !![obl]{formula}s کے کوڈوں کے سیکوئنس کا کوڈ ہو۔
+\end{explain}
+
+\begin{defn}
+اگر $\delta$ ایکسیوموں والی !!{derivation} ہے جو !![obl]{formula}s $!A_1$، \dots،~$!A_n$ سے بنی ہے، تو $\Gn{\delta}$ یہ ہے:
+\[
+\tuple{\Gn{!A_1}, \dots, \Gn{!A_n}}.
+\]
+\end{defn}
+
+\begin{ex}
+  یہ بہت سیدھی سادی !!{derivation} دیکھیے:
+  \begin{derivation}
+  1. & $!B \lif (!B \lor !A)$ \\
+  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\
+  3. & $!A  \lif (!B \lif (!B \lor !A))$
+  \end{derivation}
+  اس !![obl]{derivation} کا گوڈل نمبر یہ ہوگا:
+  \begin{align*}
+  \openTuple\, 
+    & \Gn{!B \lif (!B \lor !A)}, \\
+    &\Gn{(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))},\\
+    & \Gn{!A  \lif (!B \lif (!B \lor !A))} \,\closeTuple.
+  \end{align*}
+\end{ex}
+
+\begin{explain}
+!![obl]{derivation}s کو نمبروں سے دکھانے کا طریقہ طے ہو گیا۔ اب ہمیں یہ بھی دکھانا ہے کہ ایسی !![obl]{derivation}s کے ساتھ ہم پریمیٹیو ریکرسیو انداز سے کام کر سکتے ہیں، اور ان کی اہم خاصیتیں اور ریلیشن بھی اسی انداز سے بیان کر سکتے ہیں۔ کچھ آپریشن سیدھے سادے ہیں: مثلاً، !!{derivation} کا گوڈل نمبر~$d$ دیا ہو، تو $(d)_{\len{d}-1}$ ہمیں اس کے آخری
+!![obl]{formula} کا گوڈل نمبر دے دیتا ہے۔ کچھ اور باتیں اس سے کہیں مشکل ہیں۔ لیکن ان کا خاکہ تو ہم کھینچ ہی دیں گے۔ ہماری منزل یہ دکھانا ہے کہ ``$\delta$ ایک ایسی !!{derivation} ہے جو~$\Gamma$ سے~$!A$ تک پہنچتی ہے''، یہ $\delta$ اور~$!A$ کے گوڈل نمبروں کے درمیان ایک پریمیٹیو ریکرسیو ریلیشن ہے۔
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:followsby}
+یہ ریلیشن پریمیٹیو ریکرسیو ہیں:
+\begin{enumerate}
+\item $!A$ ایک ایکسیوم ہے۔
+\item $\delta$ کی $i$ویں لائن موڈس پونینس سے نکلتی ہے۔
+\item $\delta$ کی $i$ویں لائن \QR{} سے نکلتی ہے۔
+\item $\delta$ ایک صحیح !!{derivation} ہے۔
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+ہمیں دکھانا ہے کہ !![obl]{formula}s کے گوڈل نمبروں اور !![obl]{derivation}s کے گوڈل نمبروں کے درمیان ان سے جڑے ریلیشن پریمیٹیو ریکرسیو ہیں۔
+\begin{enumerate}
+\item ایکسیوموں کے سانچوں کی ایک طے شدہ لسٹ ہمارے سامنے ہے، اور $!A$ ایکسیوم ہے اگر وہ ان میں سے کسی ایک سانچے میں ڈھلا ہو۔ سانچوں کی لسٹ فائنائٹ ہے، اس لیے اتنا دکھانا کافی ہے کہ ایکسیوم کے ہر سانچے کے لیے ہم پریمیٹیو ریکرسیو انداز سے جانچ سکتے ہیں کہ $!A$ اس شکل کا ہے یا نہیں۔ مثال کے طور پر ایکسیوم کا یہ سانچہ دیکھیے:
+  \[
+  !B \lif (!C \lif !B).
+  \]
+  $!A$ ایکسیوم کے اس سانچے کا نمونہ ہے، اگر ایسے !!{formula}s $!B$ اور $!C$ ہوں کہ ان ٹکڑوں کو اسی ترتیب میں سرے سے سرا جوڑنے پر (concatenation) $!A$ بن جائے: `$($'، $!B$، `$\lif$'، `$($'، $!C$، `$\lif$'، $!B$ اور~`$))$'۔ یہی خاصیت~$!A$ کے گوڈل نمبر $n$ کے لیے بھی ہم جانچ سکتے ہیں۔ سیکوئنسوں کو سرے سے سرا جوڑنا پریمیٹیو
+  ریکرسیو ہے۔ اور $!B$ اور $!C$ کے گوڈل نمبر~$!A$ کے گوڈل نمبر سے چھوٹے ہی ہوں گے، کیونکہ جب یہ ریلیشن صحیح ہے، تب $!B$ اور $!C$ دونوں~$!A$ کے ذیلی !!{formula}s ہیں، یعنی اس کے اندر کے !!{formula}s۔ اس لیے تعریف یوں دی جا سکتی ہے:
+  \begin{multline*}
+  \fn{IsAx}_{!B \lif (!C \lif !B)}(n) \defiff \bexists{b< n}{
+    \bexists{c < n}{(\fn{Sent}(b) \land \fn{Sent}(c) \land {}}}\\ n =
+  \Gn{(} \concat b \concat \Gn{\lif} \concat \Gn{(} \concat c \concat
+  \Gn{\lif} \concat b \concat \Gn{))}).
+  \end{multline*}
+  ایکسیوم کے ہر سانچے کے لیے ایسی تعریف ہو، تو ان سب کو ``یا'' سے جوڑ دینے پر خاصیت $\fn{IsAx}(n)$ کی تعریف مل جاتی ہے: ``$n$~کسی ایکسیوم کا گوڈل نمبر ہے''۔
+\item $\delta$ کی $i$ویں لائن موڈس پونینس سے نکلتی ہے، تبھی اور صرف تبھی جب لائن $i$ سے پہلے ایسی لائنیں $j$ اور $k < i$ ہوں کہ لائن~$j$ کا !!{sentence} کوئی فارمولا $!A$ ہو، لائن~$k$ کا جملہ $!A \lif !B$، اور لائن~$i$ کا جملہ~$!B$۔
+  \begin{multline*}
+    \fn{MP}(d, i) \defiff \bexists{j < i}{\bexists{k < i}{}}\\
+    (d)_k = \Gn{(} \concat (d)_j
+      \concat \Gn{\lif} \concat (d)_i \concat \Gn{)}
+  \end{multline*}
+  حد والے کوانٹیفائر، سرے سے سرا جوڑنا اور $=$، تینوں پریمیٹیو ریکرسیو ہیں، اس لیے یہ ایک پریمیٹیو ریکرسیو ریلیشن کی تعریف ہے۔
+\item $\delta$ کی کوئی لائن \QR{} سے نکلتی ہے، اگر وہ $!B \lif \lforall[x][!A(x)]$ کی شکل کی ہو، اس سے پہلے کی کوئی لائن کسی !!{constant}~$c$ کے لیے $!B \lif !A(c)$ ہو، اور $c$ جملے~$!B$ میں نہ آتا ہو۔ ایسا تبھی اور صرف تبھی ہوتا ہے جب
+  \begin{enumerate}
+  \item ایک !!{sentence}~$!B$ ہو، اور
+  \item ایک !!{formula}~$!A(x)$ ہو جس میں صرف ویری ایبل~$x$ کھلا ہو، اس طرح کہ
+  \item لائن $i$ میں $!B \lif \lforall[x][!A(x)]$ ہو
+  \item اور کسی لائن $j < i$ میں $!B \lif \Subst{!A}{c}{x}$ ہو، جہاں~$c$ ایک کانسٹنٹ سمبل ہے
+  \item جو~$!B$ میں نہیں آتا۔
+  \end{enumerate}
+  یہ سب پریمیٹیو ریکرسیو انداز سے جانچا جا سکتا ہے، کیونکہ $!B$، $!A(x)$ اور $x$ کے گوڈل نمبر لائن~$i$ کے فارمولے کے گوڈل نمبر سے چھوٹے ہیں، اور $a$ کا گوڈل نمبر لائن~$j$ کے فارمولے کے گوڈل نمبر سے چھوٹا ہے:
+  \begin{multline*}
+    \fn{QR}_1(d, i) \defiff \bexists{b < (d)_i}{\bexists{x <
+        (d)_i}{\bexists{a < (d)_i}{\bexists{c < (d)_j}{(}}}}
+    \\ \fn{Var}(x) \land \fn{Const}(c) \land {} \\
+    (d)_i = \Gn{(} \concat
+    b \concat \Gn{\lif} \concat \Gn{\lforall} \concat x \concat a
+    \concat \Gn{)} \land {}\\
+    (d)_j = \Gn{(} \concat b \concat
+    \Gn{\lif} \concat \fn{Subst}(a,c,x) \concat \Gn{)} \land {}\\ \fn{Sent}(b)
+    \land \fn{Sent}(\fn{Subst}(a,c,x)) \land {} \bforall{k <
+      \len{b}}{(b)_k \neq (c)_0})
+  \end{multline*}
+  یہاں ہم مان رہے ہیں کہ $c$ اور $x$ اس ویری ایبل اور اس کانسٹنٹ سمبل کے گوڈل نمبر ہیں، اور دونوں کو ٹرم مانا گیا ہے (یعنی یہ ان کے سمبل کوڈ نہیں ہیں)۔ $x$ ہی~$!A(x)$ کا واحد کھلا ویری ایبل ہے، یہ ہم یوں جانچتے ہیں کہ $\Subst{!A(x)}{c}{x}$ !!a{sentence} ہے یا نہیں۔ اور $c$ جملے $!B$ میں نہ آئے، اس کے لیے ہم یہ شرط رکھتے ہیں کہ~$!B$
+کا ہر سمبل~$c$ سے الگ ہو۔
+
+  \QR{} کی دوسری صورت ہم آپ پر چھوڑتے ہیں۔
+\item $d$ کسی صحیح !![obl]{derivation} کا گوڈل نمبر ہے، تبھی اور صرف تبھی جب اس کی ہر لائن یا تو ایکسیوم ہو، یا موڈس پونینس سے نکلتی ہو، یا~\QR{} سے۔ اس لیے:
+  \[
+  \fn{Deriv}(d) \defiff \bforall{i < \len{d}}{(\fn{IsAx}((d)_i) \lor
+    \fn{MP}(d,i) \lor \fn{QR}(d, i))}
+  \]
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+\olref[inc][art][pax]{prop:followsby} کی طرح ان ریلیشنوں کی تعریفیں دیجیے:
+\begin{enumerate}
+\item $\fn{IsAx}_{!A \lif (!B \lif (!A \land !B))}(n)$،
+\item $\fn{IsAx}_{\lforall[x][!A(x)] \lif !A(t)}(n)$،
+\item $\fn{QR}_{2}(d, i)$ (\QR{} کی دوسری صورت کے لیے)۔
+\end{enumerate}
+\end{prob}
+
+\begin{prop}
+مان لیجیے $\Gamma$ !![obl]{sentence}s کا پریمیٹیو ریکرسیو سیٹ ہے۔ تب ریلیشن $\Prf[\Gamma](x, y)$ پریمیٹیو ریکرسیو ہے۔ وہ یہ کہتا ہے: ``$x$ کسی ایسی !!{derivation}~$\delta$ کا کوڈ ہے جو سیٹ~$\Gamma$ سے $!A$ تک پہنچتی ہے، اور $y$ فارمولے~$!A$ کا گوڈل نمبر ہے''۔
+\end{prop}
+
+\begin{proof}
+مان لیجیے پریمیٹیو ریکرسیو پریڈیکیٹ~$R_\Gamma(y)$ بتاتا ہے کہ ``$y \in \Gamma$'' کب صحیح ہے۔ ریلیشن $\Prf[\Gamma](x, y)$ تبھی اور صرف تبھی صحیح ہے جب $y$ کسی !![obl]{sentence}~$!A$ کا گوڈل نمبر ہو اور $x$ سیٹ~$\Gamma$ سے~$!A$ کی کسی !![obl]{derivation} کا کوڈ ہو۔ ہمیں دکھانا ہے کہ $\Prf[\Gamma](x, y)$ پریمیٹیو ریکرسیو ہے۔
+
+پچھلی پروپوزیشن سے خاصیت $\fn{Deriv}(x)$، جو تبھی اور صرف تبھی صحیح ہے جب $x$ کسی صحیح !!{derivation}~$\delta$ کا کوڈ ہو، پریمیٹیو ریکرسیو ہے۔ لیکن اس تعریف میں اس کا دھیان نہیں رکھا گیا کہ !![obl]{derivation} کی کوئی لائن سیٹ $\Gamma$ سے بھی آ سکتی ہے۔ اور لائن \QR{} سے نکلتی ہے یا نہیں، ہماری اس پریمیٹیو ریکرسیو جانچ میں یہ شرط بھی چھوٹ گئی
+تھی کہ کانسٹنٹ سمبل~$c$ سیٹ~$\Gamma$ میں کہیں نہ آئے۔ تعریف کو اس طرح سدھارا جا سکتا ہے کہ اس میں $\Gamma$ کا براہ راست دھیان رکھا جائے، لیکن اس سے آسان یہ ہے کہ $\fn{Deriv}$ اور ڈیڈکشن تھیورم (deduction theorem) سے کام لیا جائے۔ $\Gamma \Proves !A$ تبھی اور صرف تبھی جب !![obl]{sentence}s کی کوئی ایسی فائنائٹ لسٹ $!B_1$، \dots، $!B_n \in \Gamma$ ہو کہ $\{!B_1, \dots,
+!B_n\} \Proves !A$۔ اور ڈیڈکشن تھیورم سے، یہ تب ہوتا ہے جب $\Proves (!B_1 \lif (!B_2 \lif \cdots (!B_n \lif !A)\cdots))$۔ گوڈل نمبر~$z$ والا !!{sentence} اس شکل کا ہے یا نہیں، یہ پریمیٹیو ریکرسیو انداز سے جانچا جا سکتا ہے۔ تو $x$ کو ہم گوڈل نمبر~$y$ والے !![obl]{sentence} کی اس !![obl]{derivation} کا گوڈل نمبر نہیں مانتے جو
+\emph{$\Gamma$ سے} شروع ہوتی ہے؛ ہم $x$ کو اوپر کی شکل والے، ایک کے اندر ایک رکھے کنڈیشنلوں سے بنے جملے کی ایسی !![obl]{derivation} کا گوڈل نمبر مانتے ہیں جو~$\emptyset$ سے شروع ہوتی ہے۔
+
+پہلی بات: !![obl]{sentence}s کا کوئی سیکوئنس ہو، تو ہم پریمیٹیو ریکرسیو انداز سے وہ کنڈیشنل بنا سکتے ہیں جس کے پہلے حصوں میں یہ سارے جملے ہیں اور دوسرا حصہ کوئی دیا ہوا !!{sentence} ہے:
+\begin{align*}
+  \fn{hCond}(s, y, 0) & = y \\
+  \fn{hCond}(s, y, n+1) & = \Gn{(} \concat (s)_{n} \concat \Gn{\lif}
+  \concat \fn{Cond}(s, y, n) \concat \Gn{)}\\
+  \fn{Cond}(s, y) & = \fn{hCond}(s, y, \len{s})\\
+  \intertext{تو $\Prf[\Gamma](x, y)$ کی تعریف یوں دی جا سکتی ہے:}
+  \Prf[\Gamma](x, y) & \defiff \bexists{s < \fn{sequenceBound}(x,x)}{(} \\
+  &\qquad (x)_{\len{x}-1} = \fn{Cond}(s,y) \land {} \\
+  &\qquad\bforall{i<\len{s}}{(s)_i \in \Gamma} \land {} \\
+  &\qquad\fn{Deriv}(x)).
+\end{align*}
+$s$ کی حد ہمیں اس بات سے ملتی ہے کہ ہر $(s)_i$ !![obl]{derivation} کی آخری لائن کے کسی ذیلی !![obl]{formula} کا گوڈل نمبر ہے، یعنی $(x)_{\len{x}-1}$ سے چھوٹا ہے۔ ایسے پہلے حصے $!B \in \Gamma$ کتنے ہیں، یعنی~$s$ کی لمبائی کتنی ہے، یہ تعداد~$x$ کی آخری لائن کی لمبائی سے کم ہے۔
+\end{proof}
+
+\end{document}

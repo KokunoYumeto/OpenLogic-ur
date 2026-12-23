@@ -1,0 +1,72 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: truth-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{int}{sc}{tru}
+
+\olsection{سچ کا لیما}
+
+نیچے کا لیما دو باتوں کو جوڑتا ہے: کینونیکل ماڈل میں کیا کیا سچ ہے، اور پرائم سیٹ $\Delta$ کے !!{element}s کون سے
+!!{formula}s ہیں۔
+
+\begin{lem}\ollabel{lem:truth}
+  اگر $\Delta$ پرائم ہے، تو $\mSat{M(\Delta)}{!A}[\sigma]$ تبھی اور صرف تبھی جب
+  $\Delta(\sigma) \Proves !A$۔
+\end{lem}
+
+\begin{proof}
+  $!A$ پر انڈکشن سے۔
+  \begin{enumerate}
+    \item \indcase{!A}{\lfalse}{$\Delta(\sigma)$ پرائم ہے، اس لیے وہ
+      تضاد سے پاک ہے، اس لیے $\Delta(\sigma) \Proves/ \indfrm$۔
+      تعریف سے $\mSat/{M(\Delta)}{\indfrm}[\sigma]$۔}
+      \item \indcase{!A}{p}{$\mSat{{}}{}$ کی تعریف سے
+        $\mSat{M(\Delta)}{\indfrm}[\sigma]$ تبھی اور صرف تبھی جب $\sigma \in V(p)$ ہو،
+        یعنی جب $\Delta(\sigma) \Proves \indfrm$ ہو۔}
+      \item \indcase!{!A}{\lnot !B}{}
+      \item \indcase{!A}{!B \land
+        !C}{$\mSat{M(\Delta)}{\indfrm}[\sigma]$ تبھی اور صرف تبھی جب
+        $\mSat{M(\Delta)}{!B}[\sigma]$ اور
+        $\mSat{M(\Delta)}{!C}[\sigma]$ دونوں ہوں۔ انڈکشن کے مفروضے سے
+        $\mSat{M(\Delta)}{!B}[\sigma]$ تبھی اور صرف تبھی جب $\Delta(\sigma) \Proves
+        !B$، اور یہی بات~$!C$ کی بھی ہے۔ لیکن $\Delta(\sigma) \Proves !B$
+        اور $\Delta(\sigma) \Proves !C$ دونوں تبھی اور صرف تبھی ہوتے ہیں جب $\Delta(\sigma)
+        \Proves \indfrm$ ہو۔}
+      \item \indcase{!A}{!B \lor
+        !C}{$\mSat{M(\Delta)}{\indfrm}[\sigma]$ تبھی اور صرف تبھی جب
+        $\mSat{M(\Delta)}{!B}[\sigma]$ یا
+        $\mSat{M(\Delta)}{!C}[\sigma]$ ہو۔ انڈکشن کے مفروضے سے
+        ایسا تبھی اور صرف تبھی ہوتا ہے جب $\Delta(\sigma) \Proves !B$ یا
+        $\Delta(\sigma) \Proves !C$ ہو۔ اب ہمیں دکھانا ہے کہ یہ بات بھی
+        تبھی اور صرف تبھی صحیح ہے جب $\Delta(\sigma) \Proves \indfrm$ ہو۔
+        دائیں سے بائیں والی سمت صاف ہے۔ بائیں سے دائیں والی سمت
+        اس سے ملتی ہے کہ $\Delta(\sigma)$ پرائم ہے۔}
+      \item \indcase{!A}{!B \lif !C}{پہلے دائیں سے بائیں والی سمت کا
+        کانٹراپازیٹیو: مان لیجیے $\Delta(\sigma) \Proves/ !B
+        \lif !C$۔ تب $\Delta(\sigma) \cup \{!B\} \Proves/
+        !C$ بھی ہے۔ جوڑا $\tuple{!B, !C}$ کسی نہ کسی~$n$ کے لیے $\tuple{!B_n, !C_n}$
+        ہے، اس لیے $\Delta(\sigma.n) = (\Delta(\sigma) \cup
+        \{!B\})^*$ ہے، اور $\Delta(\sigma.n) \Proves !B$، لیکن $\Delta(\sigma.n) \Proves/
+        !C$۔ انڈکشن کے مفروضے سے $\mSat{M(\Delta)}{!B}[\sigma.n]$
+        اور $\mSat/{M(\Delta)}{!C}[\sigma.n]$۔
+        $R\sigma(\sigma.n)$ ہے، اس لیے اس کا مطلب ہے کہ
+        $\mSat/{M(\Delta)}{\indfrm}[\sigma]$۔
+
+        اب مان لیجیے $\Delta(\sigma) \Proves !B \lif !C$، اور یہ بھی کہ
+        $R\sigma\sigma'$۔ $\Delta(\sigma) \subseteq
+        \Delta(\sigma')$ ہے، اس لیے اگر $\Delta(\sigma') \Proves
+        !B$، تو $\Delta(\sigma') \Proves !C$۔ دوسرے لفظوں میں،
+        جس جس $\sigma'$ کے لیے $R\sigma\sigma'$ ہے، اس کے لیے یا تو
+        $\Delta(\sigma') \Proves/ !B$ ہے یا $\Delta(\sigma') \Proves
+        !C$۔ انڈکشن کے مفروضے سے اس کا مطلب ہے کہ جب بھی
+        $R\sigma\sigma'$ ہو، تب یا تو $\mSat/{M(\Delta)}{!B}[\sigma']$ ہے یا
+        $\mSat{M(\Delta)}{!C}[\sigma']$، یعنی
+        $\mSat{M(\Delta)}{\indfrm}[\sigma]$۔}
+  \end{enumerate}
+\end{proof}
+
+\end{document}

@@ -1,0 +1,58 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: minimization
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{lam}{ldf}{min}
+\olsection{سب سے چھوٹا نمبر ڈھونڈنا}
+
+جنرل ریکرسیو فنکشن وہ ہیں جو بنیادی فنکشنوں $\Zero$، $\Succ$، $\Proj{n}{i}$ سے تین طریقوں سے بن سکیں: کمپوزیشن،
+پریمیٹیو ریکرژن، اور ریگولر فنکشنوں پر سب سے چھوٹا نمبر ڈھونڈنا (regular minimization)؛ ریگولر وہ ٹوٹل فنکشن ہیں جن کے لیے ایسا نمبر ہمیشہ مل جاتا ہے۔ یہ دکھانے کے لیے کہ سارے جنرل ریکرسیو فنکشن !!{lambda definable} ہیں، ہمیں یہ دکھانا ہے: اگر کوئی ریگولر فنکشن !!{lambda definable} ہے، تو اس پر سب سے چھوٹا نمبر ڈھونڈ کر جو فنکشن بنتا ہے، وہ بھی !!{lambda definable} ہے۔
+
+\begin{lem}
+  \ollabel{lem:min} اگر $f(x_1, \dots, x_k, y)$ ریگولر ہے اور !!{lambda definable} ہے، تو یہ فنکشن~$h$ بھی
+  !!{lambda definable} ہے:
+  \[
+  h(x_1, \dots, x_k) = \umin{y}{f(x_1,\dots,x_k, y) = 0}
+  \]
+\end{lem}
+
+\begin{proof}
+  مان لیجیے ریگولر فنکشن $f(\vec x, y)$ کسی $\lambda$-ٹرم~$F$ سے لیمبڈا میں لکھا جاتا ہے۔ $h$ کو لیمبڈا میں لکھنے کے لیے ہم
+  ڈھونڈنے والا ایک فنکشن اور ایک فکسڈ پوائنٹ کمبینیٹر لیتے ہیں:
+  \begin{align*}
+    \fn{Search} & \ident \lambd[g][\lambd[f\,\vec{x}\,y][
+        \fn{IsZero} (f\, \vec{x}\, y)\, y\, (g\, f\, \vec{x} (\fn{Succ}\, y))]]\\
+    H & \ident \lambd[\vec x][(Y \, \fn{Search}) F\, \vec{x}\, \num{0}],
+  \end{align*}
+  یہاں $Y$ کوئی بھی فکسڈ پوائنٹ کمبینیٹر ہے۔ موٹے طور پر کہیں، تو $\fn{Search}$ ایسا فنکشن ہے جو خود کو ہی بلاتا ہے:
+  وہ~$y$ سے شروع کر کے جانچتا ہے کہ $f\, \vec x\, y$ صفر ہے یا نہیں۔ اگر ہے، تو~$y$ لوٹا دیتا ہے؛ ورنہ $\fn{Succ}\,
+  y$ کے ساتھ خود کو پھر بلا لیتا ہے۔ اس طرح $(Y \, \fn{Search}) F \num{n_1}\dots\num{n_k}\,\num{0}$ وہ سب سے چھوٹا~$m$
+  لوٹاتا ہے جس کے لیے $f(n_1, \dots, n_k, m) = 0$۔
+
+  ٹھیک ٹھیک دیکھیں، تو \begin{align*}
+    (Y \, \fn{Search}) F \num{n_1}
+    \dots\num{n_k}\, \num{m} & \red \num{m}
+    \intertext{اگر $f(n_1, \dots, n_k, m) = 0$، ورنہ}
+    & \red (Y \, \fn{Search}) F\, \num{n_1} \dots\num{n_k}\, \num{m+1}
+    \intertext{ہوتا ہے۔ $f$ ریگولر ہے، اس لیے کسی $y$ کے لیے $f(n_1, \dots, n_k, y) = 0$، اور اس لیے}
+    (Y \, \fn{Search}) F \num{n_1} \dots\num{n_k}\,\num{0}
+    & \red \num{h(n_1, \dots, n_k)}.
+    \end{align*}
+\end{proof}
+
+
+\begin{prop}
+  ہر جنرل ریکرسیو فنکشن !!{lambda definable} ہے۔
+\end{prop}
+
+\begin{proof}
+ \olref[prf]{lem:basic} سے سارے بنیادی فنکشن !!{lambda definable} ہیں، اور \olref[prf]{lem:comp}،
+ \olref[prf]{lem:prim} اور \olref{lem:min} سے !!{lambda definable} فنکشن کمپوزیشن، پریمیٹیو ریکرژن اور ریگولر فنکشنوں
+ پر سب سے چھوٹا نمبر ڈھونڈنے کے تحت بند ہیں۔
+\end{proof}
+
+\end{document}

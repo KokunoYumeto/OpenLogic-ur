@@ -1,0 +1,322 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: assignments
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{syn}{ass}
+
+\olsection{ویری ایبل اسائنمنٹ}
+
+\begin{explain}
+!!{variable} اسائنمنٹ~$s$ \emph{ہر} ویری ایبل کو ایک ویلیو دیتی ہے، اور ویری ایبل تو لامتناہی ہیں۔ ظاہر ہے، اس کی ضرورت نہیں
+تھی۔ !!{variable} اسائنمنٹ سے ہم سارے !![obl]{variable}s کو ویلیو صرف اس لیے دلواتے ہیں کہ اس سے کام بہت آسان ہو
+جاتا ہے۔ ٹرم~$t$ کی ویلیو کیا ہے، یہ صرف اس سے طے ہوتا ہے کہ~$s$ ٹرم~$t$ کے !![obl]{variable}s کو کیا دیتی ہے۔
+اور !!{formula}~$!A$ کسی !![obl]{structure} میں~$s$ پر پورا اترتا ہے یا نہیں، یہ صرف اس سے طے ہوتا ہے
+کہ~$s$ فارمولے~$!A$ کے کھلے !![obl]{variable}s کو کیا دیتی ہے۔ اگلے دو نتیجوں میں یہی بات ہے۔ ``صرف اس سے طے
+ہوتا ہے'' کا مطلب ٹھیک ٹھیک طے کرنے کے لیے ہم یہ دکھاتے ہیں: جو دو ویری ایبل اسائنمنٹس~$t$ کے سارے ویری ایبلوں پر متفق ہوں، ان سے ٹرم
+کی ویلیو ایک ہی ملتی ہے؛ اور اگر دو ویری ایبل اسائنمنٹس~$!A$ کے سارے کھلے ویری ایبلوں پر متفق ہوں، تو $!A$ ایک پر تبھی اور
+صرف تبھی پورا اترتا ہے جب وہ دوسری پر پورا اترتا ہو۔
+\end{explain}
+
+\begin{prop}\ollabel{prop:valindep}
+اگر ٹرم~$t$ کے سارے !!{variable}s $x_1$، \dots،~$x_n$ میں سے ہوں، اور $i = 1$، \dots،~$n$ کے لیے $s_1(x_i) =
+s_2(x_i)$ ہو، تو $\Value{t}{M}[s_1] = \Value{t}{M}[s_2]$۔
+\end{prop}
+
+\begin{proof}
+ٹرم~$t$ کی پیچیدگی (complexity) پر انڈکشن سے۔ پہلے قدم میں $t$ یا تو کوئی !!{constant} ہو سکتا ہے، یا
+ویری ایبلوں~$x_1$، \dots،~$x_n$ میں سے ایک۔ اگر $t = c$، تو $\Value{t}{M}[s_1] = \Assign{c}{M} = \Value{t}{M}[s_2]$۔
+اگر $t = x_i$، تو ہم نے مانا ہی ہے کہ $s_1(x_i) = s_2(x_i)$، اور اس لیے $\Value{t}{M}[s_1] = s_1(x_i) =
+s_2(x_i) = \Value{t}{M}[s_2]$۔
+
+اگلے قدم کے لیے مان لیجیے کہ $t = \Atom{f}{t_1, \dots, t_k}$ ہے، اور یہ بات $t_1$، \dots، $t_k$ کے لیے صحیح ہے۔ تب
+\begin{align*}
+  \Value{t}{M}[s_1] & = \Value{\Atom{f}{t_1, \dots, t_k}}{M}[s_1] \\
+  & = \Assign{f}{M}(\Value{t_1}{M}[s_1], \dots, \Value{t_k}{M}[s_1]).
+\intertext{$j = 1$، \dots،~$k$ کے لیے~$t_j$ کے سارے !!{variable}s $x_1$، \dots،~$x_n$ میں سے ہیں۔ انڈکشن کے مفروضے سے $\Value{t_j}{M}[s_1] = \Value{t_j}{M}[s_2]$۔ تو}
+\Value{t}{M}[s_1] & = \Value{\Atom{f}{t_1, \dots, t_k}}{M}[s_1] \\
+  & = \Assign{f}{M}(\Value{t_1}{M}[s_1], \dots, \Value{t_k}{M}[s_1]) \\
+  & = \Assign{f}{M}(\Value{t_1}{M}[s_2], \dots, \Value{t_k}{M}[s_2]) \\
+  & = \Value{\Atom{f}{t_1, \dots, t_k}}{M}[s_2] = \Value{t}{M}[s_2].
+\end{align*}
+\end{proof}
+
+\begin{prop}\ollabel{prop:satindep}
+اگر $!A$ کے سارے کھلے !!{variable}s $x_1$، \dots،~$x_n$ میں سے ہوں، اور $i = 1$، \dots،~$n$ کے لیے $s_1(x_i) =
+s_2(x_i)$ ہو، تو $\Sat{M}{!A}[s_1]$ تبھی اور صرف تبھی جب $\Sat{M}{!A}[s_2]$۔
+\end{prop}
+
+\begin{proof}
+ہم $!A$ کی پیچیدگی پر انڈکشن لگاتے ہیں۔ پہلے قدم میں $!A$ ایٹمک ہے، یعنی $!A$ ان میں سے کوئی ہو سکتا ہے:
+\iftag{prvTrue}{$\ltrue$،}{}
+\iftag{prvFalse}{$\lfalse$،}{}
+$\Atom{R}{t_1, \dots, t_k}$، جہاں $R$ ایک $k$ جگہوں والا پریڈیکیٹ سمبل ہے اور $t_1$، \dots،~$t_k$ ٹرمیں ہیں، یا
+$\eq[t_1][t_2]$، جہاں $t_1$ اور~$t_2$ ٹرمیں ہیں۔ آخری دو کیسوں میں ہم !![obl]{biconditional} کا صرف دائیں سے بائیں والا حصہ دکھاتے ہیں، کیونکہ بائیں سے دائیں والے کا ثبوت ہوبہو ویسا ہی ہے۔
+
+\begin{enumerate}
+\tagitem{prvTrue}{
+  \indcase{!A}{\ltrue}{$\Sat{M}{\indfrm}[s_1]$ اور
+    $\Sat{M}{\indfrm}[s_2]$، دونوں صحیح ہیں۔}}{}
+
+\tagitem{prvFalse}{
+  \indcase{!A}{\lfalse}{$\Sat/{M}{!A}[s_1]$ اور
+    $\Sat/{M}{!A}[s_2]$، دونوں صحیح ہیں۔}}{}
+
+\item
+  \indcase{!A}{\Atom{R}{t_1, \ldots, t_k}}{مان لیجیے
+    $\Sat{M}{\indfrm}[s_1]$۔ تب
+    \[
+    \langle \Value{t_1}{M}[s_1], \ldots, \Value{t_k}{M}[s_1] \rangle
+    \in \Assign{R}{M}.
+    \]
+    \olref{prop:valindep} سے، $i = 1$، \dots،~$k$ کے لیے $\Value{t_i}{M}[s_1] =
+    \Value{t_i}{M}[s_2]$۔ تو
+    $\langle \Value{t_i}{M}[s_2], \ldots, \Value{t_k}{M}[s_2] \rangle
+    \in \Assign{R}{M}$ بھی صحیح ہے، اور اس لیے $\Sat{M}{\indfrm}[s_2]$۔}
+\item
+  \indcase{!A}{\eq[t_1][t_2]}{مان لیجیے $\Sat{M}{\indfrm}[s_1]$۔
+    تب $\Value{t_1}{M}[s_1] = \Value{t_2}{M}[s_1]$۔ تو
+    \begin{align*}
+      \Value{t_1}{M}[s_2] & = \Value{t_1}{M}[s_1]
+      & \text{(\olref{prop:valindep} سے)} \\
+      & = \Value{t_2}{M}[s_1] 
+      & \text{(کیونکہ $\Sat{M}{\eq[t_1][t_2]}[s_1]$)}\\
+      &= \Value{t_2}{M}[s_2]
+      & \text{(\olref{prop:valindep} سے)،}
+    \end{align*}
+    اس لیے $\Sat{M}{\eq[t_1][t_2]}[s_2]$۔}
+\end{enumerate}
+
+اب مان لیجیے کہ~$!A$ سے کم پیچیدہ سارے !![obl]{formula}s $!B$ کے لیے یہ بات صحیح ہے: $\Sat{M}{!B}[s_1]$ تبھی اور صرف
+تبھی جب $\Sat{M}{!B}[s_2]$۔ اگلے قدم میں ہم~$!A$ کے مرکزی آپریٹر کے حساب سے کیس بانٹتے ہیں۔ ہر کیس میں ہم
+!![obl]{biconditional} کا صرف دائیں سے بائیں والا حصہ دکھاتے ہیں؛ دوسری سمت کا ثبوت ہوبہو ویسا ہی ہے۔ کوانٹیفائروں
+کو چھوڑ کر باقی سارے کیسوں میں ہم انڈکشن کا مفروضہ~$!A$ کے ذیلی !![obl]{formula}s~$!B$ پر لگاتے ہیں۔~$!B$ کے کھلے
+ویری ایبل~$!A$ کے کھلے ویری ایبلوں میں سے ہی ہیں۔ اس لیے اگر $s_1$ اور $s_2$ فارمولے~$!A$ کے کھلے ویری ایبلوں پر متفق ہیں، تو
+وہ~$!B$ والوں پر بھی متفق ہیں، اور انڈکشن کا مفروضہ~$!B$ پر لاگو ہوتا ہے۔
+
+\begin{enumerate}
+\tagitem{defNot}{}{
+  \iftag{probNot}{
+    \indcase!{!A}{\lnot !B}{}}{
+    \indcase{!A}{\lnot !B}{اگر $\Sat{M}{\indfrm}[s_1]$ ہے، تو
+      $\Sat/{M}{!B}[s_1]$۔ تو انڈکشن کے مفروضے سے
+      $\Sat/{M}{!B}[s_2]$، اور اس لیے $\Sat{M}{\indfrm}[s_2]$۔}}}
+
+\tagitem{defAnd}{}{
+  \iftag{probAnd}{
+    \indcase!{!A}{!B \land !C}{}}{
+    \indcase{!A}{!B \land !C}{اگر $\Sat{M}{\indfrm}[s_1]$ ہے، تو
+      $\Sat{M}{!B}[s_1]$ اور $\Sat{M}{!C}[s_1]$۔ تو انڈکشن کے
+      مفروضے سے $\Sat{M}{!B}[s_2]$ اور $\Sat{M}{!C}[s_2]$۔ اس لیے
+      $\Sat{M}{\indfrm}[s_2]$۔}}}
+
+\tagitem{defOr}{}{
+  \iftag{probOr}{
+    \indcase!{!A}{!B \lor !C}{}}{
+    \indcase{!A}{!B \lor !C}{اگر $\Sat{M}{\indfrm}[s_1]$ ہے، تو
+      $\Sat{M}{!B}[s_1]$ یا $\Sat{M}{!C}[s_1]$۔ انڈکشن کے مفروضے سے
+      $\Sat{M}{!B}[s_2]$ یا $\Sat{M}{!C}[s_2]$، اس لیے $\Sat{M}{\indfrm}[s_2]$۔}}}
+
+\tagitem{defIf}{}{
+  \iftag{probIf}{
+    \indcase!{!A}{!B \lif !C}{}}{
+    \indcase{!A}{!B \lif !C}{اگر $\Sat{M}{\indfrm}[s_1]$ ہے، تو
+    $\Sat/{M}{!B}[s_1]$ یا $\Sat{M}{!C}[s_1]$۔ انڈکشن کے مفروضے سے
+    $\Sat/{M}{!B}[s_2]$ یا $\Sat{M}{!C}[s_2]$، اس لیے $\Sat{M}{\indfrm}[s_2]$۔}}}
+
+\tagitem{defIff}{}{
+  \iftag{probIff}{
+    \indcase!{!A}{!B \liff !C}{}}{
+    \indcase{!A}{!B \liff !C}{اگر $\Sat{M}{\indfrm}[s_1]$ ہے، تو یا تو
+      $\Sat{M}{!B}[s_1]$ اور $\Sat{M}{!C}[s_1]$، یا $\Sat/{M}{!B}[s_1]$ اور
+      $\Sat/{M}{!C}[s_1]$۔ انڈکشن کے مفروضے سے یا تو
+      $\Sat{M}{!B}[s_2]$ اور $\Sat{M}{!C}[s_2]$، یا $\Sat/{M}{!B}[s_2]$
+      اور $\Sat/{M}{!C}[s_2]$۔ دونوں ہی حال میں $\Sat{M}{\indfrm}[s_2]$۔}}}
+
+\tagitem{defEx}{}{
+  \iftag{probEx}{
+    \indcase!{!A}{\lexists[x][!B]}{}}{
+    \indcase{!A}{\lexists[x][!B]}{اگر $\Sat{M}{\indfrm}[s_1]$ ہے، تو ایسا
+      کوئی $m \in \Domain{M}$ ہے کہ $\Sat{M}{!B}[\Subst{s_1}{m}{x}]$۔
+      مان لیجیے $s_1' = \Subst{s_1}{m}{x}$ اور $s_2' =
+      \Subst{s_2}{m}{x}$۔~$!B$ کے سارے کھلے ویری ایبل $x_1$،
+      \dots، $x_n$ اور $x$ میں سے ہیں۔ $s_1'(x_i) = s_2'(x_i)$ ہے، کیونکہ $s_1'$
+      اسائنمنٹ $s_1$ کی اور $s_2'$ اسائنمنٹ~$s_2$ کی $x$ پر بدلی ہوئی اسائنمنٹ ہے، اور
+      دی ہوئی شرط سے $s_1(x_i) = s_2(x_i)$۔ اور $s_1'$ اور~$s_2'$ کو ہم نے جس طرح طے کیا ہے،
+      اس سے $s_1'(x) = s_2'(x) = m$۔ تب انڈکشن کا مفروضہ
+      $!B$ اور $s_1'$، $s_2'$ پر لاگو ہوتا ہے، اس لیے
+      $\Sat{M}{!B}[s_2']$۔ اور $s_2' = \Subst{s_2}{m}{x}$ ہے، اس لیے
+      ایسا کوئی $m \in \Domain{M}$ ہے کہ
+      $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$، اور اس طرح
+      $\Sat{M}{\indfrm}[s_2]$۔}}}
+
+\tagitem{defAll}{}{
+  \iftag{probAll}{
+    \indcase!{!A}{\lforall[x][!B]}{}}{
+    \indcase{!A}{\lforall[x][!B]}{اگر $\Sat{M}{\indfrm}[s_1]$ ہے، تو
+      ہر $m \in \Domain{M}$ کے لیے $\Sat{M}{!B}[\Subst{s_1}{m}{x}]$۔ ہمیں
+      دکھانا ہے کہ ہر $m \in \Domain{M}$ کے لیے
+      $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$ بھی صحیح ہے۔ تو کوئی بھی $m \in \Domain{M}$
+      لیجیے، اور $s_1' = \Subst{s}{m}{x}$ اور $s_2' =
+      \Subst{s}{m}{x}$ کو دیکھیے۔ ہمیں پتا ہے کہ $\Sat{M}{!B}[s_1']$۔~$!B$ کے سارے
+      کھلے ویری ایبل $x_1$، \dots، $x_n$ اور $x$ میں سے ہیں۔
+      $s_1'(x_i) = s_2'(x_i)$ ہے، کیونکہ $s_1'$ اسائنمنٹ $s_1$ کی اور $s_2'$
+      اسائنمنٹ~$s_2$ کی $x$ پر بدلی ہوئی اسائنمنٹ ہے، اور دی ہوئی شرط سے
+      $s_1(x_i) = s_2(x_i)$۔ اور $s_1'$ اور~$s_2'$ کو ہم نے جس طرح طے کیا ہے،
+      اس سے $s_1'(x) = s_2'(x) = m$۔ تب انڈکشن کا مفروضہ
+      $!B$ اور~$s_1'$، $s_2'$ پر لاگو ہوتا ہے، اور ہمیں
+      $\Sat{M}{!B}[s_2']$ ملتا ہے۔ یہ ہر $m \in \Domain{M}$ کے لیے صحیح ہے،
+      یعنی ہر~$m \in \Domain{M}$ کے لیے $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$۔
+      اس لیے $\Sat{M}{\indfrm}[s_2]$۔}}}
+\end{enumerate}
+انڈکشن سے ہمیں یہ ملتا ہے: جب بھی $!A$ کے سارے کھلے !!{variable}s $x_1$، \dots، $x_n$ میں سے ہوں اور $i = 1$،
+\dots،~$n$ کے لیے $s_1(x_i)=s_2(x_i)$ ہو، تب $\Sat{M}{!A}[s_1]$ تبھی اور صرف تبھی جب $\Sat{M}{!A}[s_2]$۔
+\end{proof}
+
+\begin{probtag}{probNot,probOr,probAnd,probIf,probIff,probEx,probAll}
+\olref[fol][syn][ass]{prop:satindep} کا ثبوت پورا کیجیے۔
+\end{probtag}
+
+\begin{explain}
+!![obl]{sentence}s میں کوئی کھلا ویری ایبل نہیں ہوتا۔ اس لیے کوئی بھی دو ویری ایبل اسائنمنٹس کسی بھی جملے کے سارے (یعنی صفر)
+کھلے ویری ایبلوں کو ایک ہی چیز دیتی ہیں۔ تو جو نتیجہ ہم نے ابھی ثابت کیا، اس کا مطلب یہ ہوا کہ !!{sentence} کسی
+سٹرکچر میں کسی ویری ایبل اسائنمنٹ پر پورا اترتا ہے یا نہیں، اس میں اسائنمنٹ کا کوئی ہاتھ ہی نہیں ہے۔ اس بات کو ہم
+لکھ لیتے ہیں۔ اسی سے آگے کی وہ تعریف جائز ٹھہرتی ہے جس میں ہم، ویری ایبل اسائنمنٹ کا نام لیے بغیر، بتاتے ہیں کہ
+!!{sentence} کسی !![obl]{structure} میں کب پورا اترتا ہے۔
+\end{explain}
+
+\begin{cor}
+\ollabel{cor:sat-sentence}
+اگر $!A$ !!{sentence} ہے اور $s$ کوئی ویری ایبل اسائنمنٹ، تو $\Sat{M}{!A}[s]$ تبھی اور صرف تبھی جب ہر ویری ایبل
+اسائنمنٹ~$s'$ کے لیے $\Sat{M}{!A}[s']$ ہو۔
+\end{cor}
+
+\begin{proof}
+  کوئی بھی ویری ایبل اسائنمنٹ $s'$ لیجیے۔ $!A$ !!{sentence} ہے، اس لیے اس میں کوئی کھلا ویری ایبل نہیں ہے۔ تو ہر ویری ایبل
+  اسائنمنٹ~$s'$ اپنے آپ ہی~$!A$ کے سارے کھلے ویری ایبلوں کو وہی دیتی ہے جو~$s$ دیتی ہے۔ اس طرح \olref{prop:satindep}
+  کی شرط پوری ہو جاتی ہے، اور ہمیں ملتا ہے کہ $\Sat{M}{!A}[s]$ تبھی اور صرف تبھی جب $\Sat{M}{!A}[s']$۔
+\end{proof}
+
+\begin{defn}
+\ollabel{defn:satisfaction}
+اگر $!A$ !!{sentence} ہے، تو ہم کہتے ہیں کہ~$!A$ !!{structure}~$\Struct M$ میں \emph{پورا اترتا ہے}، $\Sat{M}{!A}$،
+تبھی اور صرف تبھی جب ہر ویری ایبل اسائنمنٹ~$s$ کے لیے $\Sat{M}{!A}[s]$ ہو۔
+\end{defn}
+
+اگر $\Sat{M}{!A}$ ہو، تو ہم سادہ طور پر یہ بھی کہتے ہیں کہ \emph{$!A$ سٹرکچر~$\Struct{M}$ میں سچ ہے۔} پورا اترنے کی بات
+ایک ایک !![obl]{sentence} سے آگے !![obl]{sentence}s کے سیٹوں پر بھی اپنے آپ لاگو ہو جاتی ہے۔
+
+\begin{defn}
+\ollabel{defn:sat}
+اگر $\Gamma$ !![obl]{sentence}s کا سیٹ ہے، تو ہم کہتے ہیں کہ~$\Gamma$ !!{structure}~$\Struct M$ میں \emph{پورا اترتا
+ہے}، $\Sat{M}{\Gamma}$، تبھی اور صرف تبھی جب ہر $!A \in \Gamma$ کے لیے $\Sat{M}{!A}$ ہو۔
+\end{defn}
+
+\begin{prop}\ollabel{prop:sentence-sat-true}
+  مان لیجیے $\Struct{M}$ ایک !!{structure} ہے، $!A$ ایک !!{sentence} ہے، اور $s$ ایک ویری ایبل اسائنمنٹ۔ تب
+  $\Sat{M}{!A}$ تبھی اور صرف تبھی جب $\Sat{M}{!A}[s]$۔
+\end{prop}
+
+\begin{proof}
+یہ سوال آپ کے لیے ہے۔
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][ass]{prop:sentence-sat-true} ثابت کیجیے۔
+\end{prob}
+
+\begin{prop}\ollabel{prop:sat-quant}
+  مان لیجیے $!A(x)$ میں $x$ کے سوا کوئی کھلا ویری ایبل نہیں ہے، اور $\Struct M$ ایک !!{structure} ہے۔ تب:
+  \begin{tagenumerate}{prvEx,prvAll}
+    \tagitem{prvEx}{$\Sat{M}{\lexists[x][!A(x)]}$ تبھی اور صرف تبھی جب کم سے کم ایک ویری ایبل
+      اسائنمنٹ~$s$ کے لیے $\Sat{M}{!A(x)}[s]$ ہو۔}{}
+    \tagitem{prvAll}{$\Sat{M}{\lforall[x][!A(x)]}$ تبھی اور صرف تبھی جب ہر ویری ایبل
+      اسائنمنٹ~$s$ کے لیے $\Sat{M}{!A(x)}[s]$ ہو۔}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][ass]{prop:sat-quant} ثابت کیجیے۔
+\end{prob}
+
+\begin{prob}
+\DeclareRobustCommand{\VDash}{\mathrel{||}\joinrel\Relbar}  
+مان لیجیے $\Lang L$ ایسی زبان ہے جس میں کوئی !!{function} نہیں ہے۔ کوئی !!{structure}~$\Struct M$، کوئی !!{constant}
+$c$ اور کوئی $a \in \Domain M$ دیے گئے ہوں، تو $\Struct M[a/c]$ ہم اس !![obl]{structure} کو کہیں گے جو
+ہوبہو~$\Struct M$ جیسا ہے، بس اس میں $\Assign{c}{M[a/c]} = a$ ہے۔ !![obl]{sentence}s~$!A$ کے لیے $\Struct M \VDash
+!A$ کی تعریف یہ ہے:
+\begin{enumerate}
+\tagitem{prvFalse}{
+  \indcase{!A}{\lfalse}{$\Struct{M} \VDash \indfrm$ نہیں۔}}{}
+
+\tagitem{prvTrue}{
+  \indcase{!A}{\ltrue}{$\Struct{M} \VDash \indfrm$۔}}{}
+
+\item \indcase{!A}{\Atom{R}{d_1, \dots, d_n}}{$\Struct M \VDash \indfrm$
+  تبھی اور صرف تبھی جب $\langle \Assign{d_1}{M}, \dots, \Assign{d_n}{M} \rangle \in
+  \Assign{R}{M}$۔}
+
+\item \indcase{!A}{\eq[d_1][d_2]}{$\Struct M \VDash \indfrm$ تبھی اور صرف تبھی جب
+  $\Assign{d_1}{M} = \Assign{d_2}{M}$۔}
+
+\tagitem{prvNot}{
+  \indcase{!A}{\lnot !B}{$\Struct{M} \VDash \indfrm$ تبھی اور صرف تبھی جب
+    $\Struct{M} \VDash {!B}$ نہ ہو۔}}{}
+
+\tagitem{prvAnd}{
+  \indcase{!A}{(!B \land !C)}{$\Struct{M} \VDash
+    \indfrm$ تبھی اور صرف تبھی جب $\Struct{M} \VDash!B$ اور $\Struct{M} \VDash !C$، دونوں ہوں۔}}{}
+
+\tagitem{prvOr}{
+  \indcase{!A}{(!B \lor !C)}{$\Struct{M} \VDash \indfrm$ تبھی اور صرف تبھی جب
+    $\Struct{M} \VDash !B$ ہو یا $\Struct{M} \VDash !C$ ہو (یا دونوں)۔}}{}
+
+\tagitem{prvIf}{
+  \indcase{!A}{(!B \lif !C)}{$\Struct{M} \VDash \indfrm$ تبھی اور صرف تبھی جب
+    $\Struct {M} \VDash !B$ نہ ہو یا $\Struct M \VDash !C$ ہو (یا دونوں)۔}}{}
+
+\tagitem{prvIff}{
+  \indcase{!A}{(!B \liff !C)}{$\Struct{M} \VDash {\indfrm}$ تبھی اور صرف تبھی جب یا تو
+    $\Struct{M} \VDash {!B}$ اور $\Struct{M} \VDash {!C}$ دونوں ہوں، یا
+    نہ $\Struct{M} \VDash {!B}$ ہو، نہ $\Struct{M} \VDash {!C}$۔}}{}
+
+\tagitem{prvAll}{
+  \indcase{!A}{\lforall[x][!B]}{$\Struct{M} \VDash {\indfrm}$ تبھی اور صرف تبھی جب
+    ہر $a \in \Domain{M}$ کے لیے $\Struct{M[a/c]} \VDash \Subst{!B}{c}{x}$ ہو،
+    جہاں $c$ فارمولے~$!B$ میں نہ آتا ہو۔}}{}
+
+\tagitem{prvEx}{
+  \indcase{!A}{\lexists[x][!B]}{$\Struct{M} \VDash
+  {\indfrm}$ تبھی اور صرف تبھی جب ایسا کوئی $a \in \Domain M$ ہو کہ
+  $\Struct{M[a/c]} \VDash \Subst{!B}{c}{x}$، جہاں $c$
+  فارمولے~$!B$ میں نہ آتا ہو۔}}{}
+\end{enumerate}
+مان لیجیے~$!A$ کے سارے کھلے !!{variable}s $x_1$، \dots، $x_n$ ہیں، $c_1$، \dots، $c_n$ ایسے کانسٹنٹ سمبل ہیں
+جو~$!A$ میں نہیں آتے، $a_1$، \dots، $a_n \in \Domain M$، اور $s(x_i) = a_i$۔
+
+\begin{sloppypar}
+دکھائیے کہ $\Sat{M}{!A}[s]$ تبھی اور صرف تبھی جب $\Struct M[a_1/c_1,\dots,a_n/c_n]
+\VDash \Subst{\Subst{!A}{c_1}{x_1}\dots}{c_n}{x_n}$۔
+\end{sloppypar}
+
+(یہ سوال دکھاتا ہے کہ فرسٹ آرڈر لاجک کی ایسی سیمینٹکس بھی دی جا سکتی ہے جس کا کام ویری ایبل اسائنمنٹ کے بغیر چل
+جائے۔)
+\end{prob}
+
+\begin{prob}
+مان لیجیے $f$ ایسا فنکشن سمبل ہے جو~$!A(x,y)$ میں نہیں آتا۔ دکھائیے کہ ایسا !!{structure}~$\Struct{M}$، جس کے لیے
+$\Sat{M}{\lforall[x][\lexists[y][!A(x,y)]]}$ ہو، تبھی اور صرف تبھی ہوتا ہے جب ایسا کوئی~$\Struct M'$ ہو جس کے لیے
+$\Sat{M'}{\lforall[x][!A(x,f(x))]}$۔
+
+(یہ سوال سکولم کی تھیورم کا ایک خاص کیس ہے؛ $\lforall[x][!A(x,f(x))]$ کو $\lforall[x][\lexists[y][!A(x,y)]]$ کا
+\emph{سکولم نارمل فارم} (Skolem normal form) کہتے ہیں۔)
+\end{prob}
+
+\end{document}

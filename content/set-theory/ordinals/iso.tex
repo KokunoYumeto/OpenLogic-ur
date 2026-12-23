@@ -1,0 +1,136 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{ordinals}{iso}
+\olsection{آرڈر آئسومورفزم}
+
+ویل آرڈرنگ \emph{کتنی} مضبوط چیز ہے، یہ سمجھانے کے لیے ہم شروعات ویل آرڈرنگوں کا آپس میں موازنہ کرنے کے ایک طریقے سے کریں گے۔
+
+\begin{defn}
+\emph{ویل آرڈرنگ} (well-ordering) ایک جوڑا $\tuple{A, <}$ ہے، جس میں $<$ سیٹ $A$ کو ویل آرڈر کرتا ہے۔ ویل آرڈرنگ
+$\tuple{A, <}$ اور $\tuple{B, \lessdot}$ {تبھی اور صرف تبھی} آپس میں \emph{آرڈر آئسومورفک} ہیں جب کوئی ایسا
+!!{bijection} $f \colon A \to B$ ہو کہ: $x < y$ تبھی اور صرف تبھی جب $f(x) \lessdot  f(y)$۔ تب ہم
+$\ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}$ لکھتے ہیں، اور $f$ کو \emph{آرڈر آئسومورفزم} (order-isomorphism)
+کہتے ہیں۔
+\end{defn}
+\noindent
+آگے بات چھوٹی رکھنے کے لیے ہم ``آرڈر آئسومورفزم'' کی جگہ صرف ``آئسومورفزم'' کہیں گے۔ سیدھے لفظوں میں، آئسومورفزم وہ
+!!{bijection}s ہیں جو بناوٹ کو جوں کا توں رکھتے ہیں۔ آئسومورفزموں کی کچھ سیدھی سی باتیں یہ رہیں۔
+
+\begin{lem}\ollabel{isoscompose}
+آئسومورفزموں کی کمپوزیشن بھی آئسومورفزم ہوتی ہے، یعنی: اگر $f \colon A \to B$ اور $g \colon B \to C$
+آئسومورفزم ہیں، تو $(g \circ f) \colon A \to C$ بھی آئسومورفزم ہے۔
+\end{lem}
+\begin{prob}
+	\olref[sth][ordinals][iso]{isoscompose} ثابت کیجیے۔
+\end{prob}
+\begin{proof}
+یہ ثبوت آپ کے لیے ہے۔
+\end{proof}
+\begin{cor}\ollabel{ordisoisequiv}
+	$\ordeq{X}{Y}$ ایک ایکویولینس ریلیشن ہے۔
+\end{cor}
+\begin{prop}\ollabel{ordisounique}
+اگر $\tuple{A, <}$ اور $\tuple{B, \lessdot}$ آئسومورفک ویل آرڈرنگ ہیں، تو ان کے درمیان کا آئسومورفزم ایک ہی ہے۔
+\end{prop}
+
+\begin{proof}
+مان لیجیے $f$ اور $g$ دونوں آئسومورفزم $A \to B$ ہیں۔ نتیجہ ہم انڈکشن سے ثابت کریں گے، یعنی \olref[wo]{propwoinduction}
+سے۔ کوئی بھی $a\in A$ لیجیے، اور (انڈکشن کے لیے) مان لیجیے کہ $(\forall b < a)f(b) = g(b)$۔ کوئی بھی $x \in B$ لیجیے۔
+
+اگر $x \lessdot f(a)$، تو $f^{-1}(x) < a$، اس لیے $g(f^{-1}(x)) \lessdot g(a)$؛ یہاں ہم نے اس کا سہارا لیا کہ $f$ اور
+$g$ آئسومورفزم ہیں۔ لیکن $f^{-1}(x) < a$ ہے، اس لیے ہم نے جو مانا تھا، اس سے $x =f(f^{-1}(x)) = g(f^{-1}(x))$۔ تو $x
+\lessdot g(a)$۔ اسی طرح، اگر $x \lessdot g(a)$، تو $x \lessdot f(a)$۔
+
+یہ ہر حال میں سچ ہے، یعنی $(\forall x \in B)(x \lessdot f(a) \liff x \lessdot g(a))$۔ اس لیے
+\olref[sfr][rel][ord]{prop:extensionality-strictlinearorders} سے $f(a) = g(a)$۔ تو \olref[wo]{propwoinduction}
+سے $(\forall a \in A)f(a) = g(a)$۔
+\end{proof}\noindent
+اس سے تھوڑا اندازہ ہوتا ہے کہ ویل آرڈرنگ کتنی مضبوط چیز ہے۔ لیکن اسے آگے سمجھانے کے لیے لکھنے کے ایک دو طریقے اور طے کر لینا اچھا
+رہے گا۔
+
+\begin{defn}
+جب $\tuple{A, <}$ ایک ویل آرڈرنگ ہو اور $a \in A$، تب مان لیجیے $A_a = \Setabs{x \in A}{x < a}$۔ ہم کہتے ہیں کہ
+$A_a$ سیٹ $A$ کے \emph{شروع کا حصہ} ہے، اور پراپر حصہ ہے (proper initial segment)۔ (اور اس کی اجازت دیتے ہیں کہ $A$ خود
+بھی $A$ کے شروع کا حصہ ہے، بس پراپر نہیں۔) مان لیجیے $<_a$ وہ ریلیشن ہے جو $<$ کو اس شروع کے حصے تک محدود کرنے سے ملتا ہے،
+یعنی $\funrestrictionto{\mathord{<}}{A_a^2}$۔
+\end{defn}
+\noindent
+اس انداز سے لکھ کر ہم کہہ سکتے ہیں، اور ثابت کر سکتے ہیں، کہ کوئی بھی ویل آرڈرنگ اپنے شروع کے کسی پراپر حصے سے آئسومورفک نہیں
+ہوتی۔
+
+\begin{lem}\ollabel{wellordnotinitial}
+اگر $\tuple{A, <}$ ایک ویل آرڈرنگ ہے اور $a \in A$، تو $\ordneq{\tuple{A, <}}{\tuple{A_a, <_a}}$۔
+\end{lem}
+
+\begin{proof}
+الٹا مان کر چلتے ہیں: مان لیجیے $f \colon A \to A_a$ ایک آئسومورفزم ہے۔ $f$ بائجیکشن ہے اور $A_a \subsetneq A$، اس لیے
+\olref[wo]{wo:strictorder} سے ہم $b \in A$ کو $<$ کے حساب سے $A$ کا وہ سب سے چھوٹا !!{element} رکھ سکتے ہیں جس کے لیے $b
+\neq f(b)$ ہو۔ ہم دکھائیں گے کہ $(\forall x \in A)(x<b \liff x < f(b))$۔ اس سے
+\olref[sfr][rel][ord]{prop:extensionality-strictlinearorders} کے ذریعے $b = f(b)$ مل جائے گا، اور یہی تضاد ہمیں چاہیے۔
+
+مان لیجیے $x < b$۔ تو $x = f(x)$، کیونکہ $b$ کو ہم نے چنا ہی ایسے ہے۔ اور $f(x) < f(b)$، کیونکہ $f$ آئسومورفزم ہے۔ اس لیے
+$x < f(b)$۔
+
+مان لیجیے $x < f(b)$۔ تو $f^{-1}(x) < b$، کیونکہ $f$ آئسومورفزم ہے، اور اس لیے $f^{-1}(x) = x$، کیونکہ $b$ کو ہم نے چنا
+ہی ایسے ہے۔ اس لیے $x < b$۔
+\end{proof}
+
+اگلا نتیجہ، موٹے طور پر کہیں، تو یہ دکھاتا ہے کہ آئسومورفزم کے ``شروع کا حصہ'' بھی آئسومورفزم ہوتا ہے:
+
+\begin{lem}\ollabel{wellordinitialsegment}
+مان لیجیے $\tuple{A, <}$ اور $\tuple{B, \lessdot}$ ویل آرڈرنگ ہیں۔ اگر $f \colon A \to B$ آئسومورفزم ہے اور $a \in
+A$، تو $\funrestrictionto{f}{A_{a}} : A_a \to B_{f(a)}$ بھی آئسومورفزم ہے۔
+\end{lem}
+
+\begin{proof}
+$f$ آئسومورفزم ہے، اس لیے:
+\begin{align*}
+	\funimage{f}{A_a} &= \funimage{f}{\Setabs{x \in A}{x < a}}\\
+	&= \funimage{f}{\Setabs{f^{-1}(y) \in A}{f^{-1}(y) < a}} \\
+	&= \Setabs{y \in B}{y \lessdot f(a)} \\
+	&=B_{f(a)} 
+\end{align*}
+اور $\funrestrictionto{f}{A_a}$ ترتیب کو برقرار رکھتا ہے، کیونکہ $f$ برقرار رکھتا ہے۔
+\end{proof}
+
+اگلے دو نتیجے یہ ثابت کرتے ہیں کہ ویل آرڈرنگوں کا آپس میں موازنہ ہمیشہ ہو سکتا ہے:
+
+\begin{lem}\ollabel{lemordsegments}
+مان لیجیے $\tuple{A, <}$ اور $\tuple{B, \lessdot}$ ویل آرڈرنگ ہیں۔ اگر $\ordeq{\tuple{A_{a_1},
+<_{a_1}}}{\tuple{B_{b_1}, \lessdot_{b_1}}}$ اور $\ordeq{\tuple{A_{{a_2}}, <_{a_2}}}{\tuple{B_{{b_2}},
+\lessdot_{b_2}}}$، تو ${a_1}  < {a_2} \text{ تبھی اور صرف تبھی جب }{b_1} \lessdot {b_2}$
+\end{lem}
+
+\begin{proof}
+ہم \emph{بائیں سے دائیں} والی طرف ثابت کریں گے؛ دوسری طرف بھی اسی طرح ہے۔ مان لیجیے $\ordeq{\tuple{A_{a_1},
+<_{a_1}}}{\tuple{B_{b_1}, \lessdot_{b_1}}}$ اور $\ordeq{\tuple{A_{{a_2}}, <_{a_2}}}{\tuple{B_{{b_2}},
+\lessdot_{b_2}}}$، دونوں سچ ہیں، اور دوسرا آئسومورفزم $f \colon A_{{a_2}} \to B_{{b_2}}$ ہے۔ مان لیجیے ${a_1} <
+{a_2}$؛ تب \olref{wellordinitialsegment} سے $\ordeq{\tuple{A_{a_1}, <_{a_1}}}{\tuple{B_{f({a_1})},
+\lessdot_{f({a_1})}}}$۔ تو $\ordeq{\tuple{B_{b_1}, \lessdot_{b_1}}}{\tuple{B_{f({a_1})},
+\lessdot_{f({a_1})}}}$، اور اس لیے \olref{wellordnotinitial} سے ${b_1} = f({a_1})$۔ اب ${b_1} \lessdot {b_2}$،
+کیونکہ $f$ کا ڈومین $B_{{b_2}}$ ہے۔
+\end{proof}
+
+\begin{thm}\ollabel{thm:woalwayscomparable}
+کوئی بھی دو ویل آرڈرنگ لیں، ان میں سے ایک دوسری کے شروع کے کسی حصے سے آئسومورفک ہوتی ہے (ضروری نہیں کہ وہ حصہ پراپر ہو)۔
+\end{thm}
+
+\begin{proof}
+مان لیجیے $\tuple{A, <}$ اور $\tuple{B, \lessdot}$ ویل آرڈرنگ ہیں۔ چھانٹنے کے سانچے سے ہم یہ سیٹ لے سکتے ہیں:
+\[
+	f = \Setabs{\tuple{a, b} \in A \times B}{
+		\ordeq{\tuple{A_a, <_a}}{\tuple{B_b, \lessdot_b}}}.
+\]
+\olref{lemordsegments} سے، سبھی $\tuple{a_1, b_1}, \tuple{a_2, b_2} \in f$ کے لیے $a_1 < a_2$ تبھی اور صرف تبھی جب
+$b_1 \lessdot b_2$۔ اس لیے $f \colon \dom{f} \to \ran{f}$ ایک آئسومورفزم ہے۔
+
+اگر $a_2 \in \dom{f}$ اور $a_1 < a_2$، تو \olref{wellordinitialsegment} سے $a_1 \in \dom{f}$؛ اس لیے $\dom{f}$ سیٹ
+$A$ کے شروع کا حصہ ہے۔ اسی طرح $\ran{f}$ سیٹ $B$ کے شروع کا حصہ ہے۔ الٹا مان کر چلتے ہیں: مان لیجیے دونوں شروع کے
+\emph{پراپر} حصے ہیں۔ تب $<$ کے حساب سے $A \setminus \dom{f}$ کے سب سے چھوٹے !![obl]{element} کو $a$ کہیے، یعنی
+$\dom{f} = A_a$۔ اور $\lessdot$ کے حساب سے $B \setminus \ran{f}$ کے سب سے چھوٹے !![obl]{element} کو $b$ کہیے، یعنی
+$\ran{f} = B_b$۔ تو $f \colon A_a \to B_b$ ایک آئسومورفزم ہے، اور اس لیے $\tuple{a, b} \in f$، اور یہ تضاد ہے۔
+\end{proof}
+
+\end{document}

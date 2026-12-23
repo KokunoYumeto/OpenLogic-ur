@@ -1,0 +1,41 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: decidability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{int}{sc}{dec}
+
+\olsection{انٹیوشنسٹک لاجک ڈیسائیڈیبل ہے}
+غور کیجیے کہ کمپلیٹنس تھیورم کا ثبوت ہمیں ہر $\Gamma \Proves/ !A$ کے لیے لامتناہی دنیاؤں والا ایک ماڈل دیتا ہے، اور وہ ماڈل اس بات
+کا گواہ ہے کہ $\Gamma \Entails/ !A$۔ نیچے کی تھیورم دکھاتی ہے کہ $\Entails !A$ ثابت کرنے کے لیے اتنا کافی ہے: سارے فائنائٹ
+ماڈلوں کے لیے (یعنی ان ماڈلوں کے لیے جن میں دنیاؤں کا سیٹ فائنائٹ ہے) $\mSat{M}{!A}$ ثابت کر دیا جائے۔
+
+\begin{thm}\ollabel{thm:decidability}
+  اگر $\Entails/ !A$، تو ایسا کوئی فائنائٹ ماڈل ہے جس میں $\mSat/{M'}{!A}$۔
+\end{thm}
+
+\begin{proof}
+  مان لیجیے $\mModel{M}=\tuple{W, R, V}$ ایسا ماڈل ہے کہ $\mSat/{M}{!A}$، اور $P$ ان !![obl]{propositional variable}s کا سیٹ ہے
+  جو~$!A$ میں آتے ہیں۔ اب $\mModel{M'}=\tuple{W', R', V'}$ کو ایسے طے کیجیے: $W' = \Setabs{[w]}{w \in W}$، جہاں
+  $[w] = \Setabs{p \in P}{w \in V(p)}$؛ $R'$ ذیلی سیٹ والا ریلیشن ہے؛ اور $V'(p)=\Setabs{[w]}{p \in [w]}$۔ اتنا تو صاف ہی ہے کہ $W'$ ایک فائنائٹ سیٹ ہے اور $\mModel{M'}$ ایک !!{relational model}۔
+
+  $!A$ پر انڈکشن سے دکھایا جا سکتا ہے کہ ہر ایسے !![obl]{formula} $!A$ کے لیے جس میں صرف~$P$ کے !!{propositional variable}s
+  ہوں،
+  \[
+    \mSat{M}{!A}[w] \text{ تبھی اور صرف تبھی جب } \mSat{M'}{!A}[{[w]}]
+  \]
+  اس کا ثبوت ہم پڑھنے والے پر چھوڑتے ہیں۔
+\end{proof}
+
+\begin{prob}
+\olref[int][sc][dec]{thm:decidability} کا ثبوت پورا کیجیے۔ اس کے لیے دکھائیے کہ ہر ایسے !![obl]{formula}~$!A$ کے لیے جس میں صرف~$P$
+کے پروپوزیشنل ویری ایبل ہوں، $\mSat{M,w}{!A}$ تبھی اور صرف تبھی جب $\mSat{M',[w]}{!A}$۔
+\end{prob}
+
+\olref{thm:decidability} سے یہ ملتا ہے کہ ایسا الگورتھم ہے جو طے کر دے کہ~$\Entails !A$ ہے یا نہیں۔
+
+
+\end{document}

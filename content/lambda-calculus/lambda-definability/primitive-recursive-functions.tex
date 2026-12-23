@@ -1,0 +1,131 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: primitive-recursive-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{lam}{ldf}{prf}
+\olsection{پریمیٹیو ریکرسیو فنکشن \usetoken{S}{lambda definable} ہوتے ہیں}
+
+یاد کیجیے کہ پریمیٹیو ریکرسیو فنکشن وہ ہیں جو بنیادی فنکشنوں $\Zero$، $\Succ$ اور $\Proj{n}{i}$ سے کمپوزیشن اور
+پریمیٹیو ریکرژن کے ذریعے بن سکیں۔
+
+\begin{lem}
+  \ollabel{lem:basic}
+  بنیادی پریمیٹیو ریکرسیو فنکشن، یعنی $\Zero$، $\Succ$ اور چننے والے فنکشن~$\Proj{n}{i}$، !!{lambda definable}
+  ہیں۔
+\end{lem}
+
+\begin{proof}
+یہ ان ٹرموں سے لیمبڈا میں لکھے جاتے ہیں:
+\begin{align*}
+  \fn{Zero} & \ident \lambd[a][\lambd[fx][x]]\\
+  \fn{Succ} & \ident \lambd[a][\lambd[fx][f (a f x)]] \\
+  \fn{Proj}^n_i & \ident \lambd[x_0\dots x_{n-1}][x_i]
+\end{align*}
+\end{proof}
+
+\begin{lem}
+  \ollabel{lem:comp} مان لیجیے $k$ جگہوں والا فنکشن~$f$ اور $n$ جگہوں والے فنکشن $g_0$، \dots،~$g_{k-1}$ اسی ترتیب میں ٹرموں $F$، $G_0$، \dots، $G_{k-1}$ سے لیمبڈا میں لکھے جاتے ہیں، اور $h$ انہی کی کمپوزیشن سے بنا ہے۔ تب $h$ بھی
+  !!{lambda definable} ہے۔
+\end{lem}
+
+\begin{proof}
+  $h$ اس ٹرم سے لیمبڈا میں لکھا جا سکتا ہے:
+  \[
+  H \ident \lambd[x_0 \dots x_{n-1}][F\, (G_0 x_0 \dots
+    x_{n-1}) \dots (G_{k-1} x_0 \dots x_{n-1})]
+  \]
+  یہ بات جانچنا ہم آپ کے لیے چھوڑتے ہیں۔
+\end{proof}
+
+\begin{prob}
+  \olref[lam][ldf][prf]{lem:comp} کا ثبوت پورا کیجیے۔ اس کے لیے دکھائیے کہ $H\num{n_0}\dots\num{n_{n-1}} \red
+  \num{h(n_0, \dots, n_{n-1})}$۔
+\end{prob}
+
+غور کیجیے کہ \olref{lem:comp} میں ایسی کوئی شرط نہیں ہے کہ $f$ اور $g_0$، \dots،~$g_{k-1}$ پریمیٹیو ریکرسیو ہوں؛ شرط صرف یہ ہے کہ وہ ٹوٹل اور !!{lambda definable} ہوں۔
+
+\begin{lem}\ollabel{lem:prim}
+  مان لیجیے $f$ میں $n$ جگہیں ہیں اور~$g$ میں $n+2$، دونوں فنکشن ٹرموں $F$ اور~$G$ سے لیمبڈا میں لکھے جاتے ہیں، اور فنکشن~$h$ انہی $f$ اور $g$ سے پریمیٹیو ریکرژن کے ذریعے بنا ہے۔ تب $h$ بھی
+  !!{lambda definable} ہے۔
+\end{lem}
+
+\begin{proof}
+  یاد کیجیے کہ $h$ اس طرح بنتا ہے:
+  \begin{align*}
+    h(x_1, \dots, x_n, 0) &= f(x_1, \dots, x_n)\\
+    h(x_1, \dots, x_n, y+1) & = g(x_1, \dots, x_n, y, h(x_1, \dots, x_n, y)).
+  \end{align*}
+  موٹے طور پر کہیں، تو پریمیٹیو ریکرژن والی تعریف فنکشن $g$ کو $y$ بار دہراتی ہے، اور شروعات $f(x_1, \dots, x_n)$
+  سے کرتی ہے۔ یہ بات چرچ نیومرلوں کی تعریف کی یاد دلاتی ہے، کیونکہ وہ بھی دہرانے والے ہیں۔
+
+  بات سیدھی رہے، اس لیے تعریف اور ثبوت ہم اس کیس کے لیے دیتے ہیں جس میں ایک ہی انپٹ~$x$ الگ سے ہو۔ فنکشن $h$ اس ٹرم سے لیمبڈا میں لکھا جاتا ہے:
+  \begin{align*}
+    H \ident & \lambd[x][\lambd[y][\fn{Snd} (y
+        D \tuple{\num{0}, F x})]]
+    \intertext{یہاں }
+    D \ident & \lambd[p][\tuple{\fn{Succ} (\fn{Fst}\, p), (G x
+          (\fn{Fst}\, p) (\fn{Snd}\, p))}]
+  \end{align*}
+  دہراتے وقت ہم ہر قدم پر ایک جوڑا سنبھال کر رکھتے ہیں: اس کا پہلا ممبر اس وقت کا $y$ ہے، اور دوسرا ممبر اس کے لیے~$h$
+  کی ویلیو۔ دہرانے کے ہر قدم پر ہم $y$ اور $h$ کی نئی ویلیوز کا جوڑا بناتے ہیں؛ اور جب دہرانا پورا ہو جائے، تو جوڑے
+  کا دوسرا ممبر لوٹا دیتے ہیں، اور وہی $h$ کی آخری ویلیو ہے۔ اب ثابت کرتے ہیں کہ یہ سچ مچ پریمیٹیو ریکرژن ہی ہے۔
+
+  ہمیں ثابت کرنا ہے کہ $n$ اور $m$ کوئی بھی ہوں، $H\,\num{n}\,\num{m} \red \num{h(n,m)}$۔ اس کے لیے پہلے ہم دکھائیں گے کہ
+  اگر $D_n \ident \Subst{D}{\num{n}}{x}$، تو $D_n^m \tuple{\num{0}, F\, \num{n}} \red \tuple{\num{m}, \num{h(n,
+  m)}}$۔ یہ ہم~$m$ پر انڈکشن سے کرتے ہیں۔
+
+  اگر $m=0$، تو ہمیں چاہیے کہ $D_n^0 \tuple{\num{0}, F\, \num{n}} \red \tuple{\num{0}, \num{h(n, 0)}}$۔ لیکن $D_n^0
+  \tuple{\num{0}, F\, \num{n}}$ تو بس $\tuple{\num{0}, F\, \num{n}}$ ہی ہے۔ فنکشن~$f$ ٹرم $F$ سے لیمبڈا میں لکھا جاتا ہے، اس لیے یہ ریڈیوس ہو کر $\tuple{\num{0}, \num{f(n)}}$ بنتا ہے، اور کیونکہ $f(n) = h(n, 0)$، یہ
+  $\tuple{\num{0}, \num{h(n,0)}}$ ہے۔
+
+  اب مان لیجیے کہ $D_n^m \tuple{\num{0}, F\, \num{n}} \red \tuple{\num{m}, \num{h(n, m)}}$۔ ہمیں دکھانا ہے کہ
+  $D_n^{m+1} \tuple{\num{0}, F\, \num{n}} \red \tuple{\num{m+1}, \num{h(n, m+1)}}$۔
+  \begin{align*}
+    D_n^{m+1} \tuple{\num{0}, F\, \num{n}}
+    & \ident D_n(D_n^{m} \tuple{\num{0}, F\, \num{n}})\\
+    & \red D_n\,\tuple{\num{m}, \num{h(n, m)}} \text{\qquad (انڈکشن کے مفروضے سے)}\\
+    & \ident (\lambd[p][
+      \tuple{
+        \fn{Succ} (\fn{Fst}\, p), (G \, \num{n} (\fn{Fst}\, p) (\fn{Snd}\, p))
+    }]) \tuple{\num{m}, \num{h(n,m)}}\\
+    & \redone
+    \tuple{\fn{Succ} (\fn{Fst}\, \tuple{\num{m}, \num{h(n,m)}}),\\
+      & \qquad (G \, \num{n} (\fn{Fst}\, \tuple{\num{m}, \num{h(n,m)}}) (\fn{Snd}\, \tuple{\num{m}, \num{h(n,m)}}))}\\
+    & \red 
+    \tuple{\fn{Succ}\, \num{m}, (G \, \num{n} \,\num{m} \, \num{h(n,m)})}\\
+    & \red \tuple{\num{m+1}, \num{g(n, m, h(n, m))}}
+  \end{align*}
+  کیونکہ $g(n, m, h(n, m)) = h(n, m+1)$، اس لیے یہ حصہ پورا ہوا۔
+
+  آخر میں، یہ دیکھیے:
+  \begin{align*}
+    H\,\num n\,\num m &\ident \lambd[x][\lambd[y][\fn{Snd} (y
+        (\lambd[p].\tuple{\fn{Succ} (\fn{Fst}\, p), (G\, x\,
+          (\fn{Fst}\, p)\, (\fn{Snd}\, p))}) \tuple{\num{0}, F x})]]\\
+    & \qquad\,\num n\, \num m\\
+    & \red \fn{Snd} (\num m \,
+    \underbrace{(\lambd[p].\tuple{\fn{Succ} (\fn{Fst}\, p), (G \,\num n\,
+      (\fn{Fst}\, p) (\fn{Snd}\, p))})}_{D_n} \tuple{\num{0}, F \num n})\\
+    & \ident \fn{Snd} (\num m \, D_n\, \tuple{\num{0}, F \num n})\\
+    & \red \fn{Snd} \,(D_n^m  \tuple{\num{0}, F \num n})\\
+    & \red \fn{Snd} \,\tuple{\num{m}, \num{h(n, m)}} \\
+    & \red \num{h(n,m)}. 
+  \end{align*}
+\end{proof}
+
+
+\begin{prop}
+  ہر پریمیٹیو ریکرسیو فنکشن !!{lambda definable} ہے۔
+\end{prop}
+
+\begin{proof}
+  \olref{lem:basic} سے سارے بنیادی فنکشن !!{lambda definable} ہیں، اور \olref{lem:comp} اور \olref{lem:prim} سے
+  !!{lambda definable} فنکشن کمپوزیشن اور پریمیٹیو ریکرژن کے تحت بند ہیں۔
+\end{proof}
+
+\end{document}
+

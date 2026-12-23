@@ -1,0 +1,94 @@
+% Part: counterfactuals
+% Chapter: introduction
+% Section: strict-conditional
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{cnt}{int}{str}
+
+\olsection{سٹرکٹ کنڈیشنل}
+
+لوئس ایک اور کنڈیشنل لائے، \emph{سٹرکٹ کنڈیشنل} (strict conditional)~$\strictif$، اور ان کی دلیل تھی کہ ایک بات سے دوسری کے نکلنے (implication) کا میل اسی کنڈیشنل سے بیٹھتا ہے، مٹیریل کنڈیشنل سے نہیں۔ لازمی اور ممکن والی موڈل لاجک میں $!A \strictif !B$ کو $\Box(!A \lif !B)$ کا دوسرا نام مان سکتے ہیں۔ یعنی سٹرکٹ کنڈیشنل (کسی دنیا میں) تبھی اور صرف تبھی سچ ہے جب انہی دو حصوں والا مٹیریل کنڈیشنل لازمی ہو۔
+
+مٹیریل کنڈیشنل کے پیراڈوکسوں کے آگے سٹرکٹ کنڈیشنل کیسا ٹکتا ہے؟ جس سٹرکٹ کنڈیشنل کا پہلا حصہ جھوٹ ہو، وہ
+سچ بھی ہو سکتا ہے اور جھوٹ بھی؛ اور جس کا دوسرا حصہ سچ ہو، وہ بھی۔ اس کے علاوہ، $(!A \strictif !B) \lor (!B \strictif !A)$
+ویلیڈ نہیں ہے۔ سٹرکٹ کنڈیشنل $!A \strictif !B$ اور $\lnot !A \lor !B$ ایکویولینٹ بھی نہیں ہیں، اس لیے وہ سچ جھوٹ پر منحصر نہیں ہے۔
+
+کل حساب یہ ہے:
+\begin{align}
+  !A \strictif !B & \Entails \lnot !A \lor !B
+  \text{ لیکن: }\\
+  \lnot !A \lor !B & \Entails/ !A \strictif !B\\
+  !B & \Entails/ !A \strictif !B\\
+  \lnot !A & \Entails/ !A \strictif !B\\
+  \lnot(!A \lif !B) & \Entails/ !A \land \lnot !B
+  \text{ لیکن: }\\
+  !A \land \lnot !B & \Entails \lnot(!A \strictif !B)
+  \intertext{پھر بھی، سٹرکٹ کنڈیشنل پر موڈس پونینس چلتا ہے:}
+  !A, !A \strictif !B & \Entails !B
+  \intertext{سٹرکٹ کنڈیشنل میں بھی دوسرے حصوں کو آپس میں جوڑا جا سکتا ہے:}
+  !A \strictif !B,  !A \strictif !C & \Entails !A \strictif (!B \land !C)
+  \intertext{سٹرکٹ کنڈیشنل میں پہلے حصے کو اور مضبوط کیا جا سکتا ہے:}
+  !A \strictif !B & \Entails (!A \land !C) \strictif !B
+  \intertext{سٹرکٹ کنڈیشنل ٹرانزیٹیو بھی ہے:}
+  !A \strictif !B, !B \strictif !C & \Entails !A \strictif !C
+  \intertext{آخر میں، سٹرکٹ کنڈیشنل اور اس کا کانٹراپازیٹیو ایکویولینٹ ہیں:}
+  !A \strictif !B & \Entails \lnot !B \strictif \lnot !A\\
+  \lnot !B \strictif \lnot !A & \Entails !A \strictif !B
+\end{align}
+
+\begin{prob}
+  سٹرکٹ کنڈیشنل کے لیے لاجیکل نتیجے کی جو باتیں صحیح نہیں ہیں، ان کے توڑ کے لیے \Log{S5} سے مثالیں دیجیے، یعنی ان کے
+  لیے:
+  \begin{enumerate}
+  \item $\lnot p \Entails/ \Box(p \lif q)$
+  \item $q \Entails/ \Box(p \lif q)$
+  \item $\lnot\Box(p \lif q) \Entails/ p \land \lnot q$
+  \item $\Entails/ \Box(p \lif q) \lor \Box(q \lif p)$
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+  دکھائیے کہ لاجیکل نتیجے کی ویلیڈ باتیں سٹرکٹ کنڈیشنل کے لیے صحیح ہیں۔ اس کے لیے \Log{S5} میں ان کی ڈیریویشنیں دیجیے:
+  \begin{enumerate}
+  \item  $\Box(!A \lif !B) \Entails \lnot !A \lor !B$
+  \item $!A \land \lnot !B \Entails \lnot\Box(!A \lif !B)$
+  \item $!A, \Box(!A \lif !B) \Entails !B$
+  \item $\Box(!A \lif !B), \Box(!A \lif !C) \Entails \Box(!A \lif (!B
+    \land !C))$
+  \item $\Box(!A \lif !B) \Entails \Box((!A \land !C) \lif !B)$
+  \item $\Box(!A \lif !B), \Box(!B \lif !C) \Entails \Box(!A
+    \lif !C)$
+  \item $\Box(!A \lif !B) \Entails \Box(\lnot !B \lif \lnot !A)$
+  \item $\Box(\lnot !B \lif \lnot !A) \Entails \Box(!A \lif !B)$
+  \end{enumerate}
+  \end{prob}
+
+لیکن سٹرکٹ کنڈیشنل کے اپنے بھی ``پیراڈوکس'' ہیں۔ جیسے مٹیریل کنڈیشنل سچ ہوتا ہے جب اس کا پہلا حصہ جھوٹ ہو یا
+دوسرا حصہ سچ، ویسے ہی سٹرکٹ کنڈیشنل سچ ہوتا ہے جب اس کا پہلا حصہ \emph{لازمی طور پر} جھوٹ ہو یا دوسرا حصہ
+لازمی طور پر سچ۔ اور اتنا ہی نہیں، ہر سچا سٹرکٹ کنڈیشنل لازمی طور پر سچ ہے، اور ہر جھوٹا سٹرکٹ کنڈیشنل لازمی
+طور پر جھوٹ۔ یعنی
+\begin{align}
+  \Box \lnot !A & \Entails !A \strictif !B\\
+  \Box !B & \Entails !A \strictif !B\\
+  !A \strictif !B& \Entails \Box(!A \strictif !B)\\
+  \lnot(!A \strictif !B) & \Entails \Box\lnot(!A \strictif !B)
+\end{align}
+اگر آپ $\strictif$ کو ``سے نکلتا ہے'' سمجھیں، تو اس میں کوئی مشکل نہیں ہے۔ آخر کون سی بات کس کا لاجیکل نتیجہ ہے، یہ ریاضی
+کا سچ ہے، اور وہ کہیں سچ، کہیں جھوٹ (contingent) نہیں ہو سکتا۔ لیکن اگر آپ $\strictif$ کو ایسا آپریٹر بنانا چاہتے ہیں جو
+عام بول چال کا ``اگر \dots\ تو \dots'' پکڑ لے، تو ان سے سوال کھڑے ہوتے ہیں، خاص کر آخری دو سے۔ کیونکہ ``اگر \dots\ تو
+\dots'' والی ایسی باتیں تو ضرور ہیں جو سچ ہیں مگر لازمی نہیں، یا جھوٹ ہیں مگر ناممکن نہیں۔ سچ تو یہ ہے کہ عام طور پر وہ نہ لازمی ہوتی ہیں، نہ ناممکن۔
+
+\begin{prob}
+  \Log{S5} میں ان کی ڈیریویشنیں دیجیے:
+  \begin{enumerate}
+    \item  $\Box \lnot !A \Entails !A \strictif !B$
+    \item $!A \strictif !B \Entails \Box(!A \strictif !B)$
+    \item $\lnot(!A \strictif !B)  \Entails \Box\lnot(!A \strictif !B)$
+  \end{enumerate}
+  اس کے لیے $\strictif$ کی تعریف سے کام لیجیے۔
+\end{prob}
+
+\end{document}

@@ -1,0 +1,118 @@
+% Part: many-valued-logic
+% Chapter: infinite-valued-logics
+% Section: goedel
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mvl}{inf}{god}
+
+\olsection{گوڈل لاجک}
+
+\begin{editorial}
+  لامتناہی ویلیوز والی گوڈل لاجک پر یہ سیکشن بھی ابھی ادھورا ہے، بس شروعات ہوئی ہے۔
+\end{editorial}
+
+\begin{defn}\ollabel{def:goedel} لامتناہی ویلیوز والی گوڈل لاجک~$\LogGod[\infty]$ اس میٹرکس سے بنتی ہے:
+\begin{enumerate}
+  \item پروپوزیشنل لاجک کی عام زبان $\Lang L_0$، جس میں
+  $\lfalse$، $\lnot$، $\land$، $\lor$، $\lif$ ہیں۔
+  \item سچ جھوٹ کی ویلیوز کا سیٹ $V_\infty$۔
+  \item سچ گنی جانے والی ویلیو صرف $1$ ہے، یعنی $V^+ = \{1\}$۔
+  \item سچ جھوٹ کے فنکشن یہ ہیں:
+  \begin{align*}
+    \tf{\lfalse} & = 0\\
+    \tf{\lnot}[\LogGod](x) & = \begin{cases}
+      1 & \text{اگر $x =0$}\\
+      0 & \text{باقی ہر کیس میں}
+    \end{cases}\\
+    \tf{\land}[\LogGod](x,y) & = \min(x,y)\\
+    \tf{\lor}[\LogGod](x,y) & = \max(x,y)\\
+    \tf{\lif}[\LogGod](x,y) & = \begin{cases}
+      1 & \text{اگر $x \le y$}\\
+      y & \text{باقی ہر کیس میں۔}
+    \end{cases}
+    \end{align*}
+\end{enumerate}
+$m$ ویلیوز والی گوڈل لاجک بھی ایسے ہی بنتی ہے، بس اس میں $V = V_m$۔
+\end{defn}
+
+\begin{prop}
+  \olref[thr][god]{defn:goedel} والی $\LogGod[3]$ اور \olref{def:goedel} والی $\LogGod[3]$ ایک ہی لاجک ہیں۔
+\end{prop}
+
+\begin{proof}
+  \olref[thr][god]{defn:goedel} میں آپریٹروں کی جو ٹیبلیں دی گئی ہیں، ان کا موازنہ ان ٹیبلوں سے کیجیے جو
+  \olref{def:goedel} کی مساواتوں سے بنتی ہیں:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}[\LogGod[3]]$ & \\ 
+      \hline  
+      $1$ & $0$ \\ 
+      $1/2$ & $0$ \\
+      $0$ & $1$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1/2$ & $1/2$ & $0$\\ 
+      $0$ & $0$ & $0$ & $0$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1$ & $1$ \\ 
+      $1/2$ & $1$ & $1/2$ & $1/2$ \\
+      $0$ & $1$ & $1/2$ & $0$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1$ & $1$ & $0$  \\ 
+      $0$ & $1$ & $1$ & $1$ 
+    \end{tabular}
+  \end{center}
+\end{proof}
+
+\begin{prop}\ollabel{prop:god-infty-m}
+  اگر $\Gamma \Entails[\LogGod[\infty]] !B$، تو ہر~$m \ge 2$ کے لیے $\Gamma
+  \Entails[\LogGod[m]] !B$۔
+\end{prop}
+
+\begin{proof}
+  اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+\begin{prob}
+  \olref[mvl][inf][god]{prop:god-infty-m} ثابت کیجیے۔
+\end{prob}
+
+یہاں بھی یہ بات الٹی سمت میں صحیح ہے۔
+
+$\LogGod[3]$ کی طرح $\LogGod[\infty]$ میں بھی وہ سارے !!{formula}s ٹاٹولوجی ہیں جو انٹیوشنسٹک لاجک میں ویلیڈ ہیں،
+اور جو مثالیں وہاں ٹاٹولوجی نہیں تھیں، وہ~$\LogGod[\infty]$ میں بھی ٹاٹولوجی نہیں ہیں:
+\begin{align*}
+  & p \lor \lnot p && (p \lif q) \lif (\lnot p \lor q) \\
+  & \lnot\lnot p \lif p && \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+  & ((p \lif q) \lif p) \lif p && \lnot(p \lif q) \lif (p \land \lnot q)
+\end{align*}
+ایک مثال ایسے !![obl]{formula} کی تھی جو انٹیوشنسٹک لاجک میں ویلیڈ نہیں ہے، پھر بھی~$\LogGod[3]$ کی ٹاٹولوجی ہے: $(p
+\lif q) \lor (q \lif p)$۔ وہ~$\LogGod[\infty]$ میں بھی ٹاٹولوجی ہے۔ اصل میں $\LogGod[\infty]$ ٹھیک وہی لاجک ہے جو انٹیوشنسٹک لاجک میں $(!A \lif !B) \lor (!B \lif !A)$ کا سانچہ جوڑ دینے سے بنتی ہے۔ یہ مائیکل ڈمیٹ نے دکھایا تھا، اور اسی لیے
+$\LogGod[\infty]$ کو اکثر گوڈل--ڈمیٹ لاجک~$\Log{LC}$ کہا جاتا ہے۔
+
+\begin{prob}
+  دکھائیے کہ $(p \lif q) \lor (q \lif p)$ لاجک~$\LogGod[\infty]$ کی ٹاٹولوجی ہے۔
+\end{prob}
+
+\begin{prob}
+  $(p \lif q) \lor (q \lif r) \lor (r \lif s)$، جو $\LogGod[3]$ کی ٹاٹولوجی ہے،~$\LogGod[\infty]$ کی ٹاٹولوجی نہیں
+  ہے۔ یہ دکھائیے۔
+\end{prob}
+
+\end{document}

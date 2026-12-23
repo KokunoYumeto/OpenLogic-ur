@@ -1,0 +1,191 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: modalities-ccs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{com}{mod}
+
+\olsection{موڈیلٹیاں اور کمپلیٹ تضاد سے پاک سیٹ}
+
+\begin{explain}
+جب ہم کسی نارمل موڈل لاجک~$\Sigma$ کے لیے ایسا ماڈل~$\mModel{M^\Sigma}$ بنائیں گے جس کی دنیائیں کمپلیٹ
+$\Sigma$-تضاد سے پاک سیٹ~$\Delta$ ہوں، تب ہمیں ایسی ``دنیاؤں'' کے درمیان پہنچ کا ایک ریلیشن~$R^\Sigma$ بھی طے کرنا
+ہوگا۔ ہم چاہتے ہیں کہ پہنچ کا ریلیشن (اور ویلیوایشن $V^\Sigma$) اس طرح طے ہو کہ $\mSat{M^\Sigma}{!A}[\Delta]$ تبھی
+اور صرف تبھی جب $!A \in \Delta$۔ یہ کیسے کریں؟
+
+پہنچ کا ریلیشن ایک بار طے ہو جائے، تو کسی دنیا میں سچ ہونے کی تعریف یہ یقینی بنا دیتی ہے کہ
+\iftag{prvBox}{$\mSat{M^\Sigma}{\Box!A}[\Delta]$ تبھی اور صرف تبھی جب $R^\Sigma\Delta\Delta'$ والے ہر $\Delta'$ کے
+  لیے $\mSat{M^\Sigma}{!A}[\Delta']$ ہو}{$\mSat{M^\Sigma}{\Diamond!A}[\Delta]$ تبھی اور صرف تبھی جب
+  $R^\Sigma\Delta\Delta'$ والے کم سے کم ایک $\Delta'$ کے لیے $\mSat{M^\Sigma}{!A}[\Delta']$ ہو}۔
+$\mSat{M^\Sigma}{!A}[\Delta]$ تبھی اور صرف تبھی جب $!A \in \Delta$، اسے ثابت کرنے کے لیے ضروری ہے کہ یہ بات خاص طور پر
+ان !![obl]{formula}s کے لیے بھی صحیح ہو جو موڈل آپریٹر سے شروع ہوتے ہیں، یعنی
+\iftag{prvBox}{$\mSat{M^\Sigma}{\Box!A}[\Delta]$ تبھی اور صرف تبھی جب $\Box !A
+  \in \Delta$}{$\mSat{M^\Sigma}{\Diamond!A}[\Delta]$ تبھی اور صرف تبھی جب $\Diamond !A
+  \in \Delta$}۔ اس ضرورت کو \iftag{prvBox}{$\Box !A$}{$\Diamond !A$} کے کسی دنیا میں سچ ہونے کی تعریف سے
+ملا دیں، تو یہ ملتا ہے:
+\[
+\iftag{prvBox}{
+  \Box!A \in \Delta \text{ تبھی اور صرف تبھی جب $R^\Sigma\Delta\Delta'$ والے ہر $\Delta'$ کے لیے $!A \in \Delta'$}}{
+  \Diamond!A \in \Delta \text{ تبھی اور صرف تبھی جب $R^\Sigma\Delta\Delta'$ والے کم سے کم ایک $\Delta'$ کے لیے $!A \in \Delta'$}}
+\]
+\iftag{prvBox}{بائیں سے دائیں والی سمت دیکھیے۔ وہ کہتی ہے: اگر $\Box !A \in \Delta$، تو $!A$ کوئی بھی ہو، اور
+  $R^\Sigma\Delta\Delta'$ والا $\Delta'$ کوئی بھی ہو، $!A \in \Delta'$۔ اگر ہم یہ طے کر دیں کہ
+  $R^\Sigma\Delta\Delta'$ تبھی اور صرف تبھی جب ہر $\Box!A \in \Delta$ کے لیے $!A \in \Delta'$ ہو، تو یہ بات صحیح ہو جاتی
+  ہے۔ ``تبھی اور صرف تبھی جب'' کے بائیں طرف والی شرط کو ہم اور مختصر طور پر ایسے لکھ سکتے ہیں:
+  $\Setabs{!A}{\Box!A \in \Delta} \subseteq \Delta'$۔}{دائیں سے بائیں والی سمت دیکھیے۔ وہ کہتی ہے: $!A$ کوئی بھی ہو، اور
+  $R^\Sigma\Delta\Delta'$ والا $\Delta'$ کوئی بھی ہو، اگر $!A \in \Delta'$، تو $\Diamond!A \in \Delta$۔ اگر ہم یہ طے
+  کر دیں کہ جب بھی ہر $!A \in \Delta'$ کے لیے $\Diamond!A \in \Delta$ ہو، تب $R^\Sigma\Delta\Delta'$ بھی ہو، تو یہ بات صحیح
+  ہو جاتی ہے۔ اس شرط کو ہم اور مختصر طور پر ایسے لکھ سکتے ہیں:
+  $\Setabs{\Diamond!A}{!A \in \Delta'} \subseteq \Delta$۔}
+
+تو سوال یہ ہے: کیا $R^\Sigma$ کی اس تعریف سے سچ مچ یقینی ہو جاتا ہے کہ \iftag{prvBox}{$\Box !A \in \Delta$ تبھی اور
+  صرف تبھی جب $\mSat{M^\Sigma}{\Box !A}[\Delta]$؟ \iftag{prvDiamond}{کیا اس سے یہ بھی یقینی ہو جاتا ہے کہ
+  }{}}{}\iftag{prvDiamond}{$\Diamond !A \in \Delta$ تبھی اور صرف تبھی جب
+  $\mSat{M^\Sigma}{\Diamond !A}[\Delta]$؟}{} آگے کے کچھ نتیجے یہی دکھائیں گے۔
+\end{explain}
+
+\begin{defn}
+  اگر $\Gamma$ !![obl]{formula}s کا سیٹ ہے، تو ہم یہ لکھیں گے:
+  \begin{align*}
+    \Box\Gamma & = \Setabs{\Box !B}{!B \in \Gamma}\\
+    \Diamond\Gamma & = \Setabs{\Diamond !B}{!B \in \Gamma}\\
+    \intertext{اور}
+    \Box^{-1}\Gamma & = \Setabs{!B}{\Box !B \in \Gamma}\\
+    \Diamond^{-1}\Gamma & = \Setabs{!B}{\Diamond !B \in \Gamma}\\
+  \end{align*}
+\end{defn}
+
+دوسرے لفظوں میں، $\Box\Gamma$ وہی $\Gamma$ ہے، بس~$\Gamma$ کے ہر !![obl]{formula} کے آگے $\Box$ لگا دیا گیا ہے؛
+$\Box^{-1}\Gamma$ میں~$\Gamma$ کے وہ سارے !!{formula}s ہیں جو $\Box$ والے ہیں، مگر شروع کا $\Box$ ہٹا کر۔ یہ تعریف اپنے
+آپ میں کوئی بہت اہم چیز نہیں ہے، لیکن اس سے لکھنا کافی آسان ہو جائے گا۔
+
+غور کیجیے کہ $\Box\Box^{-1}\Gamma \subseteq \Gamma$:
+\[
+\Box\Box^{-1}\Gamma = \Setabs{\Box!B}{\Box!B \in \Gamma}
+\]
+یعنی یہ~$\Gamma$ کے بس ان !![obl]{formula}s کا سیٹ ہے جو~$\Box$ سے شروع ہوتے ہیں۔
+
+\begin{lem}\ollabel{lem:box1}
+  اگر $\Gamma \Proves[\Sigma] !A$، تو $\Box\Gamma \Proves[\Sigma] \Box
+  !A$۔
+\end{lem}
+
+\begin{proof}
+  اگر $\Gamma \Proves[\Sigma] !A$، تو ایسے $!B_1$، \dots، $!B_k \in \Gamma$ ہیں کہ
+  $\Sigma \Proves !B_1 \lif (!B_2 \lif \cdots
+  (!B_n \lif !A)\cdots)$۔ $\Sigma$ نارمل ہے، اس لیے اصول \RK{} سے
+  $\Sigma \Proves \Box!B_1 \lif (\Box!B_2 \lif \cdots (\Box!B_n \lif
+  \Box!A)\cdots)$؛ اور ظاہر ہے، $\Box!B_1$، \dots، $\Box!B_k \in \Box\Gamma$۔ اس لیے تعریف سے
+  $\Box\Gamma \Proves[\Sigma] \Box !A$۔
+\end{proof}
+
+\begin{lem}\ollabel{lem:box2}
+  اگر $\Box^{-1} \Gamma \Proves[\Sigma] !A$، تو $\Gamma
+  \Proves[\Sigma] \Box!A$۔
+\end{lem}
+
+\begin{proof}
+  مان لیجیے $\Box^{-1}\Gamma \Proves[\Sigma] !A$؛ تب \olref{lem:box1} سے $\Box\Box^{-1}\Gamma \Proves \Box!A$۔
+  لیکن $\Box\Box^{-1}\Gamma \subseteq \Gamma$ ہے، اس لیے مونوٹونیسیٹی سے $\Gamma \Proves[\Sigma] \Box!A$ بھی۔
+\end{proof}
+
+\iftag{prvBox}{
+
+\begin{prop}\ollabel{prop:box}
+  اگر $\Gamma$ کمپلیٹ $\Sigma$-تضاد سے پاک ہے، تو $\Box !A \in \Gamma$ تبھی اور صرف تبھی جب
+  $\Box^{-1} \Gamma \subseteq \Delta$ والے ہر کمپلیٹ $\Sigma$-تضاد سے پاک $\Delta$ کے لیے $!A \in \Delta$ ہو۔
+\end{prop}
+
+\begin{proof}
+  مان لیجیے $\Gamma$ کمپلیٹ $\Sigma$-تضاد سے پاک ہے۔ ``صرف تبھی'' والی سمت آسان ہے: مان لیجیے
+  $\Box !A \in \Gamma$ اور $\Box^{-1}\Gamma \subseteq \Delta$۔ $\Box!A \in \Gamma$ ہے، اس لیے
+  $!A \in \Box^{-1}\Gamma \subseteq \Delta$، اور اس طرح $!A \in \Delta$۔
+
+  دوسری سمت کے لیے ہم کانٹراپازیٹیو ثابت کرتے ہیں: مان لیجیے $\Box!A \notin \Gamma$۔ $\Gamma$ کمپلیٹ
+  $\Sigma$-تضاد سے پاک ہے، اس لیے وہ ڈیڈکشن کے تحت بند ہے، اور اس لیے $\Gamma \Proves/[\Sigma] \Box !A$۔
+  \olref{lem:box2} سے $\Box^{-1}\Gamma \Proves/[\Sigma] !A$۔
+  \olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-b} سے
+  $\Box^{-1}\Gamma \cup \{ \lnot!A \}$ ایک $\Sigma$-تضاد سے پاک سیٹ ہے۔ لنڈنباؤم کے لیما سے ایسا کمپلیٹ
+  $\Sigma$-تضاد سے پاک سیٹ~$\Delta$ ہے کہ $\Box^{-1}\Gamma \cup \{ \lnot!A \} \subseteq \Delta$۔ اور $\Delta$
+  تضاد سے پاک ہے، اس لیے $!A \notin \Delta$۔
+\end{proof}
+}{
+
+\begin{prop}\ollabel{prop:diamond}
+  اگر $\Gamma$ کمپلیٹ $\Sigma$-تضاد سے پاک ہے، تو $\Diamond !A \in \Gamma$ تبھی اور صرف تبھی جب
+  $\Diamond\Delta \subseteq \Gamma$ والے کسی کمپلیٹ $\Sigma$-تضاد سے پاک $\Delta$ کے لیے $!A \in \Delta$ ہو۔
+\end{prop}
+
+\begin{proof}
+  مان لیجیے $\Gamma$ کمپلیٹ $\Sigma$-تضاد سے پاک ہے۔ بائیں سے دائیں والا حصہ آسان ہے: مان لیجیے $\Delta$ ایسا کمپلیٹ
+  $\Sigma$-تضاد سے پاک سیٹ ہے کہ $\Diamond\Delta \subseteq \Gamma$ اور $!A \in \Delta$۔ تب
+  $\Diamond!A \in \Diamond\Delta \subseteq \Gamma$، یعنی $\Diamond!A \in \Gamma$۔
+
+  دائیں سے بائیں والی سمت کے لیے مان لیجیے $\Diamond !A \in \Gamma$۔ ہمیں دکھانا ہے کہ ایسا کمپلیٹ
+  $\Sigma$-تضاد سے پاک $\Delta$ ہے جس کے لیے $!A \in \Delta$ اور $\Diamond\Delta \subseteq \Gamma$ ہوں۔
+  $\Diamond !A \in \Gamma$ ہے اور $\Gamma$ ایک $\Sigma$-تضاد سے پاک سیٹ ہے، اس لیے $\Box\lnot !A \notin \Gamma$۔ $\Gamma$
+  کمپلیٹ $\Sigma$-تضاد سے پاک ہے، اس لیے وہ ڈیڈکشن کے تحت بند ہے، اور اس طرح
+  $\Gamma \Proves/[\Sigma] \Box\lnot !A$۔ \olref{lem:box2} سے $\Box^{-1}\Gamma \Proves/[\Sigma] \lnot !A$۔
+  \olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-b} سے
+  $\Box^{-1}\Gamma \cup \{ !A \}$ ایک $\Sigma$-تضاد سے پاک سیٹ ہے۔ لنڈنباؤم کے لیما سے ایسا کمپلیٹ $\Sigma$-تضاد سے پاک
+  سیٹ~$\Delta$ ہے کہ $\Box^{-1}\Gamma \cup \{ !A \} \subseteq \Delta$۔ صاف ہے کہ $!A \in \Delta$۔
+  $\Diamond\Delta \subseteq \Gamma$ دیکھنے کے لیے مان لیجیے کہ ایسا نہیں ہے: کسی $!B \in \Delta$ کے لیے
+  $\Diamond !B \notin \Gamma$۔ تب $\Box\lnot !B \in \Gamma$، کیونکہ $\Gamma$ کمپلیٹ $\Sigma$-تضاد سے پاک ہے۔
+  لیکن تب $\lnot !B \in \Box^{-1}\Gamma \subseteq \Delta$ بھی ہوتا، اور اس سے $\Delta$ تضاد والا ہو جاتا۔
+\end{proof}
+}
+
+\begin{lem}\ollabel{lem:box-iff-diamond}
+  مان لیجیے $\Gamma$ اور $\Delta$ دونوں کمپلیٹ $\Sigma$-تضاد سے پاک ہیں۔ تب $\Box^{-1}\Gamma \subseteq \Delta$ تبھی اور
+  صرف تبھی جب $\Diamond\Delta \subseteq \Gamma$۔
+\end{lem}
+
+\begin{proof}
+  ``صرف تبھی'' والی سمت: مان لیجیے $\Box^{-1}\Gamma \subseteq \Delta$، اور $\Diamond!A \in \Diamond\Delta$ (یعنی
+  $!A \in \Delta$)۔ $\Diamond!A \in \Gamma$ دکھانے کے لیے $\Box\lnot!A \notin \Gamma$ دکھانا کافی ہے، کیونکہ تب
+  میکسیمل ہونے سے $\lnot\Box\lnot !A \in \Gamma$۔ اب اگر $\Box\lnot!A \in \Gamma$ ہوتا، تو، ہم نے جو
+  مانا ہے اس سے، $\lnot!A \in \Delta$ ہوتا، اور یہ $\Delta$ کے تضاد سے پاک ہونے کے خلاف ہے (کیونکہ $!A \in \Delta$ ہے)۔ اس لیے
+  $\Box\lnot!A \notin \Gamma$، اور یہی دکھانا تھا۔
+
+  دوسری سمت: مان لیجیے $\Diamond\Delta \subseteq \Gamma$۔ ہم کانٹراپازیٹیو سے چلتے ہیں: مان لیتے ہیں کہ
+  $!A \notin \Delta$، اور دکھاتے ہیں کہ $\Box!A \notin \Gamma$۔ اگر $!A \notin \Delta$، تو میکسیمل ہونے سے
+  $\lnot!A \in \Delta$، اور اس لیے، ہم نے جو مانا ہے اس سے، $\Diamond\lnot!A \in \Gamma$۔ لیکن نارمل موڈل لاجک میں
+  $\Diamond\lnot!A$ اور $\lnot\Box !A$ ایکویولینٹ ہیں، اور اگر دوسرا $\Gamma$ میں ہے، تو تضاد سے پاک ہونے کی وجہ سے
+  $\Box!A \notin\Gamma$، اور یہی دکھانا تھا۔
+\end{proof}
+
+\iftag{prvBox}{
+  \iftag{prvDiamond}{
+
+\begin{prop}\ollabel{prop:diamond}
+  اگر $\Gamma$ کمپلیٹ $\Sigma$-تضاد سے پاک ہے، تو $\Diamond !A \in \Gamma$ تبھی اور صرف تبھی جب
+  $\Diamond\Delta \subseteq \Gamma$ والے کسی کمپلیٹ $\Sigma$-تضاد سے پاک $\Delta$ کے لیے $!A \in \Delta$ ہو۔
+\end{prop}
+
+\begin{proof}
+مان لیجیے $\Gamma$ کمپلیٹ $\Sigma$-تضاد سے پاک ہے۔ \Dual{} سے، اور ڈیڈکشن کے تحت بند ہونے سے، $\Diamond!A \in \Gamma$
+تبھی اور صرف تبھی جب $\lnot\Box\lnot !A \in \Gamma$۔ $\Gamma$ کمپلیٹ $\Sigma$-تضاد سے پاک ہے، اس لیے
+\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lnot} سے $\lnot\Box\lnot !A \in \Gamma$ تبھی اور صرف تبھی جب
+$\Box\lnot !A \notin \Gamma$۔ \olref{prop:box} سے $\Box\lnot !A \notin \Gamma$ تبھی اور صرف تبھی جب
+$\Box^{-1}\Gamma \subseteq \Delta$ والے کسی کمپلیٹ $\Sigma$-تضاد سے پاک $\Delta$ کے لیے
+$\lnot!A \notin \Delta$ ہو۔ اب ایسا کوئی بھی~$\Delta$ لیجیے۔ \olref{lem:box-iff-diamond} سے
+$\Box^{-1}\Gamma \subseteq \Delta$ تبھی اور صرف تبھی جب $\Diamond\Delta \subseteq \Gamma$۔ اور
+\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lnot} سے $\lnot !A \notin \Delta$ تبھی اور صرف تبھی جب
+$!A \in \Delta$۔ اس لیے $\Diamond!A \in \Gamma$ تبھی اور صرف تبھی جب $\Diamond\Delta \subseteq \Gamma$ والے کسی کمپلیٹ
+$\Sigma$-تضاد سے پاک $\Delta$ کے لیے $!A \in \Delta$ ہو۔
+\end{proof}
+
+}{}}{}
+
+\begin{prob}
+  دکھائیے کہ اگر $\Gamma$ کمپلیٹ $\Sigma$-تضاد سے پاک ہے، تو
+  \iftag{prvBox}{$\Diamond !A \in \Gamma$ تبھی اور صرف تبھی جب ایسا کمپلیٹ $\Sigma$-تضاد سے پاک $\Delta$ ہو جس کے لیے
+    $\Box^{-1}\Gamma \subseteq \Delta$ اور $!A \in \Delta$ ہوں۔}{$\Box !A \in \Gamma$ تبھی اور صرف تبھی جب
+    $\Box^{-1} \Gamma \subseteq \Delta$ والے ہر کمپلیٹ $\Sigma$-تضاد سے پاک $\Delta$ کے لیے $!A \in \Delta$ ہو۔}
+  \emph{یہ \olref[nml][com][mod]{lem:box-iff-diamond} کے بغیر کیجیے}۔
+\end{prob}
+
+\end{document}

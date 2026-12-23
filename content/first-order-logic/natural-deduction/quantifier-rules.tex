@@ -1,0 +1,91 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: quantifier-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{ntd}{qrl}
+
+\olsection{کوانٹیفائروں کے اصول}
+
+\subsection{$\lforall$ کے اصول}
+
+\begin{defish}
+\AxiomC{$!A(a)$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[x][\Atom{!A}{x}]$}
+\DisplayProof
+\hfill
+\AxiomC{$\lforall[x][\Atom{!A}{x}]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!A(t)$}
+\DisplayProof
+\end{defish}
+
+$\lforall$ کے اصولوں میں $t$ ایک بند ٹرم ہے (ایسی ٹرم جس میں کوئی ویری ایبل نہ ہو)۔ اور $a$~ایک ایسا !!{constant} ہے جو نہ
+نتیجے~$\lforall[x][!A(x)]$ میں آتا ہے، نہ کسی ایسے مفروضے میں جو بنیاد~$!A(a)$ پر ختم ہونے والی !![obl]{derivation} میں
+!!{undischarged} ہو۔ $a$ کو ہم \Intro{\lforall} اصول کا \emph{آئیگن ویری ایبل} (eigenvariable) کہتے ہیں۔\footnote{اوپر کے اصول
+میں $a$ اصل میں کانسٹنٹ ہے، پھر بھی ہم اسے ``آئیگن ویری ایبل'' کہتے ہیں۔ اس کی وجہ تاریخ میں ہے۔}
+
+\subsection{$\lexists$ کے اصول}
+
+\begin{defish}
+\AxiomC{$\Atom{!A}{t}$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][\Atom{!A}{x}]$}
+\DisplayProof
+\hfill
+\AxiomC{$\lexists[x][\Atom{!A}{x}]$}
+\AxiomC{[$\Atom{!A}{a}$]$^n$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{n}
+\BinaryInfC{$!C$}
+\DisplayProof
+\end{defish}
+
+یہاں بھی $t$ ایک بند ٹرم ہے۔ اور $a$ ایک ایسا !!{constant} ہے جو نہ بنیاد $\lexists[x][!A(x)]$ میں آتا ہے، نہ نتیجے~$!C$ میں، نہ
+کسی ایسے مفروضے میں جو ان دو بنیادوں پر ختم ہونے والی !![obl]{derivation}s میں !!{undischarged} ہو ($!A(a)$ والے مفروضوں کو
+چھوڑ کر)۔ $a$ کو ہم \Elim{\lexists} اصول کا \emph{آئیگن ویری ایبل} کہتے ہیں۔
+
+یہ شرط کہ آئیگن ویری ایبل نہ بنیادوں میں آئے، نہ کسی ایسے مفروضے میں جو \Intro{\lforall} یا \Elim{\lexists} اصول کی بنیادوں تک پہنچنے
+والی !![obl]{derivation}s میں !!{undischarged} ہو، \emph{آئیگن ویری ایبل کی شرط} (eigenvariable condition) کہلاتی ہے۔
+
+\begin{explain}
+یاد کیجیے کہ ہمارے یہاں رواج یہ ہے: جب $!A$ ایسا !!{formula} ہو جس میں !!{variable}~$x$ کھلا ہے، تو یہ دکھانے کے لیے ہم
+اسے~$!A(x)$ لکھتے ہیں۔ تب اسی جگہ $!A(t)$ اصل میں~$\Subst{!A}{t}{x}$ کی مختصر شکل ہے۔ اس لیے $\Intro\lexists$ اصول کو ہم یوں بھی
+لکھ سکتے تھے:
+\begin{prooftree}
+\AxiomC{$\Subst{!A}{t}{x}$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!A]$}
+\end{prooftree}
+غور کیجیے کہ ہو سکتا ہے $t$ پہلے سے ہی~$!A$ میں آتا ہو۔ مثلاً، ہو سکتا ہے کہ $!A$ فارمولا~$\Atom{\Obj P}{t,x}$ ہو۔
+اس لیے~$\Atom{\Obj P}{t,t}$ سے $\lexists[x][\Atom{\Obj P}{t,x}]$ نکالنا~$\Intro\lexists$ کو صحیح طریقے سے لگانا ہے۔ بنیاد میں
+$t$~جہاں جہاں آتا ہے، ان میں سے ایک یا زیادہ جگہوں پر آپ بندھا !!{variable}~$x$ ``رکھ'' سکتے ہیں، اور ضروری نہیں کہ سب جگہوں پر
+رکھیں۔ لیکن $\Intro\lforall$ اور~$\Elim\lexists$ میں آئیگن ویری ایبل کی شرط یہ کہتی ہے کہ !!{constant}~$a$ فارمولے~$!A$ میں نہ آئے۔
+اس لیے آپ $\Atom{\Obj P}{a,a}$ سے $\lforall[x][\Atom{\Obj P}{a,x}]$ کو~$\Intro\lforall$ سے صحیح صحیح نہیں نکال سکتے۔
+\end{explain}
+
+\begin{explain}
+\Intro{\lexists} اور \Elim{\lforall} میں کوئی پابندی نہیں ہے، اور ٹرم~$t$ کچھ بھی ہو سکتی ہے، اس لیے وہاں ہمیں کسی شرط کی
+فکر نہیں کرنی پڑتی۔ لیکن \Elim{\lexists} اور \Intro{\lforall} اصولوں میں آئیگن ویری ایبل کی شرط یہ کہتی ہے کہ
+!!{constant}~$a$ نہ نتیجے میں کہیں آئے، نہ کسی !!{undischarged} مفروضے میں۔ یہ شرط اس لیے ضروری ہے کہ سسٹم بھروسہ مند رہے،
+یعنی !!{undischarged} مفروضوں سے وہی !!{sentence}s نکلیں جو سچ مچ ان کا لاجیکل نتیجہ ہیں۔ یہ شرط نہ ہو، تو اس کی بھی اجازت مل
+جائے گی:
+\begin{prooftree}
+  \AxiomC{$\lexists[x][!A(x)]$}
+  \AxiomC{$\Discharge{!A(a)}{1}$}
+  \RightLabel{*\Intro{\lforall}}
+  \UnaryInfC{$\lforall[x][!A(x)]$}
+  \RightLabel{\Elim{\lexists}}
+  \BinaryInfC{$\lforall[x][!A(x)]$}
+\end{prooftree}
+جبکہ $\lexists[x][!A(x)] \Entails/ \lforall[x][!A(x)]$۔
+
+کوانٹیفائروں کو ہٹانے والے اصول !![obl]{variable}s کی جگہ صرف بند ٹرمیں رکھنے دیتے ہیں۔ اس کا نتیجہ یہ ہے کہ !![obl]{sentence}s کے سیٹ سے جو بھی !!{formula} نکالا جا سکتا ہے، وہ خود بھی ایک !!{sentence} ہے۔
+\end{explain}
+
+
+\end{document}

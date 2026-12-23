@@ -1,0 +1,154 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{cardinals}{classing}
+\olsection{فائنائٹ، کاؤنٹیبل، اَن کاؤنٹیبل}
+
+کارڈینلوں سے ہماری جان پہچان ہو چکی ہے، تو اب تھوڑی دیر کارڈینلوں کی الگ الگ قسموں پر بات کر لینی چاہیے؛ خاص طور پر فائنائٹ،
+!!{enumerable} اور !!{nonenumerable} کارڈینلوں پر۔
+
+ہمارے پہلے دو نتیجوں سے یہ نکلتا ہے کہ فائنائٹ کارڈینل ٹھیک وہی ہوں گے جو فائنائٹ آرڈینل ہیں، اور انہی کو
+\olref[z][infinity-again]{defnomega} میں ہم نے اپنے \emph{نیچرل نمبر} ٹھہرایا تھا:
+
+\begin{prop}\ollabel{finitecardisoequal}
+مان لیجیے $n, m \in \omega$۔ تب $n = m$ تبھی اور صرف تبھی جب $\cardeq{n}{m}$۔
+\end{prop}
+
+\begin{proof}
+\emph{دائیں سے بائیں} تو صاف ہی ہے۔ \emph{بائیں سے دائیں} ثابت کرنے کے لیے مان لیجیے کہ $\cardeq{n}{m}$ ہے، جبکہ $n
+\neq m$۔ ٹرائیکوٹومی سے یا تو $n \in m$ ہے یا $m \in n$؛ کوئی ایک کیس دیکھنا کافی ہے، تو مان لیجیے $n \in m$ (دوسرے میں بس نام
+بدلیں گے)۔ تب $n \subsetneq m$ ہے اور ایک !!{bijection} $f \colon m \to n$ ہے، اس لیے $m$ ڈیڈیکنڈ لامتناہی ہے، اور یہ
+\olref[z][infinity-again]{naturalnumbersarentinfinite} سے ٹکراتا ہے۔
+\end{proof}
+
+\begin{cor}\ollabel{naturalsarecardinals}
+اگر $n \in \omega$، تو $n$ ایک کارڈینل ہے۔
+\end{cor}
+
+\begin{proof}
+فوراً ملتا ہے۔
+\end{proof}
+\noindent
+اس سے یہ بھی پتا چلتا ہے کہ کسی کارڈینل کو ``فائنائٹ'' یا ``لامتناہی'' کہنے کے جو کئی ٹھیک ٹھاک مطلب ہو سکتے ہیں، وہ سب ایک ہی جگہ پہنچتے
+ہیں:
+\begin{thm}\ollabel{generalinfinitycharacter}سیٹ $A$ کوئی بھی ہو، یہ ساری باتیں ایک ساتھ سچ یا ایک ساتھ جھوٹ ہیں:
+\begin{enumerate}
+	\item\ollabel{card:notinomega} $\card{A} \notin \omega$، یعنی $A$ نیچرل نمبر نہیں ہے؛
+	\item\ollabel{card:omegaplus} $\omega \leq \card{A}$؛
+	\item\ollabel{card:infinite} $A$ ڈیڈیکنڈ لامتناہی ہے۔
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+\olref[ord-arithmetic][using-addition]{ordinfinitycharacter}،
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} اور \olref{naturalsarecardinals} سے۔
+\end{proof}
+
+اس سے ہمیں کچھ ایسی باتوں کی \emph{تعریف} دینے کا حق مل جاتا ہے جن سے ہم \olref[sfr][][]{part} میں کافی سرسری انداز سے کام لیتے رہے تھے:
+
+\begin{defn}\ollabel{defnfinite}
+ہم کہتے ہیں کہ $A$ تبھی اور صرف تبھی \emph{فائنائٹ} (finite) ہے جب $\card{A}$ نیچرل نمبر ہو، یعنی $\card{A} \in \omega$۔
+ورنہ ہم کہتے ہیں کہ $A$ \emph{لامتناہی} ہے۔
+\end{defn}
+\noindent
+لیکن غور کیجیے کہ یہ تعریف $\ZFC$ کی زمین پر کھڑی ہے۔ آخر ہر سیٹ کا ایک کارڈینل ہے، اس کی گارنٹی کے لیے ہمیں ویل آرڈرنگ کا
+ایکسیوم چاہیے تھا۔ اصل میں ویل آرڈرنگ کا ایکسیوم نہ ہو، تو ایسا سیٹ بھی ہو سکتا ہے جو نہ فائنائٹ ہو، نہ ڈیڈیکنڈ لامتناہی۔ اس طرح کے سوال پر
+ہم \olref[choice][]{chap} میں لوٹیں گے۔ فی الحال ہم ویل آرڈرنگ کے ایکسیوم کا سہارا لیتے رہیں گے۔
+
+آئیے، اب فائنائٹ کارڈینلوں سے لامتناہی کارڈینلوں کی طرف مڑیں۔ دو ابتدائی باتیں یہ ہیں:
+
+\begin{cor}\ollabel{omegaisacardinal}
+$\omega$ سب سے چھوٹا لامتناہی کارڈینل ہے۔
+\end{cor}
+
+\begin{proof}
+$\omega$ ایک کارڈینل ہے۔ کیونکہ $\omega$ ڈیڈیکنڈ لامتناہی ہے، اور اگر کسی بھی $n \in \omega$ کے لیے $\cardeq{\omega}{n}$
+ہوتا، تو $n$ بھی ڈیڈیکنڈ لامتناہی ہوتا، اور یہ \olref[z][infinity-again]{naturalnumbersarentinfinite} سے ٹکراتا ہے۔ اب
+تعریف سے $\omega$ سب سے چھوٹا لامتناہی کارڈینل ہے۔
+\end{proof}
+
+\begin{cor}
+ہر لامتناہی کارڈینل لمٹ آرڈینل ہے۔
+\end{cor}
+
+\begin{proof}
+مان لیجیے $\alpha$ ایک لامتناہی سکسیسر آرڈینل ہے، یعنی کسی $\beta$ کے لیے $\alpha = \beta \ordplus 1$ ہے۔
+\olref[z][infinity-again]{defnomega} سے $\beta$ بھی لامتناہی ہے، اس لیے
+\olref[ord-arithmetic][using-addition]{ordinfinitycharacter} سے $\cardeq{\beta}{\beta \ordplus 1}$۔ اب
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} سے $\card{\beta} = \card{\beta\ordplus 1} =
+\card{\alpha}$، اور اس طرح $\alpha \neq \card{\alpha}$۔
+\end{proof}
+
+اب، بہت پہلے \olref[sfr][siz][enm-alt]{defn:enumerable} میں ہی ہم نے اشارہ کر دیا تھا کہ لامتناہی سیٹوں میں !!{enumerable} اور
+!!{nonenumerable} کا فرق کیا جا سکتا ہے۔ اس تعریف سے براہ راست یہ ملتا ہے:
+
+\begin{prop}
+$A$ تبھی اور صرف تبھی !!{enumerable} ہے جب $\card{A} \leq \omega$، اور $A$ تبھی اور صرف تبھی !!{nonenumerable} ہے جب
+$\omega < \card{A}$۔
+\end{prop}
+
+\begin{proof}
+ٹرائیکوٹومی سے دونوں دعوے ایک ہی بات کہتے ہیں، اس لیے اتنا ثابت کرنا کافی ہے کہ $A$ تبھی اور صرف تبھی !!{enumerable} ہے جب
+$\card{A} \leq \omega$۔ \emph{بائیں سے دائیں}: اگر $\card{A} \leq \omega$، تو
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} اور \olref{omegaisacardinal} سے
+$\cardle{A}{\omega}$۔ \emph{دائیں سے بائیں}: مان لیجیے $A$ !!{enumerable} ہے؛ تب
+\olref[sfr][siz][enm-alt]{defn:enumerable} سے تین کیس ہو سکتے ہیں:
+\begin{enumerate}
+	\item اگر $A = \emptyset$، تو \olref{naturalsarecardinals} اور
+	\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} سے $\card{A} = 0 \in \omega$۔
+	\item اگر $\cardeq{n}{A}$، تو \olref{naturalsarecardinals} اور
+	\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} سے $\card{A} = n \in \omega$۔
+	\item اگر $\cardeq{\omega}{A}$، تو \olref{omegaisacardinal} سے $\card{A} = \omega$۔
+\end{enumerate}
+تو ہر کیس میں $\card{A} \leq \omega$۔
+\end{proof}
+\noindent
+اور تو اور، $\omega$ کی جگہ بالکل خاص ہے۔ کاؤنٹیبل آرڈینل چاہے بہت سے ہوں:
+
+\begin{cor}
+$\omega$ واحد !!{enumerable} لامتناہی کارڈینل ہے۔
+\end{cor}
+
+\begin{proof}
+مان لیجیے $\cardfont{a}$ ایک !!{enumerable} لامتناہی کارڈینل ہے۔ $\cardfont{a}$ لامتناہی ہے، اس لیے $\omega \leq
+\cardfont{a}$۔ $\cardfont{a}$ ایک !!{enumerable} کارڈینل ہے، اس لیے $\cardfont{a} = \card{\cardfont{a}} \leq
+\omega$۔ تو ٹرائیکوٹومی سے $\cardfont{a} = \omega$۔ \end{proof}
+
+ظاہر ہے، کارڈینل تعداد میں لامتناہی ہیں۔ تو ہم پوچھ سکتے ہیں: \emph{کارڈینل کتنے ہیں؟} اگلے نتیجے دکھاتے ہیں کہ شاید اس سوال پر ہی ہمیں پھر سے
+سوچنا چاہیے۔
+
+\begin{prop}\ollabel{unioncardinalscardinal}
+اگر $X$ کا ہر ممبر کارڈینل ہے، تو $\bigcup X$ بھی کارڈینل ہے۔
+\end{prop}
+
+\begin{proof}
+آسانی سے دیکھ سکتے ہیں کہ $\bigcup X$ ایک آرڈینل ہے۔ مان لیجیے $\alpha \in \bigcup X$ ایک آرڈینل ہے؛ تب کسی کارڈینل
+$\cardfont{b}$ کے لیے $\alpha \in \cardfont{b} \in X$ ہے۔ $\cardfont{b}$ کارڈینل ہے، اس لیے
+$\cardless{\alpha}{\cardfont{b}}$۔ $\cardfont{b} \subseteq \bigcup X$ ہے، اس لیے
+$\cardle{\cardfont{b}}{\bigcup X}$، اور اس طرح $\cardneq{\alpha}{\bigcup X}$۔ یہ ہر ایسے $\alpha$ کے لیے سچ ہے، اس لیے $\bigcup X$ ایک کارڈینل ہے۔
+\end{proof}
+
+\begin{thm}\ollabel{lem:NoLargestCardinal}
+سب سے بڑا کارڈینل کوئی نہیں ہے۔
+\end{thm}
+
+\begin{proof}
+کارڈینل $\cardfont{a}$ کوئی بھی ہو، کانٹور کی تھیورم (\olref[sfr][siz][car]{thm:cantor}) اور
+\olref[cardinals][cardsasords]{lem:CardinalsExist} سے $\cardfont{a} < \card{\Pow{\cardfont{a}}}$ ملتا ہے۔
+\end{proof}
+
+\begin{thm}
+سارے کارڈینلوں کا سیٹ ہوتا ہی نہیں۔
+\end{thm}
+
+\begin{proof}
+الٹا مان کر چلتے ہیں: مان لیجیے $C = \Setabs{\cardfont{a}}{\cardfont{a} \text{ ایک کارڈینل ہے }}$ ایک سیٹ ہے۔ اب
+\olref{unioncardinalscardinal} سے $\bigcup C$ ایک کارڈینل ہے، اس لیے \olref{lem:NoLargestCardinal} سے کوئی ایسا
+کارڈینل $\cardfont{b}$ ہے کہ $\cardfont{b} > \bigcup C$۔ تعریف سے $\cardfont{b} \in C$، اس لیے $\cardfont{b}
+\subseteq \bigcup{C}$، اور اس طرح $\cardfont{b} \leq \bigcup C$، اور یہ تضاد ہے۔
+\end{proof}
+
+اسے رسل کے پیراڈوکس اور بورالی فورتی، دونوں سے ملا کر دیکھنا چاہیے۔ 
+
+\end{document}

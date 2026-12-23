@@ -1,0 +1,107 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: preliminaries
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{pl}{syn}{pre}
+
+\olsection{فارمولوں کے بارے میں ابتدائی باتیں}
+
+\begin{thm}[\emph{!![obl]{formula}s پر انڈکشن کا اصول}]
+  \ollabel{thm:induction}
+  مان لیجیے کوئی خاصیت~$P$ سارے ایٹمک !![obl]{formula}s میں ہے، اور اس کے بارے میں یہ بھی صحیح ہے:
+  \begin{enumerate}
+    \tagitem{prvNot}{جب بھی وہ~$!A$ میں ہو، تب $\lnot !A$ میں بھی ہوتی ہے؛}{}
+    \tagitem{prvAnd}{جب بھی وہ $!A$ اور~$!B$ دونوں میں ہو، تب $(!A \land !B)$ میں بھی ہوتی ہے؛}{}
+    \tagitem{prvOr}{جب بھی وہ $!A$ اور~$!B$ دونوں میں ہو، تب $(!A \lor !B)$ میں بھی ہوتی ہے؛}{}
+    \tagitem{prvIf}{جب بھی وہ $!A$ اور~$!B$ دونوں میں ہو، تب $(!A \lif !B)$ میں بھی ہوتی ہے؛}{}
+    \tagitem{prvIff}{جب بھی وہ $!A$ اور~$!B$ دونوں میں ہو، تب $(!A \liff !B)$ میں بھی ہوتی ہے۔}{}
+  \end{enumerate}
+  تب خاصیت $P$ سارے !![obl]{formula}s میں ہے۔
+\end{thm}
+
+\begin{proof}
+  مان لیجیے $S$ ان سارے !![obl]{formula}s کا مجموعہ ہے جن میں خاصیت~$P$ ہے۔ ظاہر ہے، $S \subseteq \Frm[L_0]$۔
+  مجموعہ~$S$ \olref[fml]{defn:formulas} کی ساری شرطیں پوری کرتا ہے: اس میں سارے ایٹمک !!{formula}s ہیں، اور وہ
+  !![obl]{operator}s کے تحت بند (closed) ہے۔ $\Frm[L_0]$ ایسا سب سے چھوٹا سیٹ ہے، اس لیے $\Frm[L_0] \subseteq S$۔
+  تو $\Frm[L_0] = S$، اور ہر فارمولے میں خاصیت~$P$ ہے۔
+\end{proof}
+
+\begin{prop}\ollabel{prop:balanced}
+   $\Frm[L_0]$ کا ہر !!{formula} \emph{متوازن} (balanced) ہے، یعنی اس میں جتنے بائیں بریکٹ ہیں، اتنے ہی دائیں
+   بریکٹ بھی ہیں۔
+\end{prop}
+
+\begin{prob}
+\olref[pl][syn][pre]{prop:balanced} ثابت کیجیے۔
+\end{prob}
+
+\begin{prop} \ollabel{prop:noinit}
+!![obl]{formula} کے شروع کا کوئی بھی پراپر حصہ (proper initial segment)، یعنی جو پورے سے چھوٹا ہو، !!{formula} نہیں
+ہوتا۔
+\end{prop}
+
+\begin{prob}
+  \olref[pl][syn][pre]{prop:noinit} ثابت کیجیے۔
+\end{prob}
+
+\begin{prop}[ایک ہی طرح سے پڑھا جانا]
+$ \Frm[L_0]$ کے ہر !![obl]{formula}~$!A$ کو ان میں سے ٹھیک ایک شکل میں پڑھا جا سکتا ہے (parsing):
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$۔}{}
+
+\tagitem{prvTrue}{$\ltrue$۔}{}
+
+\item $\Obj p_n$، کسی $\Obj p_n \in  \PVar$ کے لیے۔
+
+\tagitem{prvNot}{$\lnot !B$، کسی !![obl]{formula}~$!B$ کے لیے۔}{}
+
+\tagitem{prvAnd}{$(!B \land !C)$، کچھ !![obl]{formula}s $!B$ اور~$!C$ کے لیے۔}{}
+
+\tagitem{prvOr}{$(!B \lor !C)$، کچھ !![obl]{formula}s $!B$ اور~$!C$ کے لیے۔}{}
+
+\tagitem{prvIf}{$(!B \lif !C)$، کچھ !![obl]{formula}s $!B$ اور~$!C$ کے لیے۔}{}
+
+\tagitem{prvIff}{$(!B \liff !C)$، کچھ !![obl]{formula}s $!B$ اور~$!C$ کے لیے۔}{}
+\end{enumerate}
+اتنا ہی نہیں، اس شکل میں بھی اسے پڑھنے کا طریقہ \emph{ایک ہی} ہے۔
+\end{prop}
+
+\begin{proof}
+$!A$ پر انڈکشن سے۔ مثال کے طور پر، مان لیجیے کہ $!A$ کو دو الگ طرح سے پڑھا جا سکتا ہے: $(!B \lif !C)$ اور $(!B' \lif
+!C')$۔ تب $!B$ اور $!B'$ کو ایک ہی ہونا پڑے گا (ورنہ ان میں سے ایک، دوسرے کے شروع کا پراپر حصہ ہوتا)۔ تو اگر $!A$
+کو پڑھنے کے دونوں طریقے الگ ہیں، تو اس کی وجہ یہی ہو سکتی ہے کہ $!C$ اور $!C'$ سمبلوں کے ایک ہی سیکوئنس کو پڑھنے کے
+الگ الگ طریقے ہیں۔ لیکن انڈکشن کے مفروضے (induction hypothesis) سے یہ ہو نہیں سکتا۔
+\end{proof}
+
+
+\begin{defn}[ہر جگہ ایک سا بدلنا]
+مان لیجیے $!A$ اور $!B$ !!{formula}s ہیں، اور $\Obj p_i$ ایک !!{propositional
+variable}۔ $!A$ میں $\Obj p_i$ جہاں جہاں آتا ہے، وہاں ہر جگہ اسے ہٹا کر $!B$ رکھ دیں (uniform substitution)، تو جو
+ملتا ہے اسے $\Subst{!A}{!B}{\Obj p_i}$ لکھتے ہیں۔ اسی طرح، $\Obj p_1$، \dots،~$\Obj p_n$ کی جگہ ایک ساتھ !!{formula}s
+$!B_1$، \dots،~$!B_n$ رکھنے پر جو ملتا ہے، اسے
+$\SSubst{!A}{\subst{!B_1}{\Obj p_1},\dots,\subst{!B_n}{\Obj p_n}}$ لکھتے ہیں۔
+\end{defn}
+
+\begin{prob} نیچے پانچ !!{formula}s دیے ہیں۔ ہر !![obl]{formula} کے لیے پتا کیجیے کہ اسے
+ \( \Subst{!A}{!B}{\Obj p_i} \) کی شکل میں لکھا جا سکتا ہے یا نہیں، جب \( !A \) یہ ہو: (i) \( \Obj p_0 \)؛ (ii) \( ( \lnot \Obj p_0 \land \Obj
+ p_1) \)؛ اور (iii) \( ( ( \lnot \Obj p_0 \lif \Obj p_1 ) \land \Obj
+ p_2 ) \)۔ ہر کیس میں بتائیے کہ کس کی جگہ کیا رکھا گیا ہے۔
+  \begin{enumerate}
+    \item \( \Obj p_1 \)
+    \item \( ( \lnot \Obj p_0 \land \Obj p_0 ) \)
+    \item \( ( ( \Obj p_0 \lor \Obj p_1 ) \land \Obj p_2 )  \)
+    \item \( \lnot ( ( \Obj p_0 \lif \Obj p_1 ) \land \Obj p_2 ) \)
+    \item \( (( \lnot ( \Obj p_0 \lif \Obj p_1 ) \lif ( \Obj p_0 \lor \Obj p_1 )) \land \lnot ( \Obj p_0 \land \Obj p_1 )) \)
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+$\Subst{!A}{!B}{p}$ کی ایسی تعریف انڈکشن سے دیجیے جو ریاضی کے حساب سے پختہ ہو۔
+\end{prob}
+
+\end{document}
+

@@ -1,0 +1,68 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{choice}{hartogs}
+\olsection{کیا ہر دو سیٹ موازنے کے لائق ہیں؟ ہارٹوگز کا لیما}
+
+یہ تو ہوا فائدہ۔ اب نقصان سنیے۔ چننے کا ایکسیوم نہ ہو، تو سب کچھ \emph{گڈمڈ} ہو جاتا ہے۔ کیوں، یہ دیکھنے کے لیے
+\cite{Hartogs1915} کا یہ خوبصورت نتیجہ دیکھیے:
+
+\begin{lem}[\emph{$\ZF$ میں}]\ollabel{HartogsLemma}
+سیٹ $A$ کوئی بھی ہو، ایک ایسا آرڈینل $\alpha$ ہے کہ $\cardnless{\alpha}{A}$۔
+\end{lem}
+
+\begin{proof}
+اگر $B \subseteq A$ اور $R \subseteq B^2$، تو \olref[ord-arithmetic][using-addition]{rankcomputation} سے
+$\tuple{B, R} \subseteq V_{\setrank{A}+4}$۔ تو چھانٹنے کے سانچے سے یہ سیٹ دیکھیے:
+\[
+	C = \Setabs{\tuple{B, R} \in V_{\setrank{A}+5}}{\text{$B\subseteq A$ اور $\tuple{B, R}$ ایک ویل آرڈرنگ ہے}}
+\]
+بدلنے کے سانچے اور \olref[ordinals][ordtype]{thmOrdinalRepresentation} سے یہ سیٹ بنائیے:
+\[
+	\alpha = \Setabs{\ordtype{B, R}}{\tuple{B, R} \in C}.
+\]
+\olref[ordinals][basic]{corordtransitiveord} سے $\alpha$ ایک آرڈینل ہے، کیونکہ وہ آرڈینلوں کا ٹرانزیٹیو سیٹ ہے۔ آخر، اگر
+$\gamma \in \beta \in \alpha$، تو کسی $B \subseteq R$ کے لیے $\beta = \ordtype{B, R}$، اور تب
+\olref[ordinals][iso]{wellordinitialsegment} سے کسی $b \in B$ کے لیے $\gamma = \ordtype{B_b, R_b}$، اس لیے
+$\gamma \in \alpha$۔
+
+الٹا مان کر چلتے ہیں: مان لیجیے کوئی !!{injection} $f \colon \alpha \to A$ ہے۔ تب یہ رکھیے:
+\begin{align*}
+	B &= \ran{f}\\
+	R &= \Setabs{\tuple{f(\alpha), f(\beta)} \in A \times A}{\alpha \in \beta}.
+\end{align*}
+صاف ہے کہ $\alpha = \ordtype{B, R}$ اور $\tuple{B, R} \in C$۔ اس لیے $\alpha \in \alpha$، اور یہ تضاد ہے۔
+\end{proof}
+
+اس سے ایک گہرا نتیجہ ملتا ہے:
+
+\begin{thm}[\emph{$\ZF$ میں}]
+یہ دونوں دعوے ایک ساتھ سچ یا ایک ساتھ جھوٹ ہیں:
+\begin{enumerate}
+	\item\ollabel{equivwo} ویل آرڈرنگ کا ایکسیوم
+	\item\ollabel{equivcompare} سیٹ $A$ اور $B$ کوئی بھی ہوں، یا تو $\cardle{A}{B}$ ہے یا $\cardle{B}{A}$
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+\emph{\olref{equivwo} $\Leftarrow$ \olref{equivcompare}۔} کوئی بھی $A$ اور $B$ لیجیے۔ \olref{equivwo} سے ویل آرڈرنگ
+$\tuple{A, R}$ اور $\tuple{B, S}$ ہیں۔ \olref[ordinals][ordtype]{thmOrdinalRepresentation} سے ہم مان سکتے ہیں کہ $f
+\colon \alpha \to \tuple{A, R}$ اور $g \colon \beta \to \tuple{B, S}$ آئسومورفزم ہیں۔
+\olref[sth][ordinals][basic]{ordinalsaresubsets} سے یا تو $\alpha \subseteq \beta$ ہے یا $\beta \subseteq
+\alpha$۔ اگر $\alpha \subseteq \beta$، تو $\comp{f^{-1}}{g} \colon A \to B$ ایک !!{injection} ہے، اور اس لیے
+$\cardle{A}{B}$؛ اسی طرح، اگر $\beta \subseteq \alpha$، تو $\cardle{B}{A}$۔
+
+\emph{\olref{equivcompare} $\Leftarrow$ \olref{equivwo}۔} کوئی بھی $A$ لیجیے؛ \olref{HartogsLemma} سے ایسا کوئی آرڈینل
+$\beta$ ہے کہ $\cardnless{\beta}{A}$۔ تو \olref{equivcompare} سے $\cardle{A}{\beta}$۔ یعنی کوئی !!{injection} $f
+\colon A \to \beta$ ہے، اور اسی سے ہم $A$ کے ممبروں کو ویل آرڈر کر سکتے ہیں، یہ آرڈر رکھ کر: $\Setabs{\tuple{a, b} \in A
+\times A}{f(a) \in f(b)}$۔
+\end{proof}
+\noindent
+اس کا ایک نتیجہ فوراً ملتا ہے: اگر ویل آرڈرنگ کا ایکسیوم جھوٹ ہے، تو کچھ سیٹ ایسے ہیں جو سائز کے معاملے میں \emph{سچ مچ موازنے کے لائق ہی
+نہیں} ہیں۔ تو اگر ویل آرڈرنگ کا ایکسیوم جھوٹ ہے، تو لامتناہی کے پار کارڈینلوں کا علمِ حساب گڈمڈ ہو جائے گا۔ مثلاً، ہمیں یہ خیال چھوڑنا
+پڑے گا کہ اگر $A$ اور $B$ لامتناہی ہیں، تو $\cardeq{\cardeq{A \disjointsum B}{A \times B}}{M}$، جہاں $M$ سیٹ $A$ اور $B$ میں سے وہ ہے جو بڑا
+ہو (\olref[card-arithmetic][simp]{cardplustimesmax} دیکھیے)۔ مشکل سیدھی سی ہے: اگر ہم $A$ اور $B$ کے سائز کا
+\emph{موازنہ} ہی نہیں کر سکتے، تو یہ پوچھنا ہی بے معنی ہے کہ بڑا کون سا ہے۔
+
+\end{document}

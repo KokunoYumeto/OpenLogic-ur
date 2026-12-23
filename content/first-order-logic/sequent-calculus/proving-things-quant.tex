@@ -1,0 +1,95 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: proving-things-quant
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{seq}{prq}
+
+\olsection{کوانٹیفائروں والی ڈیریویشنیں}
+
+\begin{ex}
+سیکوئنٹ $\lexists[x][\lnot !A(x)] \Sequent \lnot \lforall[x][!A(x)]$ کی ایک $\Log{LK}$-!!{derivation} دیجیے۔
+
+کوانٹیفائر ہوں، تو ہمیں دھیان رکھنا پڑتا ہے کہ آئیگن ویری ایبل کی شرط نہ ٹوٹے، اور کبھی کبھی اس کے لیے اصول لگانے کی ترتیب سے تھوڑا کھیلنا
+پڑتا ہے۔ زیادہ تر اس سے مدد ملتی ہے کہ جن اصولوں پر آئیگن ویری ایبل کی شرط لاگو ہوتی ہے، انہیں پہلے نمٹانے کی کوشش کریں (پوری بنی
+ڈیریویشن میں وہ نیچے کی طرف ہوں گے)۔ یہ بھی اچھا رہتا ہے کہ تھوڑا آگے دیکھیں، اور اندازہ لگانے کی کوشش کریں کہ ابتدائی سیکوئنٹ
+کیسا نظر آ سکتا ہے۔ ہمارے معاملے میں اسے کچھ $!A(a) \Sequent !A(a)$ جیسا ہونا پڑے گا۔ اس کا مطلب یہ ہے کہ جب ہم کوانٹیفائروں کے
+اصولوں کو ``الٹا'' چلائیں گے، تب $\lforall$ اور $\lexists$ دونوں کے اصولوں کے لیے ہمیں ایک ہی ٹرم چننی ہوگی؛ اسے ہم $a$ کہیں گے۔ ہر
+اصول کے لیے الگ ٹرم چنتے، تو آخر میں کچھ $!A(a) \Sequent !A(b)$ جیسا ہاتھ آتا، اور ظاہر ہے کہ وہ نکالا نہیں جا سکتا۔
+
+ہمیشہ کی طرح سب سے پہلے ہم یہ لکھتے ہیں:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lexists[x][\lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree}
+ہم یا تو \LeftR{\exists} اصول لگا سکتے ہیں یا \RightR{\lnot}۔ \LeftR{\exists} اصول پر آئیگن ویری ایبل کی شرط لاگو ہوتی ہے، اس لیے
+اچھا یہی ہے کہ اسے ٹالنے کے بجائے جلدی نمٹا دیں۔ تو پہلے وہی لگاتے ہیں۔
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x][!A(x)]$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][\lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree}
+اب \LeftR{\lnot} اور \RightR{\lnot} اصول الٹی طرف سے لگائیں، تو ہمیں ملتا ہے:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lforall[x][!A(x)] \fCenter !A(a)$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A(a), \lforall[x][!A(x)] \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\lforall[x][!A(x)], \lnot !A(a) \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x] !A(x)$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x] \lnot !A(x) \fCenter \lnot \lforall[x] !A(x)$
+\end{prooftree}
+یہاں پہنچ کر ہمارے پاس ایک ہی راستہ ہے: \LeftR{\forall} اصول لگانا۔ اس اصول پر آئیگن ویری ایبل کی پابندی نہیں ہے، اس لیے ہمیں کوئی
+خطرہ نہیں۔ یاد رکھیے، ہم ایک ابتدائی سیکوئنٹ تک پہنچنا چاہتے ہیں (جو $!A(a) \Sequent !A(a)$ کی شکل کا ہو)۔ اس لیے اصول لگاتے
+وقت $!A$ میں رکھنے کے لیے ہمیں $a$ ہی چننا چاہیے۔
+\begin{prooftree}
+\Axiom$!A(a) \fCenter !A(a)$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$\lforall[x][!A(x)] \fCenter !A(a)$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A(a), \lforall[x][!A(x)] \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\lforall[x][!A(x)], \lnot !A(a) \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x][!A(x)]$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][ \lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree}
+یہاں آ کر، اور خاص طور پر جب کوانٹیفائر ہوں، ایک بار پھر جانچ لینا ضروری ہے کہ آئیگن ویری ایبل کی شرط کہیں ٹوٹی تو نہیں۔ ہم نے جو اصول
+لگائے، ان میں آئیگن ویری ایبل کی شرط صرف \LeftR{\exists} پر لاگو ہوتی ہے۔ اور اس کا آئیگن ویری ایبل~$a$ اس کے نیچے والے سیکوئنٹ میں (یعنی
+آخری سیکوئنٹ میں) نہیں آتا۔ اس لیے یہ صحیح !!{derivation} ہے۔
+\end{ex}
+
+\begin{prob}
+ان سیکوئنٹوں کی !!{derivation}s دیجیے:
+\begin{enumerate}
+\item $\Sequent (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) \lif
+\lforall[z][(!A(z) \land !B(z))]$۔
+\item $\Sequent (\lexists[x][!A(x)] \lor \lexists[y][!B(y)]) \lif
+\lexists[z][(!A(z) \lor !B(z))]$۔
+\item $\lforall[x][(!A(x) \lif !B)] \Sequent \lexists[y][!A(y)] \lif !B$۔
+\item $\lforall[x][\lnot !A(x)] \Sequent \lnot\lexists[x][!A(x)]$۔
+\item $\Sequent \lnot\lexists[x][!A(x)] \lif \lforall[x][\lnot !A(x)]$۔
+\item $\Sequent \lnot\lexists[x][\lforall[y][((!A(x,y) \lif \lnot
+!A(y,y)) \land (\lnot !A(y,y) \lif !A(x,y)))]]$۔
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+ان سیکوئنٹوں کی !!{derivation}s دیجیے:
+\begin{enumerate}
+\item $\Sequent \lnot\lforall[x][!A(x)] \lif \lexists[x][\lnot!A(x)]$۔
+\item $(\lforall[x][!A(x)] \lif !B) \Sequent \lexists[y][(!A(y) \lif !B)]$۔
+\item $\Sequent \lexists[x][(!A(x) \lif \lforall[y][!A(y)])]$۔
+\end{enumerate}
+(ان سب میں $\RightR{\Contraction}$~اصول کی ضرورت پڑتی ہے۔)
+\end{prob}
+
+\end{document}

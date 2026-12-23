@@ -1,0 +1,35 @@
+% Part: first-order-logic 
+% Chapter: axiomatic-deduction 
+% Section: proving-things-quant
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{axd}{prq}
+
+\olsection{کوانٹیفائر والی ڈیریویشنیں}
+
+\begin{ex}
+چلیے، $(\lforall[x][!A(x)] \land \lforall[y][!B(y)]) \lif \lforall[x][(!A(x) \land !B(x))]$ کی ایک !!{derivation} دیتے ہیں۔
+
+پہلے غور کیجیے کہ
+\begin{align*}
+  (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[x][!A(x)]\\
+  \intertext{ایکسیوم \olref[prp]{ax:land1} کا نمونہ ہے، اور}
+  \lforall[x][!A(x)] & \lif !A(a) \\
+  \intertext{ایکسیوم \olref[qua]{ax:q1} کا۔ تو \olref[pro]{prop:chain} سے ہم جانتے ہیں کہ}
+  (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif !A(a) \\
+  \intertext{نکالا جا سکتا ہے۔ اسی طرح،}
+  (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[y][!B(y)] \qquad\text{اور}\\
+    \lforall[y][!B(y)] & \lif !B(a)\\
+    \intertext{میں سے پہلا \olref[prp]{ax:land2} کا نمونہ ہے اور دوسرا \olref[qua]{ax:q1} کا، اس لیے}
+    (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif !B(a)\\
+    \intertext{بھی \olref[pro]{prop:chain} سے نکالا جا سکتا ہے۔ اب \olref[prp]{ax:land3} کا صحیح نمونہ لے کر دو بار~\MP{} لگائیں، تو ہم دیکھتے ہیں کہ}
+    (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif (!A(a) \land !B(a))\\
+    \intertext{بھی نکالا جا سکتا ہے۔ اب ہم \QR{} لگا سکتے ہیں، اور ہمیں یہ ملتا ہے:}
+(\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[x][(!A(x) \land !B(x))].
+\end{align*}
+\end{ex}
+
+\end{document}

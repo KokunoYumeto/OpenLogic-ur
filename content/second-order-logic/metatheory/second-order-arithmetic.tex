@@ -1,0 +1,94 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: second-order-arithmetic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sol}{met}{spa}
+
+\olsection{سیکنڈ آرڈر علمِ حساب}
+
+یاد کیجیے کہ پیآنو کے علمِ حساب کی تھیوری $\Th{PA}$ میں~$\Th{Q}$ کے آٹھ ایکسیوم ہیں،
+\begin{align*}
+& \lforall[x][\eq/[x'][\Obj 0]]\\
+& \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]]\\
+& \lforall[x][(\eq[x][\Obj 0] \lor \lexists[y][\eq[x][y']])]\\ 
+& \lforall[x][\eq[(x + \Obj 0)][x]]\\
+& \lforall[x][\lforall[y][\eq[(x + y')][(x + y)']]]\\
+& \lforall[x][\eq[(x \times \Obj 0)][\Obj 0]]\\
+& \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]]\\
+& \lforall[x][\lforall[y][(x < y \liff \lexists[z][\eq[(z' + x)][y]])]]\\
+\intertext{اور ساتھ میں اس شکل کے سارے جملے:}
+& (!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif \lforall[x][!A(x)].
+\end{align*}
+آخری والا ایک ``سانچہ'' ہے، یعنی ایسی شکل جس سے علمِ حساب کی زبان کے لامتناہی !!{sentence}s بنتے ہیں، ہر !![obl]{formula}~$!A(x)$ کے لیے ایک۔ اس سانچے کو ہم (فرسٹ آرڈر) \emph{انڈکشن کا سانچہ} کہتے ہیں۔ \emph{سیکنڈ آرڈر} پیآنو کے علمِ حساب~$\Th{PA^2}$ میں انڈکشن ایک ہی جملے میں کہی جا سکتی ہے۔ $\Th{PA^2}$ میں اوپر کے پہلے آٹھ ایکسیوم ہیں، اور ساتھ میں (سیکنڈ آرڈر) \emph{انڈکشن کا ایکسیوم}:
+\[
+\lforall[X][((X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]) \lif \lforall[x][X(x)])].
+\]
+یہ کہتا ہے: اگر !![obl]{domain} کے کسی ذیلی سیٹ~$X$ میں~$\Assign{\Obj{0}}{M}$ ہو، اور جب بھی کوئی~$x \in \Domain{M}$ اس میں ہو، تب~$\Assign{\prime}{M}(x)$ بھی اس میں ہو (یعنی وہ ``اگلے نمبر کے تحت بند'' ہو)، تو !![obl]{domain} کا سب کچھ اس میں ہے (یعنی $X =
+\Domain{M}$)۔
+
+انڈکشن کا ایکسیوم یہ یقینی بنا دیتا ہے کہ جس بھی !![obl]{structure} میں وہ سچ ہو، اس میں~$\Domain{M}$ کے صرف وہی !!{element}s ہوں جن کا ہونا ایکسیوموں کے حساب سے ضروری ہے، یعنی $n \in \Nat$ کے لیے~$\num{n}$ کی ویلیوز۔ $\Th{PA^2}$ کے ماڈل میں نان سٹینڈرڈ نمبر نہیں ہوتے۔
+
+\begin{thm}
+\ollabel{thm:sol-pa-standard}
+اگر $\Sat{M}{\Th{PA^2}}$، تو $\Domain{M} =
+\Setabs{\Value{\num{n}}{M}}{n \in \Nat}$۔
+\end{thm}
+
+\begin{proof}
+مان لیجیے $N = \Setabs{\Value{\num{n}}{M}}{n \in \Nat}$، اور مان لیجیے $\Sat{M}{\Th{PA^2}}$۔ ظاہر ہے، ہر $n \in \Nat$ کے لیے $\Value{\num{n}}{M} \in \Domain{M}$ ہے، اس لیے $N \subseteq \Domain{M}$۔
+
+اب دوسری طرف سے۔ ایک ایسی ویری ایبل اسائنمنٹ $s$ لیجیے جس میں $s(X) = N$ ہو۔ جیسا ہم نے مانا ہے،
+\begin{align*}
+\Sat{M}{\lforall[X][((X(\Obj 0) \land \lforall[x][(X(x)
+      \lif X(x'))]) \lif \lforall[x][X(x)])]}, & \text{ اس لیے}\\
+\Sat{M}{(X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]) \lif
+  \lforall[x][X(x)]}[s]. & 
+\end{align*}
+اس کنڈیشنل کا پہلا حصہ دیکھیے۔ $\Value{\Obj{0}}{M} \in
+N$ ہے، اس لیے $\Sat{M}{X(\Obj{0})}[s]$۔ ``اور'' سے جڑا دوسرا حصہ، $\lforall[x][(X(x) \lif X(x'))]$، بھی پورا اترتا ہے۔ دیکھیے: مان لیجیے $x \in
+N$۔~$N$ کی تعریف سے کسی~$n$ کے لیے $x = \Value{\num{n}}{M}$ ہے۔ اس سے $\Assign{\prime}{M}(x) = \Value{\num{n+1}}{M} \in N$ نکلتا ہے۔ تو $\Assign{\prime}{M}(x) \in N$۔
+
+اس طرح ہمیں $\Sat{M}{X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]}[s]$ مل گیا۔ اس لیے $\Sat{M}{\lforall[x][X(x)]}[s]$۔ لیکن اس کا مطلب ہے کہ ہر $x \in \Domain{M}$ کے لیے $x \in s(X) = N$ ہے۔ تو $\Domain{M}
+\subseteq N$۔
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:sol-pa-categorical}
+$\Th{PA^2}$ کے کوئی بھی دو ماڈل آئسومورفک ہوتے ہیں۔
+\end{cor}
+
+\begin{proof}
+\olref{thm:sol-pa-standard} سے، $\Th{PA^2}$ کا ماڈل کوئی بھی ہو، اس کے ڈومین میں $\Value{\num{n}}{M}$ کے سوا کچھ نہیں ہے۔ ایسا ہر ماڈل~$\Th{Q}$ کا بھی ماڈل ہے۔ \olref[mod][mar][stm]{prop:thq-standard} سے ایسا ہر ماڈل سٹینڈرڈ ہے، یعنی~$\Struct{N}$ سے آئسومورفک ہے۔
+\end{proof}
+
+اوپر ہم نے $\Th{PA^2}$ کو وہ تھیوری کہا جس میں علمِ حساب کے پہلے آٹھ ایکسیوم اور سیکنڈ آرڈر انڈکشن کا ایکسیوم ہیں۔ اصل میں سیکنڈ آرڈر لاجک میں اتنا کچھ کہا جا سکتا ہے کہ سیکنڈ آرڈر پیآنو کے علمِ حساب کے لیے علمِ حساب کے صرف \emph{پہلے دو} ایکسیوم اور انڈکشن ہی کافی ہیں۔
+
+\begin{prop}\ollabel{prop:sol-pa-definable}
+مان لیجیے $\Th{PA^{2\dagger}}$ وہ سیکنڈ آرڈر تھیوری ہے جس میں علمِ حساب کے پہلے دو ایکسیوم (اگلے نمبر والے ایکسیوم) اور سیکنڈ آرڈر انڈکشن کا ایکسیوم ہیں۔ تب $\le$، $+$ اور $\times$ کو $\Th{PA^{2\dagger}}$ میں فارمولوں سے بتایا جا سکتا ہے۔
+\end{prop}
+
+\begin{proof}
+$\le$ فارمولے سے بتایا جا سکتا ہے، یہ دکھانے کے لیے ہمیں ایک ایسا فارمولا~$!A_\le(x, y)$ ڈھونڈنا ہے کہ $\Sat{N}{!A_\le(\num n, \num m)}$ تبھی اور صرف تبھی ہو جب $n \le m$۔ یہ فارمولا دیکھیے:
+\[
+!B(x, Y) \ident Y(x) \land \lforall[y][(Y(y) \lif Y(y'))]
+\]
+اگر سیٹ $Y \subseteq \Nat$ پر $!B(\num n, Y)$ پورا اترتا ہے، تو $\Setabs{m}{n \le m} \subseteq Y$ ہے۔ اور خود $\Setabs{m}{n \le m}$ پر بھی $!B(\num n, Y)$ پورا اترتا ہے۔ اس لیے $!A_\le(x, y)$ کو ہم یہ مان سکتے ہیں: $!A_\le(x, y) \ident
+\lforall[Y][(!B(x, Y) \lif Y(y))]$۔
+
+جمع بھی فارمولے سے بتائی جا سکتی ہے۔ یہ دیکھنے کے لیے غور کیجیے کہ $k+l=m$ تبھی اور صرف تبھی ہوتا ہے جب ایک ایسا فنکشن $u$ ہو کہ $u(0)=k$ ہو، ہر $n$ کے لیے $u(n')=u(n)'$ ہو، اور $m = u(l)$ ہو۔ اسی کی مدد سے ہم جمع کو $\Th{PA^{2\dagger}}$ میں اس فارمولے سے بتا سکتے ہیں:
+\[
+!A_+(x,y,z) \ident \lexists[u][(u(\Obj 0)=x \land \lforall[w][u(w')=u
+ (w)'] \land u(y)=z)]
+\] 
+اب اتنا تو صاف ہی ہے کہ $\Sat{N}{!A_+(\num k, \num l, \num m)}$ تبھی اور صرف تبھی جب $k+l=m$۔
+\end{proof}
+
+\begin{prob}
+\olref[sol][met][spa]{prop:sol-pa-definable} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+\end{document}

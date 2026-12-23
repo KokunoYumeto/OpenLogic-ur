@@ -1,0 +1,257 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: rules-for-K
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{nml}{tab}{rul}
+
+\olsection{\Ax{K} کے اصول}
+
+پروپوزیشنل لاجک کے جانے پہچانے آپریٹروں کے اصول وہی ہیں جو عام پروپوزیشنل !![obl]{tableau}s میں تھے، بس اب ساتھ میں پریفکس
+بھی لگے ہیں۔ ہر بار، $\sFmla{S}{!A}[\sigma]$ جیسے نشان والے !![obl]{formula} پر اصول لگانے سے جو نئے !!{formula}s بنتے ہیں،
+ان کا پریفکس بھی~$\sigma$ ہی ہوتا ہے۔ یہ بات فوراً سمجھ میں آنی چاہیے: مثلاً، اگر $!A \land !B$ اس دنیا میں سچ ہے جس کا
+نام~$\sigma$ ہے، تو $!A$ اور $!B$ بھی~$\sigma$ میں ہی سچ ہیں (کسی اور دنیا میں نہیں)۔ یہ سارے اصول
+\olref{tab:prop-rules} میں اکٹھے دیے گئے ہیں۔
+
+\begin{table}
+  \[\def\arraystretch{3}\begin{array}{|c|c|}
+    \hline
+    \AxiomC{\sFmla{\True}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\True}{\lnot}}
+    \UnaryInfC{\sFmla{\False}{!A}[\sigma]}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\False}{\lnot}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma]}
+    \DisplayProof
+    \\[1ex]
+    \hline
+    \AxiomC{\sFmla{\True}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\land}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\True}{!B}[\sigma]}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\land}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\False}{!B}[\sigma]$}
+    \DisplayProof
+    \\[2ex]
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lor}}
+    \UnaryInfC{$\sFmla{\True}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\True}{!B}[\sigma]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lor}}
+    \UnaryInfC{\sFmla{\False}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma]}
+    \DisplayProof
+    \\[2ex]
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lif}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma] \quad \mid
+      \quad \sFmla{\True}{!B}[\sigma]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lif}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma]}
+    \DisplayProof
+    \\[2ex]
+    \hline
+  \end{array}\]
+  \caption{پروپوزیشنل لاجک کے آپریٹروں کے لیے پریفکس والے !![obl]{tableau} کے اصول}
+  \ollabel{tab:prop-rules}
+\end{table}
+
+شاخ کب بند ہوتی ہے، اس کی شرط وہی ہے جو عام !![obl]{tableau}s کی تھی، بس اب صرف !![obl]{formula}s کا نہیں، پریفکس کا بھی میل کھانا ضروری ہے۔ یعنی شاخ تب بند ہے جب اس میں یہ دونوں ہوں:
+\[
+\sFmla{\True}{!A}[\sigma] \quad\text{اور}\quad \sFmla{\False}{!A}[\sigma]
+\]
+جہاں $\sigma$ کوئی بھی ایک پریفکس ہو اور $!A$ کوئی بھی ایک !!{formula}۔
+
+مفروضہ لکھنے کے اصول بھی عام !![obl]{tableau}s جیسے ہی ہیں، بس مفروضوں پر ہم ہمیشہ پریفکس~$1$ لگاتے ہیں۔ (کون سا پریفکس
+لیں، اس سے فرق نہیں پڑتا، بس سارے مفروضوں کا ایک ہی ہو۔) تو، مثلاً، ہم کہتے ہیں کہ
+\[
+!B_1, \dots, !B_n \Proves !A
+\]
+تبھی اور صرف تبھی جب ان مفروضوں کا ایک بند ٹیبلو ہو:
+\[
+\sFmla{\True}{!B_1}[1], \dots, \sFmla{\True}{!B_n}[1],
+\sFmla{\False}{!A}[1].
+\]
+
+اب موڈل \iftag{prvBox}{\iftag{prvDiamond}{آپریٹروں~$\Box$
+    اور}{آپریٹر~$\Box$}}{آپریٹر}\iftag{prvDiamond}{~$\Diamond$}{} پر آتے ہیں۔ ان کا اصول پریفکس~$\sigma$ والے
+!![obl]{formula} پر لگائیں، تو اصول کے نتیجے کا پریفکس $\sigma.n$ ہوتا ہے۔ لیکن $n$ کون سا ہو سکتا ہے، یہ اس پر منحصر ہے کہ نشان~$\True$ ہے یا~$\False$۔
+
+\iftag{prvBox}{$\TRule{\True}{\Box}$ اصول اس شاخ میں، جس میں
+  $\sFmla{\True}{\Box !A}[\sigma]$ ہو،
+  $\sFmla{\True}{!A}[\sigma.n]$ جوڑتا ہے۔\iftag{prvDiamond}{ اسی طرح،
+    }{}}{}\iftag{prvDiamond}{$\TRule{\False}{\Diamond}$ اصول
+  اس شاخ میں، جس میں $\sFmla{\False}{\Diamond !A}[\sigma]$ ہو،
+  $\sFmla{\False}{!A}[\sigma.n]$ جوڑتا ہے۔}{}
+\iftag{notprvBox,notprvDiamond}{اسے}{انہیں} صرف ایسے پریفکس~$\sigma.n$ کے ساتھ لگایا جا سکتا ہے جو اس شاخ میں
+\emph{پہلے سے} ہو جس پر اصول لگایا جا رہا ہے۔ ایسے پریفکس کو ہم (اس شاخ پر) ``استعمال ہو چکا'' (used) کہیں گے۔
+
+\iftag{prvBox}{$\TRule{\False}{\Box}$ اصول اس شاخ میں، جس میں
+  $\sFmla{\False}{\Box !A}[\sigma]$ ہو،
+  $\sFmla{\False}{!A}[\sigma.n]$ جوڑتا ہے۔\iftag{prvDiamond}{ اسی طرح،
+    }{}}{}\iftag{prvDiamond}{$\TRule{\True}{\Diamond}$ اصول اس شاخ میں، جس میں
+  $\sFmla{\True}{\Diamond !A}[\sigma]$ ہو،
+  $\sFmla{\True}{!A}[\sigma.n]$ جوڑتا ہے۔}{}
+لیکن \iftag{notprvBox,notprvDiamond}{اس اصول کو}{ان اصولوں کو} صرف ایسے پریفکس~$\sigma.n$ کے ساتھ لگایا جا سکتا ہے جو اس
+شاخ میں پہلے سے \emph{نہ} ہو جس پر اصول لگایا جا رہا ہے۔ ایسے پریفکس کو ہم (اس شاخ کے لیے) ``نیا'' (new) کہیں گے۔
+
+یہ اصول \olref{tab:rules-K} میں دیے گئے ہیں۔
+
+\begin{table}
+  \begin{center}
+    \def\arraystretch{3}\def\fCenter{}
+    \begin{tabular}{|c|c|}
+    \hline
+    \iftag{prvBox}{
+      \AxiomC{\sFmla{\True}{\Box !A}[\sigma]}
+      \RightLabel{\TRule{\True}{\Box}}
+      \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+      \DisplayProof
+      &
+      \AxiomC{\sFmla{\False}{\Box !A}[\sigma]}
+      \RightLabel{\TRule{\False}{\Box}}
+      \UnaryInfC{\sFmla{\False}{!A}[\sigma.n]}
+      \DisplayProof\\
+      $\sigma.n$ استعمال ہو چکا ہے & $\sigma.n$ نیا ہے
+      \\[1ex]
+      \hline}{}
+    \iftag{prvDiamond}{
+      \AxiomC{\sFmla{\True}{\Diamond !A}[\sigma]}
+      \RightLabel{\TRule{\True}{\Diamond}}
+      \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+      \DisplayProof
+      &
+      \AxiomC{\sFmla{\False}{\Diamond !A}[\sigma]}
+      \RightLabel{\TRule{\False}{\Diamond}}
+      \UnaryInfC{\sFmla{\False}{!A}[\sigma.n]}
+      \DisplayProof\\
+      $\sigma.n$ نیا ہے & $\sigma.n$ استعمال ہو چکا ہے
+      \\[1ex]
+      \hline}{}
+    \end{tabular}
+  \end{center}
+  \caption{\Ax{K} کے موڈل اصول۔}
+  \ollabel{tab:rules-K}
+\end{table}
+
+\iftag{prvBox}{\TRule{\True}{\Box}}{\TRule{\False}{\Diamond}} کا پریفکس پہلے سے استعمال ہو چکا ہو، یہ پابندی ضروری ہے۔
+ورنہ ہمیں اسے بھی بند !!{tableau} گننا پڑتا:
+\iftag{notprvBox,notprvDiamond}{
+  \iftag{prvBox}{
+  \begin{oltableau}
+    [\pFmla{\True}{\Box \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\lnot\Box\lnot \formula{A}}{1}, just = \TAss
+        [\pFmla{\True}{\formula{A}}{1.1}, just = {\TRule{\True}{\Box}[1]}
+          [\pFmla{\True}{\Box\lnot\formula{A}}{1},
+            just ={\TRule{\False}{\lnot}[2]}
+            [\pFmla{\True}{\lnot\formula{A}}{1.1},
+              just = {\TRule{\True}{\Box}[4]}
+              [\pFmla{\False}{\formula{A}}{1.1},
+                  just ={\TRule{\True}{\lnot}[5]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  }{
+  \begin{oltableau}
+    [\pFmla{\True}{\lnot\Diamond\lnot \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\Diamond\formula{A}}{1}, just = \TAss
+        [\pFmla{\False}{\formula{A}}{1.1}, just = {\TRule{\False}{\Diamond}[2]}
+          [\pFmla{\False}{\Diamond\lnot\formula{A}}{1},
+            just ={\TRule{\True}{\lnot}[1]}
+            [\pFmla{\False}{\lnot\formula{A}}{1.1},
+              just = {\TRule{\False}{\Diamond}[4]}
+              [\pFmla{\True}{\formula{A}}{1.1},
+                  just ={\TRule{\True}{\lnot}[5]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+}}{
+  \begin{oltableau}
+    [\pFmla{\True}{\Box \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\Diamond \formula{A}}{1}, just = \TAss
+        [\pFmla{\True}{\formula{A}}{1.1}, just = {\TRule{\True}{\Box}[1]}
+          [\pFmla{\False}{\formula{A}}{1.1},
+            just = {\TRule{\False}{\Diamond}[2]}, close]
+        ]
+      ]
+    ]
+\end{oltableau}}
+
+لیکن $\Box \formula{A} \Entails/ \Diamond \formula{A}$ ہے، اس لیے تب ہمارا ڈیریویشن سسٹم بھروسہ مند نہ رہتا۔ اسی طرح، $\Diamond
+\formula{A} \Entails/ \Box \formula{A}$ ہے، لیکن اگر یہ پابندی نہ ہوتی کہ
+\iftag{prvBox}{\TRule{\False}{\Box}}{\TRule{\True}{\Diamond}} کا پریفکس نیا ہو، تو یہ بھی ایک بند ٹیبلو ہوتا:
+\iftag{notprvBox,notprvDiamond}{
+  \iftag{prvBox}{
+  \begin{oltableau}
+    [\pFmla{\True}{\lnot\Box\lnot \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\Box \formula{A}}{1}, just = \TAss
+        [\pFmla{\False}{\formula{A}}{1.1}, just = {\TRule{\True}{\Box}[2]}
+          [\pFmla{\False}{\Box\lnot\formula{A}}{1},
+            just ={\TRule{\True}{\lnot}[1]}
+            [\pFmla{\False}{\lnot\formula{A}}{1.1},
+              just = {\TRule{\False}{\Box}[4]}
+              [\pFmla{\True}{\formula{A}}{1.1},
+                  just ={\TRule{\False}{\lnot}[5]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  }{
+  \begin{oltableau}
+    [\pFmla{\True}{\Diamond \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\lnot\Diamond\lnot\formula{A}}{1}, just = \TAss
+        [\pFmla{\True}{\formula{A}}{1.1}, just = {\TRule{\True}{\Diamond}[1]}
+          [\pFmla{\True}{\Diamond\lnot\formula{A}}{1},
+            just ={\TRule{\False}{\lnot}[2]}
+            [\pFmla{\True}{\lnot\formula{A}}{1.1},
+              just = {\TRule{\True}{\Diamond}[4]}
+              [\pFmla{\False}{\formula{A}}{1.1},
+                  just ={\TRule{\True}{\lnot}[5]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+}}{
+  \begin{oltableau}
+    [\pFmla{\True}{\Diamond \formula{A}}{1}, just = \TAss,name=one
+      [\pFmla{\False}{\Box \formula{A}}{1}, just = \TAss, name=two
+        [\pFmla{\True}{\formula{A}}{1.1}, just = {\TRule{\True}{\Diamond}[1]}
+          [\pFmla{\False}{\formula{A}}{1.1},
+            just = {\TRule{\False}{\Box}[2]}, close]
+        ]
+      ]
+    ]
+  \end{oltableau}}
+
+\end{document}

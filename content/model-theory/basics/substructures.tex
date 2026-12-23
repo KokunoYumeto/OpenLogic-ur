@@ -1,0 +1,43 @@
+% Part: model-theory
+% Chapter: basics
+% Section: substructures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{mod}{bas}{sub}
+\olsection{ذیلی سٹرکچر}
+
+ایسا ہو سکتا ہے کہ کسی !![obl]{structure}~$\Struct{M}$ کا !!{domain} کسی دوسرے~$\Struct{M'}$ کے ڈومین کا ذیلی سیٹ ہو۔ لیکن
+ظاہر ہے، $\Struct{M}$ کو $\Struct{M'}$ کا ``حصہ'' ہمیں تبھی ماننا چاہیے جب صرف اتنا نہ ہو کہ $\Domain{M} \subseteq
+\Domain{M'}$، بلکہ $\Struct{M}$ اور $\Struct{M'}$ اس پر ``متفق'' بھی ہوں کہ زبان کے سمبلوں کا مطلب کیا ہے، کم سے کم مشترک
+حصے~$\Domain{M}$ پر۔
+
+\begin{defn}
+\ollabel{defn:substructure}
+مان لیجیے $\Struct M$ اور $\Struct M'$ ایک ہی زبان~$\Lang L$ کے !!{structure}s ہیں۔ ہم کہتے ہیں کہ $\Struct M$ سٹرکچر $\Struct
+M'$ کا \emph{ذیلی سٹرکچر} (substructure) ہے اور $\Struct M'$ سٹرکچر $\Struct M$ کی \emph{ایکسٹینشن}، اور $\Struct M
+\substruct \Struct M'$ لکھتے ہیں، تبھی اور صرف تبھی جب
+\begin{enumerate}
+\item $\Domain{M} \subseteq \Domain{M'}$،
+\item ہر کانسٹنٹ $c \in \Lang L$ کے لیے $\Assign{c}{M} =
+    \Assign{c}{M'}$؛
+\item ہر $n$ جگہوں والے !![obl]{function} $f \in \Lang L$ کے لیے، اور سبھی
+  $a_1$، \dots، $a_n \in \Domain{M}$ کے لیے،
+  $\Assign{f}{M}(a_1, \dots, a_n) = \Assign{f}{M'}(a_1, \dots, a_n)$۔
+\item ہر $n$ جگہوں والے !![obl]{predicate} $R \in \Lang L$ کے لیے، اور سبھی $a_1$، \dots، $a_n
+  \in \Domain{M}$ کے لیے، $\langle
+  a_1, \dots, a_n\rangle \in \Assign{R}{M}$ تبھی اور صرف تبھی جب $\langle a_1, \dots,
+  a_n\rangle \in \Assign{R}{M'}$۔
+\end{enumerate}
+\end{defn}
+
+\begin{rem}
+\ollabel{rem:substructure}
+اگر زبان میں نہ کوئی کانسٹنٹ ہے، نہ کوئی !!{function}، تو ہر $N \subseteq \Domain{M}$ سے $\Struct M$ کا ایک
+ذیلی سٹرکچر~$\Struct{N}$ طے ہو جاتا ہے، جس کا !!{domain}~$\Domain{N} = N$ ہے: بس $\Assign{R}{N} = \Assign{R}{M} \cap N^n$
+رکھ دیجیے۔
+\end{rem}
+
+\end{document}

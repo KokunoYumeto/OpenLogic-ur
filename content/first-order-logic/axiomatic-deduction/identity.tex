@@ -1,0 +1,54 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{axd}{ide}
+
+\olsection{برابری والی ڈیریویشنیں}
+
+!![obl]{derivation}s میں $\eq$ کو جگہ دینے کے لیے ہم بس ایکسیوم کے کچھ نئے سانچے شامل کر دیتے ہیں۔ !![obl]{derivation} کی اور $\Proves$
+کی تعریف وہی رہتی ہے، بس اب نئے ایکسیوموں کی بھی اجازت ہے۔
+
+\begin{defn}[!![obl]{identity} کے ایکسیوم]
+\begin{align}
+\ollabel{ax:id1} & \eq[t][t], \\
+\ollabel{ax:id2} & \eq[t_1][t_2] \lif (!B(t_1) \lif
+  !B(t_2)),
+\end{align}
+یہاں $t$، $t_1$، $t_2$ کوئی بھی بند ٹرمیں ہیں۔
+\end{defn}
+
+\begin{prop}\ollabel{prop:sound}
+  ایکسیوم \olref{ax:id1} اور \olref{ax:id2} ویلیڈ ہیں۔
+\end{prop}
+
+\begin{proof}
+  اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+\begin{prob}
+\olref[fol][axd][ide]{prop:sound} ثابت کیجیے۔
+\end{prob}
+
+\begin{prop}\ollabel{prop:iden1}
+ ہر ٹرم $t$ اور ہر سیٹ~$\Gamma$ کے لیے $\Gamma \Proves \eq[t][t]$۔
+\end{prop}
+
+\begin{prop}\ollabel{prop:iden2}
+  اگر $\Gamma \Proves !A(t_1)$ اور $\Gamma \Proves
+  \eq[t_1][t_2]$، تو $\Gamma \Proves !A(t_2)$۔
+\end{prop}
+
+\begin{proof}
+!!{formula}
+\[
+(\eq[t_1][t_2] \lif (!A(t_1) \lif !A(t_2)))
+\]
+ایکسیوم~\olref{ax:id2} کا نمونہ ہے۔ اب دو بار~\MP{} لگانے سے ہمارا نتیجہ مل جاتا ہے۔
+\end{proof}
+
+\end{document}

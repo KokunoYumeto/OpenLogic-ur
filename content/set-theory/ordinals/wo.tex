@@ -1,0 +1,57 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sth}{ordinals}{wo}
+\olsection{ویل آرڈرنگ}
+
+بنیادی بات یہ ہے:
+
+\begin{defn}
+ریلیشن $<$ سیٹ $A$ کو تبھی اور صرف تبھی \emph{ویل آرڈر کرتا ہے} (well-orders) جب وہ یہ دو شرطیں پوری کرے:
+\begin{enumerate}
+	\item $<$ کنیکٹڈ ہے، یعنی سبھی $a, b \in A$ کے لیے یا تو $a < b$ ہے، یا $a = b$، یا $b < a$؛
+	\item $A$ کے ہر ایسے ذیلی سیٹ میں، جو خالی نہ ہو، ایک $<$-مِنیمل !!{element} ہے، یعنی اگر $\emptyset \neq X \subseteq
+	A$، تو $(\exists m \in X)(\forall z \in X)z \nless m$
+\end{enumerate}
+\end{defn}
+
+آسانی سے دیکھ سکتے ہیں کہ جو تین مثالیں ہم نے ابھی دیکھیں، وہ سچ مچ ویل آرڈر کرنے والے ریلیشن تھے۔
+
+\begin{prob}
+\Olref[sth][ordinals][idea]{sec} میں نیچرل نمبروں پر آرڈر کی تین مثالیں تھیں۔ جانچیے کہ ان میں سے ہر ایک ویل آرڈرنگ ہے۔
+\end{prob}
+
+ویل آرڈرنگ کے بارے میں کچھ باتیں یہ رہیں۔ وہ ابتدائی ہیں، لیکن بے حد اہم۔
+
+\begin{prop}\ollabel{wo:strictorder}
+اگر $<$ سیٹ $A$ کو ویل آرڈر کرتا ہے، تو $A$ کے ہر ایسے ذیلی سیٹ میں، جو خالی نہ ہو، $<$ کے حساب سے سب سے چھوٹا ممبر ہوتا ہے، اور ایک
+ہی ہوتا ہے۔ ساتھ ہی، $<$ اِریفلیکسیو، اے سمیٹرک اور ٹرانزیٹیو ہے۔
+\end{prop}
+
+\begin{proof}
+اگر $X$ سیٹ $A$ کا ایسا ذیلی سیٹ ہے جو خالی نہیں ہے، تو اس میں ایک $<$-مِنیمل !!{element} $m$ ہے، یعنی $(\forall z \in X)z
+\nless m$۔ $<$ کنیکٹڈ ہے، اس لیے $(\forall z \in X)m \leq z$۔ تو $m$ ہی $<$ کے حساب سے $X$ کا سب سے چھوٹا !!{element}
+ہے۔
+
+اِریفلیکسیو ہونے کے لیے کوئی بھی $a \in A$ لیجیے؛ $<$ کے حساب سے $\{a\}$ کا سب سے چھوٹا !!{element} $a$ ہے، اس لیے $a
+\nless a$۔ ٹرانزیٹیو ہونے کے لیے: اگر $a < b < c$، تو $<$ کے حساب سے $\{a, b, c\}$ میں ایک سب سے چھوٹا !!{element} ہے،
+اس لیے $a < c$۔ اے سمیٹرک ہونا اِریفلیکسیو اور ٹرانزیٹیو ہونے سے نکل آتا ہے۔
+\end{proof}
+
+\begin{prop}\ollabel{propwoinduction}
+اگر $<$ سیٹ $A$ کو ویل آرڈر کرتا ہے، تو ہر فارمولے $\phi(x)$ کے لیے:
+\[
+	\text{اگر $(\forall a \in A)((\forall b < a)\phi(b) \lif 
+		\phi(a))$، تو $(\forall a \in A)\phi(a)$۔}
+\]
+\end{prop}
+
+\begin{proof}
+ہم اس کا کانٹراپازیٹیو ثابت کریں گے۔ مان لیجیے $\lnot(\forall a \in A)\phi(a)$، یعنی $X = \Setabs{x \in
+A}{\lnot\phi(x)} \neq \emptyset$۔ تب $X$ میں ایک $<$-مِنیمل !!{element} $a$ ہے۔ تو $(\forall b < a)\phi(b)$، لیکن
+$\lnot \phi(a)$۔ \end{proof}\noindent اس آخری خاصیت سے آپ کو نیچرل نمبروں والی سٹرانگ انڈکشن (strong induction) یاد آنی چاہیے، یعنی یہ: اگر $(\forall n \in \omega)((\forall m < n)\phi(m) \lif \phi(n))$، تو $(\forall n \in
+\omega)\phi(n)$۔ اور اس خاصیت کی وجہ سے ویل آرڈرنگ ایک بڑی ہی \emph{مضبوط} چیز بن جاتی ہے۔\footnote{یاد دلا دیں: ہر
+فارمولے میں پیرامیٹر ہو سکتے ہیں (جب تک صاف صاف کچھ اور نہ کہا گیا ہو)۔} 
+
+\end{document}

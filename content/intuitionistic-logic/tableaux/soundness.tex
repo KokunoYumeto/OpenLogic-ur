@@ -1,0 +1,174 @@
+% Part: intuitionistic-logic
+% Chapter: tableaux
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{int}{tab}{sou}
+
+\olsection{ساؤنڈنس: انٹیوشنسٹک \usetoken{P}{tableau} بھروسہ مند ہیں}
+
+\begin{explain}
+  انٹیوشنسٹک !!{tableau}s بھروسہ مند ہیں، یہ دکھانے کے لیے ہمیں دکھانا ہے کہ اگر
+  \[
+  \sFmla{\True}{!B_1}[1], \dots, \sFmla{\True}{!B_n}[1], \sFmla{\False}{!A}[1]
+  \]
+  کا کوئی بند !!{tableau} ہے، تو $!B_1, \dots, !B_n \Entails !A$۔ اس کا کانٹراپازیٹیو ثابت کرنا زیادہ آسان ہے: اگر کسی
+  $\mModel{M}$ اور اس کی کسی دنیا~$w$ کے لیے ایسا ہو کہ ہر $i=1$، \dots،~$n$ کے لیے $\mSat{M}{!B_i}[w]$ ہے لیکن
+  $\mSat/{M}{!A}[w]$، تو کوئی بھی !!{tableau} بند نہیں ہو سکتا۔ توڑ والا ایسا ماڈل دکھاتا ہے کہ !![obl]{tableau} کے شروع کے مفروضے
+  پورے اتر سکتے ہیں۔ ثبوت کی حکمتِ عملی یہ دکھانا ہے: جب بھی !![obl]{tableau} کی کسی شاخ کے سارے پریفکس والے !!{formula}s پورے
+  اتر سکتے ہیں، تب کوئی بھی اصول لگانے پر آگے بڑھی ہوئی شاخوں میں سے کم سے کم ایک ایسی ہوگی جو خود بھی پوری اتر سکے۔ بند شاخیں کہیں
+  پوری نہیں اتر سکتیں۔ اس لیے پریفکس والے !![obl]{formula}s کا جو سیٹ پورا اتر سکتا ہے، اس کے ہر !![obl]{tableau} میں کم سے کم ایک کھلی شاخ ضرور ہوگی۔
+
+  موڈل معاملے میں یہ حکمتِ عملی لگانے کے لیے ہمیں ``پورا اتر سکنے'' کی تعریف کو اتنا بڑھانا ہوگا کہ اس میں ریلیشنل ماڈل اور پریفکس بھی آ جائیں۔ لیکن وہ
+  ہاتھ میں آ جائے، تو ثبوت سیدھا ہے۔
+\end{explain}
+
+\begin{defn}
+  مان لیجیے $P$ پریفکسوں کا کوئی سیٹ ہے، یعنی $P \subseteq (\PosInt)^*
+  \setminus \{\emptyseq\}$، اور $\mModel{M}$ کوئی ماڈل ہے۔ فنکشن~$f\colon P \to W$ کو ہم~$\mModel{M}$ میں~$P$ کا
+  \emph{مطلب} کہتے ہیں، اگر یہ بات صحیح ہو: جب بھی $\sigma$ اور $\sigma.n$ دونوں~$P$ میں ہوں، تب
+  $Rf(\sigma)f(\sigma.n)$ ہو۔
+
+  سیٹ~$P$ کے پریفکسوں کا ایسا مطلب طے ہو، تو اس کے حساب سے ہم کہہ سکتے ہیں:
+  \begin{enumerate}
+  \item $\mModel{M}$ میں $\sFmla{\True}{!A}[\sigma]$ تبھی اور صرف تبھی پورا اترتا ہے جب
+    $\mSat{M}{!A}[f(\sigma)]$۔
+  \item $\mModel{M}$ میں $\sFmla{\False}{!A}[\sigma]$ تبھی اور صرف تبھی پورا اترتا ہے جب
+    $\mSat/{M}{!A}[f(\sigma)]$۔
+  \end{enumerate}
+\end{defn}
+
+غور کیجیے کہ $R$ ریفلیکسیو اور ٹرانزیٹیو ہے، اور $\sigma.{*}$ کا مطلب ہے $\sigma$، $\sigma.n_1$، $\sigma.n_1.n_2$، \dots{}
+میں سے کوئی بھی۔ اس لیے $Rf(\sigma)f(\sigma.{*})$ بھی ہوتا ہے۔
+
+\begin{defn}
+  مان لیجیے $\Gamma$ پریفکس والے !![obl]{formula}s کا سیٹ ہے، اور $P(\Gamma)$ اس میں آنے والے سارے پریفکسوں کا سیٹ۔ اگر
+  $f$ ماڈل $\mModel{M}$ میں~$P(\Gamma)$ کا ایک مطلب ہے، تو ہم کہتے ہیں کہ $\Gamma$ ماڈل $\mModel{M}$ میں~$f$ کے حساب سے
+  پورا اترتا ہے، $\mSat{M}{\Gamma}[f]$، اگر~$\Gamma$ کا ہر پریفکس والا !!{formula} ماڈل $\mModel{M}$ میں~$f$ کے حساب سے پورا
+  اترے۔ $\Gamma$ تبھی اور صرف تبھی \emph{پورا اتر سکتا ہے} جب ایسا کوئی ماڈل~$\mModel{M}$ اور $P(\Gamma)$ کا ایسا کوئی مطلب~$f$ ہو کہ
+  $\mSat{M}{\Gamma}[f]$۔
+\end{defn}
+
+\begin{prop}
+  اگر کسی !![obl]{formula}~$!A$ اور کسی پریفکس~$\sigma$ کے لیے $\Gamma$ میں $\sFmla{\True}{!A}[\sigma]$ اور
+  $\sFmla{\False}{!A}[\sigma.{*}]$ دونوں ہیں، یا اگر اس میں $\sFmla{\True}{\lfalse}[\sigma]$ ہے، تو $\Gamma$ کہیں پورا نہیں اتر
+  سکتا۔
+\end{prop}
+
+\begin{proof}
+  $\mSat/{M}{\lfalse}[f(\sigma)]$ ہمیشہ صحیح ہے، اس لیے جس $\Gamma$ میں $\sFmla{\True}{\lfalse}$ ہو، وہ کہیں پورا نہیں اتر سکتا۔
+
+  ایسا کوئی ماڈل~$\mModel{M}$ اور $P(\Gamma)$ کا ایسا کوئی مطلب~$f$ بھی نہیں ہو سکتا کہ دونوں باتیں ایک ساتھ ہوں۔ اگر
+  $\mSat{M}{!A}[f(\sigma)]$ ہے، تو \olref[sem][rel]{prop:true-monotonic} سے، کیونکہ $Rf(\sigma)(\sigma.{*})$ ہے،
+  $\mSat{M}{!A}[f(\sigma)]$ ہے۔ اس لیے ایسا نہیں ہو سکتا کہ $\mSat{M}{!A}[f(\sigma)]$ بھی ہو اور
+  $\mSat/{M}{!A}[f(\sigma.{*})]$ بھی۔
+\end{proof}
+
+\begin{thm}[ساؤنڈنس]
+  \ollabel{thm:tableau-soundness}
+  اگر $\Gamma$ کا کوئی بند !!{tableau} ہے، تو $\Gamma$ کہیں پورا نہیں اتر سکتا۔
+\end{thm}
+
+\begin{proof}
+!![obl]{tableau} کی شاخ کے بارے میں ہم کہیں گے کہ وہ پوری اتر سکتی ہے، اگر اور صرف اگر اس پر آئے !![obl]{signed formula}s کا سیٹ
+پورا اتر سکتا ہو۔ اور !![obl]{tableau} کے بارے میں ہم کہیں گے کہ وہ پورا اتر سکتا ہے، اگر اس میں کم سے کم ایک ایسی شاخ ہو جو پوری اتر
+سکے۔
+
+ہم یہ دکھاتے ہیں: جو !!{tableau} پورا اتر سکتا ہے، اسے نتیجہ نکالنے کے کسی اصول سے آگے بڑھائیں، تو ہمیشہ ایسا ہی !!{tableau}
+ملتا ہے جو پورا اتر سکتا ہے۔ اس سے تھیورم ثابت ہو جائے گی۔ وجہ یہ ہے: ہر بند !!{tableau} اس !![obl]{tableau} پر اصول لگاتے لگاتے
+بنتا ہے جس میں صرف~$\Gamma$ کے مفروضے ہوں۔ تو اگر $\Gamma$ پورا اتر سکتا، تو اس کا ہر !!{tableau} پورا اتر سکتا۔ لیکن بند
+!!{tableau} تو صاف ہے کہ پورا نہیں اتر سکتا، کیونکہ اس کی ساری شاخیں بند ہیں، اور بند شاخیں کہیں پوری نہیں اتر سکتیں۔
+
+مان لیجیے ہمارے پاس ایسا !!{tableau} ہے جو پورا اتر سکتا ہے، یعنی جس میں کم سے کم ایک شاخ پوری اتر سکتی ہے۔ نتیجہ نکالنے کا اصول
+لگانے پر یا تو کسی شاخ میں !!{signed formula}s جڑتے ہیں، یا کوئی شاخ دو میں بٹ جاتی ہے۔ اگر !![obl]{tableau} میں پوری اتر
+سکنے والی کوئی ایسی شاخ ہے جسے یہ اصول آگے نہیں بڑھاتا، تو آگے بڑھائے گئے !![obl]{tableau} میں بھی وہ شاخ ویسی ہی رہتی ہے اور پوری
+اتر سکتی ہے، اس لیے آگے بڑھایا گیا ٹیبلو پورا اتر سکتا ہے۔ تو ہمیں صرف وہ کیس دیکھنا ہے جس میں اصول ایسی شاخ پر لگے جو پوری اتر
+سکتی ہے۔
+
+مان لیجیے $\Gamma$ اس شاخ کے !![obl]{signed formula}s کا سیٹ ہے، اور $\sFmla{S}{!A}[\sigma] \in \Gamma$ وہ !!{signed
+formula} ہے جس پر اصول لگا ہے۔ اگر اصول سے شاخ نہیں بٹتی، تو ہمیں دکھانا ہے کہ آگے بڑھی ہوئی شاخ، یعنی $\Gamma$ اور ساتھ میں
+اصول کے نتیجے، اب بھی پوری اتر سکتی ہے۔ اگر اصول سے شاخ بٹتی ہے، تو ہمیں دکھانا ہے کہ بننے والی دو شاخوں میں سے کم سے کم ایک
+پوری اتر سکتی ہے۔
+\begin{enumerate}
+\item شاخ کو $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$ پر $\TRule{\True}{\lnot}$
+  لگا کر آگے بڑھایا گیا ہے۔ تب آگے بڑھی ہوئی شاخ میں یہ !!{signed formula}s ہیں: $\Gamma \cup
+  \{\sFmla{\False}{!B}[\sigma.{*}]\}$۔ مان لیجیے $\mSat{M}{\Gamma}[f]$۔ تب خاص طور پر
+  $\mSat{M}{\lnot !B}[f(\sigma)]$ ہے۔ اس طرح جس جس $w$ کے لیے $Rf(\sigma)w$ ہے، اس کے لیے $\mSat/{M}{!B}[w]$ ہے، اور ان میں $f(\sigma.{*})$ بھی آتی ہے۔ تو $\mModel{M}$ میں~$f$ کے حساب سے
+  $\sFmla{\False}{!B}[\sigma.{*}]$ پورا اترتا ہے۔
+\item شاخ کو $\sFmla{\False}{\lnot !B}[\sigma] \in \Gamma$ پر $\TRule{\False}{\lnot}$
+  لگا کر آگے بڑھایا گیا ہے: یہ سوال آپ کے لیے ہے۔
+\item شاخ کو $\sFmla{\True}{!B \land !C}[\sigma] \in \Gamma$ پر $\TRule{\True}{\land}$
+  لگا کر آگے بڑھایا گیا ہے۔ اس سے شاخ پر دو نئے !!{signed formula}s آتے ہیں:
+  $\sFmla{\True}{!B}[\sigma]$ اور $\sFmla{\True}{!C}[\sigma]$۔ مان لیجیے
+  $\mSat{M}{\Gamma}[f]$، اور اس لیے خاص طور پر $\mSat{M}{!B \land
+    !C}[f(\sigma)]$۔ تب $\mSat{M}{!B}[f(\sigma)]$ اور
+  $\mSat{M}{!C}[f(\sigma)]$ دونوں ہیں۔ مطلب یہ کہ $\sFmla{\True}{!B}[\sigma]$ اور
+  $\sFmla{\True}{!C}[\sigma]$ دونوں $\mModel{M}$ میں~$f$ کے حساب سے پورے اترتے ہیں۔
+\item شاخ کو $\sFmla{\False}{!B \lor !C} \in \Gamma$ پر $\TRule{\False}{\lor}$
+  لگا کر آگے بڑھایا گیا ہے: یہ سوال آپ کے لیے ہے۔
+\item شاخ کو $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$ پر $\TRule{\False}{\lif}$
+  لگا کر آگے بڑھایا گیا ہے۔ اس سے شاخ پر دو نئے !!{signed formula}s آتے ہیں:
+  $\sFmla{\True}{!B}[\sigma.n]$ اور $\sFmla{\False}{!C}[\sigma.n]$، جہاں $\sigma.n$
+  شاخ پر ایک نیا پریفکس ہے، یعنی $\sigma.n \notin P(\Gamma)$۔
+
+  $\Gamma$ پورا اتر سکتا ہے، اس لیے ایسا کوئی $\mModel{M}$ اور
+  $P(\Gamma)$ کا ایسا کوئی مطلب~$f$ ہے کہ $\mSat{M}{\Gamma}[f]$، اور
+  خاص طور پر $\mSat/{M}{!B \lif !C}[f(\sigma)]$۔ ہمیں دکھانا ہے کہ
+  $\Gamma \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$ پورا اتر
+  سکتا ہے۔ اس کے لیے ہم $P(\Gamma)
+  \cup \{\sigma.n\}$ کا ایک مطلب اس طرح طے کرتے ہیں:
+
+  $\mSat/{M}{!B \lif !C}[f(\sigma)]$ ہے، اس لیے ایسی کوئی $w \in W$ ہے جس کے لیے $Rf(\sigma)w$ ہے، اور ساتھ میں $\mSat{M}{!B}[w]$ اور $\mSat/{M}{!C}[w]$ بھی۔ مان لیجیے $f'$ ہوبہو $f$ جیسا ہے، بس اس میں $f'(\sigma.n)
+  = w$ ہے۔ $f'(\sigma) = f(\sigma)$ ہے اور $Rf(\sigma)w$ بھی، اس لیے
+  $Rf'(\sigma)f'(\sigma.n)$ ہے، یعنی $f'$ سچ مچ
+  $P(\Gamma) \cup \{\sigma.n\}$ کا ایک مطلب ہے۔ ظاہر ہے، $\mSat{M}{!B}[f'(\sigma.n)]$ اور $\mSat/{M}{!C}[f'(\sigma.n)]$ دونوں ہیں۔
+  اور ہر پریفکس $\sigma' \in P(\Gamma)$ کے لیے $f(\sigma') = f'(\sigma')$ ہے، اس لیے $\mSat{M}{\Gamma}[f']$۔ تو $\mModel{M}, f'$ کے حساب سے
+  $\Gamma \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$ پورا اترتا ہے۔
+\end{enumerate}
+اب وہ قدم دیکھتے ہیں جن میں دو بنیادیں ہیں۔
+\begin{enumerate}
+\item شاخ کو $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$ پر $\TRule{\False}{\land}$
+  لگا کر آگے بڑھایا گیا ہے۔ اس سے دو شاخیں بنتی ہیں: بائیں
+  $\sFmla{\False}{!B}[\sigma]$ سے ہو کر آگے جاتی ہے، اور دائیں
+  $\sFmla{\False}{!C}[\sigma]$ سے ہو کر۔ مان لیجیے $\mSat{M}{\Gamma}[f]$، اور اس لیے
+  خاص طور پر $\mSat/{M}{!B \land !C}[f(\sigma)]$۔ تب
+  $\mSat/{M}{!B}[f(\sigma)]$ ہے یا $\mSat/{M}{!C}[f(\sigma)]$۔ پہلے
+  کیس میں $\mModel{M}, f$ کے حساب سے $\sFmla{\False}{!B}[\sigma]$ پورا اترتا ہے،
+  یعنی بائیں شاخ پوری اتر سکتی ہے۔ دوسرے کیس میں $\mModel{M}, f$ کے حساب سے
+  $\sFmla{\False}{!C}[\sigma]$ پورا اترتا ہے، یعنی دائیں شاخ پوری
+  اتر سکتی ہے۔
+\item شاخ کو $\sFmla{\True}{!B \lor !C}[\sigma] \in \Gamma$ پر $\TRule{\True}{\lor}$
+  لگا کر آگے بڑھایا گیا ہے: یہ سوال آپ کے لیے ہے۔
+\item شاخ کو $\sFmla{\True}{!B \lif !C}[\sigma] \in \Gamma$ پر $\TRule{\True}{\lif}$
+  لگا کر آگے بڑھایا گیا ہے: اور یہ بھی۔
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+\olref[int][tab][sou]{thm:tableau-soundness} کا ثبوت پورا کیجیے۔
+\end{prob}
+
+\begin{cor}
+\ollabel{cor:entailment-soundness}
+اگر $\Gamma \Proves !A$، تو $\Gamma \Entails !A$۔
+\end{cor}
+
+\begin{proof}
+  اگر $\Gamma \Proves !A$ ہے، تو کچھ $!B_1$، \dots، $!B_n \in
+  \Gamma$ کے لیے $\Delta = \{\sFmla{\False}{!A}[1], \sFmla{\True}{!B_1}[1],
+  \dots, \sFmla{\True}{!B_n}[1]\}$ کا ایک بند !!{tableau} ہے۔ ہمیں دکھانا ہے کہ $\Gamma \Entails !A$۔ مان لیجیے ایسا نہیں ہے۔
+  تب کسی $\mModel{M}$ اور $w$ کے لیے $i=1$، \dots،~$n$ سب کے لیے $\mSat{M}{!B_i}[w]$ ہے، لیکن $\mSat/{M}{!A}[w]$۔ مان
+  لیجیے $f(1) = w$؛ تب $f$ ماڈل~$\mModel{M}$ میں~$P(\Delta)$ کا ایک مطلب ہے، اور~$\Delta$ ماڈل $\mModel{M}$ میں~$f$ کے حساب
+  سے پورا اترتا ہے۔ لیکن \olref{thm:tableau-soundness} سے $\Delta$ کہیں پورا نہیں اتر سکتا، کیونکہ اس کا ایک بند !!{tableau} ہے،
+  اور یہ تضاد ہے۔ اس لیے آخر $\Gamma \Proves !A$ ہونا ہی پڑے گا۔
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+اگر $\Proves !A$، تو $!A$ سارے ماڈلوں میں سچ ہے۔
+\end{cor}
+
+\end{document}

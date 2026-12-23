@@ -1,0 +1,61 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: important-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{sfr}{set}{imp}
+\olsection{کچھ خاص سیٹ}
+
+\begin{ex}
+ہمارا واسطہ زیادہ تر ایسے سیٹوں سے پڑے گا جن کے !!{element}s ریاضی کی چیزیں ہیں۔ ان میں سے چار سیٹ
+اتنے اہم ہیں کہ ان کے اپنے نام ہیں:
+\begin{multline*}
+    \Nat = \{0, 1, 2, 3, \ldots\} \\
+    \shoveright{\text{نیچرل نمبروں کا سیٹ}}\\
+    \shoveleft{\Int = \{\ldots, -2, -1, 0, 1, 2, \ldots\}} \\
+    \shoveright{\text{صحیح عددوں کا سیٹ}}\\
+    \shoveleft{\Rat = \Setabs{\nicefrac{m}{n}}{m, n \in \Int\text{ اور }n \neq 0}}\\
+    \shoveright{\text{ریشنل نمبروں (ناطق عدد، rational number) کا سیٹ}}\\
+    \shoveleft{\Real = (-\infty, \infty)}\\
+    \text{ریئل نمبروں (real number) کا سیٹ، یعنی کنٹینیوم: نمبروں کی اٹوٹ لائن}
+\end{multline*}
+یہ سب \emph{لامتناہی} (infinite) سیٹ ہیں، یعنی ان میں سے ہر ایک میں لامتناہی !!{element}s ہیں۔
+
+ایک سیٹ سے اگلے سیٹ پر جاتے ہوئے ہم اپنے ذخیرے میں \emph{اور} نمبر شامل کرتے جاتے ہیں۔ اتنا تو صاف ہی ہے کہ $\Nat \subseteq \Int \subseteq \Rat \subseteq \Real$: آخر ہر نیچرل نمبر صحیح عدد ہے،
+ہر صحیح عدد ریشنل نمبر ہے، اور ہر ریشنل نمبر ریئل نمبر (حقیقی عدد) ہے۔ یہ بھی اتنا ہی صاف ہے کہ $\Nat \subsetneq \Int \subsetneq \Rat$، کیونکہ نمبر $-1$
+صحیح عدد ہے لیکن نیچرل نمبر نہیں، اور نمبر $\nicefrac{1}{2}$ ریشنل ہے لیکن صحیح عدد نہیں۔ مگر
+$\Rat \subsetneq \Real$، یعنی ایسے ریئل نمبر بھی ہیں جو ریشنل نہیں ہیں: یہ بات اتنی صاف نہیں
+ہے\oliflabeldef{sfr:arith:real:sec}{؛ اس کی طرف ہم \olref[arith][real]{sec} میں لوٹیں گے}{}۔
+
+کبھی کبھی ہم پازیٹیو صحیح عددوں کا سیٹ $\PosInt = \{1, 2, 3, \dots\}$ بھی لیں گے، اور وہ سیٹ بھی جس میں
+صرف پہلے دو نیچرل نمبر ہیں، یعنی $\Bin = \{0, 1\}$۔
+\end{ex}
+
+\begin{tagblock}{compsci}
+\begin{ex}[سٹرنگ]
+ایک اور دلچسپ مثال کے طور پر کوئی حروفِ تہجی (alphabet) $A$ لیجیے، یعنی سمبلوں کا کوئی بھی سیٹ جو ہمارے لیے حرفوں کا
+کام دے۔ اس سے بنی ساری \emph{فائنائٹ
+سٹرنگوں} (finite string) کا سیٹ $A^{*}$ ہے: حروفِ تہجی $A$ کے !![obl]{element}s کو ایک کے بعد ایک رکھتے جائیں اور کہیں رک جائیں، تو جو فائنائٹ سیکوئنس (محدود تواتر، finite sequence) بنتا ہے، وہ $A$ سے
+بنی ایک سٹرنگ ہے۔ حروفِ تہجی~$A$ کوئی بھی ہوں، \emph{خالی سٹرنگ
+$\Lambda$} (empty string) کو بھی ہم~$A$ سے بنی سٹرنگوں میں گنتے ہیں۔ مثلاً،
+\begin{multline*}
+\Bin^*
+=\{\Lambda,0,1,00,01,10,11,\\
+000,001,010,011,100,101,110,111,0000,\ldots\}.
+\end{multline*}
+اگر $x=x_{1}\ldots x_{n}\in A^{*}$ ایسی سٹرنگ ہے جو حروفِ تہجی $A$ کے $n$ ``حرفوں'' سے بنی
+ہے، تو ہم کہتے ہیں کہ اس سٹرنگ کی \emph{لمبائی} (length) $n$ ہے، اور $\len{x}=n$ لکھتے ہیں۔
+\end{ex}
+\end{tagblock}
+
+\begin{ex}[لامتناہی سیکوئنس]
+$A$ کوئی بھی سیٹ ہو، ہم سیٹ~$A^\omega$ بھی لے سکتے ہیں، جس میں $A$ کے !![obl]{element}s کے سارے لامتناہی
+سیکوئنس (لامحدود تواتر، infinite sequence) ہیں۔ لامتناہی سیکوئنس $a_1a_2a_3a_4\dots$ چیزوں کی ایسی
+لسٹ ہے جو ایک ہی طرف چلتی چلی جاتی ہے اور کبھی ختم نہیں ہوتی، اور جس میں آنے والی ہر چیز سیٹ $A$ کا
+!!{element} ہے۔
+\end{ex}
+
+\end{document}

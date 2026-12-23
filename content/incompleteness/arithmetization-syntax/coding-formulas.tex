@@ -1,0 +1,74 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: coding-formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{inc}{art}{frm}
+\olsection{فارمولوں کے کوڈ}
+
+ریلیشن $\fn{Term}(x)$ کی پریمیٹیو ریکرسیو تعریف ہاتھ میں آ گئی، تو اب اس کی مدد سے ہم !![obl]{formula}s کے لیے بھی ویسے ہی ریلیشن $\fn{Frm}(x)$ کی پریمیٹیو ریکرسیو تعریف دے سکتے ہیں۔
+
+\begin{prop}
+ریلیشن $\fn{Atom}(x)$، جو تبھی اور صرف تبھی صحیح ہے جب $x$ کسی ایٹمک !![obl]{formula} کا گوڈل نمبر ہو، پریمیٹیو ریکرسیو ہے۔
+\end{prop}
+
+\begin{proof}
+نمبر $x$ کسی ایٹمک !![obl]{formula} کا گوڈل نمبر ہے، تبھی اور صرف تبھی جب ان میں سے کوئی ایک بات صحیح ہو:
+\begin{enumerate}
+\item ایسے $n$، $j < x$ اور $z < x$ ہیں کہ ہر $i < n$ کے لیے $\fn{Term}((z)_i)$، اور $x = $
+\[
+\Gn{\Obj P^n_j(} \concat \fn{flatten}(z) \concat \Gn{)}.
+\]
+\item ایسے $z_1, z_2 < x$ ہیں کہ $\fn{Term}(z_1)$، $\fn{Term}(z_2)$، اور $x = $
+\[
+\Gn{{\eq}(} \concat z_1 \concat \Gn{,} \concat z_2 \concat{\Gn{)}}.
+\]
+  \tagitem{prvFalse}{$x = \Gn{\lfalse}$۔}{}
+  \tagitem{prvTrue}{$x = \Gn{\ltrue}$۔}{}
+\end{enumerate}
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:frm-primrec}
+ریلیشن $\fn{Frm}(x)$، جو تبھی اور صرف تبھی صحیح ہے جب $x$ کسی !![obl]{formula} کا گوڈل نمبر ہو، پریمیٹیو ریکرسیو ہے۔
+\end{prop}
+
+\begin{proof}
+سمبلوں کا سیکوئنس~$s$ تبھی اور صرف تبھی !!{formula} ہے جب !![obl]{formula}s کے بننے کا ایسا سیکوئنس~$s_0$، \dots، $s_{k-1} = s$ ہو جس میں درج ہے کہ ایٹمک !![obl]{formula}s سے شروع کر کے، !!{formula}s بنانے کے اصولوں پر چلتے ہوئے،~$s$ کیسے بنا۔ ہر $s_i$ کا کوڈ (اور سچ پوچھیے تو پورے سیکوئنس $\tuple{s_0, \dots, s_{k-1}}$ کا
+کوڈ بھی)~$s$ کے کوڈ~$x$ سے چھوٹا ہے۔
+\end{proof}
+
+\begin{prob}
+\olref[inc][art][trm]{prop:term-primrec} کا جو ثبوت دیا گیا، اسی کے انداز پر \olref[inc][art][frm]{prop:frm-primrec} کا پورا ثبوت تفصیل سے دیجیے۔
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:freeocc-primrec}
+ریلیشن $\fn{FreeOcc}(x, z, i)$ پریمیٹیو ریکرسیو ہے۔ وہ تبھی اور صرف تبھی صحیح ہے جب گوڈل نمبر~$x$ والے فارمولے کا $i$واں سمبل گوڈل نمبر~$z$ والے ویری ایبل کی کھلی جگہ ہو۔
+\end{prop}
+
+\begin{proof}
+یہ سوال آپ کے لیے ہے۔
+\end{proof}
+
+\begin{prob}
+\olref[inc][art][frm]{prop:freeocc-primrec} ثابت کیجیے۔ آپ اس بات سے کام لے سکتے ہیں کہ کسی !![obl]{formula} کے اندر کی ہر سٹرنگ، جو خود !!{formula} ہو، اس کا ذیلی !!{formula}، یعنی اندر کا !!{formula}، ہے۔
+\end{prob}
+
+\begin{prop}
+خاصیت $\fn{Sent}(x)$، جو تبھی اور صرف تبھی صحیح ہے جب $x$~کسی !![obl]{sentence} کا گوڈل نمبر ہو، پریمیٹیو ریکرسیو ہے۔
+\end{prop}
+
+\begin{proof}
+!!^{sentence} وہ !!{formula} ہے جس میں کسی !![obl]{variable} کی کوئی کھلی جگہ نہ ہو۔ تو $\fn{Sent}(x)$ تبھی اور صرف تبھی صحیح ہے جب
+\begin{multline*}
+\bforall{i<\len{x}}{\bforall{z<x}{}}\\
+(\bexists{j<z}{z=\Gn{\Obj v_j}} \lif \lnot\fn{FreeOcc}(x,z,i)).
+\end{multline*}
+\end{proof}
+
+
+\end{document}

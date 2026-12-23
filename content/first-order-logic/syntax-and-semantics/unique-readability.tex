@@ -1,0 +1,172 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: unique-readability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ur]{fol}{syn}{unq}
+
+\olsection{ہر فارمولا ایک ہی طرح سے پڑھا جاتا ہے}
+
+\begin{explain}
+ہم نے !!{formula}s جس طرح طے کیے ہیں، اس سے یہ یقینی ہو جاتا ہے کہ ہر !![obl]{formula} کو \emph{پڑھنے کا ایک ہی طریقہ}
+(unique reading) ہے۔ یعنی بنانے کے ہمارے اصولوں سے اسے اصل میں ایک ہی طرح سے بنایا جا سکتا ہے، اور اس کا ``مطلب نکالنے'' کا بھی ایک ہی طریقہ ہے۔ اگر ایسا نہ ہوتا، تو ہمارے یہاں دو معنوں والے !!{formula}s ہوتے، یعنی ایسے !!{formula}s جنہیں
+ایک سے زیادہ طرح سے پڑھا یا سمجھا جا سکے۔ ظاہر ہے، اس سے ہم بچنا چاہتے ہیں۔ لیکن اس سے بھی بڑی بات یہ ہے کہ اس خاصیت
+کے بغیر آگے کی زیادہ تر تعریفیں اور ثبوت چلیں گے ہی نہیں۔
+
+اسے صاف کرنے کا سب سے اچھا طریقہ شاید یہ دیکھنا ہے کہ اگر ہم نے !!{formula}s بنانے کے ایسے خراب اصول دیے ہوتے جن سے یہ یقینی
+نہ ہوتا، تو کیا ہوتا۔ مثلاً، آپریٹروں والے اصولوں میں ہم بریکٹ لگانا بھول سکتے تھے اور اس کی اجازت دے سکتے تھے:
+\begin{quote}
+اگر $!A$ اور $!B$ !!{formula}s ہیں، تو $!A \lif !B$ بھی ہے۔
+\end{quote}
+تب ایک ایٹمک فارمولے $!D$ سے شروع کر کے ہم $!D \lif !D$ بنا سکتے۔ اس سے، اور ساتھ میں $!D$ لے کر، ہمیں $!D \lif !D \lif
+!D$ ملتا۔ لیکن یہ دو طرح سے ہو سکتا ہے:
+\begin{enumerate}
+\item ہم $!A$ کی جگہ $!D$ لیتے ہیں اور $!B$ کی جگہ $!D \lif !D$۔
+\item ہم $!A$ کی جگہ $!D \lif !D$ لیتے ہیں اور $!B$ کی جگہ~$!D$۔
+\end{enumerate}
+اسی حساب سے !![obl]{formula}~$!D \lif !D \lif !D$ کو ``پڑھنے'' کے بھی دو طریقے ہیں۔ اس کی شکل $!B \lif !C$ ہے، جہاں
+$!B$ ہے $!D$ اور $!C$ ہے $!D \lif !D$۔ لیکن اس کی شکل $!B \lif !C$ \emph{اس طرح بھی} ہے کہ $!B$ ہے $!D \lif !D$ اور
+$!C$ ہے~$!D$۔
+
+ایسا ہو جائے، تو ہماری تعریفیں ہر بار کام نہیں کریں گی۔ مثلاً، فارمولے کا !!{main operator} طے کرتے وقت ہم کہتے ہیں:
+$!B \lif !C$ کی شکل کے فارمولے میں !!{main operator} وہی $\lif$ ہے جو یہاں نظر آ رہا ہے۔ لیکن اگر فارمولا $!D \lif
+!D \lif !D$ اوپر بتائے گئے دونوں طریقوں سے $!B \lif !C$ سے میل کھا سکتا ہے، تو ایک کیس میں !!{main operator} پہلا $\lif$
+ہوگا، اور دوسرے کیس میں دوسرا۔ لیکن ہم تو چاہتے ہیں کہ !!{main operator} !![obl]{formula} کا \emph{فنکشن} ہو، یعنی
+ہر !![obl]{formula} میں !!{main operator} کی جگہ ٹھیک ایک ہی ہو۔
+\end{explain}
+
+\begin{lem}
+!![obl]{formula}~$!A$ میں جتنے بائیں بریکٹ ہوتے ہیں، اتنے ہی دائیں بریکٹ ہوتے ہیں۔
+\end{lem}
+
+\begin{proof}
+یہ ہم انڈکشن سے ثابت کرتے ہیں، اور انڈکشن اس پر چلتی ہے کہ $!A$ بنا کیسے ہے۔ اس کے لیے دو کام کرنے ہیں۔ (a) پہلے ہمیں ثابت کرنا ہے کہ
+سارے ایٹمک فارمولوں میں یہ خاصیت ہے؛ یہ پہلا قدم (induction basis) ہے۔ (b) پھر ہمیں ثابت کرنا ہے کہ جب ہم دیے ہوئے
+فارمولوں سے نئے فارمولے بناتے ہیں، تو نئے فارمولوں میں بھی یہ خاصیت ہوتی ہے، بشرطیکہ پرانے فارمولوں میں ہو۔
+
+مان لیجیے~$!A$ میں بائیں بریکٹوں کی تعداد $l(!A)$ ہے اور دائیں بریکٹوں کی $r(!A)$۔ اسی طرح، ٹرم~$t$ میں بائیں اور
+دائیں بریکٹوں کی تعداد $l(t)$ اور $r(t)$ ہے۔
+
+\begin{prob}
+    ثابت کیجیے کہ ہر ٹرم~$t$ کے لیے $l(t) = r(t)$۔
+\end{prob}
+
+\begin{enumerate}
+\tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\indfrm$ میں $0$ بائیں اور $0$ دائیں
+    بریکٹ ہیں۔}}{}
+
+\tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\indfrm$ میں $0$ بائیں اور $0$ دائیں
+    بریکٹ ہیں۔}}{}
+
+\item \indcase{!A}{\Atom{R}{t_1,\dots,t_n}}{$l(\indfrm) = 1 + l(t_1) +
+  \dots + l(t_n) = 1 + r(t_1) + \dots + r(t_n) = r(\indfrm)$۔ یہاں ہم نے اس بات سے کام لیا ہے کہ ہر ٹرم~$t$ کے لیے $l(t) = r(t)$ ہے؛
+  اس کا ثبوت اوپر کے سوال میں آپ سے مانگا گیا ہے۔}
+
+\item \indcase{!A}{\eq[t_1][t_2]}{$l(\indfrm) = l(t_1) + l(t_2) =
+  r(t_1) + r(t_2) = r(\indfrm)$۔}
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{انڈکشن کے مفروضے سے
+    $l(!B) = r(!B)$۔ اس لیے $l(\indfrm) = l(!B) = r(!B) =
+    r(\indfrm)$۔}}{}
+
+\item \indcase{!A}{(!B \ast !C)}{انڈکشن کے مفروضے سے $l(!B) =
+  r(!B)$ اور $l(!C) = r(!C)$۔ اس لیے $l(\indfrm) = 1 + l(!B) + l(!C) =
+  1 + r(!B) + r(!C) = r(\indfrm)$۔}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{انڈکشن کے
+    مفروضے سے $l(!B) = r(!B)$۔ اس لیے $l(\indfrm) = l(!B) = r(!B) =
+    r(\indfrm)$۔}}{}
+
+\tagitem{prvAll,notprvEx}{}{\indcase{!A}{\lexists[x][!B]}{انڈکشن کے
+    مفروضے سے $l(!B) = r(!B)$۔ اس لیے $l(\indfrm) = l(!B) = r(!B) =
+    r(\indfrm)$۔}}
+
+\tagitem{notprvAll,notprvEx}{}{\indcase{!A}{\lexists[x][!B]}{اسی طرح۔}}
+\end{enumerate}
+\end{proof}
+
+\begin{defn}[شروع کا پراپر حصہ]
+سمبلوں کی سٹرنگ $!B$ سمبلوں کی سٹرنگ~$!A$ کے \emph{شروع کا پراپر حصہ} (proper prefix) ہے، اگر $!B$ کے بعد سمبلوں کی کوئی ایسی سٹرنگ جوڑنے پر جو خالی نہ ہو، $!A$ مل جائے۔
+\end{defn}
+
+\begin{lem}\ollabel{lem:no-prefix}
+اگر $!A$ !!{formula} ہے، اور $!B$ سٹرنگ $!A$ کے شروع کا پراپر حصہ ہے، تو $!B$ !!{formula} نہیں ہے۔
+\end{lem}
+
+\begin{proof}
+اس کا ثبوت آپ پر چھوڑتے ہیں۔
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][unq]{lem:no-prefix} ثابت کیجیے۔
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:unique-atomic}
+اگر $!A$ ایٹمک !!{formula} ہے، تو وہ ان میں سے ایک شرط پوری کرتا ہے، اور صرف ایک۔
+\begin{enumerate}
+\tagitem{prvFalse}{$!A \ident \lfalse$۔}{}
+\tagitem{prvTrue}{$!A \ident \ltrue$۔}{}
+\item $!A \ident \Atom{R}{t_1,\dots,t_n}$، جہاں $R$ ایک $n$ جگہوں والا
+  !!{predicate} ہے، $t_1$، \dots، $t_n$ ٹرمیں ہیں، اور $R$،
+  $t_1$، \dots، $t_n$، یہ سب ایک ہی طرح سے طے ہوتے ہیں۔
+\item $!A \ident \eq[t_1][t_2]$، جہاں $t_1$ اور $t_2$ ایسی ٹرمیں ہیں جو ایک ہی طرح سے طے ہوتی ہیں۔
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+اس کا ثبوت آپ خود دیجیے۔
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][unq]{prop:unique-atomic} ثابت کیجیے۔ (اشارہ: \olref[fol][syn][unq]{lem:no-prefix} جیسی ایک بات
+ٹرموں کے لیے لکھیے اور ثابت کیجیے۔)
+\end{prob}
+
+\begin{prop}[ایک ہی طرح سے پڑھا جانا]
+ہر !!{formula} ان میں سے ایک شرط پوری کرتا ہے، اور صرف ایک۔
+\begin{enumerate}
+\item $!A$ ایٹمک ہے۔
+
+\tagitem{prvNot}{$!A$ کی شکل $\lnot !B$ ہے۔}{}
+
+\tagitem{prvAnd}{$!A$ کی شکل $(!B \land !C)$ ہے۔}{}
+
+\tagitem{prvOr}{$!A$ کی شکل $(!B \lor !C)$ ہے۔}{}
+
+\tagitem{prvIf}{$!A$ کی شکل $(!B \lif !C)$ ہے۔}{}
+
+\tagitem{prvIff}{$!A$ کی شکل $(!B \liff !C)$ ہے۔}{}
+
+\tagitem{prvAll}{$!A$ کی شکل $\lforall[x][!B]$ ہے۔}{}
+
+\tagitem{prvEx}{$!A$ کی شکل $\lexists[x][!B]$ ہے۔}{}
+\end{enumerate}
+اتنا ہی نہیں، ہر کیس میں $!B$، یا $!B$ اور $!C$ دونوں، ایک ہی طرح سے طے ہوتے ہیں۔ اس کا مطلب ہے کہ، مثلاً، ایسے دو الگ
+جوڑے $!B$، $!C$ اور $!B'$، $!C'$ نہیں ہو سکتے کہ $!A$ کی شکل
+\iftag{prvIf}{$(!B \lif !C)$ بھی ہو اور $(!B' \lif !C')$ بھی۔}{
+    \iftag{prvOr}{$(!B \lor !C)$ بھی ہو اور $(!B' \lor !C')$ بھی۔}{
+      \iftag{prvAnd}{$(!B \land !C)$ بھی ہو اور $(!B' \land !C')$ بھی۔}{}}}
+\end{prop}
+
+\begin{proof}
+بنانے کے اصولوں کے حساب سے، جو !!{formula} ایٹمک نہیں ہے، اسے ان میں سے کسی ایک سے شروع ہونا ہی پڑتا ہے: کھلنے والا
+بریکٹ~(، \iftag{prvNot}{$\lnot$،}{} یا کوئی کوانٹیفائر۔ دوسری طرف، جو !!{formula} آگے گنوائے گئے سمبلوں میں سے کسی سے شروع ہو، اسے ایٹمک ہونا ہی پڑتا ہے: کوئی !!{predicate}، کوئی !!{function}، کوئی
+!!{constant}\iftag{prvFalse}{، $\lfalse$}{}\iftag{prvTrue}{، $\ltrue$}{}۔
+
+تو ہمیں اصل میں بس اتنا دکھانا ہے: اگر $!A$ کی شکل $(!B \ast
+!C)$ بھی ہے اور $(!B' \mathbin{\ast'} !C')$ بھی، تو $!B \ident
+!B'$، $!C \ident !C'$، اور $\ast = {\ast'}$۔
+
+تو مان لیجیے کہ $!A \ident (!B \ast !C)$ اور $!A \ident (!B' \mathbin{\ast'} !C')$، دونوں صحیح ہیں۔ تب یا تو $!B \ident
+!B'$ ہے، یا نہیں ہے۔ اگر ہے، تو ظاہر ہے کہ $\ast = {\ast'}$ اور $!C \ident !C'$، کیونکہ تب یہ $!A$ کے اندر ایک ہی
+جگہ سے شروع ہونے والی اور برابر لمبائی کی سٹرنگیں ہیں۔ دوسرا کیس یہ ہے کہ $!B \not\ident !B'$۔ $!B$ اور $!B'$، دونوں
+$!A$ کے اندر ایک ہی جگہ سے شروع ہونے والی سٹرنگیں ہیں، اس لیے ان میں سے ایک کو دوسری کے شروع کا پراپر حصہ ہونا
+پڑے گا۔ لیکن \olref{lem:no-prefix} سے یہ ہو نہیں سکتا۔
+\end{proof}
+
+
+\end{document}

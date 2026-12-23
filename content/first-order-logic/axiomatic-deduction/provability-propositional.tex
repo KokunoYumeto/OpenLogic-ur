@@ -1,0 +1,79 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: provability-propositional
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ur]{fol}{axd}{ppr}}
+      {\olfileid[ur]{pl}{axd}{ppr}}
+
+\olsection{نکالا جا سکنا اور لاجک کے آپریٹر}
+
+\begin{explain}
+  اب ہم دکھاتے ہیں کہ ایکسیوموں والی !![obl]{derivation}s کا ریلیشن~$\Proves$ اتنا طاقتور ہے
+  کہ اس سے پروپوزیشنل آپریٹروں کی کچھ بنیادی باتیں مل جائیں، جیسے یہ کہ $!A \land !B
+  \Proves !A$ اور $!A, !A \lif !B \Proves !B$ (موڈس پونینس)۔ کمپلیٹنس تھیورم کے ثبوت میں
+  ان باتوں کی ضرورت پڑتی ہے۔
+\end{explain}
+
+\begin{prop}\ollabel{prop:provability-land}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-land-left} $!A \land !B \Proves
+    !A$ اور $!A \land !B \Proves !B$ دونوں صحیح ہیں۔
+  \item \ollabel{prop:provability-land-right} $!A, !B \Proves !A \land !B$۔
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item \olref[prp]{ax:land1} اور \olref[prp]{ax:land2} سے، موڈس پونینس لگا کر۔
+  \item \olref[prp]{ax:land3} سے، دو بار موڈس پونینس لگا کر۔
+  \end{enumerate}
+\end{proof}
+
+
+\begin{prop}\ollabel{prop:provability-lor}
+  \begin{enumerate}
+  \item $!A \lor !B, \lnot !A, \lnot !B$ تضاد والا ہے۔
+  \item $!A \Proves !A \lor !B$ اور $!B \Proves !A \lor !B$ دونوں صحیح ہیں۔
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item \olref[prp]{ax:lnot2} سے ہمیں $\Proves \lnot !A \lif (!A
+    \lif \lfalse)$ اور $\Proves \lnot !B \lif (!B \lif \lfalse)$ ملتے ہیں۔ تو
+    ڈیڈکشن تھیورم سے $\{\lnot !A\} \Proves !A \lif \lfalse$ اور $\{\lnot !B\}
+    \Proves !B \lif \lfalse$۔ اب \olref[prp]{ax:lor3} سے $\{\lnot !A, \lnot
+    !B\} \Proves (!A \lor !B) \lif \lfalse$ ملتا ہے۔ اور ڈیڈکشن تھیورم سے
+    $\{!A \lor !B, \lnot !A, \lnot !B\} \Proves \lfalse$۔
+  \item \olref[prp]{ax:lor1} اور \olref[prp]{ax:lor2} سے، موڈس پونینس لگا کر۔
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-lif}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-lif-left}  $!A, !A \lif !B \Proves !B$۔
+  \item \ollabel{prop:provability-lif-right}
+    $\lnot !A \Proves !A \lif !B$ اور $!B \Proves !A \lif !B$ دونوں صحیح ہیں۔
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item ہم یہ نکال سکتے ہیں:
+    \begin{derivation}
+      1. & $!A$ & \Hyp\\
+      2. & $!A \lif !B$ & \Hyp\\
+      3. & $!B$ & 1، 2، \MP
+    \end{derivation}
+    
+  \item پہلی بات \olref[prp]{ax:lnot2} اور ڈیڈکشن تھیورم سے نکلتی ہے، اور دوسری
+    \olref[prp]{ax:lif1} اور ڈیڈکشن تھیورم سے۔
+  \end{enumerate}
+\end{proof}
+
+\end{document}

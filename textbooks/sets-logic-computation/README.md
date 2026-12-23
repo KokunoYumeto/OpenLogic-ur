@@ -2,6 +2,8 @@
 
 # سیٹ، لاجک، کمپیوٹیشن
 
+[![سیٹ، لاجک، کمپیوٹیشن](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/slc-ur.png)](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/slc-screen-ur.pdf)
+
 میٹا لاجک کا ایک کھلا تعارف۔ یہ رچرڈ زاک کی کتاب _[Sets, Logic, Computation](https://slc.openlogicproject.org/)_ ہے، بول چال کی اردو میں۔
 
 میٹا لاجک کی پہلی کتاب: سیٹ، فنکشن اور ریلیشن؛ فرسٹ آرڈر لاجک اور اس کے دو سسٹم، سیکوئنٹ کیلکولس اور نیچرل ڈیڈکشن؛ کمپلیٹنس اور کمپیکٹنس کی تھیورمیں؛ اور ٹیورنگ مشینیں، جن سے نظر آتا ہے کہ کچھ سوالوں کا جواب کوئی مشین کبھی نہیں دے سکتی۔
@@ -35,6 +37,17 @@ latexmk -r ../../latexmkrc slc-screen.tex
 
 ترجمہ AI نے کیا ہے، اور کسی انسان نے اسے جانچا نہیں ہے۔ کس نے کیا کیا، یہ [پہلے صفحے](https://github.com/KokunoYumeto/OpenLogic-ur) پر لکھا ہے۔
 
-لائسنس: [کریئیٹیو کامنز ایٹریبیوشن 4.0 انٹرنیشنل](https://creativecommons.org/licenses/by/4.0/deed.ur)۔
+لائسنس: [کریئیٹیو کامنز ایٹریبیوشن 4.0 انٹرنیشنل](https://creativecommons.org/licenses/by/4.0/deed.ur)۔ انگریزی کتاب پر بھی یہی لائسنس ہے۔ کور اور کتاب کے اندر کی تصویریں [میتھیو لیڈ بیٹر](http://mattleadbeater.com) نے بنائی ہیں (CC BY-NC 4.0)؛ فوٹو کی اپنی شرطیں ہیں، جو کتاب کے آخر میں لکھی ہیں۔
 
 </div>
+
+---
+title: 'سیٹ، لاجک، کمپیوٹیشن: میٹا لاجک کا ایک کھلا تعارف'
+lang: ur
+dir: rtl
+author:
+- Richard Zach
+- Open Logic Project
+description: |
+  رچرڈ زاک کی کتاب Sets, Logic, Computation، بول چال کی اردو میں۔ ترجمہ AI نے کیا ہے۔ میٹا لاجک کی پہلی کتاب: سیٹ، فنکشن اور ریلیشن؛ فرسٹ آرڈر لاجک اور اس کے دو سسٹم، سیکوئنٹ کیلکولس اور نیچرل ڈیڈکشن؛ کمپلیٹنس اور کمپیکٹنس کی تھیورمیں؛ اور ٹیورنگ مشینیں، جن سے نظر آتا ہے کہ کچھ سوالوں کا جواب کوئی مشین کبھی نہیں دے سکتی۔
+---

@@ -2,6 +2,8 @@
 
 # باکس اور ڈائمنڈ
 
+[![باکس اور ڈائمنڈ](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/bd-ur.png)](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/bd-screen-ur.pdf)
+
 موڈل لاجک کا ایک کھلا تعارف۔ یہ رچرڈ زاک کی کتاب _[Boxes and Diamonds](https://bd.openlogicproject.org/)_ ہے، بول چال کی اردو میں۔
 
 موڈل لاجک، یعنی "ضرور ہوگا" اور "ہو سکتا ہے" کی لاجک کی کتاب: ممکن دنیاؤں والے ماڈل، ڈیریویشن، کمپلیٹنس، فلٹریشن اور ٹیبلو؛ اور اس کے بعد انٹیوشنسٹک لاجک، کاؤنٹر فیکچوئل، اور وقت اور علم کی لاجکیں۔
@@ -35,6 +37,17 @@ latexmk -r ../../latexmkrc bd-screen.tex
 
 ترجمہ AI نے کیا ہے، اور کسی انسان نے اسے جانچا نہیں ہے۔ کس نے کیا کیا، یہ [پہلے صفحے](https://github.com/KokunoYumeto/OpenLogic-ur) پر لکھا ہے۔
 
-لائسنس: [کریئیٹیو کامنز ایٹریبیوشن 4.0 انٹرنیشنل](https://creativecommons.org/licenses/by/4.0/deed.ur)۔
+لائسنس: [کریئیٹیو کامنز ایٹریبیوشن 4.0 انٹرنیشنل](https://creativecommons.org/licenses/by/4.0/deed.ur)۔ انگریزی کتاب پر بھی یہی لائسنس ہے۔ کور اور کتاب کے اندر کی تصویریں [میتھیو لیڈ بیٹر](http://mattleadbeater.com) نے بنائی ہیں (CC BY-NC 4.0)؛ فوٹو کی اپنی شرطیں ہیں، جو کتاب کے آخر میں لکھی ہیں۔
 
 </div>
+
+---
+title: 'باکس اور ڈائمنڈ: موڈل لاجک کا ایک کھلا تعارف'
+lang: ur
+dir: rtl
+author:
+- Richard Zach
+- Open Logic Project
+description: |
+  رچرڈ زاک کی کتاب Boxes and Diamonds، بول چال کی اردو میں۔ ترجمہ AI نے کیا ہے۔ موڈل لاجک، یعنی "ضرور ہوگا" اور "ہو سکتا ہے" کی لاجک کی کتاب: ممکن دنیاؤں والے ماڈل، ڈیریویشن، کمپلیٹنس، فلٹریشن اور ٹیبلو؛ اور اس کے بعد انٹیوشنسٹک لاجک، کاؤنٹر فیکچوئل، اور وقت اور علم کی لاجکیں۔
+---

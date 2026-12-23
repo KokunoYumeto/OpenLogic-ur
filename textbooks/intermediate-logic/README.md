@@ -2,6 +2,8 @@
 
 # آگے کی لاجک
 
+[![آگے کی لاجک](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/il-ur.png)](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/il-screen-ur.pdf)
+
 ایک کھلا تعارف۔ یہ مائیکل ہیلیٹ اور رچرڈ زاک کی کتاب _[Intermediate Logic](https://builds.openlogicproject.org/textbooks/intermediate-logic/)_ ہے، بول چال کی اردو میں۔
 
 سیٹوں اور فرسٹ آرڈر لاجک سے شروع ہو کر کمپلیٹنس تھیورم تک، اور وہاں سے گوڈل کی انکمپلیٹنس تھیورموں، ٹارسکی اور لوب کی تھیورموں اور علمِ حساب کے نان سٹینڈرڈ ماڈلوں تک جانے والی کتاب۔
@@ -35,6 +37,18 @@ latexmk -r ../../latexmkrc il-screen.tex
 
 ترجمہ AI نے کیا ہے، اور کسی انسان نے اسے جانچا نہیں ہے۔ کس نے کیا کیا، یہ [پہلے صفحے](https://github.com/KokunoYumeto/OpenLogic-ur) پر لکھا ہے۔
 
-لائسنس: [کریئیٹیو کامنز ایٹریبیوشن 4.0 انٹرنیشنل](https://creativecommons.org/licenses/by/4.0/deed.ur)۔
+لائسنس: [کریئیٹیو کامنز ایٹریبیوشن 4.0 انٹرنیشنل](https://creativecommons.org/licenses/by/4.0/deed.ur)۔ انگریزی کتاب پر بھی یہی لائسنس ہے۔ کور اور کتاب کے اندر کی تصویریں [میتھیو لیڈ بیٹر](http://mattleadbeater.com) نے بنائی ہیں (CC BY-NC 4.0)؛ فوٹو کی اپنی شرطیں ہیں، جو کتاب کے آخر میں لکھی ہیں۔
 
 </div>
+
+---
+title: 'آگے کی لاجک: ایک کھلا تعارف'
+lang: ur
+dir: rtl
+author:
+- Michael Hallett
+- Richard Zach
+- Open Logic Project
+description: |
+  مائیکل ہیلیٹ اور رچرڈ زاک کی کتاب Intermediate Logic، بول چال کی اردو میں۔ ترجمہ AI نے کیا ہے۔ سیٹوں اور فرسٹ آرڈر لاجک سے شروع ہو کر کمپلیٹنس تھیورم تک، اور وہاں سے گوڈل کی انکمپلیٹنس تھیورموں، ٹارسکی اور لوب کی تھیورموں اور علمِ حساب کے نان سٹینڈرڈ ماڈلوں تک جانے والی کتاب۔
+---

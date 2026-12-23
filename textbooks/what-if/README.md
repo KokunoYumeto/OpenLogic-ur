@@ -2,6 +2,8 @@
 
 # یوں ہوتا تو کیا ہوتا؟
 
+[![یوں ہوتا تو کیا ہوتا؟](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/wi-ur.png)](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/wi-screen-ur.pdf)
+
 نان کلاسیکل لاجکوں کا ایک کھلا تعارف۔ یہ آڈری یاپ اور رچرڈ زاک کی کتاب _[What If?](https://builds.openlogicproject.org/textbooks/what-if/)_ ہے، بول چال کی اردو میں۔
 
 ان لاجکوں کی کتاب جو کلاسیکل لاجک سے الگ راستہ لیتی ہیں یا اس سے آگے جاتی ہیں: کئی ویلیوز والی، موڈل، کاؤنٹر فیکچوئل، انٹیوشنسٹک اور تضاد جھیلنے والی لاجکیں۔
@@ -35,6 +37,18 @@ latexmk -r ../../latexmkrc wi-screen.tex
 
 ترجمہ AI نے کیا ہے، اور کسی انسان نے اسے جانچا نہیں ہے۔ کس نے کیا کیا، یہ [پہلے صفحے](https://github.com/KokunoYumeto/OpenLogic-ur) پر لکھا ہے۔
 
-لائسنس: [کریئیٹیو کامنز ایٹریبیوشن 4.0 انٹرنیشنل](https://creativecommons.org/licenses/by/4.0/deed.ur)۔
+لائسنس: [کریئیٹیو کامنز ایٹریبیوشن 4.0 انٹرنیشنل](https://creativecommons.org/licenses/by/4.0/deed.ur)۔ انگریزی کتاب پر بھی یہی لائسنس ہے۔ کور اور کتاب کے اندر کی تصویریں [میتھیو لیڈ بیٹر](http://mattleadbeater.com) نے بنائی ہیں (CC BY-NC 4.0)؛ فوٹو کی اپنی شرطیں ہیں، جو کتاب کے آخر میں لکھی ہیں۔
 
 </div>
+
+---
+title: 'یوں ہوتا تو کیا ہوتا؟ نان کلاسیکل لاجکوں کا ایک کھلا تعارف'
+lang: ur
+dir: rtl
+author:
+- Audrey Yap
+- Richard Zach
+- Open Logic Project
+description: |
+  آڈری یاپ اور رچرڈ زاک کی کتاب What If?، بول چال کی اردو میں۔ ترجمہ AI نے کیا ہے۔ ان لاجکوں کی کتاب جو کلاسیکل لاجک سے الگ راستہ لیتی ہیں یا اس سے آگے جاتی ہیں: کئی ویلیوز والی، موڈل، کاؤنٹر فیکچوئل، انٹیوشنسٹک اور تضاد جھیلنے والی لاجکیں۔
+---

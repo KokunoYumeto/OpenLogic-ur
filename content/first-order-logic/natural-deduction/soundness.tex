@@ -72,7 +72,7 @@
     \UnaryInfC{$!A$}
   \end{prooftree}
   انڈکشن کے مفروضے سے $!A \land !B$ ڈیریویشن~$\delta_1$ کے !!{undischarged} مفروضوں~$\Gamma$
-  کا لاجیکل نتیجہ ہے۔ کوئی بھی !!{structure}~\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} لیجیے۔ ہمیں دکھانا ہے کہ اگر $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، تو
+  کا لاجیکل نتیجہ ہے۔ کوئی بھی \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} لیجیے۔ ہمیں دکھانا ہے کہ اگر $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، تو
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔ مان لیجیے $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$۔ انڈکشن کے مفروضے ($\Gamma \Entails !A \land !B$) سے ہمیں پتا
   ہے کہ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$۔ اور تعریف سے، $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$ تبھی اور صرف تبھی جب $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ اور $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$
   دونوں ہوں۔ (جس کیس میں $!A \land !B$ سے $!B$ نکالا گیا ہے، وہ بھی ایسے ہی چلتا ہے۔)
@@ -136,7 +136,7 @@
   $\Sat{M}{\lforall[x][!A(x)]}$۔ $\lforall[x][!A(x)]$ !!{sentence} ہے، اس لیے اس کا مطلب ہے کہ ہمیں
   ہر ویری ایبل اسائنمنٹ~$s$ کے لیے $\Sat{M}{!A(x)}[s]$ دکھانا ہے
   (\olref[syn][ass]{prop:sat-quant})۔ $\Gamma$ میں سب کے سب جملے ہی ہیں، اس لیے
-  \olref[syn][sat]{defn:satisfaction} سے ہر $!B \in \Gamma$ کے لیے $\Sat{M}{!B}[s]$ ہے۔ مان
+  \olref[syn][ass]{defn:sat} اور \olref[syn][ass]{defn:satisfaction} سے ہر $!B \in \Gamma$ کے لیے $\Sat{M}{!B}[s]$ ہے۔ مان
   لیجیے $\Struct{M'}$ ہوبہو $\Struct{M}$ جیسا ہے، بس اس میں $\Assign{a}{M'} = s(x)$ ہے۔ $a$
   سیٹ~$\Gamma$ میں کہیں نہیں آتا، اس لیے \olref[syn][ext]{cor:extensionality-sent} سے
   $\Sat{M'}{\Gamma}$۔ $\Gamma \Entails !A(a)$ ہے، اس لیے $\Sat{M'}{!A(a)}$۔ $!A(a)$
@@ -153,7 +153,7 @@
 }{}
 \end{enumerate}
 
-اب ان اصولوں کو دیکھتے ہیں جن کی ایک سے زیادہ بنیادیں ہوتی ہیں: \Elim{\lor}، \Intro{\land}، \iftag{FOL}{\Elim{\lif} اور
+اب ان اصولوں کو دیکھتے ہیں جن کی ایک سے زیادہ بنیادیں ہوتی ہیں: \Elim{\lor}، \Intro{\land}، \Elim{\lnot}، \iftag{FOL}{\Elim{\lif} اور
   \Elim{\lexists}}{اور \Elim{\lif}}۔
 \begin{enumerate}
 

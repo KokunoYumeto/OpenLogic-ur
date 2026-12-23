@@ -89,10 +89,13 @@ $\Gamma$ کا ہر فائنائٹ ذیلی سیٹ~$\Delta$ کا بھی فائن�
 \begin{align*}
 \{\sFmla{\False}{!B}, & \sFmla{\True}{!A}, \sFmla{\True}{!C_1},
 \dots, \sFmla{\True}{!C_n}\}
-\intertext{اگر $\Gamma \Proves !A$ ہے، تو ایسے $!D_1$، \dots، $!D_m \subseteq \Gamma$ ہیں کہ اس سیٹ کا بھی ایک بند !!{tableau} ہے:}
+\intertext{اگر $\Gamma \Proves !A$ ہے، تو ایسے $!D_1$، \dots، $!D_m \in \Gamma$ ہیں کہ اس سیٹ کا بھی ایک بند !!{tableau} ہے:}
 \{\sFmla{\False}{!A}, & \sFmla{\True}{!D_1},
 \dots, \sFmla{\True}{!D_m}\}
 \end{align*}
+\iftag{FOL}{ہم مان سکتے ہیں کہ ان میں سے کسی !![obl]{tableau} میں آئیگن ویری ایبل کے طور پر استعمال ہونے والا کوئی !!{constant}
+دوسرے کے مفروضوں میں نہیں آتا۔ (اگر آتا ہو، تو اسے اپنے !![obl]{tableau} میں ہر جگہ کسی نئے !![obl]{constant} سے بدل دیجیے۔ اس سے اس
+!![obl]{tableau} کے مفروضے نہیں بدلتے، کیونکہ آئیگن ویری ایبل کی شرط کی وجہ سے وہ ان میں ہے ہی نہیں۔)}{}
 
 اب اس !![obl]{tableau} کو دیکھیے جس کے مفروضے یہ ہیں:
 \[

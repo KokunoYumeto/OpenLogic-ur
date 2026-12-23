@@ -18,6 +18,7 @@
 
 - [سکرین کے لیے (PDF)](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/slc-screen-ur.pdf)
 - [چھاپنے کے لیے (PDF)](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/slc-print-ur.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/slc-ur.epub)
 - [فائلیں](https://github.com/KokunoYumeto/OpenLogic-ur/tree/main/textbooks/sets-logic-computation/)
 
 ### [*انکمپلیٹنس اور کمپیوٹیبلٹی (Incompleteness and Computability)*](textbooks/incompleteness-computability/)
@@ -26,6 +27,7 @@
 
 - [سکرین کے لیے (PDF)](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/ic-screen-ur.pdf)
 - [چھاپنے کے لیے (PDF)](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/ic-print-ur.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/ic-ur.epub)
 - [فائلیں](https://github.com/KokunoYumeto/OpenLogic-ur/tree/main/textbooks/incompleteness-computability/)
 
 ### [*آگے کی لاجک (Intermediate Logic)*](textbooks/intermediate-logic/)
@@ -34,6 +36,7 @@
 
 - [سکرین کے لیے (PDF)](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/il-screen-ur.pdf)
 - [چھاپنے کے لیے (PDF)](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/il-print-ur.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/il-ur.epub)
 - [فائلیں](https://github.com/KokunoYumeto/OpenLogic-ur/tree/main/textbooks/intermediate-logic/)
 
 ### [*سیٹ تھیوری (Set Theory)*](textbooks/set-theory/)
@@ -42,6 +45,7 @@
 
 - [سکرین کے لیے (PDF)](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/settheory-screen-ur.pdf)
 - [چھاپنے کے لیے (PDF)](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/settheory-print-ur.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/settheory-ur.epub)
 - [فائلیں](https://github.com/KokunoYumeto/OpenLogic-ur/tree/main/textbooks/set-theory/)
 
 ### [*باکس اور ڈائمنڈ (Boxes and Diamonds)*](textbooks/boxes-and-diamonds/)
@@ -50,6 +54,7 @@
 
 - [سکرین کے لیے (PDF)](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/bd-screen-ur.pdf)
 - [چھاپنے کے لیے (PDF)](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/bd-print-ur.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/bd-ur.epub)
 - [فائلیں](https://github.com/KokunoYumeto/OpenLogic-ur/tree/main/textbooks/boxes-and-diamonds/)
 
 ### [*یوں ہوتا تو کیا ہوتا؟ (What If?)*](textbooks/what-if/)
@@ -58,6 +63,7 @@
 
 - [سکرین کے لیے (PDF)](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/wi-screen-ur.pdf)
 - [چھاپنے کے لیے (PDF)](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/wi-print-ur.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/wi-ur.epub)
 - [فائلیں](https://github.com/KokunoYumeto/OpenLogic-ur/tree/main/textbooks/what-if/)
 
 ### [*سیکوئنٹ، ثبوت، ٹائپ (Sequents, Proofs, Types)*](textbooks/sequents-proofs-types/)
@@ -66,4 +72,5 @@
 
 - [سکرین کے لیے (PDF)](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/spt-screen-ur.pdf)
 - [چھاپنے کے لیے (PDF)](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/spt-print-ur.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-ur/releases/latest/download/spt-ur.epub)
 - [فائلیں](https://github.com/KokunoYumeto/OpenLogic-ur/tree/main/textbooks/sequents-proofs-types/)

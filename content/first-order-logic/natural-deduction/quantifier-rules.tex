@@ -49,9 +49,9 @@ $\lforall$ کے اصولوں میں $t$ ایک بند ٹرم ہے (ایسی ٹر
 کسی ایسے مفروضے میں جو ان دو بنیادوں پر ختم ہونے والی !![obl]{derivation}s میں !!{undischarged} ہو ($!A(a)$ والے مفروضوں کو
 چھوڑ کر)۔ $a$ کو ہم \Elim{\lexists} اصول کا \emph{آئیگن ویری ایبل} کہتے ہیں۔
 
-یہ شرط کہ آئیگن ویری ایبل نہ بنیادوں میں آئے، نہ کسی ایسے مفروضے میں جو \Intro{\lforall} یا \Elim{\lexists} اصول کی بنیادوں تک پہنچنے
-والی !![obl]{derivation}s میں !!{undischarged} ہو، \emph{آئیگن ویری ایبل کی شرط} (eigenvariable condition) کہلاتی ہے۔
 
+\Intro{\lforall} اور \Elim{\lexists} اصول لگاتے وقت~$a$ پر جو یہ پابندیاں ہیں، انہیں \emph{آئیگن ویری ایبل کی شرط} (eigenvariable
+condition) کہتے ہیں۔
 \begin{explain}
 یاد کیجیے کہ ہمارے یہاں رواج یہ ہے: جب $!A$ ایسا !!{formula} ہو جس میں !!{variable}~$x$ کھلا ہے، تو یہ دکھانے کے لیے ہم
 اسے~$!A(x)$ لکھتے ہیں۔ تب اسی جگہ $!A(t)$ اصل میں~$\Subst{!A}{t}{x}$ کی مختصر شکل ہے۔ اس لیے $\Intro\lexists$ اصول کو ہم یوں بھی
@@ -79,7 +79,7 @@ $t$~جہاں جہاں آتا ہے، ان میں سے ایک یا زیادہ جگ
   \AxiomC{$\Discharge{!A(a)}{1}$}
   \RightLabel{*\Intro{\lforall}}
   \UnaryInfC{$\lforall[x][!A(x)]$}
-  \RightLabel{\Elim{\lexists}}
+  \DischargeRule{\Elim{\lexists}}{1}
   \BinaryInfC{$\lforall[x][!A(x)]$}
 \end{prooftree}
 جبکہ $\lexists[x][!A(x)] \Entails/ \lforall[x][!A(x)]$۔

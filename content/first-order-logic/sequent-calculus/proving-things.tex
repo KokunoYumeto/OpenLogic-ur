@@ -68,7 +68,7 @@ operator}s یہی ہیں۔ $\lnot$ کسی دوسرے آپریٹر کے دائر�
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$ \lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\RightR{\Exchange}}
+\RightLabel{\LeftR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -85,7 +85,7 @@ operator}s یہی ہیں۔ $\lnot$ کسی دوسرے آپریٹر کے دائر�
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\RightR{\Exchange}}
+\RightLabel{\LeftR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -105,7 +105,7 @@ operator}s یہی ہیں۔ $\lnot$ کسی دوسرے آپریٹر کے دائر�
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\RightR{\Exchange}}
+\RightLabel{\LeftR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -126,7 +126,7 @@ operator}s یہی ہیں۔ $\lnot$ کسی دوسرے آپریٹر کے دائر�
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\RightR{\Exchange}}
+\RightLabel{\LeftR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -151,8 +151,9 @@ operator}s یہی ہیں۔ $\lnot$ کسی دوسرے آپریٹر کے دائر�
 \UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
 \end{prooftree}
 اب ہمیں چننا ہے کہ \LeftR{\land} اصول دیکھیں یا \LeftR{\lor}۔ چلیے، دیکھتے ہیں کہ \LeftR{\land} اصول لگانے پر کیا ہوتا ہے۔ یہاں
-بھی چننا ہے: شروعات سیکوئنٹ $!A, \lnot !A \lor !B \Sequent \quad$ سے کریں، یا سیکوئنٹ $!B, \lnot !A \lor !B \Sequent
-\quad$ سے۔ !!{derivation} میں $!A$ اور $!B$ کی جگہ ایک سی ہے، اس لیے پہلے والا ہی لے لیتے ہیں:
+بھی چننا ہے: شروعات سیکوئنٹ $!A,
+\lnot !A \lor \lnot !B \Sequent \quad$ سے کریں، یا سیکوئنٹ $!B, \lnot !A
+\lor \lnot !B \Sequent \quad$ سے۔ !!{derivation} میں $!A$ اور $!B$ کی جگہ ایک سی ہے، اس لیے پہلے والا ہی لے لیتے ہیں:
 \begin{prooftree}
 \AxiomC{}
 \UnaryInf$!A, \lnot !A \lor \lnot !B \fCenter $
@@ -305,6 +306,6 @@ operator}s یہی ہیں۔ $\lnot$ کسی دوسرے آپریٹر کے دائر�
 \item $(!A \lif !B) \lif !A \Sequent !A$۔
 \item $\Sequent (!A \lif !B) \lor (!B \lif !C)$۔
 \end{enumerate}
-(ان سب میں $\RightR{\Contraction}$~اصول کی ضرورت پڑتی ہے۔)
+(پہلے، دوسرے اور چوتھے کو چھوڑ کر باقی سب میں کانٹریکشن کے اصول کی ضرورت پڑتی ہے۔)
 \end{prob}
 \end{document}

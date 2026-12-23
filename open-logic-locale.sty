@@ -365,3 +365,6 @@
 \makeatother
 % the sign at the end of a glossary entry (fork 3, 23 Dec 2026: it was the Latin full stop)
 \AtBeginDocument{\ifdefined\glspostdescription\renewcommand*{\glspostdescription}{۔}\fi}
+
+% The lists of logical operators in the text: an Arabic comma between the items (the lists are defined after this file is read)
+\AtBeginDocument{\def\startycommalist{\def\ycomma{\def\ycomma{، }}}}

@@ -11,7 +11,7 @@
 \olsection{برابری شامل کرنے پر بھی سسٹم بھروسہ مند ہے}
 
 \begin{prop}
-برابری کے اصول شامل کرنے کے بعد بھی !!{tableau}s بھروسہ مند ہیں: کوئی بھی بند !!{tableau} پورا نہیں اتر سکتا۔
+برابری کے اصول شامل کرنے کے بعد بھی !!{tableau}s بھروسہ مند ہیں: اگر !![obl]{signed formula}s کے کسی سیٹ~$\Gamma$ کا کوئی بند !!{tableau} ہے، تو $\Gamma$ پورا نہیں اتر سکتا۔
 \end{prop}
 
 \begin{proof}
@@ -22,7 +22,7 @@
 مان لیجیے شاخ کو~$\eq$ سے آگے بڑھایا گیا ہے، یعنی اس میں نشان والا !!{formula}~$\sFmla{\True}{\eq[t][t]}$ جوڑا گیا ہے۔
 $\Sat{M}{\eq[t][t]}$ تو اپنے آپ صحیح ہے، اس لیے $\Gamma \cup \{\sFmla{\True}{\eq[t][t]}\}$ بھی $\Struct{M}$ میں پورا اترتا ہے۔
 
-اگر شاخ کو $\TRule{\True}{\eq}$ سے آگے بڑھایا گیا ہے، تو ہم نشان والا ایک !!{formula}~$\sFmla{S}{!A(t_2)}$ جوڑتے ہیں، اور $\Gamma$ میں~$\sFmla{\True}{\eq[t_1][t_2]}$ اور $\sFmla{\True}{!A(t_1)}$ دونوں پہلے سے ہیں۔ اس طرح $\Sat{M}{\eq[t_1][t_2]}$
+اگر شاخ کو $\TRule{\True}{\eq}$ سے آگے بڑھایا گیا ہے، تو ہم نشان والا ایک !!{formula}~$\sFmla{\True}{!A(t_2)}$ جوڑتے ہیں، اور $\Gamma$ میں~$\sFmla{\True}{\eq[t_1][t_2]}$ اور $\sFmla{\True}{!A(t_1)}$ دونوں پہلے سے ہیں۔ اس طرح $\Sat{M}{\eq[t_1][t_2]}$
 اور $\Sat{M}{!A(t_1)}$ ہیں۔ مان لیجیے $s$ ایسی ویری ایبل اسائنمنٹ ہے کہ $s(x) = \Value{t_1}{M}$۔
 \olref[syn][ass]{prop:sentence-sat-true} سے $\Sat{M}{!A(t_1)}[s]$۔ $\varAssign{s}{s}{x}$ ہے، اس لیے
 \olref[syn][ext]{prop:ext-formulas} سے $\Sat{M}{!A(x)}[s]$۔ $\Sat{M}{\eq[t_1][t_2]}$ ہے، اس لیے $\Value{t_1}{M} =

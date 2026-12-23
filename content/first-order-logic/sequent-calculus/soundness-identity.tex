@@ -19,7 +19,7 @@ ${} \Sequent \eq[t][t]$ کی شکل کے ابتدائی سیکوئنٹ ویلی�
 $\Sat{M}{\eq[t][t]}$ ہے۔ (غور کیجیے کہ ہم ٹرم $t$ کو بند مان رہے ہیں، یعنی اس میں کوئی ویری ایبل نہیں ہے، اس لیے ویری ایبل
 اسائنمنٹ سے کوئی فرق نہیں پڑتا۔)
 
-مان لیجیے !![obl]{derivation} کا آخری اصول $=$ ہے۔ تب بنیاد $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_1)$ ہے اور
+مان لیجیے !![obl]{derivation} کا آخری اصول~$\eq$ کا پہلا اصول ہے۔ تب بنیاد $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_1)$ ہے اور
 نتیجہ $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_2)$۔ کوئی بھی !!{structure}~$\Struct M$ لیجیے۔ ہمیں دکھانا ہے کہ
 نتیجہ ویلیڈ ہے، یعنی یہ کہ اگر $\Sat{M}{\eq[t_1][t_2]}$ اور $\Sat{M}{\Gamma}$ ہیں، تو یا تو کم سے کم ایک $!C \in \Delta$ کے
 لیے $\Sat{M}{!C}$ ہے، یا $\Sat{M}{!A(t_2)}$ ہے۔
@@ -29,7 +29,8 @@ $!C \in \Delta$ کے لیے $\Sat{M}{!C}$ ہے، یا (b) $\Sat{M}{!A(t_1)}$ ہ�
 $\Sat{M}{!A(t_1)}[s]$۔ $\varAssign{s}{s}{x}$ ہے، اس لیے \olref[syn][ext]{prop:ext-formulas} سے $\Sat{M}{!A(x)}[s]$۔
 $\Sat{M}{\eq[t_1][t_2]}$ ہے، اس لیے $\Value{t_1}{M} = \Value{t_2}{M}$ ہے، اور اس طرح $s(x) = \Value{t_2}{M}$۔
 \olref[syn][ext]{prop:ext-formulas} کو ایک بار پھر لگائیں، تو ہمیں $\Sat{M}{!A(t_2)}[s]$ بھی ملتا ہے۔ اور
-\olref[syn][ass]{prop:sentence-sat-true} سے $\Sat{M}{!A(t_2)}$۔
+\olref[syn][ass]{prop:sentence-sat-true} سے $\Sat{M}{!A(t_2)}$۔ $\eq$ کے دوسرے اصول کے لیے بھی یہی دلیل چلتی ہے، بس $t_1$ اور
+$t_2$ کی ادلا بدلی ہو جاتی ہے۔
 \end{proof}
 
 \end{document}

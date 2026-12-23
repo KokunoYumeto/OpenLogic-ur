@@ -44,21 +44,21 @@ $\Gamma \Proves !A$ تبھی اور صرف تبھی جب $\Gamma \cup \{\lnot !A
 \end{prop}
 
 \begin{proof}
-پہلے مان لیجیے $\Gamma \Proves !A$، یعنی $\Gamma \Sequent !A$ کی ایک !!{derivation}~$\pi_0$ ہے۔ اس کے نیچے $\LeftR{\lnot}$ اصول
-لگا دیں، تو ہمیں~$\lnot !A, \Gamma \Sequent \quad$ کی !!{derivation} مل جاتی ہے، یعنی $\Gamma \cup \{\lnot !A\}$ تضاد والا
+پہلے مان لیجیے $\Gamma \Proves !A$، یعنی کم سے کم ایک فائنائٹ $\Gamma_0 \subseteq \Gamma$ کے لیے $\Gamma_0 \Sequent !A$ کی ایک !!{derivation}~$\pi_0$ ہے۔ اس کے نیچے $\LeftR{\lnot}$ اصول
+لگا دیں، تو ہمیں~$\lnot !A, \Gamma_0 \Sequent \quad$ کی !!{derivation} مل جاتی ہے، یعنی $\Gamma \cup \{\lnot !A\}$ تضاد والا
 ہے۔
 
-اب اگر $\Gamma \cup \{\lnot !A\}$ تضاد والا ہے، تو $\lnot !A, \Gamma \Sequent \quad$ کی ایک !!{derivation}~$\pi_1$ ہے۔ تب یہ
-$\Gamma \Sequent !A$ کی !!{derivation} ہے:
+اب اگر $\Gamma \cup \{\lnot !A\}$ تضاد والا ہے، تو کم سے کم ایک فائنائٹ $\Gamma_0 \subseteq \Gamma$ کے لیے $\lnot !A, \Gamma_0 \Sequent \quad$ کی ایک !!{derivation}~$\pi_1$ ہے۔ تب یہ
+$\Gamma_0 \Sequent !A$ کی !!{derivation} ہے:
 \begin{prooftree}
   \Axiom$!A \fCenter !A$
   \RightLabel{\RightR{\lnot}}
   \UnaryInf$\fCenter !A, \lnot !A$
   \AxiomC{}
   \RightLabel{$\pi_1$}
-  \Deduce$\lnot !A, \Gamma \fCenter$
+  \Deduce$\lnot !A, \Gamma_0 \fCenter$
   \RightLabel{\Cut}
-  \BinaryInf$\Gamma \fCenter !A$
+  \BinaryInf$\Gamma_0 \fCenter !A$
 \end{prooftree}
 \end{proof}
 

@@ -31,8 +31,8 @@
   ]
 ]
 \end{oltableau}
-اب باری لائن~$2$ کی ہے۔ ہم $\TRule{\True}{\lexists}$ لگاتے ہیں۔ اس کے لیے ایک نیا !!{constant} چاہیے۔ ابھی تک کوئی !!{constant}
-آیا ہی نہیں ہے، اس لیے ہم کوئی بھی چن سکتے ہیں، جیسے~$a$۔
+اب باری لائن~$2$ کی ہے۔ ہم $\TRule{\True}{\lexists}$ لگاتے ہیں۔ اس کے لیے ایک نیا !!{constant} چاہیے۔ جو بھی !!{constant}
+$!A(x)$ میں نہ آتا ہو، اس سے کام چل جائے گا، جیسے~$a$۔
 \begin{oltableau}
 [\sFmla{\False}{\lexists[x][\lnot \formula{A}(x)]\lif \lnot
     \lforall[x][\formula{A}(x)]}, just=\TAss, checked
@@ -201,7 +201,7 @@ $\TRule{\True}{\land}$ لگائیے:
 \begin{ex}
 ہم اس سیٹ کا ایک !!{tableau} بناتے ہیں:
 \[
-\sFmla{\True}{\lforall[x][!A(x)]}, \sFmla{\True}{\lforall[x][!A(x)] 
+\sFmla{\True}{\lforall[x][!A(x)]}, \sFmla{\True}{\lforall[x][!A(x)]
   \lif \lexists[y][!B(y)]}, \sFmla{\True}{\lnot\lexists[y][!B(y)]}.
 \]
 یہاں بھی سب سے پہلے ہم مفروضے لکھ لیتے ہیں:
@@ -261,7 +261,7 @@ $\TRule{\True}{\land}$ لگائیے:
     ]
   ]
 \end{oltableau}
-شاخیں بند کرنے کے لیے ہمیں لائن $1$ اور~$3$ کے !![obl]{signed formula}s سے کام لینا ہوگا۔ ان کے اصولوں (\TRule{\True}{\lforall}
+شاخیں بند کرنے کے لیے ہمیں لائن $1$ اور~$4$ کے !![obl]{signed formula}s سے کام لینا ہوگا۔ ان کے اصولوں (\TRule{\True}{\lforall}
 اور \TRule{\False}{\lexists}) پر آئیگن ویری ایبل کی شرط نہیں ہے، اس لیے ہم جو ٹرمیں ٹھیک بیٹھیں، وہی چن سکتے ہیں۔ یہاں پہلے کے لیے وہ
 $b$ ہے اور دوسرے کے لیے~$c$۔
 \begin{oltableau}

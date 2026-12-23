@@ -107,8 +107,7 @@ v(p) = \Undef$، تب $\pValue{v}(!A) = \Undef$۔
 
 کلاسیکل لاجک کی بہت سی ٹاٹولوجیاں \LogLuk[3] میں بھی ٹاٹولوجی \emph{ہیں}، جیسے $\lnot p \lif (p \lif q)$۔ کلاسیکل
 لاجک کی ہی طرح ہم اسے سچ جھوٹ کی ٹیبل سے جانچ سکتے ہیں:
-\begin{center}
-\begin{tabular}{cc|cccccc}
+\begin{center}\begin{otherlanguage*}{english}\begin{tabular}{cc|cccccc}
   $p$ & $q$ & $\lnot$ & $p$ & $\lif$ & $\smash{(}p$ & $\lif$ & $q\smash{)}$ \\ \hline
   \True & \True & \False & \True & \True & \True & \True & \True \\
   \True & \Undef & \False & \True & \True & \True & \Undef & \Undef \\
@@ -118,9 +117,7 @@ v(p) = \Undef$، تب $\pValue{v}(!A) = \Undef$۔
   \Undef & \False & \Undef & \Undef & \True & \Undef & \Undef & \False \\
   \False & \True & \True & \False & \True & \False & \True & \True \\
   \False & \Undef & \True & \False & \True & \False & \True & \Undef \\
-  \False & \False & \True & \False & \True & \False & \True & \False \\  
-\end{tabular}
-\end{center}
+  \False & \False & \True & \False & \True & \False & \True & \False \\ \end{tabular}\end{otherlanguage*}\end{center}
 
 \begin{prob}
   دکھائیے کہ یہ \LogLuk[3] میں ٹاٹولوجی ہیں:

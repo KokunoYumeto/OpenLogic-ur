@@ -22,11 +22,11 @@
 \tagitem{prvTrue}{!!{truth} کا پروپوزیشنل کانسٹنٹ~$\ltrue$۔}{}
 \item لاجک کے آپریٹر:
   \startycommalist
-  \iftag{prvNot}{\ycomma $\lnot$ (نفی، negation)}{}
-  \iftag{prvAnd}{\ycomma $\land$ (اور، conjunction)}{}
-  \iftag{prvOr}{\ycomma $\lor$ (یا، disjunction)}{}
-  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional}، conditional)}{}
-  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional}، biconditional)}{}
+  \iftag{prvNot}{\ycomma $\lnot$ (نفی، negation)}{}%
+  \iftag{prvAnd}{\ycomma $\land$ (اور، conjunction)}{}%
+  \iftag{prvOr}{\ycomma $\lor$ (یا، disjunction)}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional}، conditional)}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional}، biconditional)}{}%
 \item وقفے کے نشان: (، ) اور کاما۔
 \end{enumerate}
 
@@ -36,13 +36,13 @@
 اوپر جو بنیادی (primitive) آپریٹر بتائے گئے، ان کے علاوہ ہم یہ سمبل بھی استعمال کرتے ہیں، جو
 \emph{تعریف سے} (defined) بنے ہیں:
 \startycommalist
-  \iftag{defNot}{\ycomma $\lnot$ (نفی، negation)}{}
-  \iftag{defAnd}{\ycomma $\land$ (اور، conjunction)}{}
-  \iftag{defOr}{\ycomma $\lor$ (یا، disjunction)}{}
-  \iftag{defIf}{\ycomma $\lif$ (!!{conditional}، conditional)}{}
-  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional}، biconditional)}{}
-  \iftag{defFalse}{\ycomma $\lfalse$ (!!{falsity})}{}
-  \iftag{defTrue}{\ycomma $\ltrue$ (!!{truth})}{}۔}{}
+  \iftag{defNot}{\ycomma $\lnot$ (نفی، negation)}{}%
+  \iftag{defAnd}{\ycomma $\land$ (اور، conjunction)}{}%
+  \iftag{defOr}{\ycomma $\lor$ (یا، disjunction)}{}%
+  \iftag{defIf}{\ycomma $\lif$ (!!{conditional}، conditional)}{}%
+  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional}، biconditional)}{}%
+  \iftag{defFalse}{\ycomma $\lfalse$ (!!{falsity})}{}%
+  \iftag{defTrue}{\ycomma $\ltrue$ (!!{truth})}{}۔}{}%
 
 \begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse}
 \begin{explain}
@@ -91,8 +91,8 @@ $\cdot$ یا $\&$۔ ``کنڈیشنل'' یا ``امپلیکیشن'' کے لیے $
 \begin{explain}
 !![obl]{formula}s کی یہ تعریف ایک \emph{انڈکشن والی تعریف} (inductive definition) ہے۔ اصل میں ہم
 !![obl]{formula}s کا سیٹ لامتناہی مرحلوں (stage) میں بناتے ہیں۔ پہلے مرحلے میں ہم سارے ایٹمک فارمولوں کو فارمولا ٹھہرا
-دیتے ہیں۔ تعریف کے شروع کے کیس یہی کہتے ہیں، یعنی \iftag{prvTrue}{$\ltrue$، }{}
-\iftag{prvFalse}{$\lfalse$، }{}
+دیتے ہیں۔ تعریف کے شروع کے کیس یہی کہتے ہیں، یعنی \iftag{prvTrue}{$\ltrue$، }{}%
+\iftag{prvFalse}{$\lfalse$، }{}%
 $\Obj p_i$ والے کیس۔ تو ``ایٹمک !!{formula}'' (atomic formula) کا مطلب ہوا: اس شکل کا کوئی بھی !!{formula}۔
 
 تعریف کے باقی کیس اس بات کے اصول ہیں کہ جو !!{formula}s بن چکے ہیں، ان سے نئے !!{formula}s کیسے بنیں۔ دوسرے مرحلے میں

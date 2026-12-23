@@ -363,3 +363,5 @@
     \expandafter\edef\csname\olp@part\endcsname{\noexpand\olp@imprint{%
       \expandafter\noexpand\csname olp@full@\olp@part\endcsname}}}}
 \makeatother
+% the sign at the end of a glossary entry (fork 3, 23 Dec 2026: it was the Latin full stop)
+\AtBeginDocument{\ifdefined\glspostdescription\renewcommand*{\glspostdescription}{۔}\fi}

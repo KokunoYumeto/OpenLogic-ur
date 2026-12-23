@@ -45,7 +45,7 @@ arithmetical induction	علمِ حساب کی انڈکشن	ہمارا اپنا �
 arithmetization	سیٹوں سے نمبر بنانا	ہمارا اپنا ترجمہ
 arithmetization of syntax	سنٹیکس کو نمبروں میں بدلنا	ہمارا اپنا ترجمہ
 arity	جگہوں کی تعداد	اردو کا عام لفظ
-associativity, commutativity, distributivity	ایسوسی ایٹیو ہونا، کمیوٹیٹیو ہونا، ڈسٹریبیوٹیو ہونا	ہمارا اپنا ترجمہ
+associativity, commutativity, distributivity	ایسوسی ایٹیو ہونا، کمیوٹیٹیو ہونا، ڈسٹریبیوٹیو ہونا	ہمارا اپنا ترجمہ؛ یونیورسٹی کی کتاب میں: تلازمی، تقلیبی، تقسیمی خاصیت (MANUU، الجبرا، صفحہ 174)
 assumption	مفروضہ	اردو کا عام لفظ
 asymmetric	اے سمیٹرک	انگریزی لفظ، اردو حروف میں
 asymmetry	اے سمیٹرک ہونا	ہمارا اپنا ترجمہ
@@ -81,10 +81,10 @@ beta-contraction, redex, contractum	β-کانٹریکشن، ریڈیکس، کا�
 Beth's definability theorem	تعریف پر بیتھ کی تھیورم	ہمارا اپنا ترجمہ
 beyond (non-standard elements)	"پار"	اردو کا عام لفظ
 biconditional	بائی کنڈیشنل	انگریزی لفظ، اردو حروف میں
-bijection	بائجیکشن	انگریزی لفظ، اردو حروف میں
-bijective	ون ون اور آن ٹو	انگریزی لفظ، اردو حروف میں
-bijective function	بائجیکشن	انگریزی لفظ، اردو حروف میں
-binary	بائنری	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 15
+bijection	بائجیکشن	انگریزی لفظ، اردو حروف میں؛ یونیورسٹی کی کتاب میں: دو ربطی تفاعل (MANUU، الجبرا، صفحہ 53)
+bijective	ون ون اور آن ٹو	انگریزی لفظ، اردو حروف میں؛ یونیورسٹی کی کتاب میں: دو ربطی (MANUU، الجبرا، صفحہ 53)
+bijective function	بائجیکشن	انگریزی لفظ، اردو حروف میں؛ یونیورسٹی کی کتاب میں: دو ربطی تفاعل (MANUU، الجبرا، صفحہ 53)
+binary	بائنری	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 15؛ یونیورسٹی کی کتاب میں: ثنائی (MANUU، الجبرا، صفحہ 12)
 binary relation	دو جگہوں والا ریلیشن	ہمارا اپنا ترجمہ
 binary tree	دو شاخوں والا درخت	ہمارا اپنا ترجمہ
 bisimulation, bisimilar	بائی سمیولیشن؛ بائی سمیلر	انگریزی لفظ، اردو حروف میں
@@ -134,7 +134,7 @@ closed term	بند ٹرم	ہمارا اپنا ترجمہ
 closed under subformulas	ذیلی فارمولوں کے تحت بند	ہمارا اپنا ترجمہ
 closed under substitution	بدلنے کے تحت بند	ہمارا اپنا ترجمہ
 closest A-world	سب سے نزدیک کی A-دنیا	ہمارا اپنا ترجمہ
-closure	کلوژر	انگریزی لفظ، اردو حروف میں
+closure	کلوژر	انگریزی لفظ، اردو حروف میں؛ یونیورسٹی کی کتاب میں: بندشی خاصیت (MANUU، الجبرا، صفحہ 12)
 codomain	کوڈومین	انگریزی لفظ، اردو حروف میں؛ سکول کی کتاب میں: ہم علاقہ (NCERT، ریاضی، کلاس 11، باب 2)
 cofinal, cofinality	کوفائنل، کو فائنیلٹی	انگریزی لفظ، اردو حروف میں
 cofinite	کوفائنائٹ	انگریزی لفظ، اردو حروف میں
@@ -142,7 +142,7 @@ collection	مجموعہ	اردو کا عام لفظ
 combinator, fixed-point combinator	کمبینیٹر، فکسڈ پوائنٹ کمبینیٹر	انگریزی لفظ، اردو حروف میں
 common element	مشترک ممبر	اردو کا عام لفظ
 common knowledge	مشترک علم	ہمارا اپنا ترجمہ
-commutative ring	کمیوٹیٹیو رِنگ	انگریزی لفظ، اردو حروف میں
+commutative ring	کمیوٹیٹیو رِنگ	انگریزی لفظ، اردو حروف میں؛ یونیورسٹی کی کتاب میں: تقلیبی (commutative)، رنگ (ring) (MANUU، الجبرا، صفحہ 174)
 compactness	کمپیکٹنس	انگریزی لفظ، اردو حروف میں
 comparable	موازنے کے لائق	ہمارا اپنا ترجمہ
 compatible (relation)	کمپیٹیبل	انگریزی لفظ، اردو حروف میں
@@ -154,7 +154,7 @@ complete set	کمپلیٹ سیٹ	انگریزی لفظ، اردو حروف می�
 complete Σ-consistent set	کمپلیٹ اور Σ کے ساتھ تضاد سے پاک سیٹ	ہمارا اپنا ترجمہ
 completeness	کمپلیٹنس	انگریزی لفظ، اردو حروف میں
 Completeness Property (of the reals)	کمپلیٹنس کی خاصیت	ہمارا اپنا ترجمہ
-composition (of functions)	کمپوزیشن	انگریزی لفظ، اردو حروف میں
+composition (of functions)	کمپوزیشن	انگریزی لفظ، اردو حروف میں؛ یونیورسٹی کی کتاب میں: نقائش کی ترکیب (MANUU، الجبرا، صفحہ 98)
 comprehension schema	شرط سے سیٹ کا سانچہ	ہمارا اپنا ترجمہ
 computability	کمپیوٹیبلٹی	انگریزی لفظ، اردو حروف میں
 computability theory	کمپیوٹیبلٹی تھیوری	انگریزی لفظ، اردو حروف میں
@@ -191,14 +191,14 @@ consistency	تضاد سے پاک ہونا	ہمارا اپنا ترجمہ
 consistency statement	تضاد سے پاک ہونے کا جملہ	ہمارا اپنا ترجمہ
 consistent	تضاد سے پاک	ہمارا اپنا ترجمہ
 constant function	کانسٹنٹ فنکشن	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 15
-constant symbol	کانسٹنٹ سمبل	انگریزی لفظ، اردو حروف میں
+constant symbol	کانسٹنٹ سمبل	انگریزی لفظ، اردو حروف میں؛ یونیورسٹی کی کتاب میں: مستقل (constant) (MANUU، الجبرا، صفحہ 122)
 construction (BHK)	کنسٹرکشن	انگریزی لفظ، اردو حروف میں
 constructive	کنسٹرکٹیو	انگریزی لفظ، اردو حروف میں
 constructor, destructor	بنانے والا، کھولنے والا	ہمارا اپنا ترجمہ
 context	کانٹیکسٹ	انگریزی لفظ، اردو حروف میں
 context-sharing (rule, cut)	مشترک کانٹیکسٹ والا	ہمارا اپنا ترجمہ
 contingent	کبھی سچ، کبھی جھوٹ	ہمارا اپنا ترجمہ
-continuous; differentiable	کنٹینیوئس؛ ڈیفرینشی ایبل	انگریزی لفظ، اردو حروف میں
+continuous; differentiable	کنٹینیوئس؛ ڈیفرینشی ایبل	انگریزی لفظ، اردو حروف میں؛ یونیورسٹی کی کتاب میں: مسلسل؛ تفرق پذیر (MANUU، حقیقی تجزیہ، صفحہ 12)
 continuum	کنٹینیوم	انگریزی لفظ، اردو حروف میں
 Continuum Hypothesis	کنٹینیوم کا قیاس	ہمارا اپنا ترجمہ
 Continuum Hypothesis, Generalized …	کنٹینیوم کا قیاس، کنٹینیوم کا وسیع قیاس	ہمارا اپنا ترجمہ
@@ -210,7 +210,7 @@ convention T	کنوینشن (T)	انگریزی لفظ، اردو حروف میں
 converse	الٹی بات؛ الٹی سمت	اردو کا عام لفظ؛ سکول کی کتاب میں: برعکس (NCERT، ریاضی، کلاس 11، باب 14)
 converse well-founded	الٹی طرف سے ویل فاؤنڈڈ	ہمارا اپنا ترجمہ
 copy (of a formula)	کاپی	انگریزی لفظ، اردو حروف میں
-corollary	کورولری	انگریزی لفظ، اردو حروف میں
+corollary	کورولری	انگریزی لفظ، اردو حروف میں؛ یونیورسٹی کی کتاب میں: صریح نتیجہ (MANUU، الجبرا، صفحہ 57)
 correct inference step, justified	جائز قدم	ہمارا اپنا ترجمہ
 correspondence theory; corresponds to	کارسپانڈنس تھیوری؛ سے میل کھانا	ہمارا اپنا ترجمہ
 countable additivity	کاؤنٹیبل جمع کا اصول	ہمارا اپنا ترجمہ
@@ -237,7 +237,7 @@ cut-free	بغیر کٹ کا	ہمارا اپنا ترجمہ
 De Bruijn index	ڈی بروئن انڈیکس	انگریزی لفظ، اردو حروف میں
 dead end, backtrack	بند گلی، لوٹنا	ہمارا اپنا ترجمہ
 decidable	ڈیسائیڈیبل	انگریزی لفظ، اردو حروف میں
-decimal expansion	اعشاری صورت	ہمارا اپنا ترجمہ
+decimal expansion	اعشاری صورت	ہمارا اپنا ترجمہ؛ یونیورسٹی کی کتاب میں: اعشاری پھیلاؤ (MANUU، حقیقی تجزیہ، صفحہ 18)
 decision problem	فیصلے کا مسئلہ	اردو کا عام لفظ
 decision procedure	فیصلے کا طریقہ	ہمارا اپنا ترجمہ
 Dedekind algebra	ڈیڈیکنڈ الجبرا	ہمارا اپنا ترجمہ
@@ -253,7 +253,7 @@ definiendum; definiens	نیا نام؛ پورا مطلب	ہمارا اپنا ت�
 definition	تعریف	اردو کا عام لفظ
 definition by cases	الگ الگ کیس والی تعریف	ہمارا اپنا ترجمہ
 dense linear order without endpoints	بغیر سِروں کا گھنا لینیئر آرڈر	ہمارا اپنا ترجمہ
-denumerable	کاؤنٹیبل لامتناہی	ہمارا اپنا ترجمہ
+denumerable	کاؤنٹیبل لامتناہی	ہمارا اپنا ترجمہ؛ یونیورسٹی کی کتاب میں: قابل گنتی (MANUU، حقیقی تجزیہ، صفحہ 16)
 deontic logic	ڈیونٹک لاجک	انگریزی لفظ، اردو حروف میں
 depth	گہرائی	اردو کا عام لفظ
 derivability	نکالا جا سکنا	اردو کا عام لفظ
@@ -267,9 +267,9 @@ designated value	سچ گنی جانے والی ویلیو	ہمارا اپنا ت
 determines (a model, a logic)	طے کرنا	ہمارا اپنا ترجمہ
 detour	چکر	اردو کا عام لفظ
 diagonal	ترچھی لائن	اردو کا عام لفظ
-diagonal argument	ترچھی لائن والی دلیل	ہمارا اپنا ترجمہ
+diagonal argument	ترچھی لائن والی دلیل	ہمارا اپنا ترجمہ؛ یونیورسٹی کی کتاب میں: وتری تکنیک (MANUU، حقیقی تجزیہ، صفحہ 17)
 diagonal lemma	فکسڈ پوائنٹ لیما	انگریزی لفظ، اردو حروف میں
-diagonalization	ترچھی لائن والی ترکیب	اردو کا عام لفظ
+diagonalization	ترچھی لائن والی ترکیب	اردو کا عام لفظ؛ یونیورسٹی کی کتاب میں: وتری تکنیک (MANUU، حقیقی تجزیہ، صفحہ 17)
 diagonalize an expression, diagonalization	ترچھا کرنا، ترچھی صورت	ہمارا اپنا ترجمہ
 diagram	تصویر	اردو کا عام لفظ
 dialetheism	ڈائلیتھزم	انگریزی لفظ، اردو حروف میں
@@ -289,7 +289,7 @@ disjoint sum	ڈسجوائنٹ جمع	ہمارا اپنا ترجمہ
 disjoint union	ایسا یونین جس میں دونوں کے ممبر الگ الگ پہچانے جائیں	ہمارا اپنا ترجمہ
 disjunction	یا والا فارمولا	انگریزی لفظ، اردو حروف میں
 divisibility without remainder	پورا پورا تقسیم ہونا	اردو کا عام لفظ
-domain	ڈومین	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 15؛ سکول کی کتاب میں: علاقہ (NCERT، ریاضی، کلاس 11، باب 2)
+domain	ڈومین	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 15؛ سکول کی کتاب میں: علاقہ (NCERT، ریاضی، کلاس 11، باب 2)؛ یونیورسٹی کی کتاب میں: دامنہ (MANUU، علم احصا، صفحہ 13)
 double induction	دوہری انڈکشن	ہمارا اپنا ترجمہ
 double inference line	دوہری لائن	ہمارا اپنا ترجمہ
 double negation elimination	دوہری نفی ہٹانے کا اصول	ہمارا اپنا ترجمہ
@@ -323,8 +323,8 @@ end of a branch	شاخ کا سرا	ہمارا اپنا ترجمہ
 end-formula	آخری فارمولا	ہمارا اپنا ترجمہ
 end-formula, last inference	آخری فارمولا، آخری اصول	ہمارا اپنا ترجمہ
 end-sequent	آخری سیکوئنٹ	ہمارا اپنا ترجمہ
-enumerable	کاؤنٹیبل	انگریزی لفظ، اردو حروف میں
-enumerable set	کاؤنٹیبل سیٹ	انگریزی لفظ، اردو حروف میں
+enumerable	کاؤنٹیبل	انگریزی لفظ، اردو حروف میں؛ یونیورسٹی کی کتاب میں: شمار پذیر، قابل گنتی (MANUU، حقیقی تجزیہ، صفحہ 16)
+enumerable set	کاؤنٹیبل سیٹ	انگریزی لفظ، اردو حروف میں؛ یونیورسٹی کی کتاب میں: شمار پذیر سٹ (MANUU، حقیقی تجزیہ، صفحہ 16)
 enumeration	لسٹ	انگریزی لفظ، اردو حروف میں
 environment	ماحول	اردو کا عام لفظ
 epistemic alternative	علم کے حساب سے ممکن حالت	ہمارا اپنا ترجمہ
@@ -333,9 +333,9 @@ epistemic possibility	علم کے حساب سے ممکن ہونا	ہمارا ا�
 epistemic principle	علم کا اصول	ہمارا اپنا ترجمہ
 epistemic proposition	علم والی بات	ہمارا اپنا ترجمہ
 equation	مساوات	اردو کا عام لفظ
-equinumerous	برابر بڑا	اردو کا عام لفظ
-equivalence class	ایکویولینس کلاس	انگریزی لفظ، اردو حروف میں؛ سکول کی کتاب میں: معادلتی کلاس (NCERT، ریاضی، کلاس 12، باب 1)
-equivalence relation	ایکویولینس ریلیشن	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 12؛ سکول کی کتاب میں: معادلتی رشتہ (NCERT، ریاضی، کلاس 12، باب 1)
+equinumerous	برابر بڑا	اردو کا عام لفظ؛ یونیورسٹی کی کتاب میں: مشابہ، معادل (MANUU، حقیقی تجزیہ، صفحہ 16)
+equivalence class	ایکویولینس کلاس	انگریزی لفظ، اردو حروف میں؛ سکول کی کتاب میں: معادلتی کلاس (NCERT، ریاضی، کلاس 12، باب 1)؛ یونیورسٹی کی کتاب میں: معادل جماعت (MANUU، الجبرا، صفحہ 54)
+equivalence relation	ایکویولینس ریلیشن	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 12؛ سکول کی کتاب میں: معادلتی رشتہ (NCERT، ریاضی، کلاس 12، باب 1)؛ یونیورسٹی کی کتاب میں: معادلی رشتہ (MANUU، حقیقی تجزیہ، صفحہ 16)
 equivalent worlds	ایک سی دنیائیں	ہمارا اپنا ترجمہ
 euclidean	اقلیدسی	اردو کا عام لفظ
 even machine	جفت جانچنے والی مشین	ہمارا اپنا ترجمہ
@@ -417,7 +417,7 @@ graph of a function	فنکشن کا گراف	Virtual University of Pakistan، MT
 graphical representation	تصویر سے دکھانا	اردو کا عام لفظ
 greater-than relation	"سے بڑا" والا ریلیشن	ہمارا اپنا ترجمہ
 greater-than-or-equal relation	"سے بڑا یا برابر" والا ریلیشن	ہمارا اپنا ترجمہ
-greatest common divisor	سب سے بڑا مشترک مقسوم علیہ	اردو کا عام لفظ
+greatest common divisor	سب سے بڑا مشترک مقسوم علیہ	اردو کا عام لفظ؛ یونیورسٹی کی کتاب میں: اعظم مشترک قاسم (MANUU، الجبرا، صفحہ 284)
 grid	جالی	اردو کا عام لفظ
 group knowledge	گروپ کا علم	ہمارا اپنا ترجمہ
 Gödel number, Gödel numbering	گوڈل نمبر، گوڈل نمبرنگ	انگریزی لفظ، اردو حروف میں
@@ -447,7 +447,7 @@ identities (0 for +, 1 for ×)	بے اثر ممبر	ہمارا اپنا ترجم
 identity function	جو ملے وہی لوٹا دینے والا فنکشن	ہمارا اپنا ترجمہ
 identity predicate	برابری	اردو کا عام لفظ
 identity relation	برابری کا ریلیشن	ہمارا اپنا ترجمہ
-if and only if	تبھی اور صرف تبھی … جب	اردو کا عام لفظ؛ سکول کی کتاب میں: اگر اور صرف اگر (NCERT، ریاضی، کلاس 11، باب 14)
+if and only if	تبھی اور صرف تبھی … جب	اردو کا عام لفظ؛ سکول کی کتاب میں: اگر اور صرف اگر (NCERT، ریاضی، کلاس 11، باب 14؛ MANUU، حقیقی تجزیہ، صفحہ 16)
 image under a function	امیج	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 15؛ سکول کی کتاب میں: عکس (NCERT، ریاضی، کلاس 11، باب 2)
 immediate subformula	سیدھا ذیلی فارمولا	ہمارا اپنا ترجمہ
 immediate subproof	ٹھیک اوپر کی ذیلی ڈیریویشن	ہمارا اپنا ترجمہ
@@ -468,7 +468,7 @@ index set	انڈیکس سیٹ	انگریزی لفظ، اردو حروف میں
 index, maximal index	انڈیکس، سب سے بڑا انڈیکس	ہمارا اپنا ترجمہ
 indicative / subjunctive conditional	سیدھا کنڈیشنل / سبجنکٹیو کنڈیشنل	ہمارا اپنا ترجمہ
 indirect proof	الٹا مان کر ثبوت	اردو کا عام لفظ
-induction	انڈکشن	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 24؛ سکول کی کتاب میں: امالہ (NCERT، ریاضی، کلاس 11، باب 4)
+induction	انڈکشن	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 24؛ سکول کی کتاب میں: امالہ (NCERT، ریاضی، کلاس 11، باب 4)؛ یونیورسٹی کی کتاب میں: ریاضیاتی استقرا (MANUU، الجبرا، صفحہ 133)
 induction basis / inductive step	پہلا قدم / اگلا قدم	ہمارا اپنا ترجمہ
 induction schema	انڈکشن کا سانچہ	ہمارا اپنا ترجمہ
 inductive definition	انڈکشن سے تعریف	ہمارا اپنا ترجمہ
@@ -485,9 +485,9 @@ initial configuration	ابتدائی پوری حالت	ہمارا اپنا تر�
 initial segment	شروع کا حصہ	اردو کا عام لفظ
 initial sequent	ابتدائی سیکوئنٹ	ہمارا اپنا ترجمہ
 initial state	ابتدائی سٹیٹ	ہمارا اپنا ترجمہ
-injection	ون ون فنکشن	انگریزی لفظ، اردو حروف میں
-injective	ون ون	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 11
-injective function	ون ون فنکشن	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 11؛ سکول کی کتاب میں: یک یک (NCERT، ریاضی، کلاس 12، باب 1)
+injection	ون ون فنکشن	انگریزی لفظ، اردو حروف میں؛ یونیورسٹی کی کتاب میں: یک بیک نقش (MANUU، حقیقی تجزیہ، صفحہ 16)
+injective	ون ون	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 11؛ یونیورسٹی کی کتاب میں: یک بیک، ایک ایک (MANUU، حقیقی تجزیہ، صفحہ 16)
+injective function	ون ون فنکشن	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 11؛ سکول کی کتاب میں: یک یک (NCERT، ریاضی، کلاس 12، باب 1)؛ یونیورسٹی کی کتاب میں: یک بیک نقش (MANUU، حقیقی تجزیہ، صفحہ 16)
 input	انپٹ	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 6
 input configuration	انپٹ والی پوری حالت	ہمارا اپنا ترجمہ
 inseparable	جو الگ نہ کیے جا سکیں	اردو کا عام لفظ
@@ -513,12 +513,12 @@ inverse relation	الٹا ریلیشن	ہمارا اپنا ترجمہ
 inversion lemma	پلٹنے والا لیما	ہمارا اپنا ترجمہ
 invertible (rule)	پلٹنے کے لائق	ہمارا اپنا ترجمہ
 invertible function	پلٹنے کے لائق فنکشن	ہمارا اپنا ترجمہ؛ سکول کی کتاب میں: قابلِ تعکیس تفاعل (NCERT، ریاضی، کلاس 12، باب 1)
-irrational number	اِریشنل نمبر	انگریزی لفظ، اردو حروف میں
+irrational number	اِریشنل نمبر	انگریزی لفظ، اردو حروف میں؛ یونیورسٹی کی کتاب میں: غیر ناطق عدد (MANUU، حقیقی تجزیہ، صفحہ 16)
 irreflexive	اِریفلیکسیو	انگریزی لفظ، اردو حروف میں
 irreflexivity	اِریفلیکسیو ہونا	ہمارا اپنا ترجمہ
 isolated vertex	اکیلا نوڈ	ہمارا اپنا ترجمہ
 isomorphic	آئسومورفک	انگریزی لفظ، اردو حروف میں
-isomorphism	آئسومورفزم	انگریزی لفظ، اردو حروف میں
+isomorphism	آئسومورفزم	انگریزی لفظ، اردو حروف میں؛ یونیورسٹی کی کتاب میں: یک مارفیت (MANUU، الجبرا، صفحہ 111)
 iterated modality	ایک کے اوپر ایک لگی موڈیلٹی	ہمارا اپنا ترجمہ
 iterative conception	مرحلہ وار تصور	ہمارا اپنا ترجمہ
 iterator	دہرانے والا	ہمارا اپنا ترجمہ
@@ -548,7 +548,7 @@ less-than-or-equal relation	"سے چھوٹا یا برابر" والا ریلی�
 Level Theory	لیول تھیوری	انگریزی لفظ، اردو حروف میں
 liar sentence	جھوٹے کا جملہ	اردو کا عام لفظ
 Liar sentence, Liar Paradox	جھوٹے کا جملہ، جھوٹے والا پیراڈوکس	ہمارا اپنا ترجمہ
-limit	لمٹ	انگریزی لفظ، اردو حروف میں
+limit	لمٹ	MANUU، علم احصا، صفحہ 5
 Limitation-of-size	سائز کی حد	ہمارا اپنا ترجمہ
 Lindenbaum's Lemma	لنڈنباؤم کا لیما	انگریزی لفظ، اردو حروف میں
 Lindström's theorem	لنڈسٹروم کی تھیورم	انگریزی لفظ، اردو حروف میں
@@ -570,7 +570,7 @@ many-one equivalent	مینی ون ایکویولینٹ	انگریزی لفظ، �
 many-one reduction	مینی ون ریڈکشن	انگریزی لفظ، اردو حروف میں
 many-sorted logic	کئی قسموں والی لاجک	ہمارا اپنا ترجمہ
 many-valued logic	کئی ویلیوز والی لاجک	ہمارا اپنا ترجمہ
-mapping	میپنگ	انگریزی لفظ، اردو حروف میں
+mapping	میپنگ	انگریزی لفظ، اردو حروف میں؛ یونیورسٹی کی کتاب میں: نقش (MANUU، حقیقی تجزیہ، صفحہ 16)
 material / strict conditional	مٹیریل / سٹرکٹ کنڈیشنل	انگریزی لفظ، اردو حروف میں
 matrix (of a logic)	میٹرکس	انگریزی لفظ، اردو حروف میں
 maximal chain	میکسیمل زنجیر	ہمارا اپنا ترجمہ
@@ -631,7 +631,7 @@ no larger than / smaller than (of sets)	سے بڑا نہیں / سے چھوٹا	�
 no larger than, equinumerous with	سے بڑا نہیں، برابر بڑے	ہمارا اپنا ترجمہ
 node	نوڈ	انگریزی لفظ، اردو حروف میں
 non-derivability	نہ نکالا جا سکنا	اردو کا عام لفظ
-non-enumerable	اَن کاؤنٹیبل	انگریزی لفظ، اردو حروف میں
+non-enumerable	اَن کاؤنٹیبل	انگریزی لفظ، اردو حروف میں؛ یونیورسٹی کی کتاب میں: غیر شمار پذیر (MANUU، حقیقی تجزیہ، صفحہ 12)
 non-enumerable set	اَن کاؤنٹیبل سیٹ	انگریزی لفظ، اردو حروف میں
 non-logical symbol	لاجک سے باہر کا سمبل	ہمارا اپنا ترجمہ
 non-self-membered	جو خود اپنا ممبر نہ ہو	اردو کا عام لفظ
@@ -660,14 +660,14 @@ one-to-one correspondence	ایک سے ایک جوڑی	اردو کا عام لف�
 ontic	اونٹک	انگریزی لفظ، اردو حروف میں
 open assumption	چالو مفروضہ	ہمارا اپنا ترجمہ
 open set	اوپن سیٹ	انگریزی لفظ، اردو حروف میں
-operation	آپریشن	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 15
+operation	آپریشن	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 15؛ یونیورسٹی کی کتاب میں: عمل (MANUU، الجبرا، صفحہ 12)
 oracle	اوریکل	انگریزی لفظ، اردو حروف میں
 order	آرڈر	انگریزی لفظ، اردو حروف میں
 order (of a quantifier inference)	درجہ	اردو کا عام لفظ
 order relation	آرڈر والا ریلیشن	انگریزی لفظ، اردو حروف میں
 order type	آرڈر ٹائپ	انگریزی لفظ، اردو حروف میں
 order-isomorphism, order type	آرڈر آئسومورفزم، آرڈر ٹائپ	انگریزی لفظ، اردو حروف میں
-ordered field, ordered ring, complete ordered field	آرڈر والی فیلڈ، آرڈر والی رِنگ، کمپلیٹ آرڈر والی فیلڈ	انگریزی لفظ، اردو حروف میں
+ordered field, ordered ring, complete ordered field	آرڈر والی فیلڈ، آرڈر والی رِنگ، کمپلیٹ آرڈر والی فیلڈ	انگریزی لفظ، اردو حروف میں؛ یونیورسٹی کی کتاب میں: مرتب میدان (ordered field) (MANUU، حقیقی تجزیہ، صفحہ 18)
 ordered n-tuple	n-ٹپل	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 11
 ordered pair	ترتیب والا جوڑا	اردو کا عام لفظ؛ سکول کی کتاب میں: مرتب جوڑا (NCERT، ریاضی، کلاس 11، باب 2)
 ordinal	آرڈینل	انگریزی لفظ، اردو حروف میں
@@ -722,7 +722,7 @@ prenex	پرینیکس	انگریزی لفظ، اردو حروف میں
 preorder	پری آرڈر	انگریزی لفظ، اردو حروف میں
 prerequisite formula (of a rule)	جو فارمولا اصول کو چاہیے	ہمارا اپنا ترجمہ
 preserved under a function	فنکشن لگانے پر بنا رہنا	ہمارا اپنا ترجمہ
-prime number, relatively prime	پرائم نمبر، آپس میں کو پرائم	ہمارا اپنا ترجمہ
+prime number, relatively prime	پرائم نمبر، آپس میں کو پرائم	ہمارا اپنا ترجمہ؛ یونیورسٹی کی کتاب میں: مفرد صحیح عدد؛ اضافی مفرد (MANUU، الجبرا، صفحہ 57، 284)
 prime set	پرائم سیٹ	انگریزی لفظ، اردو حروف میں
 primitive recursion	پریمیٹیو ریکرژن	انگریزی لفظ، اردو حروف میں
 primitive recursive function	پریمیٹیو ریکرسیو فنکشن	انگریزی لفظ، اردو حروف میں
@@ -742,7 +742,7 @@ proof-theoretic semantics	ثبوتوں سے مطلب سمجھانا	ہمارا �
 proper divisor	اپنے سے چھوٹا مقسوم علیہ	ہمارا اپنا ترجمہ
 proper prefix	شروع کا پراپر حصہ	ہمارا اپنا ترجمہ
 proper subformula	پراپر ذیلی فارمولا	ہمارا اپنا ترجمہ
-proper subset	پراپر ذیلی سیٹ	ہمارا اپنا ترجمہ
+proper subset	پراپر ذیلی سیٹ	ہمارا اپنا ترجمہ؛ یونیورسٹی کی کتاب میں: واجبی تحت سٹ (MANUU، حقیقی تجزیہ، صفحہ 16)
 property	خاصیت	اردو کا عام لفظ
 proposition	پروپوزیشن	انگریزی لفظ، اردو حروف میں؛ سکول کی کتاب میں: قضیہ (NCERT، ریاضی، کلاس 12، ضمیمہ 1)
 propositional constant	پروپوزیشنل کانسٹنٹ	انگریزی لفظ، اردو حروف میں
@@ -766,12 +766,12 @@ quintuple	پانچ چیزوں والی ٹپل	ہمارا اپنا ترجمہ
 quotient (of a set by an equivalence relation)	کلاسوں کا سیٹ	انگریزی لفظ، اردو حروف میں
 quotient set	کلاسوں کا سیٹ	انگریزی لفظ، اردو حروف میں
 R-equivalent	R کے حساب سے ایک سا	ہمارا اپنا ترجمہ
-range	رینج	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 15؛ سکول کی کتاب میں: وسعت (NCERT، ریاضی، کلاس 11، باب 2)
-range of a function	رینج	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 15
+range	رینج	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 15؛ سکول کی کتاب میں: وسعت (NCERT، ریاضی، کلاس 11، باب 2)؛ یونیورسٹی کی کتاب میں: سعت (MANUU، علم احصا، صفحہ 13)
+range of a function	رینج	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 15؛ یونیورسٹی کی کتاب میں: سعت (MANUU، علم احصا، صفحہ 13)
 rank	رینک	انگریزی لفظ، اردو حروف میں
 rational number	ریشنل نمبر	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 15؛ سکول کی کتاب میں: ناطق عدد (NCERT، ریاضی، کلاس 11، باب 8)
 read-write head	ہیڈ	انگریزی لفظ، اردو حروف میں
-real number	ریئل نمبر	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 15
+real number	ریئل نمبر	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 15؛ یونیورسٹی کی کتاب میں: حقیقی عدد (MANUU، حقیقی تجزیہ، صفحہ 12)
 reasoning in a circle	گول گول گھومنے والی دلیل	ہمارا اپنا ترجمہ
 recursion theory	ریکرژن تھیوری	انگریزی لفظ، اردو حروف میں
 recursive definition	ریکرسیو تعریف	ہمارا اپنا ترجمہ
@@ -850,7 +850,7 @@ sequent calculus	سیکوئنٹ کیلکولس	انگریزی لفظ، اردو 
 serial relation	سیریل ریلیشن	انگریزی لفظ، اردو حروف میں
 set	سیٹ	NCERT، ریاضی، کلاس 11، باب 1
 set difference	سیٹوں کا فرق	ہمارا اپنا ترجمہ؛ سکول کی کتاب میں: تفریق (NCERT، ریاضی، کلاس 11، باب 1)
-set theory	سیٹ تھیوری	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 8
+set theory	سیٹ تھیوری	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 8؛ یونیورسٹی کی کتاب میں: نظریہ سٹ (MANUU، الجبرا، صفحہ 12)
 set-builder form / comprehension	شرط سے سیٹ بنانا	ہمارا اپنا ترجمہ
 set-theoretic reductionism	یہ سوچ کہ سب کچھ آخر میں سیٹ ہی ہے	ہمارا اپنا ترجمہ
 side formula	ساتھ والا فارمولا	ہمارا اپنا ترجمہ
@@ -917,7 +917,7 @@ sub-derivation	ذیلی ڈیریویشن	ہمارا اپنا ترجمہ
 subformula	ذیلی فارمولا	ہمارا اپنا ترجمہ
 subformula property	ذیلی فارمولوں والی خاصیت	ہمارا اپنا ترجمہ
 sublogic	ذیلی لاجک	ہمارا اپنا ترجمہ
-subset	ذیلی سیٹ	NCERT، ریاضی، کلاس 11، باب 1
+subset	ذیلی سیٹ	NCERT، ریاضی، کلاس 11، باب 1؛ یونیورسٹی کی کتاب میں: تحت سٹ (MANUU، حقیقی تجزیہ، صفحہ 16)
 substitutability of identicals	برابر چیزوں کو ایک دوسرے کی جگہ رکھ سکنے کا اصول	ہمارا اپنا ترجمہ
 substitution	ایک کی جگہ دوسرا رکھنا	اردو کا عام لفظ
 substitution instance	بدلنے سے بنا ہوا نمونہ	ہمارا اپنا ترجمہ
@@ -932,9 +932,9 @@ successor ordinal, limit ordinal	سکسیسر آرڈینل، لمٹ آرڈینل
 suffix (of a history)	آخر کا ٹکڑا	ہمارا اپنا ترجمہ
 Sunzi's Theorem	سُن زی کی تھیورم	انگریزی لفظ، اردو حروف میں
 supertask	سپر ٹاسک	انگریزی لفظ، اردو حروف میں
-surjection	آن ٹو فنکشن	انگریزی لفظ، اردو حروف میں
-surjective	آن ٹو	انگریزی لفظ، اردو حروف میں
-surjective function	آن ٹو فنکشن	انگریزی لفظ، اردو حروف میں؛ سکول کی کتاب میں: اون ٹو (NCERT، ریاضی، کلاس 12، باب 1)
+surjection	آن ٹو فنکشن	انگریزی لفظ، اردو حروف میں؛ یونیورسٹی کی کتاب میں: بر تفاعل (MANUU، الجبرا، صفحہ 53)
+surjective	آن ٹو	انگریزی لفظ، اردو حروف میں؛ یونیورسٹی کی کتاب میں: بر (MANUU، حقیقی تجزیہ، صفحہ 16)
+surjective function	آن ٹو فنکشن	انگریزی لفظ، اردو حروف میں؛ سکول کی کتاب میں: اون ٹو (NCERT، ریاضی، کلاس 12، باب 1)؛ یونیورسٹی کی کتاب میں: بر تفاعل (MANUU، الجبرا، صفحہ 53)
 syllogism	دو بنیادوں والی دلیل	ہمارا اپنا ترجمہ
 symbol	سمبل	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 1
 symbol code	سمبل کوڈ	انگریزی لفظ، اردو حروف میں
@@ -958,7 +958,7 @@ term	ٹرم	انگریزی لفظ، اردو حروف میں
 term model	ٹرم ماڈل	انگریزی لفظ، اردو حروف میں
 term value	ٹرم کی ویلیو	انگریزی لفظ، اردو حروف میں
 term-labelled	ٹرم کے لیبل والا	انگریزی لفظ، اردو حروف میں
-theorem	تھیورم	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 1؛ سکول کی کتاب میں: مسئلہ (NCERT، ریاضی، کلاس 12، ضمیمہ 1)
+theorem	تھیورم	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 1؛ سکول کی کتاب میں: مسئلہ (NCERT، ریاضی، کلاس 12، ضمیمہ 1)؛ یونیورسٹی کی کتاب میں: قضیہ (MANUU، الجبرا، صفحہ 49)
 theory	تھیوری	انگریزی لفظ، اردو حروف میں
 third-order logic	تھرڈ آرڈر لاجک	انگریزی لفظ، اردو حروف میں
 to defer (a rule)	ٹالنا	ہمارا اپنا ترجمہ
@@ -973,7 +973,7 @@ transfinite	لامتناہی کے پار (کا، والا)	ہمارا اپنا �
 transfinite induction / recursion	لامتناہی کے پار انڈکشن / ریکرژن	ہمارا اپنا ترجمہ
 transition function	ٹرانزیشن فنکشن	انگریزی لفظ، اردو حروف میں
 transition relation	ٹرانزیشن ریلیشن	انگریزی لفظ، اردو حروف میں
-transitive	ٹرانزیٹیو	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 12؛ سکول کی کتاب میں: انتقالی (NCERT، ریاضی، کلاس 12، باب 1)
+transitive	ٹرانزیٹیو	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 12؛ سکول کی کتاب میں: انتقالی (NCERT، ریاضی، کلاس 12، باب 1)؛ یونیورسٹی کی کتاب میں: عبوری، انتقال پذیر (MANUU، الجبرا، صفحہ 54)
 transitive closure	ٹرانزیٹیو کلوژر	انگریزی لفظ، اردو حروف میں
 transitivity	ٹرانزیٹیو ہونا	ہمارا اپنا ترجمہ
 translation (between systems)	ترجمہ	اردو کا عام لفظ
@@ -1013,7 +1013,7 @@ undecidability	ڈیسائیڈیبل نہ ہونا	ہمارا اپنا ترجمہ
 undecidable	اَن ڈیسائیڈیبل	انگریزی لفظ، اردو حروف میں
 undischarged	چالو	اردو کا عام لفظ
 undischarged assumption	چالو مفروضہ	ہمارا اپنا ترجمہ
-union	یونین	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 8؛ سکول کی کتاب میں: اتحاد (NCERT، ریاضی، کلاس 11، باب 1)
+union	یونین	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 8؛ سکول کی کتاب میں: اتحاد (NCERT، ریاضی، کلاس 11، باب 1)؛ یونیورسٹی کی کتاب میں: اجماع (MANUU، حقیقی تجزیہ، صفحہ 16)
 unique readability	ایک ہی طرح سے پڑھا جانا	ہمارا اپنا ترجمہ
 unit circle; plane; origin	اکائی کا دائرہ؛ سطح؛ اوریجن	ہمارا اپنا ترجمہ
 universal (frame, relation)	سب کو جوڑنے والا	ہمارا اپنا ترجمہ
@@ -1028,7 +1028,7 @@ unordered pair	بغیر ترتیب کا جوڑا	اردو کا عام لفظ
 unsatisfiable	کہیں پورا نہ اتر سکنے والا	ہمارا اپنا ترجمہ
 unsolvable	حل نہیں ہو سکتا	ہمارا اپنا ترجمہ
 update	اپ ڈیٹ	انگریزی لفظ، اردو حروف میں
-upper bound	اوپری حد	اردو کا عام لفظ
+upper bound	اوپری حد	اردو کا عام لفظ؛ یونیورسٹی کی کتاب میں: بالائی محدود (MANUU، حقیقی تجزیہ، صفحہ 12)
 urelement	یور ایلیمنٹ	انگریزی لفظ، اردو حروف میں
 used / new prefix	استعمال ہو چکا / نیا پریفکس	ہمارا اپنا ترجمہ
 vacuously true	کھوکھلا سچ	ہمارا اپنا ترجمہ
@@ -1039,7 +1039,7 @@ valuation	ویلیوایشن	انگریزی لفظ، اردو حروف میں
 value	ویلیو	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 1
 value of a function	فنکشن کی ویلیو	انگریزی لفظ، اردو حروف میں
 value-range (Frege)	ویلیو رینج	انگریزی لفظ، اردو حروف میں
-variable	ویری ایبل	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 1
+variable	ویری ایبل	Virtual University of Pakistan، MTH202 (Discrete Mathematics)، لیکچر 1؛ یونیورسٹی کی کتاب میں: متغیر (MANUU، علم احصا، صفحہ 161)
 variable assignment	ویری ایبل اسائنمنٹ	انگریزی لفظ، اردو حروف میں
 veridicality	سچائی	ہمارا اپنا ترجمہ
 vertex	نوڈ	انگریزی لفظ، اردو حروف میں

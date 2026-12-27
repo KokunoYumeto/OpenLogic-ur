@@ -68,9 +68,10 @@ latexmk -r ../../../latexmkrc completeness
 - لفظوں کے ماخذ، سارے حصوں کو جوڑنا، ٹائپ سیٹنگ اور جانچ: Claude Opus 5.6 (Anthropic, effort max)۔
 - ٹائپ سیٹنگ کی فائلیں [پنجابی والے ایڈیشن](https://github.com/KokunoYumeto/OpenLogic-pnb-Arab-PK) سے لی گئی ہیں: Gemini 4 Neon (Google, effort extra high) اور Claude Opus 5.5 (Anthropic, effort high اور max)۔
 - صفحے [شروع کرنے سے پہلے](pehle/README.md)، دسمبر 2026: Claude Opus 5.6 (Anthropic, effort extra high اور max)۔ ان پر کسی کا کوئی حق نہیں ہے (CC0 1.0)۔
+- انگریزی ٹیکسٹ میں 25 دسمبر 2026 کو ہونے والی درستیوں کا ترجمہ: Claude Opus 5.6 (Anthropic, effort high)؛ انگریزی کے ساتھ ملا کر پڑھنا: Claude Opus 5.6 (Anthropic, effort medium)۔
 - انتظام: Floris Alderliefste۔
 
-انگریزی ٹیکسٹ کی جو صورت یہاں ہے، وہ revision `1e06e297` ہے۔
+انگریزی ٹیکسٹ کی جو صورت یہاں ہے، وہ revision `b7816c38` ہے۔
 
 لائسنس: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/deed.ur)۔ [تصویروں](https://github.com/OpenLogicProject/photos) کی اپنی شرطیں ہیں؛ وہ کتاب کے آخر میں لکھی ہیں۔ فونٹ SIL Open Font License کے تحت ہے (`fonts/OFL.txt`)۔
 

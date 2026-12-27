@@ -32,12 +32,12 @@
 \begin{defn}[ابتدائی پوری حالت]
 انپٹ $I \in \Sigma^*$ کے لیے $M$ کی \emph{ابتدائی پوری حالت} (initial configuration) یہ ہے:
 \[
-\tuple{\TMendtape \frown I, 1, q_0}.
+\tuple{\TMendtape \frown I \frown \TMblank, 1, q_0}.
 \]
 \end{defn}
 
 \begin{explain}
-سمبل~$\frown$ کا مطلب ہے \emph{سرے سے سرا جوڑنا}: انپٹ والی سٹرنگ بائیں سرے کے نشان سے ٹھیک لگ کر شروع ہوتی ہے۔
+سمبل~$\frown$ کا مطلب ہے \emph{سرے سے سرا جوڑنا}: انپٹ والی سٹرنگ بائیں سرے کے نشان کی دائیں طرف، اس سے ٹھیک لگ کر شروع ہوتی ہے۔ آخر والا~$\TMblank$ یہ یقینی بناتا ہے کہ انپٹ خالی ہو، تب بھی خانہ~$1$ موجود ہو۔
 \end{explain}
 
 \begin{defn}

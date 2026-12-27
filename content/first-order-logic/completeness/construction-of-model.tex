@@ -113,7 +113,7 @@ $\Value{t}{M(\Gamma^*)} = t$۔
   \iftag{probEx}{یہ سوال آپ کے لیے ہے۔}{\olref[syn][ass]{prop:sat-quant} سے
     $\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ تبھی اور صرف تبھی جب کم سے کم ایک ویری ایبل
     اسائنمنٹ~$s$ کے لیے $\Sat{M(\Gamma^*)}{!A(x)}[s]$ ہو۔ $\Domain{M(\Gamma^*)}$ میں
-    زبان~$\Lang{L}$ کی بند ٹرمیں ہی ہیں، اس لیے ایسا تبھی اور صرف تبھی ہوتا ہے جب کم سے کم ایک بند ٹرم~$t$ ایسی ہو کہ $s(x) = t$ اور $\Sat{M(\Gamma^*)}{!A(x)}[s]$۔
+    زبان~$\Lang{L}$ کی بند ٹرمیں ہی ہیں، اس لیے ایسا تبھی اور صرف تبھی ہوتا ہے جب کوئی ویری ایبل اسائنمنٹ~$s$ اور کوئی بند ٹرم~$t$ ایسی ہوں کہ $s(x) = t$ اور $\Sat{M(\Gamma^*)}{!A(x)}[s]$۔
     \olref[fol][syn][ext]{prop:ext-formulas} سے، $s(x) = t$ ہونے پر
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$ تبھی اور صرف تبھی جب $\Sat{M(\Gamma^*)}{!A(t)}[s]$۔ اور
     \olref[fol][syn][ass]{prop:sentence-sat-true} سے $\Sat{M(\Gamma^*)}{!A(t)}[s]$ تبھی اور
@@ -212,19 +212,19 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ تبھی اور صرف 
   \iftag{probAll}{
     \indcase!{!A}{\lforall[x][!B(x)]}{}}{
     \indcase{!A}{\lforall[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ تبھی اور صرف تبھی جب ہر
-      ٹرم~$t$ کے لیے $\Sat{M(\Gamma^*)}{!B(t)}$ ہو
+      بند ٹرم~$t$ کے لیے $\Sat{M(\Gamma^*)}{!B(t)}$ ہو
       (\olref{prop:quant-termmodel})۔ انڈکشن کے مفروضے سے ایسا تبھی اور صرف تبھی ہوتا ہے جب ہر
-      ٹرم~$t$ کے لیے $!B(t) \in \Gamma^*$ ہو۔ اور
+      بند ٹرم~$t$ کے لیے $!B(t) \in \Gamma^*$ ہو۔ اور
       \olref[hen]{prop:saturated-instances} سے یہ تبھی اور صرف تبھی ہوتا ہے جب
-      $\lforall[x][!A(x)] \in \Gamma^*$۔}}}{}
+      $\lforall[x][!B(x)] \in \Gamma^*$۔}}}{}
 
 \tagitem{prvEx}{
   \iftag{probEx}{
     \indcase!{!A}{\lexists[x][!B(x)]}{}}{
     \indcase{!A}{\lexists[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ تبھی اور صرف تبھی جب کم سے
-      کم ایک ٹرم~$t$ کے لیے $\Sat{M(\Gamma^*)}{!B(t)}$ ہو
+      کم ایک بند ٹرم~$t$ کے لیے $\Sat{M(\Gamma^*)}{!B(t)}$ ہو
       (\olref{prop:quant-termmodel})۔ انڈکشن کے مفروضے سے ایسا تبھی اور صرف تبھی ہوتا ہے جب کم سے کم
-      ایک ٹرم~$t$ کے لیے $!B(t) \in \Gamma^*$ ہو۔ اور
+      ایک بند ٹرم~$t$ کے لیے $!B(t) \in \Gamma^*$ ہو۔ اور
       \olref[hen]{prop:saturated-instances} سے یہ تبھی اور صرف تبھی ہوتا ہے جب
       $\lexists[x][!B(x)] \in \Gamma^*$۔}}}{}
 }{}

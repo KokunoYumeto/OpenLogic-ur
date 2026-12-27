@@ -77,11 +77,11 @@ $\Gamma^* \Proves \Atom{R}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}$،
 
 \begin{defn}
 مان لیجیے $\Gamma^*$ زبان~$\Lang L$ کا ایک تضاد سے پاک اور !!{complete} سیٹ ہے، $t$ ایک بند ٹرم ہے، اور $\approx$ وہی ہے جو پچھلی
-تعریف میں تھا۔ تب:
+تعریف میں تھا۔ مان لیجیے $T_0$ زبان~$\Lang L$ کی بند ٹرموں کا سیٹ ہے۔ تب:
 \[
-\equivrep{t}{\approx} = \Setabs{t'}{t'\in \Trm[L], t \approx t'}
+\equivrep{t}{\approx} = \Setabs{t'}{t'\in T_0, t \approx t'}
 \]
-اور $\equivclass{\Trm[L]}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in \Trm[L]}$۔
+اور $\equivclass{T_0}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in T_0}$۔
 \end{defn}
 
 \begin{defn}
@@ -89,7 +89,7 @@ $\Gamma^* \Proves \Atom{R}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}$،
 مان لیجیے $\Struct M = \Struct M(\Gamma^*)$ سیٹ~$\Gamma^*$ کا وہی ٹرم ماڈل ہے جو \olref[mod]{defn:termmodel} میں ہے۔ تب
 $\Struct{\equivclass{M}{\approx}}$ یہ !!{structure} ہے:
 \begin{enumerate}
-\item $\Domain{\equivclass{M}{\approx}} = \equivclass{\Trm[L]}{\approx}$۔
+\item $\Domain{\equivclass{M}{\approx}} = \equivclass{T_0}{\approx}$۔
 \item $\Assign{c}{\equivclass{M}{\approx}} = \equivrep{c}{\approx}$
 \item $\Assign{f}{\equivclass{M}{\approx}}(\equivrep{t_1}{\approx}, \dots,
   \equivrep{t_n}{\approx}) = \equivrep{\Atom{f}{t_1,\dots, t_n}}{\approx}$
@@ -102,7 +102,7 @@ $\Struct{\equivclass{M}{\approx}}$ یہ !!{structure} ہے:
 
 \begin{explain}
 غور کیجیے کہ $\Assign{f}{\equivclass{M}{\approx}}$ اور $\Assign{R}{\equivclass{M}{\approx}}$ کو
-$\equivclass{\Trm[L]}{\approx}$ کے ممبروں کے لیے طے کرتے وقت ہم نے ان ممبروں کو $\equivrep{t}{\approx}$ لکھا ہے، یعنی ان کے
+$\equivclass{T_0}{\approx}$ کے ممبروں کے لیے طے کرتے وقت ہم نے ان ممبروں کو $\equivrep{t}{\approx}$ لکھا ہے، یعنی ان کے
 \emph{نمائندوں} (representatives)~$t \in \equivrep{t}{\approx}$ کے ذریعے ان کی بات کی ہے۔ ہمیں یقینی بنانا ہوگا کہ یہ تعریفیں
 اس پر منحصر نہ ہوں کہ نمائندے کون سے چنے گئے۔ یعنی اگر کوئی اور نمائندے~$t'$ چنے جائیں، جن سے وہی ایکویولینس کلاسیں بنتی ہوں
 ($\equivrep{t}{\approx} = \equivrep{t'}{\approx}$)، تو بھی تعریفوں سے وہی نتیجہ ملنا چاہیے۔ مثلاً، اگر $R$ ایک جگہ والا

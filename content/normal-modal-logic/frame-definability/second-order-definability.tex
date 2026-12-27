@@ -18,10 +18,10 @@
 آنے والے ہر !![obl]{propositional variable}~$\Obj p_i$ کے لیے ایک جگہ والا !!{predicate}~$P_i$ بھی ہے۔
 
 \begin{defn}
-  \emph{سٹینڈرڈ ترجمہ}~$\ST_x(!A)$ انڈکشن سے اس طرح طے ہوتا ہے:
+  \emph{سٹینڈرڈ ترجمہ}~$\ST_x(!A)$ انڈکشن سے نیچے لکھے طریقے سے طے ہوتا ہے۔ موڈل آپریٹروں والے کیسوں میں $y$ کوئی نیا ویری ایبل چنیے، اور ضرورت ہو تو بندھے ویری ایبلوں کے نام بدل لیجیے:
   \begin{enumerate}
   \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \lfalse$۔}}{}
-  \tagitem{prvTrue}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \ltrue$۔}}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\ST_x(\indfrm) = \ltrue$۔}}{}
   \item \indcase{!A}{\Obj p_i}{$\ST_x(\indfrm) = \Atom{P_i}{x}$۔}
   \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\ST_x(\indfrm) = \lnot \ST_x(!B)$۔}}{}
   \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
@@ -75,7 +75,7 @@ $Q$ کو دیا گیا دو جگہوں والا ریلیشن پہنچ کا ری�
 \end{prop}
 
 \begin{proof}
-  $\Sat{F'}{!A'}$ تبھی اور صرف تبھی جب یہ صحیح ہو: ہر اس !![obl]{structure}~$\mModel{M'}$ کے لیے، جس میں $i = 1$،
+  $\Sat{F'}{!A'}$ تبھی اور صرف تبھی جب یہ صحیح ہو: $\Struct{F'}$ کی ہر اس ایکسپینشن~$\Struct{M'}$ کے لیے، جس میں $\Domain{M'}=W$ اور $\Assign{Q}{M'}=R$ ہے اور $i = 1$،
   \dots،~$n$ کے لیے $\Assign{P_i}{M'} \subseteq W$ ہے، اور ہر اس $s$ کے لیے، جس میں $s(x) \in W$ ہے،
   $\Sat{M'}{\ST_x(!A)}[s]$۔ \olref{prop:st} سے، ایسا تبھی اور صرف تبھی ہوتا ہے جب~$\mModel{F}$ پر بنے ہر
   ماڈل~$\mModel{M}$ اور ہر دنیا~$w \in W$ کے لیے $\mSat{M}{!A}[w]$ ہو، یعنی جب $\mModel{F} \Entails !A$ ہو۔
@@ -84,7 +84,7 @@ $Q$ کو دیا گیا دو جگہوں والا ریلیشن پہنچ کا ری�
 \begin{defn}
   مان لیجیے سیکنڈ آرڈر زبان میں دو جگہوں والا ایک ہی !!{predicate}~$P$ ہے۔ فریموں کی کلاس~$\mClass{F}$ کی
   \emph{سیکنڈ آرڈر تعریف دی جا سکتی ہے} (second-order definable) اگر اس زبان میں ایسا کوئی !!{sentence}~$!A$ ہو،
-  جس کے کوانٹیفائر صرف مونیڈک سیٹ ویری ایبلوں پر چلتے ہوں، اور جس کے لیے یہ صحیح ہو:
+  جس کے سیکنڈ آرڈر کوانٹیفائر صرف مونیڈک سیٹ ویری ایبلوں پر چلتے ہوں، اور جس کے لیے یہ صحیح ہو:
   $\mModel{F} = \tuple{W, R} \in \mClass{F}$ تبھی اور صرف تبھی جب اس !![obl]{structure}~$\Struct{M}$ میں
   $\Sat{M}{!A}$ ہو جس کا $\Domain{M} = W$ اور $\Assign{P}{M} = R$ ہے۔
 \end{defn}
@@ -108,9 +108,10 @@ $Q$ کو دیا گیا دو جگہوں والا ریلیشن پہنچ کا ری�
 ظاہر ہے، اس کا مطلب یہی ہوا کہ یہ دونوں جملے ایکویولینٹ (equivalent) ہیں۔ اس بات کا یقین آپ براہ راست بھی کر سکتے ہیں۔ پہلے
 مان لیجیے کہ سیکنڈ آرڈر جملہ کسی !![obl]{structure}~$\Struct{M}$ میں سچ ہے۔ $x$ اور $X$ دونوں پر ``ہر'' لگا ہے،
 اس لیے باقی حصہ ہر $x \in W$ اور ہر سیٹ~$X \subseteq W$ کے لیے لازماً صحیح ہوگا، اور اس لیے سیٹ $\Setabs{z}{Rxz}$ کے لیے
-بھی، جہاں $R = \Assign{Q}{M}$ ہے۔ تو جس بھی~$s$ کے لیے $s(x) \in W$ اور $s(X) = \Setabs{z}{Rxz}$ ہو، اس کے لیے ہمیں
+بھی، جہاں $R = \Assign{Q}{M}$ ہے۔ تو جس بھی~$s$ کے لیے $s(x) \in W$ اور $s(X) =
+\Setabs{z}{R s(x) z}$ ہو، اس کے لیے ہمیں
 $\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
-    \Atom{X}{y})] \lif \Atom{X}{x}}$ ملتا ہے۔ لیکن $s(X)$ کو ہم نے جس طرح چنا ہے، اس سے اس کا مطلب ہوا
+    \Atom{X}{y})] \lif \Atom{X}{x}}[s]$ ملتا ہے۔ لیکن $s(X)$ کو ہم نے جس طرح چنا ہے، اس سے اس کا مطلب ہوا
 $\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
     \Atom{Q}{x,y})] \lif \Atom{Q}{x,x}}[s]$، اور یہ $\Atom{Q}{x,x}$ کے ایکویولینٹ ہے، کیونکہ کنڈیشنل کا پہلا حصہ
 ویلیڈ ہے۔ اور $s(x)$ کچھ بھی ہو سکتا ہے، اس لیے $\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$۔

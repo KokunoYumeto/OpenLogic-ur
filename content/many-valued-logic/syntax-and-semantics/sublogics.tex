@@ -28,7 +28,8 @@
     \item\ollabel{prop:lif} $\tf{\lif}[\Log L](x,y) = \tf{\lif}[\LogCL](x,y)$،
     اگر $x, y \in \{\True, \False\}$۔
   \end{enumerate}
-  تب~$V$ میں ایسی کوئی بھی ویلیوایشن $\pAssign v$ لیں جس میں ہر~$p$ کے لیے $\pAssign v(p) \in \{\True,\False\}$، تو $\pValue v[\Log L](!A) = \pValue
+  تب~$V$ میں ایسی کوئی بھی ویلیوایشن $\pAssign v$ لیں جس میں ہر !![obl]{propositional variable}~$p$ کے لیے $\pAssign v(p) \in \{\True,\False\}$، تو ہر اس !![obl]{formula}~$!A$ کے لیے، جو
+  !![obl]{propositional variable}s سے صرف یہی آپریٹر لگا کر بنا ہو، $\pValue v[\Log L](!A) = \pValue
   v[\LogCL](!A)$۔
 \end{prop}
 
@@ -73,6 +74,6 @@
   = \True$، اور $\pValue v[\LogCL](!B) = \False$۔ کیونکہ $\True, \False \in V$، اس لیے !!{valuation}~$\pAssign v$
   لاجک~$\Log L$ کے لیے بھی !!a{valuation} ہے۔ \olref{prop:mvl-cl} سے ہر $!A \in \Gamma$ کے لیے $\pValue v[\Log L](!A) =
   \True$، اور $\pValue v[\Log L](!B) = \False$۔ کیونکہ $\True \in V^+$ اور $\False \notin V^+$، اس کا مطلب ہے کہ
-  $\pAssign v \Entails[\Log L] \Gamma$ اور $\pAssign v \Entails/[\Log L] !B$، یعنی $\Gamma \Entails/[\Log L] !B$۔
+  $\pSat{v}{\Gamma}[\Log L]$ اور $\pSat/{v}{!B}[\Log L]$، یعنی $\Gamma \Entails/[\Log L] !B$۔
 \end{proof}
 \end{document}

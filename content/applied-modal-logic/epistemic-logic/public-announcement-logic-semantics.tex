@@ -96,10 +96,14 @@ $\mSat{M}{[p] \Knows_b p}[w_1]$۔ لیکن اعلان کے نتیجے کے با�
 $\mSat{M}{[p]\CKnows_{\{a,b\}} p}[w_1]$ صحیح ہے۔ دوسرے لفظوں میں، $p$ کا اعلان ہونے کے بعد وہ \emph{مشترک علم} بن جاتا ہے۔
 
 لیکن ذہن میں سوال اٹھ سکتا ہے کہ کیا یہ ہر حال میں صحیح ہے، یعنی کیا~$!A$ کے سچے اعلان سے $!A$ \emph{ہمیشہ} مشترک علم بن
-جائے گا۔ شاید آپ کو حیرانی ہو، لیکن جواب ہے: نہیں۔ سچ تو یہ ہے کہ ایسے !![obl]{formula}s کا سچا اعلان بھی ممکن ہے جو اعلان ہوتے ہی سچ نہیں رہتے۔ مثلاً، سوچیے کہ \olref{fig:announcement-example} میں دنیا~$w_1$ پر $p \land \lnot \Knows_b p$ کا اعلان کرنے سے کیا ہوگا۔ اصل
-میں $\mModel M \mid p$ اور $\mModel M \mid (p \land \lnot \Knows_b p)$ ایک ہی ماڈل ہیں۔ لیکن، جیسا ہم دیکھ چکے ہیں،
-$\mSat{M \mid p}{\Knows_b p}[w'_1]$ ہے۔ اس لیے
-$\mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot (p \land \lnot \Knows_b p)}[w'_1]$۔ تو یہ ایسا !!{formula} ہے جو اعلان ہو جانے
+جائے گا۔ شاید آپ کو حیرانی ہو، لیکن جواب ہے: نہیں۔ سچ تو یہ ہے کہ ایسے !![obl]{formula}s کا سچا اعلان بھی ممکن ہے جو اعلان ہوتے ہی سچ نہیں رہتے۔ مثلاً، سوچیے کہ \olref{fig:announcement-example} میں دنیا~$w_1$ پر $p \land \lnot \Knows_b p$ کا اعلان کرنے سے کیا ہوگا۔ چونکہ
+$\mSat{M}{\Knows_b p}[w_3]$ ہے، اس لیے $\mModel M \mid (p \land \lnot \Knows_b p)$ وہی ماڈل ہے جو $\mModel M \mid p$ ہے، بس اس میں~$w'_3$ نہیں ہے۔
+دونوں ماڈلوں میں شخص~$b$ کے لیے~$w'_1$ سے صرف ایک ہی دنیا تک پہنچ ہے، یعنی خود~$w'_1$ تک؛ اس لیے جیسے $\mSat{M \mid p}{\Knows_b p}[w'_1]$ ہے،
+ویسے ہی $\mSat{M \mid (p \land \lnot \Knows_b p)}{\Knows_b p}[w'_1]$ بھی ہے۔ اس لیے
+\[
+\mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot (p \land \lnot \Knows_b p)}[w'_1],
+\]
+تو یہ ایسا !!{formula} ہے جو اعلان ہو جانے
 کے بعد جھوٹ ہو جاتا ہے۔ 
 
 \end{document}

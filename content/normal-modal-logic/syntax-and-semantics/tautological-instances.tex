@@ -60,7 +60,7 @@
         \Leftrightarrow {} &
         \mSat{M}{\SSubst{\lnot !B}{\subst{!D_1}{p_1}, \dots,
           \subst{!D_n}{p_n}}}[w]\\
-        &\qquad \text{$\pSat{v}{}$ کی تعریف سے۔}
+        &\qquad \text{$\mSat{M}{}[w]$ کی تعریف سے۔}
       \end{align*}}}{}
   \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{
       \begin{align*}
@@ -111,7 +111,7 @@
       \end{align*}}}{}
   \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{
       \begin{align*}
-        \pSat{v}{!B \lif !C} \Leftrightarrow {} &
+        \pSat{v}{!B \liff !C} \Leftrightarrow {} &
         \text{یا تو $\pSat{v}{!B}$ اور $\pSat{v}{!C}$}\\
         & \text{یا $\pSat/{v}{!B}$ اور $\pSat/{v}{!C}$}\\
         &\qquad \text{$\pSat{v}{}$ کی تعریف سے}\\

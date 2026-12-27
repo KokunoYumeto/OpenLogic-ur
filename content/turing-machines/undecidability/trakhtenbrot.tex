@@ -17,7 +17,7 @@
   لیکن جملوں کے ویلیڈ ہونے اور پورا اتر سکنے کی تعریف میں ہر طرح کے !!{structure}s آتے ہیں، فائنائٹ بھی اور لامتناہی بھی۔ آپ کو لگ سکتا ہے کہ یہ فیصلہ کرنا زیادہ آسان ہوگا کہ کوئی !!a{sentence} کسی فائنائٹ !!{structure} میں پورا اتر سکتا ہے یا نہیں (یا سارے فائنائٹ !![obl]{structure}s میں ویلیڈ ہے یا نہیں)۔ فیصلے کا مسئلہ حل نہیں ہو سکتا، اس کے ثبوت کو ہم تھوڑا بدل کر دکھا سکتے ہیں کہ ایسا نہیں ہے۔
 
   پہلے، اگر آپ \olref[ver]{lem:halt-if-valid} کے ثبوت پر واپس جائیں، تو دیکھیں گے کہ وہاں ہم نے~$!T(M,w)$ کا ایک ماڈل~$\Struct M$ بنایا تھا، جو ٹھیک ٹھیک بتاتا ہے کہ انپٹ~$w$ پر چلانے سے مشین~$M$ کیا کیا کرتی ہے۔ اس ماڈل کا ڈومین~$\Nat$ تھا، یعنی لامتناہی۔ لیکن اگر $M$ انپٹ~$w$ پر سچ مچ رکتی ہے، تو ہم اسی طرح ایک فائنائٹ ماڈل~$\Struct M'$ بنا سکتے ہیں۔ مان لیجیے انپٹ~$w$ پر چلانے سے $M$ ٹھیک~$k$ قدموں کے بعد رکتی ہے۔ ڈومین~$\Domain{M'}$ کے لیے سیٹ
-  $\{0, \dots, n\}$ لیجیے، جہاں $n$ ان دونوں میں سے جو بڑا ہو، وہ ہے: $k$، اور~$w$ کی لمبائی۔ اور مان لیجیے
+  $\{0, \dots, n\}$ لیجیے، جہاں $n$ ان دونوں میں سے جو بڑا ہو، اس سے~$1$ زیادہ ہے: $k$، اور~$w$ کی لمبائی۔ اور مان لیجیے
   \[
     \Assign{\prime}{M'}(x) = 
     \begin{cases}
@@ -32,11 +32,12 @@
   جائیں۔
 
   \begin{prob}
-    مان لیجیے $M$ ایسی ٹیورنگ مشین ہے جس میں ایک ہی سٹیٹ $q_0$ ہے اور ایک ہی ہدایت $\delta(q_0,\TMblank) = \tuple{q,\TMblank,\TMstay}$ ہے۔ مان لیجیے $\Domain{M''} = \{0, 1, 2\}$، $\Assign{\prime}{M''}(0) = \Assign{\prime}{M'}(1) = 1$ اور $\Assign{\prime}{M''}(2) = 2$، اور $\Assign{<}{M''} = \{\tuple{0,1}, \tuple{1,1}, \tuple{2,2}\}$۔ $\Assign{\Obj Q_{q_0}}{M''}$، $\Assign{\Obj S_{\TMblank}}{M''}$ اور $\Assign{\Obj S_{\TMendtape}}{M''}$ کی تعریف ایسے
+    مان لیجیے $M$ ایسی ٹیورنگ مشین ہے جس میں ایک ہی سٹیٹ $q_0$ ہے اور ایک ہی ہدایت $\delta(q_0,\TMblank) = \tuple{q_0,\TMblank,\TMstay}$ ہے۔ مان لیجیے $\Domain{M''} = \{0, 1, 2\}$، $\Assign{\prime}{M''}(0) =
+    \Assign{\prime}{M''}(1) = 1$ اور $\Assign{\prime}{M''}(2) = 2$، اور $\Assign{<}{M''} = \{\tuple{0,1}, \tuple{1,1}, \tuple{2,2}\}$۔ $\Assign{\Obj Q_{q_0}}{M''}$، $\Assign{\Obj S_{\TMblank}}{M''}$ اور $\Assign{\Obj S_{\TMendtape}}{M''}$ کی تعریف ایسے
     دیجیے کہ $!T(M,\emptyseq)$ اور $!E(M,\emptyseq)$ سچ ہو جائیں، اور سمجھائیے کہ وہ سچ کیوں ہیں۔ اشارہ: دیکھیے کہ $\delta(q_0, \TMendtape)$ کی ویلیو نہیں ہے۔ جانچ لیجیے کہ
     \begin{align*}
     & \Obj Q_{q_0}(\num{1}, \num{n}) \land \Obj S_{\TMendtape}(\num{0}, \num{n})
-      \land 
+      \land
       \lforall[x][(\num{0} < x \lif \Obj S_\TMblank(x, \num{n}))] \text{\quad ہر $n \in \Nat$ کے لیے}\\
     & \lexists[y][(\Obj Q_{q_0}(\num{0}, y) \land \Obj S_{\TMendtape}(\num{0}, y))]
     \end{align*}
@@ -67,7 +68,7 @@
 & \lforall[x][\lforall[y][
     ((\Obj Q_{q_i}(x', y) \land \Obj S_{\sigma}(x', y)) \lif {}]]\\
 & \qquad   (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x', y') \land
-!A(x, y))) \land {}\\
+!A(x', y) \land !B(y'))) \land {}\\
 & \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
     y)) \lif {}]\\
 & \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0},
@@ -93,18 +94,18 @@
   مان لیجیے $\Struct{M'}$ ویسا ہی ہے جیسا \olref[ver]{lem:halt-if-valid} کے ثبوت میں تھا، بس اتنا چھوڑ کر کہ
   \begin{align*}
     \Domain{M'} & = \{0, \dots, n\},\\
-    \Assign{\prime}{M'}(x) & = 
+    \Assign{\prime}{M'}(x) & =
     \begin{cases}
       x + 1 &\text{اگر $x < n$}\\
       n &\text{ورنہ،}
     \end{cases} \\
     \tuple{x,y} \in \Assign{<}{M'} &\text{تبھی اور صرف تبھی جب $x < y$ یا $x = y = n$ ہو،}
   \end{align*}
-  جہاں $n = \max(k,\len{w})$ ہے، اور $k$ وہ سب سے چھوٹا نمبر ہے جس کے لیے انپٹ~$w$ پر چلانے سے~$k$ قدموں کے بعد $M$ رک چکی ہو۔ $\Sat{M'}{!T'(M,w) \land !E(M,w)}$ ہے، اس کی جانچ ہم سوالوں کے لیے چھوڑتے ہیں۔
+  جہاں $n = \max(k,\len{w}) + 1$ ہے، اور $k$ وہ سب سے چھوٹا نمبر ہے جس کے لیے انپٹ~$w$ پر چلانے سے~$k$ قدموں کے بعد $M$ رک چکی ہو۔ $\Sat{M'}{!T'(M,w) \land !E(M,w)}$ ہے، اس کی جانچ ہم سوالوں کے لیے چھوڑتے ہیں۔
 \end{proof}
 
 \begin{prob}
-  $\Sat{M'}{!T(M,w) \land E(M,w)}$ ثابت کر کے \olref[tur][und][tra]{lem:halts-sat} کا ثبوت پورا کیجیے۔
+  $\Sat{M'}{!T'(M,w) \land !E(M,w)}$ ثابت کر کے \olref[tur][und][tra]{lem:halts-sat} کا ثبوت پورا کیجیے۔
 \end{prob}
 
 \begin{lem}\ollabel{lem:sat-halts}
@@ -112,14 +113,14 @@
 \end{lem}
 
 \begin{proof}
-  ہم کانٹراپازیٹیو دکھاتے ہیں: اگر $M$ رکتی نہیں، تو کوئی فائنائٹ ماڈل بھی نہیں ہے۔ مان لیجیے~$w$ پر چلانے سے $M$ نہیں رکتی۔ اگر $!T'(M,w) \land !E(M,w)$ کا کوئی ماڈل ہے ہی نہیں، تو کام ہو گیا۔ تو مان لیجیے جملے~$!T(M,w) \land !E(M, w)$ کا ایک ماڈل $\Struct{M}$ ہے۔ ہمیں دکھانا ہے کہ وہ فائنائٹ نہیں ہو سکتا۔
+  ہم کانٹراپازیٹیو دکھاتے ہیں: اگر $M$ رکتی نہیں، تو کوئی فائنائٹ ماڈل بھی نہیں ہے۔ مان لیجیے~$w$ پر چلانے سے $M$ نہیں رکتی۔ اگر $!T'(M,w) \land !E(M,w)$ کا کوئی ماڈل ہے ہی نہیں، تو کام ہو گیا۔ تو مان لیجیے جملے~$!T'(M,w) \land !E(M, w)$ کا ایک ماڈل $\Struct{M}$ ہے۔ ہمیں دکھانا ہے کہ وہ فائنائٹ نہیں ہو سکتا۔
 
-  ٹھیک \olref[ver]{lem:config} کی طرح ہم ثابت کر سکتے ہیں کہ اگر انپٹ~$w$ پر چلانے سے~$n$ قدموں کے بعد~$M$ رکی نہیں ہے، تو $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$۔ انپٹ~$w$ پر چلانے سے $M$ رکتی ہی نہیں، اس لیے ہر~$n \in \Nat$ کے لیے $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$ ہے۔ غور کیجیے کہ \olref[rep]{prop:mlessk} سے ہر~$k < n$ کے لیے $!T'(M,w) \Entails \num{k} < \num{n}$ ہے۔ اور $!B(\num{n}) \Entails \num{k} <
+  ٹھیک \olref[ver]{lem:config} کی طرح ہم ثابت کر سکتے ہیں کہ اگر انپٹ~$w$ پر چلانے سے~$n$ قدموں کے بعد~$M$ رکی نہیں ہے، تو $!T'(M,w) \Entails !C(M, w, n)$، اور اگر $n > 0$ ہو، تو $!T'(M,w) \Entails !B(\num{n})$ بھی۔ انپٹ~$w$ پر چلانے سے $M$ رکتی ہی نہیں، اس لیے ہر~$n > 0$ کے لیے $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$ ہے۔ غور کیجیے کہ \olref[rep]{prop:mlessk} سے ہر~$k < n$ کے لیے $!T'(M,w) \Entails \num{k} < \num{n}$ ہے۔ اور $!B(\num{n}) \Entails \num{k} <
   \num{n} \lif \eq/[\num{k}][\num{n}]$ بھی ہے۔ تو ہر~$k < n$ کے لیے $\Sat{M}{\eq/[\num{k}][\num{n}]}$ ہے، یعنی لامتناہی ٹرمیں~$\num{k}$ ہیں، اور~$\Struct{M}$ میں سب کی ویلیو ضرور الگ الگ ہوگی۔ لیکن اس کے لیے ضروری ہے کہ $\Domain{M}$ لامتناہی ہو۔ اس لیے $\Struct{M}$، یعنی جملے~$!T'(M,w) \land !E(M, w)$ کا یہ ماڈل، فائنائٹ نہیں ہو سکتا۔
 \end{proof}
 
 \begin{prob}
-  \olref[tur][und][tra]{lem:sat-halts} کا ثبوت پورا کیجیے۔ اس کے لیے ثابت کیجیے کہ اگر انپٹ~$w$ پر چلانے سے~$n$ قدموں کے بعد~$M$ رکی نہیں ہے، تو $!T'(M,w) \Entails !B(\num{n})$۔
+  \olref[tur][und][tra]{lem:sat-halts} کا ثبوت پورا کیجیے۔ اس کے لیے ثابت کیجیے کہ اگر انپٹ~$w$ پر چلانے سے~$n$ قدموں کے بعد~$M$ رکی نہیں ہے اور $n > 0$ ہے، تو $!T'(M,w) \Entails !B(\num{n})$۔
 \end{prob}
 
 \begin{thm}[ٹراخٹنبروٹ کی تھیورم]

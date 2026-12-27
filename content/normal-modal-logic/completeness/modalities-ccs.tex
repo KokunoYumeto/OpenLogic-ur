@@ -37,7 +37,7 @@ $\mSat{M^\Sigma}{!A}[\Delta]$ تبھی اور صرف تبھی جب $!A \in \Delt
   ہے۔ ``تبھی اور صرف تبھی جب'' کے بائیں طرف والی شرط کو ہم اور مختصر طور پر ایسے لکھ سکتے ہیں:
   $\Setabs{!A}{\Box!A \in \Delta} \subseteq \Delta'$۔}{بائیں سے دائیں والی سمت دیکھیے۔ وہ کہتی ہے: $!A$ کوئی بھی ہو، اور
   $R^\Sigma\Delta\Delta'$ والا $\Delta'$ کوئی بھی ہو، اگر $!A \in \Delta'$، تو $\Diamond!A \in \Delta$۔ اگر ہم یہ طے
-  کر دیں کہ جب بھی ہر $!A \in \Delta'$ کے لیے $\Diamond!A \in \Delta$ ہو، تب $R^\Sigma\Delta\Delta'$ بھی ہو، تو یہ بات صحیح
+  کر دیں کہ $R^\Sigma\Delta\Delta'$ تبھی اور صرف تبھی جب ہر $!A \in \Delta'$ کے لیے $\Diamond!A \in \Delta$ ہو، تو یہ بات صحیح
   ہو جاتی ہے۔ اس شرط کو ہم اور مختصر طور پر ایسے لکھ سکتے ہیں:
   $\Setabs{\Diamond!A}{!A \in \Delta'} \subseteq \Delta$۔}
 
@@ -76,8 +76,8 @@ $\Box^{-1}\Gamma$ میں~$\Gamma$ کے وہ سارے !!{formula}s ہیں جو $\
 \begin{proof}
   اگر $\Gamma \Proves[\Sigma] !A$، تو ایسے $!B_1$، \dots، $!B_k \in \Gamma$ ہیں کہ
   $\Sigma \Proves !B_1 \lif (!B_2 \lif \cdots
-  (!B_n \lif !A)\cdots)$۔ $\Sigma$ نارمل ہے، اس لیے اصول \RK{} سے
-  $\Sigma \Proves \Box!B_1 \lif (\Box!B_2 \lif \cdots (\Box!B_n \lif
+  (!B_k \lif !A)\cdots)$۔ $\Sigma$ نارمل ہے، اس لیے اصول \RK{} سے
+  $\Sigma \Proves \Box!B_1 \lif (\Box!B_2 \lif \cdots (\Box!B_k \lif
   \Box!A)\cdots)$؛ اور ظاہر ہے، $\Box!B_1$، \dots، $\Box!B_k \in \Box\Gamma$۔ اس لیے تعریف سے
   $\Box\Gamma \Proves[\Sigma] \Box !A$۔
 \end{proof}

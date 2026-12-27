@@ -123,6 +123,11 @@ $\iftag{FOL}{\Gamma'}{\Gamma}$ کو بڑھا کر ایسا سیٹ~$\Gamma^*$ ب�
 $\Struct{M(\Gamma^*)}$ ناموں والا ہے۔}{} سچ کے لیما (\olref[mod]{lem:truth}) کا ثبوت یہاں بھی چل جاتا ہے، بس
 \olref[ccs]{prop:ccs}\iftag{FOL}{ اور \olref[hen]{prop:saturated-instances}}{} کے حوالوں کی جگہ
 \olref{prop:fsat-ccs}\iftag{FOL}{ اور \olref{prop:fsat-instances}}{} کے حوالے اسی ترتیب میں رکھنے ہیں۔
+\iftag{FOL}{اگر $\Gamma$ میں~$\eq$ آتا ہو، تو ان کی جگہ ہم \olref[ide]{defn:term-model-factor} والے !!{structure}
+$\Struct{\equivclass{M}{\approx}}$ اور \olref[ide]{lem:truth} سے کام لیتے ہیں۔ \olref[ide]{prop:approx-equiv} ایسے~$\Gamma^*$ کے
+لیے بھی صحیح ہے جو !!{complete} ہو اور فائنائٹ حصوں میں پورا اتر سکے: اگر وہاں بتائی گئی خاصیتوں میں سے ایک بھی ٹوٹتی، تو~$\Gamma^*$ کا
+کوئی ایسا فائنائٹ ذیلی سیٹ ہوتا جو کہیں پورا نہ اتر سکتا، مثلاً $\{\eq[t][t'], \eq[t'][t''], \eq/[t][t'']\}$، اگر $\approx$
+ٹرانزیٹیو نہ ہوتا۔}{}
 \end{proof}
 
 \tagprob{FOL}

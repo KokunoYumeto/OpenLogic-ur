@@ -13,8 +13,8 @@
 پروپوزیشنل لاجک کے جانے پہچانے آپریٹروں کے اصول وہی ہیں جو عام پروپوزیشنل !![obl]{tableau}s میں تھے، بس اب ساتھ میں پریفکس
 بھی لگے ہیں۔ ہر بار، $\sFmla{S}{!A}[\sigma]$ جیسے نشان والے !![obl]{formula} پر اصول لگانے سے جو نئے !!{formula}s بنتے ہیں،
 ان کا پریفکس بھی~$\sigma$ ہی ہوتا ہے۔ یہ بات فوراً سمجھ میں آنی چاہیے: مثلاً، اگر $!A \land !B$ اس دنیا میں سچ ہے جس کا
-نام~$\sigma$ ہے، تو $!A$ اور $!B$ بھی~$\sigma$ میں ہی سچ ہیں (کسی اور دنیا میں نہیں)۔ یہ سارے اصول
-\olref{tab:prop-rules} میں اکٹھے دیے گئے ہیں۔
+نام~$\sigma$ ہے، تو $!A$ اور $!B$ بھی~$\sigma$ میں سچ ہیں (دوسری دنیاؤں کے بارے میں یہ اصول کچھ نہیں کہتا)۔ یہ سارے اصول
+\olref{tab:prop-rules} میں اکٹھے دیے گئے ہیں۔\iftag{prvIff}{ ($!A \liff !B$ کو ہم $(!A \lif !B) \land (!B \lif !A)$ کی مختصر شکل مانتے ہیں۔)}{}
 
 \begin{table}
   \[\def\arraystretch{3}\begin{array}{|c|c|}
@@ -81,7 +81,7 @@
 \[
 \sFmla{\True}{!A}[\sigma] \quad\text{اور}\quad \sFmla{\False}{!A}[\sigma]
 \]
-جہاں $\sigma$ کوئی بھی ایک پریفکس ہو اور $!A$ کوئی بھی ایک !!{formula}۔
+جہاں $\sigma$ کوئی بھی ایک پریفکس ہو اور $!A$ کوئی بھی ایک !!{formula}\iftag{prvFalse}{؛ یا جب اس میں $\sFmla{\True}{\lfalse}[\sigma]$ ہو}{}\iftag{prvTrue}{؛ یا جب اس میں $\sFmla{\False}{\ltrue}[\sigma]$ ہو}{}۔
 
 مفروضہ لکھنے کے اصول بھی عام !![obl]{tableau}s جیسے ہی ہیں، بس مفروضوں پر ہم ہمیشہ پریفکس~$1$ لگاتے ہیں۔ (کون سا پریفکس
 لیں، اس سے فرق نہیں پڑتا، بس سارے مفروضوں کا ایک ہی ہو۔) تو، مثلاً، ہم کہتے ہیں کہ
@@ -185,7 +185,7 @@
             [\pFmla{\False}{\lnot\formula{A}}{1.1},
               just = {\TRule{\False}{\Diamond}[4]}
               [\pFmla{\True}{\formula{A}}{1.1},
-                  just ={\TRule{\True}{\lnot}[5]}, close]
+                  just ={\TRule{\False}{\lnot}[5]}, close]
             ]
           ]
         ]
@@ -212,7 +212,7 @@
   \begin{oltableau}
     [\pFmla{\True}{\lnot\Box\lnot \formula{A}}{1}, just = \TAss
       [\pFmla{\False}{\Box \formula{A}}{1}, just = \TAss
-        [\pFmla{\False}{\formula{A}}{1.1}, just = {\TRule{\True}{\Box}[2]}
+        [\pFmla{\False}{\formula{A}}{1.1}, just = {\TRule{\False}{\Box}[2]}
           [\pFmla{\False}{\Box\lnot\formula{A}}{1},
             just ={\TRule{\True}{\lnot}[1]}
             [\pFmla{\False}{\lnot\formula{A}}{1.1},

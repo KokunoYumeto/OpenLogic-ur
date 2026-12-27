@@ -11,11 +11,11 @@
 \olsection{اقلیدسی ماڈلوں کی فلٹریشنیں}
 
 \olref[acc]{sec} والا طریقہ ان ماڈلوں پر نہیں چلتا جو اقلیدسی ہوں، اور ان پر بھی نہیں جو سیریل اور اقلیدسی دونوں ہوں۔
-\olref{fig:ser-eucl} میں اوپر والا ماڈل دیکھیے، جو اقلیدسی بھی ہے اور سیریل بھی۔ مان لیجیے $\Gamma = \{p, \Box p \}$۔ جب ہم
+\olref{fig:ser-eucl} میں اوپر والا ماڈل دیکھیے، جو اقلیدسی بھی ہے اور سیریل بھی۔ مان لیجیے \iftag{prvBox}{$\Gamma = \{p, \Box p \}$}{$\Gamma = \{p, \lnot p, \Diamond\lnot p, \Box p\}$}۔ جب ہم
 $\Gamma$ کے ذریعے فلٹریشن لیتے ہیں، تو $[w_1] = [w_3]$ ہو جاتا ہے، کیونکہ صرف $w_1$ اور $w_3$ ہی ایسی دنیائیں ہیں
 جو~$\Gamma$ پر متفق ہیں۔ ہر فلٹریشن میں $\mModel{M}$ سے وراثت میں ملا ہوا تیر بھی ہوگا، جیسا \olref{fig:ser-eucl2} میں دکھایا
 گیا ہے۔ وہ ماڈل اقلیدسی نہیں ہے۔ اتنا ہی نہیں، تیر جوڑ کر ہم اسے اقلیدسی بنا بھی نہیں سکتے۔ ہمیں $[w_2]$ اور $[w_4]$ کے درمیان
-دونوں طرف کے تیر جوڑنے پڑتے، اور پھر $w_2$ اور~$w_5$ کے درمیان بھی۔ لیکن~$w_2$ میں $\Box p$ کو تو سچ ہونا ہے، جبکہ~$w_5$ میں $p$
+دونوں طرف کے تیر جوڑنے پڑتے، اور پھر $[w_2]$ اور~$[w_5]$ کے درمیان بھی۔ لیکن~$w_2$ میں $\Box p$ کو تو سچ ہونا ہے، جبکہ~$w_5$ میں $p$
 جھوٹ ہے۔
 
 \begin{figure}[htpb]
@@ -58,25 +58,26 @@ $\Gamma$ کے ذریعے فلٹریشن لیتے ہیں، تو $[w_1] = [w_3]$ �
     \node[world] (w1)
           [label={left: \mFalse{p}},
             label={right:$[w_1]=[w_3]$},
-            label={below: $\mSat{{}}{\Box p}$}] {$[w_1]$}; 
+            label={below: $\mSat{{}}{\Box p}$}] {$[w_1]$};
     \node[world] (w2)
          [label={right: \mTrue{p}},
            label = {below: $\mSat{{}}{\Box p}$},
-           right=of w1, yshift=1.5cm] {$[w_2]$}; 
+           right=of w1, yshift=1.5cm] {$[w_2]$};
+    \draw[reflexive above] (w2) to (w2);
     \draw[->] (w1) to (w2);
     \node[world] (w4)
          [label={right:\mTrue{p}},
            label={below: $\mSat/{{}}{\Box p}$},
            right=of w1,yshift=-1.5cm] {$[w_4]$};
     \draw[->] (w1) to (w4);
-    \draw[reflexive above] (w4) to (w4);     
+    \draw[reflexive above] (w4) to (w4);
     \node[world] (w5)
          [label={right: \mFalse{p}},
              label=below:$\mSat/{{}}{\Box p}$,
-             right=of w4] {$[w_5]$}; 
+             right=of w4] {$[w_5]$};
     \draw[->, bend left] (w4) to (w5);
     \draw[->, bend left] (w5) to (w4);
-    \draw[reflexive above] (w5) to (w5);     
+    \draw[reflexive above] (w5) to (w5);
   \end{tikzpicture}
   \caption{\olref{fig:ser-eucl} والے ماڈل کی فلٹریشن۔}
   \ollabel{fig:ser-eucl2}

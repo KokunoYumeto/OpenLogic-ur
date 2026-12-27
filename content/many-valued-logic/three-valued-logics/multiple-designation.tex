@@ -17,7 +17,7 @@
 \begin{defn}
 \emph{پیراڈوکس کی لاجک} (logic of paradox)~$\LogLP$ اس میٹرکس سے بنتی ہے:
 \begin{enumerate}
-  \item پروپوزیشنل لاجک کی عام زبان $\Lang L_0$، جس میں
+  \item زبان $\Lang L_0$ کی وہ ذیلی زبان، جس میں صرف
   $\lnot$، $\land$، $\lor$، $\lif$ ہیں۔
   \item سچ جھوٹ کی ویلیوز کا سیٹ $V = \{\True, \Undef, \False\}$۔
   \item $\True$ اور $\Undef$ دونوں سچ گنی جاتی ہیں، یعنی $V^+ = \{\True, \Undef\}$۔
@@ -28,8 +28,8 @@
 \begin{defn}
 ہالڈین کا \emph{بے معنی باتوں کی لاجک} (logic of nonsense)~$\LogHal$ اس میٹرکس سے بنتی ہے:
 \begin{enumerate}
-  \item پروپوزیشنل لاجک کی عام زبان $\Lang L_0$، جس میں
-  $\lnot$، $\land$، $\lor$، $\lif$ ہیں، اور ساتھ میں $1$ جگہ والا ایک آپریٹر~$+$۔
+  \item زبان $\Lang L_0$ کی وہ ذیلی زبان، جس میں صرف
+  $\lnot$، $\land$، $\lor$، $\lif$ ہیں، اور اس میں اوپر سے جوڑا گیا $1$ جگہ والا ایک آپریٹر~$+$۔
   \item سچ جھوٹ کی ویلیوز کا سیٹ $V = \{\True, \Undef, \False\}$۔
   \item $\True$ اور $\Undef$ دونوں سچ گنی جاتی ہیں، یعنی $V^+ = \{\True, \Undef\}$۔
   \item سچ جھوٹ کے فنکشن وہی ہیں جو کمزور کلینی لاجک میں ہیں، اور ساتھ میں ``بے معنی ہے'' والا آپریٹر:
@@ -70,8 +70,9 @@
   اب ہم $!A$ پر انڈکشن سے دو باتیں دکھاتے ہیں: (a)~اگر $\pValue v(!A)[\LogKs] = \False$، تو $\pValue
   {v'}(!A)[\LogCL] = \False$، اور (b)~اگر $\pValue v(!A)[\LogKs] = \True$، تو $\pValue {v'}(!A)[\LogCL] = \True$۔
   \begin{enumerate}
-    \item انڈکشن کا پہلا قدم: $!A \ident p$۔ \olref[syn][val]{defn:pValue} سے $\pValue v(!A)[\LogKs]
-    = \pAssign v(p) = \pValue {v'}(!A)[\LogCL]$، اور اس سے (a) اور~(b) دونوں نکل آتی ہیں۔
+    \item انڈکشن کا پہلا قدم: $!A \ident p$۔ \olref[syn][val]{defn:pValue} سے $\pValue v(!A)[\LogKs] = \pAssign v(p)$
+    اور $\pValue {v'}(!A)[\LogCL] = \pAssign {v'}(p)$ ہے، اور اگر $\pAssign v(p) \in \{\True, \False\}$، تو
+    $\pAssign {v'}(p) = \pAssign v(p)$ ہے۔ اس سے (a) اور~(b) دونوں نکل آتی ہیں۔
 
     اگلے قدم کے لیے ان کیسوں کو دیکھیے:
     \item $!A \ident \lnot !B$۔
@@ -87,11 +88,11 @@
     \item $!A \ident (!B \land !C)$۔
     \begin{enumerate}
       \item مان لیجیے $\pValue v(!B \land !C)[\LogKs] = \False$۔ $\tf{\land}[\LogKs]$ کی تعریف سے $\pValue
-      v(!B)[\LogKs]  = \False$ یا $\pValue v(!B)[\LogKs]  = \False$۔ انڈکشن کے مفروضے کی بات~(a) سے ہمیں $\pValue
+      v(!B)[\LogKs]  = \False$ یا $\pValue v(!C)[\LogKs]  = \False$۔ انڈکشن کے مفروضے کی بات~(a) سے ہمیں $\pValue
       {v'}(!B)[\LogCL]  = \False$ یا $\pValue {v'}(!C)[\LogCL]  = \False$ ملتا ہے، اس لیے $\pValue {v'}(!B \land
       !C)[\LogCL] = \False$۔
       \item مان لیجیے $\pValue v(!B \land !C)[\LogKs] = \True$۔ $\tf{\land}[\LogKs]$ کی تعریف سے $\pValue
-      v(!B)[\LogKs]  = \True$ اور $\pValue v(!B)[\LogKs]  = \True$۔ انڈکشن کے مفروضے کی بات~(b) سے ہمیں $\pValue
+      v(!B)[\LogKs]  = \True$ اور $\pValue v(!C)[\LogKs]  = \True$۔ انڈکشن کے مفروضے کی بات~(b) سے ہمیں $\pValue
       {v'}(!B)[\LogCL]  = \True$ اور $\pValue {v'}(!C)[\LogCL]  = \True$ ملتا ہے، اس لیے $\pValue {v'}(!B \land
       !C)[\LogCL] = \True$۔
     \end{enumerate}
@@ -127,7 +128,7 @@
   \end{enumerate}
 \end{prob}
 
-اور اگر $\LogLuk[3]$ میں $\Undef$ کو بھی سچ گننے لگیں، تو؟
+ایسی اور بھی دلچسپ لاجکیں ہیں جن میں $\Undef$ سچ گنی جاتی ہے، جیسے~$\LogRM[3]$۔
 
 \begin{defn}
   \emph{3 ویلیوز والی R-مِنگل} (R-Mingle)~$\LogRM[3]$ لاجک اس میٹرکس سے بنتی ہے:
@@ -136,7 +137,17 @@
     $\lfalse$، $\lnot$، $\land$، $\lor$، $\lif$ ہیں۔
     \item سچ جھوٹ کی ویلیوز کا سیٹ $V = \{\True, \Undef, \False\}$۔
     \item $\True$ اور $\Undef$ دونوں سچ گنی جاتی ہیں، یعنی $V^+ = \{\True, \Undef\}$۔
-    \item سچ جھوٹ کے فنکشن وہی ہیں جو لوکاشیویچ لاجک~$\LogLuk[3]$ میں ہیں۔
+    \item $\lif$ کا سچ جھوٹ کا فنکشن یہ ہے:
+    \[
+    \begin{array}{c|ccc}
+    \tf{\lif} & \True & \Undef & \False\\
+    \hline
+    \True & \True & \False & \False\\
+    \Undef & \True & \Undef & \False\\
+    \False & \True & \True & \True
+    \end{array}
+    \]
+    اور سچ جھوٹ کے باقی فنکشن وہی ہیں جو لوکاشیویچ لاجک~$\LogLuk[3]$ میں ہیں (اور $\tf{\lfalse} = \False$ ہے)۔
   \end{enumerate}
 \end{defn}
 

@@ -58,12 +58,12 @@
 
 \begin{prop}
   اگر کسی !![obl]{formula}~$!A$ اور کسی پریفکس~$\sigma$ کے لیے $\Gamma$ میں $\sFmla{\True}{!A}[\sigma]$ اور
-  $\sFmla{\False}{!A}[\sigma]$ دونوں ہیں، تو $\Gamma$ کہیں پورا نہیں اتر سکتا۔
+  $\sFmla{\False}{!A}[\sigma]$ دونوں ہیں\iftag{prvFalse}{، یا اس میں $\sFmla{\True}{\lfalse}[\sigma]$ ہے}{}\iftag{prvTrue}{، یا اس میں $\sFmla{\False}{\ltrue}[\sigma]$ ہے}{}، تو $\Gamma$ کہیں پورا نہیں اتر سکتا۔
 \end{prop}
 
 \begin{proof}
   ایسا کوئی ماڈل~$\mModel{M}$ اور $P(\Gamma)$ کا ایسا کوئی مطلب~$f$ نہیں ہو سکتا کہ $\mSat{M}{!A}[f(\sigma)]$ بھی ہو اور
-  $\mSat/{M}{!A}[f(\sigma)]$ بھی۔
+  $\mSat/{M}{!A}[f(\sigma)]$ بھی۔\iftag{prvFalse}{ ہمیشہ $\mSat/{M}{\lfalse}[f(\sigma)]$ ہوتا ہے، اس لیے $\mModel{M}$ میں $\sFmla{\True}{\lfalse}[\sigma]$ بھی پورا نہیں اتر سکتا۔}{}\iftag{prvTrue}{ ہمیشہ $\mSat{M}{\ltrue}[f(\sigma)]$ ہوتا ہے، اس لیے $\mModel{M}$ میں $\sFmla{\False}{\ltrue}[\sigma]$ بھی پورا نہیں اتر سکتا۔}{}
 \end{proof}
 
 \begin{thm}[ساؤنڈنس]
@@ -91,8 +91,7 @@
 formula} ہے جس پر اصول لگا ہے۔ اگر اصول سے شاخ نہیں بٹتی، تو ہمیں دکھانا ہے کہ آگے بڑھی ہوئی شاخ، یعنی $\Gamma$ اور ساتھ میں
 اصول کے نتیجے، اب بھی پوری اتر سکتی ہے۔ اگر اصول سے شاخ بٹتی ہے، تو ہمیں دکھانا ہے کہ بننے والی دو شاخوں میں سے کم سے کم ایک
 پوری اتر سکتی ہے۔
-\tagfalse{prvDiamond}
-پہلے نتیجہ نکالنے کے وہ قدم دیکھتے ہیں جن میں ایک ہی بنیاد ہے۔
+پہلے وہ اصول دیکھتے ہیں جن سے شاخ نہیں بٹتی۔
 \begin{enumerate}
 \item شاخ کو $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$ پر $\TRule{\True}{\lnot}$
   لگا کر آگے بڑھایا گیا ہے۔ تب آگے بڑھی ہوئی شاخ میں یہ !!{signed formula}s ہیں: $\Gamma \cup
@@ -109,7 +108,7 @@ formula} ہے جس پر اصول لگا ہے۔ اگر اصول سے شاخ نہ�
     !C}[f(\sigma)]$۔ تب $\mSat{M}{!B}[f(\sigma)]$ اور
   $\mSat{M}{!C}[f(\sigma)]$ دونوں ہیں۔ مطلب یہ کہ $\sFmla{\True}{!B}[\sigma]$ اور
   $\sFmla{\True}{!C}[\sigma]$ دونوں $\mModel{M}$ میں~$f$ کے حساب سے پورے اترتے ہیں۔
-\item شاخ کو $\sFmla{\False}{!B \lor !C} \in \Gamma$ پر $\TRule{\False}{\lor}$
+\item شاخ کو $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$ پر $\TRule{\False}{\lor}$
   لگا کر آگے بڑھایا گیا ہے: یہ سوال آپ کے لیے ہے۔
 \item شاخ کو $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$ پر $\TRule{\False}{\lif}$
   لگا کر آگے بڑھایا گیا ہے۔ اس سے شاخ پر دو نئے !!{signed formula}s آتے ہیں:
@@ -135,7 +134,7 @@ formula} ہے جس پر اصول لگا ہے۔ اگر اصول سے شاخ نہ�
 \item شاخ کو $\sFmla{\False}{\Box !B}[\sigma] \in \Gamma$ پر $\TRule{\False}{\Box}$
   لگا کر آگے بڑھایا گیا ہے:
   \iftag{probBox}{یہ سوال آپ کے لیے ہے۔}{اس سے ایک نیا !!{signed
-      formula}~$\sFmla{\False}{!A}[\sigma.n]$ آتا ہے، جہاں $\sigma.n$
+      formula}~$\sFmla{\False}{!B}[\sigma.n]$ آتا ہے، جہاں $\sigma.n$
     شاخ پر ایک نیا پریفکس ہے، یعنی $\sigma.n \notin P(\Gamma)$۔
     $\Gamma$ پورا اتر سکتا ہے، اس لیے ایسا کوئی $\mModel{M}$ اور
     $P(\Gamma)$ کا ایسا کوئی مطلب~$f$ ہے کہ $\mSat{M}{\Gamma}[f]$،
@@ -157,7 +156,7 @@ formula} ہے جس پر اصول لگا ہے۔ اگر اصول سے شاخ نہ�
 \item شاخ کو $\sFmla{\True}{\Diamond !B}[\sigma] \in \Gamma$ پر $\TRule{\True}{\Diamond}$
   لگا کر آگے بڑھایا گیا ہے:
   \iftag{probDiamond}{یہ سوال آپ کے لیے ہے۔}{اس سے ایک نیا !!{signed
-      formula}~$\sFmla{\True}{!A}[\sigma.n]$ آتا ہے، جہاں $\sigma.n$
+      formula}~$\sFmla{\True}{!B}[\sigma.n]$ آتا ہے، جہاں $\sigma.n$
     شاخ پر ایک نیا پریفکس ہے، یعنی $\sigma.n \notin P(\Gamma)$۔
     $\Gamma$ پورا اتر سکتا ہے، اس لیے ایسا کوئی $\mModel{M}$ اور
     $P(\Gamma)$ کا ایسا کوئی مطلب~$f$ ہے کہ $\mSat{M}{\Gamma}[f]$،
@@ -185,7 +184,7 @@ formula} ہے جس پر اصول لگا ہے۔ اگر اصول سے شاخ نہ�
     یعنی $\mModel{M}, f$ کے حساب سے $\sFmla{\False}{!B}[\sigma.n]$ پورا اترتا ہے۔}
   }{}%
 \end{enumerate}
-اب وہ قدم دیکھتے ہیں جن میں دو بنیادیں ہیں۔
+اب وہ اصول دیکھتے ہیں جن سے شاخ بٹتی ہے۔
 \begin{enumerate}
 \item شاخ کو $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$ پر $\TRule{\False}{\land}$
   لگا کر آگے بڑھایا گیا ہے۔ اس سے دو شاخیں بنتی ہیں: بائیں
@@ -220,7 +219,7 @@ formula} ہے جس پر اصول لگا ہے۔ اگر اصول سے شاخ نہ�
   تب کسی $\mModel{M}$ اور $w$ کے لیے $i=1$، \dots،~$n$ سب کے لیے $\mSat{M}{!B_i}[w]$ ہے، لیکن $\mSat/{M}{!A}[w]$۔ مان
   لیجیے $f(1) = w$؛ تب $f$ ماڈل~$\mModel{M}$ میں~$P(\Delta)$ کا ایک مطلب ہے، اور~$\Delta$ ماڈل $\mModel{M}$ میں~$f$ کے حساب
   سے پورا اترتا ہے۔ لیکن \olref{thm:tableau-soundness} سے $\Delta$ کہیں پورا نہیں اتر سکتا، کیونکہ اس کا ایک بند !!{tableau} ہے،
-  اور یہ تضاد ہے۔ اس لیے آخر $\Gamma \Proves !A$ ہونا ہی پڑے گا۔
+  اور یہ تضاد ہے۔ اس لیے آخر $\Gamma \Entails !A$ ہونا ہی پڑے گا۔
 \end{proof}
 
 \begin{cor}

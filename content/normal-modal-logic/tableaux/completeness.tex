@@ -36,21 +36,21 @@
 
 \begin{explain}
 مثلاً، پوری بن چکی شاخ میں جب بھی $\sFmla{\True}{!B
-  \land !C}$ ہو، تب $\sFmla{\True}{!B}[\sigma]$
+  \land !C}[\sigma]$ ہو، تب $\sFmla{\True}{!B}[\sigma]$
 اور $\sFmla{\True}{!C}[\sigma]$ دونوں ہوتے ہیں۔ اگر اس میں $\sFmla{\True}{!B \lor !C}[\sigma]$ ہو، تو
-$\sFmla{\False}{!B}[\sigma]$ اور
+$\sFmla{\True}{!B}[\sigma]$ اور
 $\sFmla{\True}{!C}[\sigma]$ میں سے کم سے کم ایک ہوتا ہے۔ اگر اس میں \iftag{prvBox}
-{$\sFmla{\False}{\Box}[\sigma]$} {$\sFmla{\True}{\Diamond}[\sigma]$}
-ہو، تو کم سے کم ایک~$n$ کے لیے \iftag{prvBox} {$\sFmla{\False}{\Box}[\sigma.n]$}
-{$\sFmla{\True}{\Diamond}[\sigma.n]$} بھی ہوتا ہے۔ اور
-جب بھی اس میں \iftag{prvBox} {$\sFmla{\True}{\Box}[\sigma]$}
-{$\sFmla{\False}{\Diamond}[\sigma]$} ہو، تب \iftag{prvBox}
-{$\sFmla{\True}{\Box}[\sigma.n]$}
-{$\sFmla{\False}{\Diamond}[\sigma.n]$} بھی ہوتا ہے، اور وہ ہر اس~$n$ کے لیے جس کے لیے $\sigma.n$ اس شاخ پر استعمال ہو چکا ہے۔
+{$\sFmla{\False}{\Box !B}[\sigma]$} {$\sFmla{\True}{\Diamond !B}[\sigma]$}
+ہو، تو کم سے کم ایک~$n$ کے لیے \iftag{prvBox} {$\sFmla{\False}{!B}[\sigma.n]$}
+{$\sFmla{\True}{!B}[\sigma.n]$} بھی ہوتا ہے۔ اور
+جب بھی اس میں \iftag{prvBox} {$\sFmla{\True}{\Box !B}[\sigma]$}
+{$\sFmla{\False}{\Diamond !B}[\sigma]$} ہو، تب \iftag{prvBox}
+{$\sFmla{\True}{!B}[\sigma.n]$}
+{$\sFmla{\False}{!B}[\sigma.n]$} بھی ہوتا ہے، اور وہ ہر اس~$n$ کے لیے جس کے لیے $\sigma.n$ اس شاخ پر استعمال ہو چکا ہے۔
 \end{explain}
 
 \begin{prop}\ollabel{prop:complete-tableau}
-  ہر فائنائٹ $\Gamma$ کا ایسا !!{tableau} ہوتا ہے جس کی ہر شاخ پوری بن چکی ہو۔
+  ہر فائنائٹ $\Gamma$ کا ایسا !!{tableau} ہوتا ہے جس کی ہر شاخ یا تو بند ہو یا پوری بن چکی ہو۔
 \end{prop}
 
 \begin{proof}
@@ -58,17 +58,17 @@ $\sFmla{\True}{!C}[\sigma]$ میں سے کم سے کم ایک ہوتا ہے۔ ا
   اصول لگ سکتا ہے۔ انہیں کسی طے شدہ ترتیب میں لیجیے (جیسے اوپر سے نیچے)۔ پریفکس والے جس جس !![obl]{formula} کے لیے شرطیں
   (1)--(4) پہلے سے پوری نہیں ہیں، اس پر جو اصول لگ سکتے ہیں وہ لگائیے، اور اس طرح شاخ کو آگے بڑھائیے۔ کبھی کبھی اس سے شاخ بٹ جائے گی؛
   تب پریفکس والے باقی سارے !![obl]{formula}s کا اصول ہر بنی ہوئی شاخ کے سرے پر لگائیے۔ پریفکس والے !![obl]{formula}s کی تعداد فائنائٹ ہے، اور شاخ پر استعمال ہوئے پریفکسوں کی بھی۔ اس لیے اس طریقے سے آخرکار ایسی (شاید بہت سی) شاخیں مل جاتی ہیں جو پہلی
-  شاخ کو آگے بڑھاتی ہیں۔ ان میں سے ہر ایک پر یہی طریقہ چلائیے، اور پھر دہرائیے۔ لیکن بنانے کے انداز سے ہی، ہر شاخ بند ہے۔
+  شاخ کو آگے بڑھاتی ہیں۔ ان میں سے ہر ایک پر یہی طریقہ چلائیے، اور پھر دہرائیے۔ بنانے کے انداز سے ہی، جو بھی شاخ کھلی رہ جائے، وہ پوری بن چکی ہے۔
 \end{proof}
 
 \begin{thm}[کمپلیٹنس]
   \ollabel{thm:tableau-completeness}
-  اگر $\Gamma$ کا کوئی بند !!{tableau} نہیں ہے، تو $\Gamma$ پورا اتر سکتا ہے۔
+  اگر $\Gamma$ فائنائٹ ہے اور اس کا کوئی بند !!{tableau} نہیں ہے، تو $\Gamma$ پورا اتر سکتا ہے۔
 \end{thm}
 
 \begin{proof}
-اوپر والی پروپوزیشن سے $\Gamma$ کا ایک ایسا !!{tableau} ہے جس کی ہر شاخ پوری بن چکی ہے۔ اس کا کوئی بند !!{tableau} نہیں ہے،
-اس لیے اس کا ایک ایسا !!{tableau} ہے جس میں کم سے کم ایک شاخ کھلی بھی ہے اور پوری بن چکی بھی۔ مان لیجیے $\Delta$ اس شاخ کے پریفکس
+اوپر والی پروپوزیشن سے $\Gamma$ کا ایک ایسا !!{tableau} ہے جس کی ہر شاخ یا تو بند ہے یا پوری بن چکی ہے۔ اس کا کوئی بند !!{tableau} نہیں ہے،
+اس لیے کم سے کم ایک شاخ کھلی بھی ہے اور پوری بن چکی بھی۔ مان لیجیے $\Delta$ اس شاخ کے پریفکس
 والے !![obl]{formula}s کا سیٹ ہے، اور $P(\Delta)$ اس میں آنے والے پریفکسوں کا سیٹ۔
 
 ہم ایک ماڈل~$\mModel{M(\Delta)} = \tuple{P(\Delta), R, V}$ بناتے ہیں۔ اس کی دنیائیں~$\Delta$ میں آنے والے پریفکس ہیں، اور
@@ -86,6 +86,12 @@ $\sFmla{\False}{!A}[\sigma] \in \Delta$، تو
 $\mSat/{M(\Delta)}{!A}[\sigma]$۔
 
 \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\sFmla{\True}{\indfrm}[\sigma] \notin \Delta$،
+    کیونکہ ورنہ شاخ بند ہوتی۔ اور تعریف سے
+    $\mSat/{M(\Delta)}{\indfrm}[\sigma]$۔}}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\sFmla{\False}{\indfrm}[\sigma] \notin \Delta$،
+    کیونکہ ورنہ شاخ بند ہوتی۔ اور تعریف سے
+    $\mSat{M(\Delta)}{\indfrm}[\sigma]$۔}}{}
   \item \indcase{!A}{p}{اگر $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$،
     تو ($V$~کی تعریف سے) $\sigma \in V(p)$، اور اس لیے
     $\mSat{M(\Delta)}{\indfrm}[\sigma]$۔
@@ -120,7 +126,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$۔
       $\sFmla{\False}{!C}[\sigma] \in \Delta$، کیونکہ شاخ پوری
       بن چکی ہے۔ انڈکشن کے مفروضے سے یا تو
       $\mSat/{M(\Delta)}{!B}[\sigma]$ یا
-      $\mSat/{M(\Delta)}{!B}[\sigma]$۔ اس طرح
+      $\mSat/{M(\Delta)}{!C}[\sigma]$۔ اس طرح
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$۔}}
   \item \indcase{!A}{!B \lor !C}{\iftag{probOr}{یہ سوال آپ کے لیے ہے۔}{اگر
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$، تو یا تو
@@ -136,7 +142,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$۔
       $\sFmla{\False}{!C}[\sigma] \in \Delta$ دونوں ہیں، کیونکہ شاخ پوری
       بن چکی ہے۔ انڈکشن کے مفروضے سے
       $\mSat/{M(\Delta)}{!B}[\sigma]$ اور
-      $\mSat/{M(\Delta)}{!B}[\sigma]$ دونوں ہیں۔ اس طرح
+      $\mSat/{M(\Delta)}{!C}[\sigma]$ دونوں ہیں۔ اس طرح
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$۔}}
   \item \indcase{!A}{!B \lif !C}{\iftag{probIf}{یہ سوال آپ کے لیے ہے۔}{اگر
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$، تو یا تو
@@ -152,7 +158,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$۔
       $\sFmla{\False}{!C}[\sigma] \in \Delta$ دونوں ہیں، کیونکہ شاخ پوری
       بن چکی ہے۔ انڈکشن کے مفروضے سے
       $\mSat{M(\Delta)}{!B}[\sigma]$ اور
-      $\mSat/{M(\Delta)}{!B}[\sigma]$ دونوں ہیں۔ اس طرح
+      $\mSat/{M(\Delta)}{!C}[\sigma]$ دونوں ہیں۔ اس طرح
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$۔}}
   \item \indcase{!A}{\Box !B}{\iftag{probBox}{یہ سوال آپ کے لیے ہے۔}{اگر
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$، تو، شاخ پوری
@@ -194,7 +200,7 @@ $\Gamma \subseteq \Delta$ ہے، اس لیے $\mSat{M(\Delta)}{\Gamma}$۔
 
 \begin{cor}
 \ollabel{cor:entailment-completeness}
-اگر $\Gamma \Entails !A$، تو $\Gamma \Proves !A$۔
+اگر $\Gamma$ فائنائٹ ہے اور $\Gamma \Entails !A$، تو $\Gamma \Proves !A$۔
 \end{cor}
 
 \begin{cor}

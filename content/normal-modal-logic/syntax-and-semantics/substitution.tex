@@ -10,8 +10,8 @@
 
 \olsection{کئی ویری ایبلوں کی جگہ ایک ساتھ فارمولے رکھنا}
 
-کسی !![obl]{formula}~$!A$ میں کوئی !!{propositional variable} جہاں جہاں آتا ہے، وہاں ہر جگہ اسے ہٹا کر کوئی دوسرا
-!!{formula} رکھ دیں، تو جو ملتا ہے، وہ~$!A$ کا \emph{نمونہ} (instance) ہے۔ !![obl]{formula}s کے نمونوں کی بات
+کسی !![obl]{formula}~$!A$ میں ایک یا زیادہ !!{propositional variable}s جہاں جہاں آتے ہیں، وہاں ہر جگہ انہیں ہٹا کر ہر ایک کی جگہ اس کے لیے چنا ہوا
+!!{formula} رکھ دیں، اور یہ سب ایک ساتھ کریں، تو جو ملتا ہے، وہ~$!A$ کا \emph{نمونہ} (instance) ہے۔ !![obl]{formula}s کے نمونوں کی بات
 ہم اکثر کریں گے: ویلیڈ ہونے کی بحث میں بھی، اور !![obl]{derivability} کی بحث میں بھی۔ اس لیے اس کی ٹھیک ٹھیک تعریف
 دے دینا کام آئے گا۔
 
@@ -81,12 +81,12 @@
     \intertext{غور کیجیے کہ سب کچھ ایک ساتھ رکھنے سے ہر بار وہی نہیں ملتا جو ایک کے بعد ایک کر کے رکھنے سے
       ملتا ہے۔ مثلاً، اوپر کے $\SSubst{!A}{\subst{!D_1}{p_1}, \subst{!D_2}{p_2}}$ کا موازنہ
       $\Subst{(\Subst{!A}{!D_1}{p_1})}{!D_2}{p_2}$ سے کیجیے، جو یہ ہے:}
-    \Diamond(p_2 \lif p_3) & \Subst{\lif \Box(\Diamond(p_2 \lif p_3) \land p_2)}{\lnot\Box p_1}{p_2}, \text{ یعنی }\\
+    & \Subst{(\Diamond(p_2 \lif p_3) \lif \Box(\Diamond(p_2 \lif p_3) \land p_2))}{\lnot\Box p_1}{p_2}, \text{ یعنی }\\
     \Diamond(\lnot\Box p_1 \lif p_3) &
     \lif \Box(\Diamond(\lnot\Box p_1
     \lif p_3) \land \lnot\Box p_1)\\
     \intertext{اور $\Subst{(\Subst{!A}{!D_2}{p_2})}{!D_1}{p_1}$ سے بھی، جو یہ ہے:}
-    p_1 & \lif \Subst{\Box(p_1 \land \lnot\Box p_1)}{\Diamond(p_2 \lif p_3)}{p_1}, \text{ یعنی }\\
+    & \Subst{(p_1 \lif \Box(p_1 \land \lnot\Box p_1))}{\Diamond(p_2 \lif p_3)}{p_1}, \text{ یعنی }\\
     \Diamond(p_2 \lif p_3) &
     \lif \Box(\Diamond(p_2
     \lif p_3) \land \lnot\Box\Diamond(p_2 \lif p_3)).

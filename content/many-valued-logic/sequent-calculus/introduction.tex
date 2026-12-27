@@ -17,7 +17,7 @@
 
 یاد کیجیے کہ سیکوئنٹ
 \begin{align*}
-    !A_1, \dots, !A_n & \Sequent !B_1, \dots, !B_n
+    !A_1, \dots, !A_m & \Sequent !B_1, \dots, !B_n
 \intertext{کو اس !![obl]{formula} کی طرح پڑھا جا سکتا ہے:}
     (!A_1 \land \cdots \land !A_m) & \lif (!B_1 \lor \cdots \lor
 !B_n)
@@ -25,7 +25,8 @@
 دوسرے لفظوں میں، !!^a{valuation}~$\pAssign{v}$ پر سیکوئنٹ $\Gamma \Sequent \Delta$ تبھی اور صرف تبھی \emph{پورا اترتا
 ہے} جب یا تو کسی $!A \in \Gamma$ کے لیے $\pValue{v}(!A) = \False$ ہو، یا کسی $!A \in \Delta$ کے لیے $\pValue{v}(!A) =
 \True$۔ اس مطلب کے ساتھ ابتدائی سیکوئنٹ (initial sequent) $!A \Sequent !A$ ہمیشہ پورے اترتے ہیں، کیونکہ یا تو $\pValue
-v(!A) = \True$ ہوتا ہے یا $\pValue(!A) = \False$۔
+v(!A) = \True$ ہوتا ہے یا $\pValue v(!A) =
+\False$۔
 
 $\Log{LK}$ میں کنڈیشنل کے نتیجہ نکالنے کے اصول یہ رہے۔ ساتھ والے فارمولے (side formulas) $\Gamma$، $\Delta$ ہم نے یہاں
 نہیں لکھے ہیں:

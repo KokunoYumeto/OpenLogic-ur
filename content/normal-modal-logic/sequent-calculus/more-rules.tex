@@ -158,21 +158,21 @@
       \hline
       لاجک & $R$ کیسا ہے \dots & اصول\\
       \hline
-      $\Log{T} = \Log{KT}$ & ریفلیکسیو & $\Box$،
+      $\Log{T} = \Log{KT}$ & ریفلیکسیو & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{، }\iftag{prvDiamond}{$\Diamond$}{}،
       \iftag{prvBox}{T$\Box$}{}
       \iftag{notprvBox,notprvDiamond}{}{، }%
       \iftag{prvDiamond}{T$\Diamond$}{}
       \\ \hline
-      $\Log{D} = \Log{KD}$ & سیریل & $\Box$،
+      $\Log{D} = \Log{KD}$ & سیریل & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{، }\iftag{prvDiamond}{$\Diamond$}{}،
       \iftag{prvBox}{
         \iftag{prvDiamond}{D}{D$\Box$}}{D$\Diamond$}
       \\ \hline
-      $\Log{K4}$ & ٹرانزیٹیو & $\Box$،
+      $\Log{K4}$ & ٹرانزیٹیو & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{، }\iftag{prvDiamond}{$\Diamond$}{}،
       \iftag{prvBox}{4$\Box$}{}
       \iftag{notprvBox,notprvDiamond}{}{، }%
       \iftag{prvDiamond}{4$\Diamond$}{}
       \\ \hline
-      $\Log{B} = \Log{KTB}$ & ریفلیکسیو، & $\Box$،
+      $\Log{B} = \Log{KTB}$ & ریفلیکسیو، & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{، }\iftag{prvDiamond}{$\Diamond$}{}،
       \iftag{prvBox}{T$\Box$}{}
       \iftag{notprvBox,notprvDiamond}{}{، }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -181,7 +181,7 @@
       \iftag{notprvBox,notprvDiamond}{}{، }%
       \iftag{prvDiamond}{B$\Diamond$}{}
       \\ \hline
-      $\Log{S4} = \Log{KT4}$ & ریفلیکسیو، & $\Box$،
+      $\Log{S4} = \Log{KT4}$ & ریفلیکسیو، & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{، }\iftag{prvDiamond}{$\Diamond$}{}،
       \iftag{prvBox}{T$\Box$}{}
       \iftag{notprvBox,notprvDiamond}{}{، }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -190,7 +190,7 @@
       \iftag{notprvBox,notprvDiamond}{}{، }%
       \iftag{prvDiamond}{4$\Diamond$}{}
       \\ \hline
-      $\Log{S5} = \Log{KT5}$ & ریفلیکسیو، & $\Box$،
+      $\Log{S5} = \Log{KT5}$ & ریفلیکسیو، & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{، }\iftag{prvDiamond}{$\Diamond$}{}،
       \iftag{prvBox}{T$\Box$}{}
       \iftag{notprvBox,notprvDiamond}{}{، }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -254,6 +254,8 @@
     \UnaryInf$\fCenter \Box\lnot!A, \lnot\Box\lnot!A$
     \RightLabel{5$\Box$}
     \UnaryInf$ \fCenter \Box\lnot!A, \Box\lnot\Box\lnot!A$
+    \RightLabel{\RightR{\Exchange}}
+    \UnaryInf$ \fCenter \Box\lnot\Box\lnot!A, \Box\lnot!A$
     \RightLabel{\LeftR{\lnot}}
     \UnaryInf$\lnot\Box\lnot!A \fCenter \Box\lnot\Box\lnot!A$
     \RightLabel{\RightR{\lif}}
@@ -279,7 +281,7 @@
 }
 \begin{ex}
 \Log{S5} کا سیکوئنٹ کیلکولس \Cut{} اصول کے بغیر کچھ نتیجے چھوڑ دیتا ہے۔ مثلاً، \iftag{prvBox}{$\Diamond\Box !A \lif !A$}{$!A \lif
-\Box\Diamond !A$}~$\Log{S5}$ میں ویلیڈ تو ہے، لیکن~\Cut{} کے بغیر اس کی کوئی ڈیریویشن نہیں ہے۔ \Cut{} سے کام لیں، تو یہ !!{derivation} بنتی ہے:
+\Box\Diamond !A$}~$\Log{S5}$ میں ویلیڈ تو ہے، لیکن جب $!A$ کوئی !!{propositional variable} ہو، تب~\Cut{} کے بغیر اس کی کوئی ڈیریویشن نہیں ہے۔ \Cut{} سے کام لیں، تو یہ !!{derivation} بنتی ہے، جو ہر~$!A$ کے لیے صحیح ہے:
 \begin{prooftree}
 \iftag{prvBox}{\iftag{prvDiamond}{
 \Axiom$\Box !A \fCenter \Box!A$
@@ -307,6 +309,8 @@
 \UnaryInf$\Box!A \fCenter !A$
 \RightLabel{\Cut}
 \BinaryInf$ \fCenter \Box\lnot\Box!A, !A$
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ \fCenter !A, \Box\lnot\Box!A$
 \RightLabel{\LeftR{\lnot}}
 \UnaryInf$\lnot\Box\lnot\Box!A \fCenter !A$
 \RightLabel{\RightR{\lif}}
@@ -321,11 +325,13 @@
 \UnaryInf$\lnot\Diamond!A , \Diamond!A \fCenter$
 \RightLabel{5$\Diamond$}
 \UnaryInf$\Diamond\lnot\Diamond!A , \Diamond!A\fCenter$
-\RightLabel{\RightR{\Exchange}}
+\RightLabel{\LeftR{\Exchange}}
 \UnaryInf$\Diamond!A, \Diamond\lnot\Diamond!A\fCenter $
 
 \RightLabel{\Cut}
-\BinaryInf$\Diamond\lnot\Diamond!A, !A\fCenter $
+\BinaryInf$!A, \Diamond\lnot\Diamond!A\fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\Diamond\lnot\Diamond!A, !A\fCenter $
 \RightLabel{\RightR{\lnot}}
 \UnaryInf$!A \fCenter \lnot\Diamond\lnot\Diamond!A$
 \RightLabel{\RightR{\lif}}

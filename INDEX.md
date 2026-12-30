@@ -14,7 +14,7 @@
 
 ### [*سیٹ، لاجک، کمپیوٹیشن (Sets, Logic, Computation)*](textbooks/sets-logic-computation/)
 
-[![](textbooks/sets-logic-computation/slc.png)](textbooks/sets-logic-computation/)میٹا لاجک کی پہلی کتاب: سیٹ، فنکشن اور ریلیشن؛ فرسٹ آرڈر لاجک اور اس کے دو سسٹم، سیکوئنٹ کیلکولس اور نیچرل ڈیڈکشن؛ کمپلیٹنس اور کمپیکٹنس کی تھیورمیں؛ اور ٹیورنگ مشینیں، جن سے نظر آتا ہے کہ کچھ سوالوں کا جواب کوئی مشین کبھی نہیں دے سکتی۔ رچرڈ زاک کی کتاب _[Sets, Logic, Computation](https://slc.openlogicproject.org/)_ سے۔
+[<img src="textbooks/sets-logic-computation/slc.png" alt="" align="left" style="float: left">](textbooks/sets-logic-computation/)میٹا لاجک کی پہلی کتاب: سیٹ، فنکشن اور ریلیشن؛ فرسٹ آرڈر لاجک اور اس کے دو سسٹم، سیکوئنٹ کیلکولس اور نیچرل ڈیڈکشن؛ کمپلیٹنس اور کمپیکٹنس کی تھیورمیں؛ اور ٹیورنگ مشینیں، جن سے نظر آتا ہے کہ کچھ سوالوں کا جواب کوئی مشین کبھی نہیں دے سکتی۔ رچرڈ زاک کی کتاب _[Sets, Logic, Computation](https://slc.openlogicproject.org/)_ سے۔
 
 - [سکرین کے لیے (PDF)](textbooks/sets-logic-computation/slc-screen-ur.pdf)
 - [چھاپنے کے لیے (PDF)](textbooks/sets-logic-computation/slc-print-ur.pdf)
@@ -23,7 +23,7 @@
 
 ### [*انکمپلیٹنس اور کمپیوٹیبلٹی (Incompleteness and Computability)*](textbooks/incompleteness-computability/)
 
-[![](textbooks/incompleteness-computability/ic.png)](textbooks/incompleteness-computability/)گوڈل کی انکمپلیٹنس تھیورموں اور کمپیوٹیبلٹی کی کتاب: ریکرسیو فنکشن؛ فارمولوں اور ڈیریویشنوں کو نمبروں میں کیسے بدلیں؛ پہلی اور دوسری انکمپلیٹنس تھیورم؛ روسر، لوب اور ٹارسکی کی تھیورمیں؛ علمِ حساب کے ماڈل؛ سیکنڈ آرڈر لاجک اور لیمبڈا کیلکولس۔ رچرڈ زاک کی کتاب _[Incompleteness and Computability](https://ic.openlogicproject.org/)_ سے۔
+[<img src="textbooks/incompleteness-computability/ic.png" alt="" align="left" style="float: left">](textbooks/incompleteness-computability/)گوڈل کی انکمپلیٹنس تھیورموں اور کمپیوٹیبلٹی کی کتاب: ریکرسیو فنکشن؛ فارمولوں اور ڈیریویشنوں کو نمبروں میں کیسے بدلیں؛ پہلی اور دوسری انکمپلیٹنس تھیورم؛ روسر، لوب اور ٹارسکی کی تھیورمیں؛ علمِ حساب کے ماڈل؛ سیکنڈ آرڈر لاجک اور لیمبڈا کیلکولس۔ رچرڈ زاک کی کتاب _[Incompleteness and Computability](https://ic.openlogicproject.org/)_ سے۔
 
 - [سکرین کے لیے (PDF)](textbooks/incompleteness-computability/ic-screen-ur.pdf)
 - [چھاپنے کے لیے (PDF)](textbooks/incompleteness-computability/ic-print-ur.pdf)
@@ -32,7 +32,7 @@
 
 ### [*آگے کی لاجک (Intermediate Logic)*](textbooks/intermediate-logic/)
 
-[![](textbooks/intermediate-logic/il.png)](textbooks/intermediate-logic/)سیٹوں اور فرسٹ آرڈر لاجک سے شروع ہو کر کمپلیٹنس تھیورم تک، اور وہاں سے گوڈل کی انکمپلیٹنس تھیورموں، ٹارسکی اور لوب کی تھیورموں اور علمِ حساب کے نان سٹینڈرڈ ماڈلوں تک جانے والی کتاب۔ مائیکل ہیلیٹ اور رچرڈ زاک کی کتاب _[Intermediate Logic](https://builds.openlogicproject.org/textbooks/intermediate-logic/)_ سے۔
+[<img src="textbooks/intermediate-logic/il.png" alt="" align="left" style="float: left">](textbooks/intermediate-logic/)سیٹوں اور فرسٹ آرڈر لاجک سے شروع ہو کر کمپلیٹنس تھیورم تک، اور وہاں سے گوڈل کی انکمپلیٹنس تھیورموں، ٹارسکی اور لوب کی تھیورموں اور علمِ حساب کے نان سٹینڈرڈ ماڈلوں تک جانے والی کتاب۔ مائیکل ہیلیٹ اور رچرڈ زاک کی کتاب _[Intermediate Logic](https://builds.openlogicproject.org/textbooks/intermediate-logic/)_ سے۔
 
 - [سکرین کے لیے (PDF)](textbooks/intermediate-logic/il-screen-ur.pdf)
 - [چھاپنے کے لیے (PDF)](textbooks/intermediate-logic/il-print-ur.pdf)
@@ -41,7 +41,7 @@
 
 ### [*سیٹ تھیوری (Set Theory)*](textbooks/set-theory/)
 
-[![](textbooks/set-theory/settheory.png)](textbooks/set-theory/)سیٹ تھیوری کو اس کے ایکسیوموں سے قدم بہ قدم کھڑا کرنے والی کتاب: سیدھے سادے سیٹوں سے ZFC تک، آرڈینل، کارڈینل اور چننے کے ایکسیوم کے ساتھ۔ ہر ایکسیوم پر یہ کتاب پوچھتی ہے کہ ہم اسے مانیں تو کیوں مانیں۔ ٹم بٹن کی کتاب _[Set Theory](https://st.openlogicproject.org/)_ سے۔
+[<img src="textbooks/set-theory/settheory.png" alt="" align="left" style="float: left">](textbooks/set-theory/)سیٹ تھیوری کو اس کے ایکسیوموں سے قدم بہ قدم کھڑا کرنے والی کتاب: سیدھے سادے سیٹوں سے ZFC تک، آرڈینل، کارڈینل اور چننے کے ایکسیوم کے ساتھ۔ ہر ایکسیوم پر یہ کتاب پوچھتی ہے کہ ہم اسے مانیں تو کیوں مانیں۔ ٹم بٹن کی کتاب _[Set Theory](https://st.openlogicproject.org/)_ سے۔
 
 - [سکرین کے لیے (PDF)](textbooks/set-theory/settheory-screen-ur.pdf)
 - [چھاپنے کے لیے (PDF)](textbooks/set-theory/settheory-print-ur.pdf)
@@ -50,7 +50,7 @@
 
 ### [*باکس اور ڈائمنڈ (Boxes and Diamonds)*](textbooks/boxes-and-diamonds/)
 
-[![](textbooks/boxes-and-diamonds/bd.png)](textbooks/boxes-and-diamonds/)موڈل لاجک، یعنی "ضرور ہوگا" اور "ہو سکتا ہے" کی لاجک کی کتاب: ممکن دنیاؤں والے ماڈل، ڈیریویشن، کمپلیٹنس، فلٹریشن اور ٹیبلو؛ اور اس کے بعد انٹیوشنسٹک لاجک، کاؤنٹر فیکچوئل، اور وقت اور علم کی لاجکیں۔ رچرڈ زاک کی کتاب _[Boxes and Diamonds](https://bd.openlogicproject.org/)_ سے۔
+[<img src="textbooks/boxes-and-diamonds/bd.png" alt="" align="left" style="float: left">](textbooks/boxes-and-diamonds/)موڈل لاجک، یعنی "ضرور ہوگا" اور "ہو سکتا ہے" کی لاجک کی کتاب: ممکن دنیاؤں والے ماڈل، ڈیریویشن، کمپلیٹنس، فلٹریشن اور ٹیبلو؛ اور اس کے بعد انٹیوشنسٹک لاجک، کاؤنٹر فیکچوئل، اور وقت اور علم کی لاجکیں۔ رچرڈ زاک کی کتاب _[Boxes and Diamonds](https://bd.openlogicproject.org/)_ سے۔
 
 - [سکرین کے لیے (PDF)](textbooks/boxes-and-diamonds/bd-screen-ur.pdf)
 - [چھاپنے کے لیے (PDF)](textbooks/boxes-and-diamonds/bd-print-ur.pdf)
@@ -59,7 +59,7 @@
 
 ### [*یوں ہوتا تو کیا ہوتا؟ (What If?)*](textbooks/what-if/)
 
-[![](textbooks/what-if/wi.png)](textbooks/what-if/)ان لاجکوں کی کتاب جو کلاسیکل لاجک سے الگ راستہ لیتی ہیں یا اس سے آگے جاتی ہیں: کئی ویلیوز والی، موڈل، کاؤنٹر فیکچوئل، انٹیوشنسٹک اور تضاد جھیلنے والی لاجکیں۔ آڈری یاپ اور رچرڈ زاک کی کتاب _[What If?](https://builds.openlogicproject.org/textbooks/what-if/)_ سے۔
+[<img src="textbooks/what-if/wi.png" alt="" align="left" style="float: left">](textbooks/what-if/)ان لاجکوں کی کتاب جو کلاسیکل لاجک سے الگ راستہ لیتی ہیں یا اس سے آگے جاتی ہیں: کئی ویلیوز والی، موڈل، کاؤنٹر فیکچوئل، انٹیوشنسٹک اور تضاد جھیلنے والی لاجکیں۔ آڈری یاپ اور رچرڈ زاک کی کتاب _[What If?](https://builds.openlogicproject.org/textbooks/what-if/)_ سے۔
 
 - [سکرین کے لیے (PDF)](textbooks/what-if/wi-screen-ur.pdf)
 - [چھاپنے کے لیے (PDF)](textbooks/what-if/wi-print-ur.pdf)
@@ -68,7 +68,7 @@
 
 ### [*سیکوئنٹ، ثبوت، ٹائپ (Sequents, Proofs, Types)*](textbooks/sequents-proofs-types/)
 
-[![](textbooks/sequents-proofs-types/spt.png)](textbooks/sequents-proofs-types/)پروف تھیوری کی کتاب: سیکوئنٹ کیلکولس اور کٹ ہٹانا، نیچرل ڈیڈکشن اور نارمل فارم، باتیں ٹائپ کی طرح اور ثبوت پروگرام کی طرح، اور ثبوت کی تلاش۔ رچرڈ زاک کی کتاب _[Sequents, Proofs, Types](https://builds.openlogicproject.org/textbooks/sequents-proofs-types)_ سے۔
+[<img src="textbooks/sequents-proofs-types/spt.png" alt="" align="left" style="float: left">](textbooks/sequents-proofs-types/)پروف تھیوری کی کتاب: سیکوئنٹ کیلکولس اور کٹ ہٹانا، نیچرل ڈیڈکشن اور نارمل فارم، باتیں ٹائپ کی طرح اور ثبوت پروگرام کی طرح، اور ثبوت کی تلاش۔ رچرڈ زاک کی کتاب _[Sequents, Proofs, Types](https://builds.openlogicproject.org/textbooks/sequents-proofs-types)_ سے۔
 
 - [سکرین کے لیے (PDF)](textbooks/sequents-proofs-types/spt-screen-ur.pdf)
 - [چھاپنے کے لیے (PDF)](textbooks/sequents-proofs-types/spt-print-ur.pdf)
